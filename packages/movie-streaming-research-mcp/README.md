@@ -114,9 +114,9 @@ The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `get_streaming_title` | `countries` (string, optional); `id` (string, optional); `language` (string, optional); `output` (string, optional; json); `url` (string, optional) | Get streaming title | Original API response; business fields and completeness are provider-dependent. |
-| `list_new_offers` | `country` (string, optional); `cursor` (string, optional); `date` (string, optional); `genres` (string, optional); `kind` (string, optional; new, price_drop, upcoming); `language` (string, optional); `limit` (integer, optional); `monetization` (string, optional); `output` (string, optional; json); `providers` (string, optional); `quality` (string, optional); `type` (string, optional; movie, show) | List new offers | Original API response; business fields and completeness are provider-dependent. |
-| `get_imdb_title` | `id` (string, required); `language_country` (string, optional; en_US, fr_CA, fr_FR, de_DE, hi_IN, it_IT, pt_BR, es_ES, es_US, es_MX) | Get imdb title | Original API response; business fields and completeness are provider-dependent. |
+| `get_streaming_title` | `countries` (string, optional); `id` (string, optional); `language` (string, optional); `output` (string, optional; json); `url` (string, optional) | Get streaming title | `id`, `title`, `countries`, `offers`; fields and completeness are provider-dependent. |
+| `list_new_offers` | `country` (string, optional); `cursor` (string, optional); `date` (string, optional); `genres` (string, optional); `kind` (string, optional; new, price_drop, upcoming); `language` (string, optional); `limit` (integer, optional); `monetization` (string, optional); `output` (string, optional; json); `providers` (string, optional); `quality` (string, optional); `type` (string, optional; movie, show) | List new offers | `id`, `title`, `offer`; fields and completeness are provider-dependent. |
+| `get_imdb_title` | `id` (string, required); `language_country` (string, optional; en_US, fr_CA, fr_FR, de_DE, hi_IN, it_IT, pt_BR, es_ES, es_US, es_MX) | Get imdb title | `id`, `originalTitleText`, `releaseDate`; fields and completeness are provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 

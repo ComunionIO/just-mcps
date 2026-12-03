@@ -116,9 +116,9 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `get_streaming_title` | `countries` (string, optional); `id` (string, optional); `language` (string, optional); `output` (string, optional; json); `url` (string, optional) | Get streaming title | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `list_new_offers` | `country` (string, optional); `cursor` (string, optional); `date` (string, optional); `genres` (string, optional); `kind` (string, optional; new, price_drop, upcoming); `language` (string, optional); `limit` (integer, optional); `monetization` (string, optional); `output` (string, optional; json); `providers` (string, optional); `quality` (string, optional); `type` (string, optional; movie, show) | List new offers | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `get_imdb_title` | `id` (string, required); `language_country` (string, optional; en_US, fr_CA, fr_FR, de_DE, hi_IN, it_IT, pt_BR, es_ES, es_US, es_MX) | Get imdb title | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `get_streaming_title` | `countries` (string, optional); `id` (string, optional); `language` (string, optional); `output` (string, optional; json); `url` (string, optional) | Get streaming title | `id`, `title`, `countries`, `offers`；字段与完整性取决于实际来源。 |
+| `list_new_offers` | `country` (string, optional); `cursor` (string, optional); `date` (string, optional); `genres` (string, optional); `kind` (string, optional; new, price_drop, upcoming); `language` (string, optional); `limit` (integer, optional); `monetization` (string, optional); `output` (string, optional; json); `providers` (string, optional); `quality` (string, optional); `type` (string, optional; movie, show) | List new offers | `id`, `title`, `offer`；字段与完整性取决于实际来源。 |
+| `get_imdb_title` | `id` (string, required); `language_country` (string, optional; en_US, fr_CA, fr_FR, de_DE, hi_IN, it_IT, pt_BR, es_ES, es_US, es_MX) | Get imdb title | `id`, `originalTitleText`, `releaseDate`；字段与完整性取决于实际来源。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 
