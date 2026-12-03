@@ -65,6 +65,7 @@ English | [简体中文](docs/README.zh-CN.md)
 | Package | Tools | Scope | Docs |
 | --- | :---: | --- | --- |
 | `@openanysi/youtube-content-research-mcp` | 6 | Research YouTube videos, channel uploads and available comments for sourced content briefs. | [EN](packages/youtube-content-research-mcp/README.md) · [中文](packages/youtube-content-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/douyin-content-research-mcp` | 6 | Research Douyin video search results, details and available audience feedback. | [EN](packages/douyin-content-research-mcp/README.md) · [中文](packages/douyin-content-research-mcp/docs/README.zh-CN.md) |
 
 ## Quick Start
 

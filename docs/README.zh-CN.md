@@ -65,6 +65,7 @@
 | 软件包 | 工具数 | 范围 | 文档 |
 | --- | :---: | --- | --- |
 | `@openanysi/youtube-content-research-mcp` | 6 | 选题、频道与视频评论研究 | [EN](../packages/youtube-content-research-mcp/README.md) · [中文](../packages/youtube-content-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/douyin-content-research-mcp` | 6 | 抖音视频、选题及受众反馈研究 | [EN](../packages/douyin-content-research-mcp/README.md) · [中文](../packages/douyin-content-research-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 

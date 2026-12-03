@@ -1,0 +1,55 @@
+{
+  "name": "@openanysi/douyin-content-research-mcp",
+  "version": "0.1.0",
+  "description": "Research Douyin video search results, details and available audience feedback. Powered by OpenAny.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "Apache-2.0",
+  "bin": {
+    "douyin-content-research-mcp": "./bin/server.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "vertical.config.json",
+    "workflows",
+    "README.md",
+    "docs/README.zh-CN.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "skills"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check.mjs && node scripts/sync-skill.mjs --check",
+    "smoke:package": "node scripts/smoke-package.mjs",
+    "sync:skill": "node scripts/sync-skill.mjs"
+  },
+  "keywords": [
+    "douyin",
+    "douyin-mcp",
+    "short-video",
+    "creator-research",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/siopenany/just-mcps.git",
+    "directory": "packages/douyin-content-research-mcp"
+  },
+  "homepage": "https://github.com/siopenany/just-mcps/tree/main/packages/douyin-content-research-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/siopenany/just-mcps/issues"
+  },
+  "dependencies": {
+    "@openanysi/openany-core": "0.1.2"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0"
+  }
+}

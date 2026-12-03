@@ -1,0 +1,118 @@
+{
+  "packageName": "@openanysi/douyin-content-research-mcp",
+  "instructions": "Douyin Content Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_videos",
+      "api": "tikhub_post_api_v1_douyin_index_fetch_item_query",
+      "title": "Search Douyin video records",
+      "description": "Search Douyin video records. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Query."
+          },
+          "category_id": {
+            "type": "string",
+            "description": "Category id."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "inputMapping": {
+        "query": "query",
+        "category_id": "category_id"
+      },
+      "resultHints": {
+        "itemsPath": "/data/data/data"
+      }
+    },
+    {
+      "name": "get_video",
+      "api": "tikhub_post_api_v1_douyin_index_fetch_item_base",
+      "title": "Read Douyin video details",
+      "description": "Read Douyin video details. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "video_id": {
+            "type": "string",
+            "description": "Video id."
+          }
+        },
+        "required": [
+          "video_id"
+        ]
+      },
+      "inputMapping": {
+        "video_id": "item_id"
+      }
+    },
+    {
+      "name": "get_video_comments",
+      "api": "tikhub_get_api_v1_douyin_app_v3_fetch_video_comments",
+      "title": "Read Douyin video comment samples",
+      "description": "Read Douyin video comment samples. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "video_id": {
+            "type": "string",
+            "description": "Video id."
+          },
+          "count": {
+            "type": "integer",
+            "description": "Count."
+          },
+          "cursor": {
+            "type": "integer",
+            "description": "Cursor."
+          }
+        },
+        "required": [
+          "video_id"
+        ]
+      },
+      "inputMapping": {
+        "video_id": "aweme_id",
+        "count": "count",
+        "cursor": "cursor"
+      },
+      "resultHints": {
+        "itemsPath": "/data/data/comments"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}
