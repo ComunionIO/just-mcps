@@ -116,9 +116,9 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `search_print_makes` | `min_likes` (integer, optional); `output` (string, optional; json); `page` (integer, optional); `per_page` (integer, optional); `period` (string, optional; all, day, week, month, year); `query` (string, optional); `sort` (string, optional; relevant, popular, newest); `username` (string, optional) | Search print makes | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `get_makerworld_model` | `id` (string, required); `output` (string, optional; json) | Get makerworld model | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `get_thingiverse_model` | `id` (string, required); `output` (string, optional; json) | Get thingiverse model | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `search_print_makes` | `min_likes` (integer, optional); `output` (string, optional; json); `page` (integer, optional); `per_page` (integer, optional); `period` (string, optional; all, day, week, month, year); `query` (string, optional); `sort` (string, optional; relevant, popular, newest); `username` (string, optional) | Search print makes | `id`, `name`, `creator`, `thing`；字段与完整性取决于实际来源。 |
+| `get_makerworld_model` | `id` (string, required); `output` (string, optional; json) | Get makerworld model | `id`, `title`, `url`, `license`, `files`；字段与完整性取决于实际来源。 |
+| `get_thingiverse_model` | `id` (string, required); `output` (string, optional; json) | Get thingiverse model | `id`, `name`, `url`, `license`, `files`；字段与完整性取决于实际来源。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 

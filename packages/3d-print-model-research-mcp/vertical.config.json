@@ -71,6 +71,9 @@
         "query": "query",
         "sort": "sort",
         "username": "username"
+      },
+      "resultHints": {
+        "itemsPath": "/data/makes"
       }
     },
     {
