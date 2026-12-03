@@ -1,0 +1,353 @@
+[
+  {
+    "tool": "search_listings",
+    "input": {
+      "limit": 1,
+      "output": "json",
+      "page": 1,
+      "sort": "relevance",
+      "state": "TX",
+      "type": "Retail"
+    },
+    "contract": {
+      "api": "apish_get_crexi_v1_search",
+      "api_version": "8d51a00d0f7c099000d40379f4d4583945dc50efc73c0eb2c639cf91656396d8",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "broker_id": {
+            "description": "Only this broker's listings (a broker id from /crexi/v1/listing).",
+            "type": "string"
+          },
+          "cap_rate_max": {
+            "description": "Maximum cap rate (%).",
+            "type": "number"
+          },
+          "cap_rate_min": {
+            "description": "Minimum cap rate (%).",
+            "type": "number"
+          },
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "include_unpriced": {
+            "description": "false: leave out listings without an asking price.",
+            "type": "boolean"
+          },
+          "investment_type": {
+            "description": "Investment type, e.g. Value Add, Core, Core Plus, Opportunistic, NNN.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Results per page, 1-60.",
+            "type": "integer"
+          },
+          "occupancy_max": {
+            "description": "Maximum occupancy (%).",
+            "type": "number"
+          },
+          "occupancy_min": {
+            "description": "Minimum occupancy (%).",
+            "type": "number"
+          },
+          "opportunity_zone": {
+            "description": "true: only properties in an Opportunity Zone.",
+            "type": "boolean"
+          },
+          "order": {
+            "description": "asc or desc (default: asc for price and size, else desc).",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "type": "string"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "Page number, starting at 1. Pass `next_page` back as `page`; it is null on the last page.",
+            "type": "integer"
+          },
+          "price_max": {
+            "description": "Maximum asking price (USD).",
+            "type": "number"
+          },
+          "price_min": {
+            "description": "Minimum asking price (USD); unpriced listings are then left out.",
+            "type": "number"
+          },
+          "price_per_sqft_max": {
+            "description": "Maximum price per sq ft.",
+            "type": "number"
+          },
+          "price_per_sqft_min": {
+            "description": "Minimum price per sq ft.",
+            "type": "number"
+          },
+          "q": {
+            "description": "Keyword (name, tenant, address...).",
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "Native CSV/NDJSON record selector; it has no effect on this JSON-only product.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Sort order.",
+            "enum": [
+              "relevance",
+              "price",
+              "newest",
+              "size",
+              "cap_rate"
+            ],
+            "type": "string"
+          },
+          "sqft_max": {
+            "description": "Maximum building size (sq ft).",
+            "type": "number"
+          },
+          "sqft_min": {
+            "description": "Minimum building size (sq ft).",
+            "type": "number"
+          },
+          "state": {
+            "description": "US state codes, comma-separated.",
+            "type": "string"
+          },
+          "subtype": {
+            "description": "Subtypes, comma-separated (e.g. Gas Station, Shopping Center, QSR/Fast Food, Warehouse, Medical Office, Hotel).",
+            "type": "string"
+          },
+          "tenancy": {
+            "description": "Tenancy, comma-separated: Single, Multi, Vacant.",
+            "type": "string"
+          },
+          "tenant": {
+            "description": "Tenant brands, comma-separated (e.g. Starbucks, Dollar General).",
+            "type": "string"
+          },
+          "tenant_credit": {
+            "description": "Tenant credit, comma-separated: Credit Rated, Corporate Guarantee, Franchisee.",
+            "type": "string"
+          },
+          "type": {
+            "description": "Property types, comma-separated: Retail, Multifamily, Office, Industrial, Hospitality, Mixed Use, Land, Self Storage, Mobile Home Park, Senior Living, Special Purpose, Note/Loan, Business for Sale.",
+            "type": "string"
+          },
+          "zip": {
+            "description": "ZIP codes, comma-separated.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  },
+  {
+    "tool": "get_listing",
+    "input": {
+      "latest": true,
+      "output": "json",
+      "state": "TX",
+      "type": "Retail"
+    },
+    "contract": {
+      "api": "apish_get_crexi_v1_listing",
+      "api_version": "3990b3126ea8d29507be03fa6a16214239484618732a3f94323fe12def6a7339",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "id": {
+            "description": "Listing id (the number in crexi.com/properties/<id>/...). Or give `url`.",
+            "type": "string"
+          },
+          "kind": {
+            "description": "sale or lease, when giving a bare lease id.",
+            "enum": [
+              "sale",
+              "lease"
+            ],
+            "type": "string"
+          },
+          "latest": {
+            "description": "true: open the first current result of a search made with the other filter params given here (the same as the search route's, e.g. type, state), instead of `id`/`url`.",
+            "type": "boolean"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "Native CSV/NDJSON record selector; it has no effect on this JSON-only product.",
+            "type": "string"
+          },
+          "state": {
+            "description": "With `latest`: the search's `state` filter.",
+            "type": "string"
+          },
+          "type": {
+            "description": "With `latest`: the search's `type` filter.",
+            "type": "string"
+          },
+          "url": {
+            "description": "A crexi.com listing link (sale or /lease/properties/ link).",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  }
+]

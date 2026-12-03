@@ -118,6 +118,7 @@
 | `@openanysi/shopify-store-research-mcp` | 4 | 已知 Shopify 店铺公开商品目录研究 | [EN](../packages/shopify-store-research-mcp/README.md) · [中文](../packages/shopify-store-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/google-shopping-research-mcp` | 4 | Google Shopping 商品报价研究 | [EN](../packages/google-shopping-research-mcp/README.md) · [中文](../packages/google-shopping-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/home-improvement-product-research-mcp` | 5 | 家装和家具商品规格比较 | [EN](../packages/home-improvement-product-research-mcp/README.md) · [中文](../packages/home-improvement-product-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/commercial-property-research-mcp` | 5 | 商业地产挂牌筛选与物业比较 | [EN](../packages/commercial-property-research-mcp/README.md) · [中文](../packages/commercial-property-research-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 
