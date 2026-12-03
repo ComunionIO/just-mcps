@@ -1,6 +1,6 @@
 {
   "packageName": "@openanysi/china-legal-research-mcp",
-  "instructions": "China Legal Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "instructions": "China Legal Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically. Compatible fallbacks are enabled by default where listed in get_tool_info. Inspect both quotes. Unknown execution or billing, parameter errors and successful empty/partial results never trigger another route. Preserve sample scope and source identities.",
   "bindings": [
     {
       "name": "search_similar_cases",
@@ -470,7 +470,7 @@
   "workflows": [
     {
       "id": "research",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": {
         "zh": "workflows/research.zh.md",
         "en": "workflows/research.en.md"
@@ -478,11 +478,204 @@
     },
     {
       "id": "evidence_brief",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": {
         "zh": "workflows/evidence-brief.zh.md",
         "en": "workflows/evidence-brief.en.md"
       }
     }
-  ]
+  ],
+  "fallbacks": {
+    "search_similar_cases": {
+      "adapter": "case_semantic",
+      "rows": "/data/extra/wenshu",
+      "fields": [
+        "title",
+        "url"
+      ],
+      "identity": null,
+      "scope": "Unfiltered natural-language Chinese case search with a bounded requested size; preserve case jurisdiction and dates.",
+      "codes": [
+        200,
+        201
+      ],
+      "binding": {
+        "name": "search_similar_cases_backup",
+        "api": "yuandian_post_open_case_vector_search",
+        "title": "Compatible read-only backup",
+        "description": "Internal alternative for the same research task.",
+        "readOnly": true,
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "query": {
+              "description": "Question or query text to search for",
+              "type": "string"
+            },
+            "return_num": {
+              "description": "Number of cases to return (default 45; cannot exceed the total number retrieved)",
+              "type": "integer"
+            },
+            "rewrite_flag": {
+              "description": "Whether to rewrite the query; defaults to `false`",
+              "type": "boolean"
+            },
+            "wenshu_filter": {
+              "description": "Case search filters; see the field descriptions for details",
+              "type": "object"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "type": "object"
+        },
+        "inputMapping": {
+          "query": "query",
+          "return_num": "return_num",
+          "rewrite_flag": "rewrite_flag",
+          "wenshu_filter": "wenshu_filter"
+        },
+        "resultHints": {
+          "itemsPath": "/data/extra/wenshu"
+        }
+      }
+    },
+    "search_case_keywords": {
+      "adapter": "case_keyword",
+      "rows": "/data/data/lst",
+      "fields": [
+        "title",
+        "url"
+      ],
+      "identity": null,
+      "scope": "First-page plain full-text keyword search over ordinary cases; advanced filters, OR operators and cursors cannot be silently discarded.",
+      "codes": [
+        200
+      ],
+      "binding": {
+        "name": "search_case_keywords_backup",
+        "api": "yuandian_post_open_rh_ptal_search",
+        "title": "Compatible read-only backup",
+        "description": "Internal alternative for the same research task.",
+        "readOnly": true,
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "ah": {
+              "description": "Case number",
+              "type": "string"
+            },
+            "ajlb": {
+              "description": "Case category. Allowed literal values: 刑事案件、民事案件、行政案件、执行案件、管辖案件、国家赔偿与司法救助案件、强制清算与破产案件、国际司法协助案件、非诉保全审查案件、其他案件\"",
+              "type": "string"
+            },
+            "ay": {
+              "description": "Array of causes of action; multiple values are combined with OR",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "ft_search_mode": {
+              "description": "Combination mode for `yyft`: `and` or `or`; defaults to `and` when empty; invalid values result in failure",
+              "type": "string"
+            },
+            "fxgc": {
+              "description": "Reasoning keywords (split on spaces and join with AND/OR according to `search_mode` to form a queryString)",
+              "type": "string"
+            },
+            "ja_end": {
+              "description": "Closing/judgment date range end (inclusive), in yyyy-MM-dd format",
+              "type": "string"
+            },
+            "ja_start": {
+              "description": "Closing/judgment date range start (inclusive), in yyyy-MM-dd format",
+              "type": "string"
+            },
+            "jbdw": {
+              "description": "Array of handling courts/organizations; multiple values are combined with OR",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "lawfirm": {
+              "description": "Law firm filter; a single value matched as a substring. Combine with `lawyer` to filter for a lawyer at a specified law firm",
+              "type": "string"
+            },
+            "lawyer": {
+              "description": "Lawyer name filter; a single value matched exactly. Combine with `lawfirm` to filter for a lawyer at a specified law firm",
+              "type": "string"
+            },
+            "qw": {
+              "description": "Full-text keywords (split on spaces and join with AND/OR according to `search_mode` to form a queryString)",
+              "type": "string"
+            },
+            "search_mode": {
+              "description": "Keyword combination mode: `and` or `or`; defaults to `and` when empty; invalid values result in failure",
+              "type": "string"
+            },
+            "ssqy": {
+              "description": "Company involved in litigation filter; a single value matched as a substring",
+              "type": "string"
+            },
+            "title": {
+              "description": "Title search; split on spaces and require every term to match the title",
+              "type": "string"
+            },
+            "top_k": {
+              "description": "Maximum number of results: default 10, maximum 50; values less than or equal to 0 use the default of 10",
+              "type": "number"
+            },
+            "wszl": {
+              "description": "Array of document types. Allowed literal values: 判决书 (judgment), 裁定书 (ruling), 调解书 (mediation statement), 决定书 (decision); multiple values are combined with OR",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "xzqh_p": {
+              "description": "Array of province-level administrative divisions. Allowed literal values: 北京、天津、河北、山西、内蒙古、辽宁、吉林、黑龙江、上海、江苏、浙江、安徽、福建、江西、山东、河南、湖北、湖南、广东、广西、海南、重庆、四川、贵州、云南、西藏、陕西、甘肃、青海、宁夏、新疆、最高、新疆生产建设兵团; multiple values are combined with OR",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "yyft": {
+              "description": "Array of cited legal provisions (for example, 中华人民共和国刑法第二条). Each array element may contain only one provision, and its article number must use a Chinese format such as 第二条",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "inputMapping": {
+          "ah": "ah",
+          "ajlb": "ajlb",
+          "ay": "ay",
+          "ft_search_mode": "ft_search_mode",
+          "fxgc": "fxgc",
+          "ja_end": "ja_end",
+          "ja_start": "ja_start",
+          "jbdw": "jbdw",
+          "lawfirm": "lawfirm",
+          "lawyer": "lawyer",
+          "qw": "qw",
+          "search_mode": "search_mode",
+          "ssqy": "ssqy",
+          "title": "title",
+          "top_k": "top_k",
+          "wszl": "wszl",
+          "xzqh_p": "xzqh_p",
+          "yyft": "yyft"
+        },
+        "resultHints": {
+          "itemsPath": "/data/data/lst"
+        }
+      }
+    }
+  }
 }

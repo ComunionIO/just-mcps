@@ -1,0 +1,1104 @@
+[
+  {
+    "tool": "search_similar_cases",
+    "input": {
+      "request": {
+        "text": "合成案例检索",
+        "size": 1
+      }
+    },
+    "backup_input": {
+      "query": "合成案例检索",
+      "return_num": 1
+    },
+    "response": {
+      "http_status": 200,
+      "request_id": "synthetic-backup",
+      "data": {
+        "openany_cost": 0,
+        "code": 200,
+        "extra": {
+          "wenshu": [
+            {
+              "title": "Synthetic record",
+              "url": "Synthetic record"
+            }
+          ]
+        }
+      }
+    },
+    "contract": {
+      "api": "yuandian_post_open_case_vector_search",
+      "api_id": "1e1db018-5eba-4126-bc30-78093c2e8690",
+      "api_version": "17dca43b33998cdea6a53a9aad7e2c9002771a245d0858e1b7f98656703cfa7f",
+      "benefits": {
+        "applicability": "OpenAny account benefits are subject to eligibility and are separate from API and model prices.",
+        "checkAccount": {
+          "tool": "get_account",
+          "url": "https://openany.si/dashboard/?page=api-keys"
+        },
+        "publicPolicy": {
+          "version": 1,
+          "policyRevision": "5b6d032b07585f5e229468dda4e94017fe3103db1a3c4fa49601aee7a7499789",
+          "status": "available",
+          "asOf": "2026-12-03T13:21:17.208Z",
+          "lang": "en",
+          "summary": "Eligible Agent newcomers automatically receive trial credit after registration. Referral rewards use each invited user's cumulative qualifying top-ups and marginal tiers, and are automatically credited to the inviter's OpenAny balance. See the current rules.",
+          "links": {
+            "account": "https://openany.si/dashboard/?page=api-keys",
+            "register": "https://openany.si/dashboard/?page=api-keys",
+            "topUp": "https://openany.si/dashboard/?page=credits",
+            "setup": "https://openany.si/setup.md",
+            "referralRules": "https://openany.si/dashboard/?page=rewards&rewardsTab=referral",
+            "publicPolicy": "https://openany.si/api/v1/agent-onboarding"
+          },
+          "signupCredit": {
+            "automatic": true,
+            "status": "enabled",
+            "amountMicroUsd": "100000",
+            "currency": "USD",
+            "eligibleChannels": [
+              "agent_wallet",
+              "cli_email"
+            ],
+            "rulesUrl": "https://openany.si/api/v1/agent-onboarding"
+          },
+          "referralReward": {
+            "automatic": true,
+            "recipient": "inviter",
+            "rulesUrl": "https://openany.si/dashboard/?page=rewards&rewardsTab=referral",
+            "tiers": [
+              {
+                "fromMicroUsd": "10000000",
+                "toMicroUsd": "499000000",
+                "displayFromMicroUsd": "10000000",
+                "displayToMicroUsd": "499000000",
+                "rateBps": 500
+              },
+              {
+                "fromMicroUsd": "500000000",
+                "toMicroUsd": "1000000000",
+                "displayFromMicroUsd": "500000000",
+                "displayToMicroUsd": "999000000",
+                "rateBps": 450
+              },
+              {
+                "fromMicroUsd": "1000000000",
+                "toMicroUsd": "5000000000",
+                "displayFromMicroUsd": "1000000000",
+                "displayToMicroUsd": "4999000000",
+                "rateBps": 400
+              },
+              {
+                "fromMicroUsd": "5000000000",
+                "toMicroUsd": "10000000000",
+                "displayFromMicroUsd": "5000000000",
+                "displayToMicroUsd": "10000000000",
+                "rateBps": 350
+              }
+            ],
+            "minimumTopupMicroUsd": "10000000",
+            "minimumIsExclusive": true,
+            "capMicroUsd": "10000000000",
+            "capAppliesTo": "cumulative_topups_per_invited_user",
+            "calculation": "marginal_tiers"
+          }
+        },
+        "rulesUrl": "https://openany.si/api/v1/agent-onboarding"
+      },
+      "capability": {
+        "id": "de2723e7-f1c7-40ca-88b1-5f3c285c1cb8",
+        "key": "yuandian.court-cases.operation.8bb81a89465b5ab831c8",
+        "name": "Yuandian Case Semantic Search API",
+        "description": "Search Yuandian Case Semantic via REST or OpenAny MCP—with pay-per-use pricing and no subscription. Powered by Yuandian, pass parameters such as query, return_num, rewrite_flag, and retrieve structured data including business status code, returned answer field, content, title, and returned ah field "
+      },
+      "categories": [
+        "data",
+        "search-research"
+      ],
+      "data_platform": "Yuandian",
+      "data_product": "court-cases",
+      "description": "Search Yuandian Case Semantic via REST or OpenAny MCP—with pay-per-use pricing and no subscription. Powered by Yuandian, pass parameters such as query, return_num, rewrite_flag, and retrieve structured data including business status code, returned answer field, content, title, and returned ah field to search interfaces and source review, and integration reference.\nUses the caller's OpenAny gateway credentials. Charges and authorization are determined by the gateway.",
+      "examples": {
+        "items": [
+          {
+            "input": {
+              "query": "入户盗窃",
+              "return_num": 2,
+              "rewrite_flag": false,
+              "wenshu_filter": {
+                "cj": "中级",
+                "dianxing": false,
+                "fayuan": [
+                  "北京市第一中级人民法院"
+                ],
+                "ja_end": "2025-01-01",
+                "ja_start": "2015-01-01",
+                "wenshu_type": "刑事案件",
+                "wszl": [
+                  "1"
+                ],
+                "xzqh_p": "北京"
+              }
+            },
+            "kind": "example",
+            "name": "Documentation example (HTTP status set during import)"
+          }
+        ],
+        "status": "available",
+        "supplier_verified": false,
+        "validation": "mcp_schema_and_http_encoding"
+      },
+      "input_guidance": "Read input_schema for conditional and cross-field constraints. Examples preserve public business parameters and pass the current MCP schema and HTTP encoder; upstream acceptance is not verified. Templates require replacement of placeholder_paths. An empty_request accepts input {} locally. supported_media_types describes service capabilities, not this API's guaranteed response format.",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "description": "Question or query text to search for",
+            "type": "string"
+          },
+          "return_num": {
+            "description": "Number of cases to return (default 45; cannot exceed the total number retrieved)",
+            "type": "integer"
+          },
+          "rewrite_flag": {
+            "description": "Whether to rewrite the query; defaults to `false`",
+            "type": "boolean"
+          },
+          "wenshu_filter": {
+            "description": "Case search filters; see the field descriptions for details",
+            "type": "object"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "kind": "api",
+      "limitations": null,
+      "metadata_available": true,
+      "method": "POST",
+      "price_summary": {
+        "amount_usd": "0",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "0",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "provider": "yuandian",
+      "public_path": "/v1/agent-apis/yuandian/open/case_vector_search",
+      "required_inputs": [
+        {
+          "description": "Question or query text to search for",
+          "path": "/query",
+          "scope": "request",
+          "type": "string"
+        }
+      ],
+      "response_hint": {
+        "authoritative": false,
+        "sample_http_status": 200,
+        "shape": {
+          "fields": [
+            "answer",
+            "code",
+            "extra",
+            "messageId",
+            "msg",
+            "request_id",
+            "style"
+          ],
+          "items": null,
+          "type": "object"
+        },
+        "source": "public_sample_structure",
+        "status": "available",
+        "supported_media_types": [
+          "application/json",
+          "application/*+json",
+          "text/plain",
+          "text/markdown"
+        ]
+      },
+      "title": "Case Semantic Search API"
+    },
+    "primary_contract": {
+      "api": "pkulaw_post_legal_search_search_case",
+      "api_version": "05cf6bc2a4ea6fe7babf5f21d5b4610fd05e40ce2a4a1e2e6b7c81d5a71a020f",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "additionalProperties": false,
+            "description": "Natural-language semantic search for similar cases (preferred for finding similar cases)",
+            "properties": {
+              "case_grade": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "指导性案例",
+                      "公报案例",
+                      "典型案例",
+                      "参考案例",
+                      "普通案例",
+                      "权威案例"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Reference level filter. Options: `指导性案例` (guiding cases), `公报案例` (gazette cases), `典型案例` (typical cases), `参考案例` (reference cases), `权威案例` (authoritative cases, combining the four high-reference categories), and `普通案例` (ordinary cases)."
+              },
+              "case_type": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "管辖案件",
+                      "刑事案件",
+                      "民事案件",
+                      "行政案件",
+                      "国家赔偿与司法救助案件",
+                      "区际司法协助案件",
+                      "国际司法协助案件",
+                      "司法制裁案件",
+                      "非诉保全审查案件",
+                      "执行案件",
+                      "强制清算与破产案件",
+                      "其他案件"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Case type filter"
+              },
+              "courthouse_name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Hearing court filter, e.g. `北京市海淀区人民法院` (Haidian District People's Court of Beijing)."
+              },
+              "courthouse_province": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Full province-level name of the hearing court's location, used as a filter, e.g. `北京市` (Beijing Municipality) or `浙江省` (Zhejiang Province)."
+              },
+              "decision_date_end": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Case conclusion date range end, in ISO format YYYY-MM-DD, setting the upper time bound for cases."
+              },
+              "decision_date_start": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Case conclusion date range start, in ISO format YYYY-MM-DD, setting the lower time bound for cases."
+              },
+              "doc_type": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "判决书",
+                      "裁定书",
+                      "决定书",
+                      "调解书",
+                      "其他文书"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Document type filter"
+              },
+              "size": {
+                "default": 10,
+                "description": "Number of results to return; default 10, maximum 20.",
+                "maximum": 20,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "text": {
+                "description": "Natural-language description of case facts or keywords for intelligent judicial case search",
+                "minLength": 2,
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "50000",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.05",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.05 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "incompatible_input": {
+      "request": {
+        "text": "合成案例检索",
+        "size": 1,
+        "courthouse_name": "Synthetic Court"
+      }
+    },
+    "provenance": "Public catalog contracts; synthetic business content for offline protocol tests. No real credentials or collected business content."
+  },
+  {
+    "tool": "search_case_keywords",
+    "input": {
+      "request": {
+        "fulltext": "合成案例",
+        "pageSize": 1
+      }
+    },
+    "backup_input": {
+      "qw": "合成案例",
+      "top_k": 1,
+      "search_mode": "and"
+    },
+    "response": {
+      "http_status": 200,
+      "request_id": "synthetic-backup",
+      "data": {
+        "openany_cost": 0,
+        "code": 200,
+        "data": {
+          "lst": [
+            {
+              "title": "Synthetic record",
+              "url": "Synthetic record"
+            }
+          ]
+        }
+      }
+    },
+    "contract": {
+      "api": "yuandian_post_open_rh_ptal_search",
+      "api_id": "eb33cb1b-c316-4914-b9ef-4b634a99bb11",
+      "api_version": "a5cfb1f7e5e419ad3011a1154d66f6365fdcec263b19b62e0b40c31832d6d24b",
+      "benefits": {
+        "applicability": "OpenAny account benefits are subject to eligibility and are separate from API and model prices.",
+        "checkAccount": {
+          "tool": "get_account",
+          "url": "https://openany.si/dashboard/?page=api-keys"
+        },
+        "publicPolicy": {
+          "version": 1,
+          "policyRevision": "5b6d032b07585f5e229468dda4e94017fe3103db1a3c4fa49601aee7a7499789",
+          "status": "available",
+          "asOf": "2026-12-03T13:21:17.208Z",
+          "lang": "en",
+          "summary": "Eligible Agent newcomers automatically receive trial credit after registration. Referral rewards use each invited user's cumulative qualifying top-ups and marginal tiers, and are automatically credited to the inviter's OpenAny balance. See the current rules.",
+          "links": {
+            "account": "https://openany.si/dashboard/?page=api-keys",
+            "register": "https://openany.si/dashboard/?page=api-keys",
+            "topUp": "https://openany.si/dashboard/?page=credits",
+            "setup": "https://openany.si/setup.md",
+            "referralRules": "https://openany.si/dashboard/?page=rewards&rewardsTab=referral",
+            "publicPolicy": "https://openany.si/api/v1/agent-onboarding"
+          },
+          "signupCredit": {
+            "automatic": true,
+            "status": "enabled",
+            "amountMicroUsd": "100000",
+            "currency": "USD",
+            "eligibleChannels": [
+              "agent_wallet",
+              "cli_email"
+            ],
+            "rulesUrl": "https://openany.si/api/v1/agent-onboarding"
+          },
+          "referralReward": {
+            "automatic": true,
+            "recipient": "inviter",
+            "rulesUrl": "https://openany.si/dashboard/?page=rewards&rewardsTab=referral",
+            "tiers": [
+              {
+                "fromMicroUsd": "10000000",
+                "toMicroUsd": "499000000",
+                "displayFromMicroUsd": "10000000",
+                "displayToMicroUsd": "499000000",
+                "rateBps": 500
+              },
+              {
+                "fromMicroUsd": "500000000",
+                "toMicroUsd": "1000000000",
+                "displayFromMicroUsd": "500000000",
+                "displayToMicroUsd": "999000000",
+                "rateBps": 450
+              },
+              {
+                "fromMicroUsd": "1000000000",
+                "toMicroUsd": "5000000000",
+                "displayFromMicroUsd": "1000000000",
+                "displayToMicroUsd": "4999000000",
+                "rateBps": 400
+              },
+              {
+                "fromMicroUsd": "5000000000",
+                "toMicroUsd": "10000000000",
+                "displayFromMicroUsd": "5000000000",
+                "displayToMicroUsd": "10000000000",
+                "rateBps": 350
+              }
+            ],
+            "minimumTopupMicroUsd": "10000000",
+            "minimumIsExclusive": true,
+            "capMicroUsd": "10000000000",
+            "capAppliesTo": "cumulative_topups_per_invited_user",
+            "calculation": "marginal_tiers"
+          }
+        },
+        "rulesUrl": "https://openany.si/api/v1/agent-onboarding"
+      },
+      "capability": {
+        "id": "8f15e4d4-0477-490a-8f09-043630c61cee",
+        "key": "yuandian.court-cases.operation.f974337ac41cfdad8734",
+        "name": "Yuandian Ordinary Case Keyword Search API",
+        "description": "Search Yuandian Ordinary Case Keyword via REST or OpenAny MCP—with pay-per-use pricing and no subscription. Powered by Yuandian, pass parameters such as ajlb, ay, ja_end, and retrieve structured data including business status code, content, identifier, title, and returned ah field to search interfac"
+      },
+      "categories": [
+        "data",
+        "search-research"
+      ],
+      "data_platform": "Yuandian",
+      "data_product": "court-cases",
+      "description": "Search Yuandian Ordinary Case Keyword via REST or OpenAny MCP—with pay-per-use pricing and no subscription. Powered by Yuandian, pass parameters such as ajlb, ay, ja_end, and retrieve structured data including business status code, content, identifier, title, and returned ah field to search interfaces and source review, and integration reference, ready for production pipelines and AI agent automation.\nUses the caller's OpenAny gateway credentials. Charges and authorization are determined by the gateway.",
+      "examples": {
+        "items": [
+          {
+            "input": {
+              "ajlb": "民事",
+              "ay": [
+                "买卖合同纠纷"
+              ],
+              "ja_end": "2023-12-31",
+              "ja_start": "2020-01-01",
+              "qw": "违约金 逾期",
+              "search_mode": "and",
+              "top_k": 2,
+              "wszl": [
+                "判决书"
+              ],
+              "xzqh_p": [
+                "北京"
+              ]
+            },
+            "kind": "example",
+            "name": "Documentation example (HTTP status set during import)"
+          }
+        ],
+        "status": "available",
+        "supplier_verified": false,
+        "validation": "mcp_schema_and_http_encoding"
+      },
+      "input_guidance": "Read input_schema for conditional and cross-field constraints. Examples preserve public business parameters and pass the current MCP schema and HTTP encoder; upstream acceptance is not verified. Templates require replacement of placeholder_paths. An empty_request accepts input {} locally. supported_media_types describes service capabilities, not this API's guaranteed response format.",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "ah": {
+            "description": "Case number",
+            "type": "string"
+          },
+          "ajlb": {
+            "description": "Case category. Allowed literal values: 刑事案件、民事案件、行政案件、执行案件、管辖案件、国家赔偿与司法救助案件、强制清算与破产案件、国际司法协助案件、非诉保全审查案件、其他案件\"",
+            "type": "string"
+          },
+          "ay": {
+            "description": "Array of causes of action; multiple values are combined with OR",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "ft_search_mode": {
+            "description": "Combination mode for `yyft`: `and` or `or`; defaults to `and` when empty; invalid values result in failure",
+            "type": "string"
+          },
+          "fxgc": {
+            "description": "Reasoning keywords (split on spaces and join with AND/OR according to `search_mode` to form a queryString)",
+            "type": "string"
+          },
+          "ja_end": {
+            "description": "Closing/judgment date range end (inclusive), in yyyy-MM-dd format",
+            "type": "string"
+          },
+          "ja_start": {
+            "description": "Closing/judgment date range start (inclusive), in yyyy-MM-dd format",
+            "type": "string"
+          },
+          "jbdw": {
+            "description": "Array of handling courts/organizations; multiple values are combined with OR",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "lawfirm": {
+            "description": "Law firm filter; a single value matched as a substring. Combine with `lawyer` to filter for a lawyer at a specified law firm",
+            "type": "string"
+          },
+          "lawyer": {
+            "description": "Lawyer name filter; a single value matched exactly. Combine with `lawfirm` to filter for a lawyer at a specified law firm",
+            "type": "string"
+          },
+          "qw": {
+            "description": "Full-text keywords (split on spaces and join with AND/OR according to `search_mode` to form a queryString)",
+            "type": "string"
+          },
+          "search_mode": {
+            "description": "Keyword combination mode: `and` or `or`; defaults to `and` when empty; invalid values result in failure",
+            "type": "string"
+          },
+          "ssqy": {
+            "description": "Company involved in litigation filter; a single value matched as a substring",
+            "type": "string"
+          },
+          "title": {
+            "description": "Title search; split on spaces and require every term to match the title",
+            "type": "string"
+          },
+          "top_k": {
+            "description": "Maximum number of results: default 10, maximum 50; values less than or equal to 0 use the default of 10",
+            "type": "number"
+          },
+          "wszl": {
+            "description": "Array of document types. Allowed literal values: 判决书 (judgment), 裁定书 (ruling), 调解书 (mediation statement), 决定书 (decision); multiple values are combined with OR",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "xzqh_p": {
+            "description": "Array of province-level administrative divisions. Allowed literal values: 北京、天津、河北、山西、内蒙古、辽宁、吉林、黑龙江、上海、江苏、浙江、安徽、福建、江西、山东、河南、湖北、湖南、广东、广西、海南、重庆、四川、贵州、云南、西藏、陕西、甘肃、青海、宁夏、新疆、最高、新疆生产建设兵团; multiple values are combined with OR",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "yyft": {
+            "description": "Array of cited legal provisions (for example, 中华人民共和国刑法第二条). Each array element may contain only one provision, and its article number must use a Chinese format such as 第二条",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "kind": "api",
+      "limitations": null,
+      "metadata_available": true,
+      "method": "POST",
+      "price_summary": {
+        "amount_usd": "0",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "0",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "provider": "yuandian",
+      "public_path": "/v1/agent-apis/yuandian/open/rh_ptal_search",
+      "required_inputs": [],
+      "response_hint": {
+        "authoritative": false,
+        "sample_http_status": 200,
+        "shape": {
+          "fields": [
+            "code",
+            "data",
+            "message",
+            "status"
+          ],
+          "items": null,
+          "type": "object"
+        },
+        "source": "public_sample_structure",
+        "status": "available",
+        "supported_media_types": [
+          "application/json",
+          "application/*+json",
+          "text/plain",
+          "text/markdown"
+        ]
+      },
+      "title": "Ordinary Case Keyword Search API"
+    },
+    "primary_contract": {
+      "api": "pkulaw_post_case_keyword_get_case_list",
+      "api_version": "1bf10740601799ccd3b94151351366e0b8d295034357a2678e3e80f0e08f13de",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "description": "Keyword case search (including full element breakdown)",
+            "properties": {
+              "accusation": {
+                "default": "",
+                "description": "Offense of conviction, e.g. `危险驾驶罪` (dangerous driving). Can be searched on its own. An unrecognized value causes an error rather than silently dropping this condition.",
+                "maxLength": 50,
+                "title": "accusation",
+                "type": "string"
+              },
+              "caseClassName": {
+                "default": "",
+                "description": "Case type name, matched by name containment, e.g. `民事一审` (civil first instance). `民事` (civil) alone includes both civil first-instance and civil second-instance cases.",
+                "maxLength": 20,
+                "title": "caseClassName",
+                "type": "string"
+              },
+              "caseFlag": {
+                "default": "",
+                "description": "Case number, matched as a complete phrase, e.g. `（2020）京01民终1234号`.",
+                "maxLength": 80,
+                "title": "caseFlag",
+                "type": "string"
+              },
+              "caseGrade": {
+                "default": [],
+                "description": "Reference levels, at most 4, combined with OR, e.g. [\"指导性案例\"] (guiding cases). Do not supply names of sublevels.",
+                "items": {
+                  "enum": [
+                    "指导性案例",
+                    "公报案例",
+                    "典型案例",
+                    "参阅案例",
+                    "经典案例",
+                    "法宝推荐",
+                    "普通案例",
+                    "应用案例",
+                    "评析案例",
+                    "优秀案例",
+                    "参考案例"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 4,
+                "title": "caseGrade",
+                "type": "array"
+              },
+              "category": {
+                "default": [],
+                "description": "Causes of action, at most 5, combined with OR, e.g. [\"租赁合同纠纷\"] (lease contract disputes). When reusing a returned path as input, pass only the final level.",
+                "items": {
+                  "maxLength": 50,
+                  "type": "string"
+                },
+                "maxItems": 5,
+                "title": "category",
+                "type": "array"
+              },
+              "court": {
+                "default": "",
+                "description": "Name of a specific court, e.g. `北京市朝阳区人民法院` (Chaoyang District People's Court of Beijing). `最高人民法院` searches that specific court, the Supreme People's Court. Do not enter a court level such as `中级人民法院` (intermediate people's court); use courtLevel for that.",
+                "maxLength": 40,
+                "title": "court",
+                "type": "string"
+              },
+              "courtLevel": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "最高人民法院",
+                      "高级人民法院",
+                      "中级人民法院",
+                      "基层人民法院",
+                      "专门人民法院"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Court level, e.g. `中级人民法院` (intermediate people's court). If omitted, no restriction applies.",
+                "title": "courtLevel"
+              },
+              "cursor": {
+                "default": "",
+                "description": "Pass back nextCursor from the previous page unchanged. For example, an empty string denotes the first page. Do not supply it unless the user requests more results. Keep filters, sorting, and pageSize the same as on the previous page.",
+                "maxLength": 512,
+                "title": "cursor",
+                "type": "string"
+              },
+              "documentAttr": {
+                "default": [],
+                "description": "Document types, at most 3, combined with OR, e.g. [\"判决书\"] (judgments). Cannot be the sole condition.",
+                "items": {
+                  "enum": [
+                    "判决书",
+                    "裁定书",
+                    "决定书",
+                    "调解书",
+                    "其他文书",
+                    "通知书",
+                    "支付令"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 3,
+                "title": "documentAttr",
+                "type": "array"
+              },
+              "endLastInstanceDate": {
+                "default": "",
+                "description": "Case conclusion date to, inclusive, e.g. `2024.12.31` or `2024-12-31`.",
+                "maxLength": 10,
+                "title": "endLastInstanceDate",
+                "type": "string"
+              },
+              "finalResult": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "维持原判",
+                      "全部改判",
+                      "驳回再审申请",
+                      "裁定终结再审",
+                      "部分维持、部分改判",
+                      "部分维持、部分加判",
+                      "发回重审",
+                      "裁定再审",
+                      "裁定提审"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Final-instance outcome; supply only one, e.g. `维持原判` (original judgment upheld). Cannot be the sole condition.",
+                "title": "finalResult"
+              },
+              "fulltext": {
+                "default": "",
+                "description": "Full-text keywords, e.g. `押金` (deposit). Spaces and commas mean AND; | means OR. Returns matching excerpts only, not the document's full text.",
+                "maxLength": 40,
+                "title": "fulltext",
+                "type": "string"
+              },
+              "gist": {
+                "default": "",
+                "description": "Keywords in key adjudication points, matched as contiguous phrases, e.g. `违约金` (liquidated damages). Spaces and commas mean AND; | means OR.",
+                "maxLength": 40,
+                "title": "gist",
+                "type": "string"
+              },
+              "judge": {
+                "default": "",
+                "description": "Name of the hearing judge, matched as a contiguous phrase, e.g. `王某` (Wang, anonymized). Cannot be the sole condition.",
+                "maxLength": 40,
+                "title": "judge",
+                "type": "string"
+              },
+              "pageSize": {
+                "default": 10,
+                "description": "Number of results on this page, e.g. 10; maximum 50. A search can retrieve at most 50 results across 5 pages. Keep this value the same as on the previous page when paginating.",
+                "maximum": 50,
+                "minimum": 1,
+                "title": "pageSize",
+                "type": "integer"
+              },
+              "party": {
+                "default": "",
+                "description": "Party names, matched as contiguous phrases, e.g. `张某` (Zhang, anonymized). Spaces and commas mean AND; | means OR.",
+                "maxLength": 40,
+                "title": "party",
+                "type": "string"
+              },
+              "penalty": {
+                "default": [],
+                "description": "Sentencing categories, at most 3, combined with OR, e.g. [\"三年以下\"] (three years or less). Terms with subcategories include those subcategories in the search. `缓刑` (suspended sentence) is not available. Cannot be the sole condition.",
+                "items": {
+                  "enum": [
+                    "主刑",
+                    "管制",
+                    "拘役",
+                    "有期徒刑",
+                    "三年以下",
+                    "三年以上不满十年",
+                    "十年以上",
+                    "无期徒刑",
+                    "死刑立即执行",
+                    "死刑缓期执行",
+                    "社区矫正",
+                    "数罪并罚",
+                    "羁押1日折抵刑期2日",
+                    "羁押1日折抵刑期1日",
+                    "附加刑",
+                    "罚金",
+                    "单处罚金",
+                    "并处罚金",
+                    "没收财产",
+                    "剥夺政治权利",
+                    "驱逐出境",
+                    "非刑罚处罚措施",
+                    "赔礼道歉",
+                    "责令赔偿被害人经济损失",
+                    "职业禁止",
+                    "禁业",
+                    "刑罚执行",
+                    "撤销假释",
+                    "监外执行",
+                    "保外就医",
+                    "怀孕",
+                    "正在哺乳",
+                    "社会危险",
+                    "自伤自残",
+                    "刑罚消灭",
+                    "追诉时效",
+                    "不再追诉",
+                    "赦免"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 3,
+                "title": "penalty",
+                "type": "array"
+              },
+              "procedure": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "一审",
+                      "二审",
+                      "再审",
+                      "死刑复核",
+                      "简易程序",
+                      "速裁程序",
+                      "特别程序",
+                      "督促",
+                      "公示催告",
+                      "执行",
+                      "破产",
+                      "国家赔偿",
+                      "其他"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Procedure; supply only one, e.g. `二审` (second instance). To retrieve first-instance or second-instance cases, make two calls.",
+                "title": "procedure"
+              },
+              "sort": {
+                "default": "relevance",
+                "description": "Sort order, e.g. relevance. Use judgmentDateDesc for newest first or judgmentDateAsc for oldest first.",
+                "enum": [
+                  "relevance",
+                  "judgmentDateDesc",
+                  "judgmentDateAsc"
+                ],
+                "title": "sort",
+                "type": "string"
+              },
+              "startLastInstanceDate": {
+                "default": "",
+                "description": "Case conclusion date from, inclusive, e.g. `2024.1.1` or `2024-01-01`.",
+                "maxLength": 10,
+                "title": "startLastInstanceDate",
+                "type": "string"
+              },
+              "subjectAmount": {
+                "default": [],
+                "description": "Amount-in-dispute bands, at most 3, combined with OR, e.g. [\"100-500万\"] (1-5 million yuan). Amounts are in yuan; 0 yuan is excluded. Cannot be the sole condition.",
+                "items": {
+                  "enum": [
+                    "0-10万",
+                    "10-50万",
+                    "50-100万",
+                    "100-500万",
+                    "500-1000万",
+                    "1000-5000万",
+                    "5000万以上"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 3,
+                "title": "subjectAmount",
+                "type": "array"
+              },
+              "title": {
+                "default": "",
+                "description": "Title keywords, e.g. `房屋租赁合同` (residential lease contract). Spaces and commas mean AND; | means OR. The Chinese enumeration comma does not split terms.",
+                "maxLength": 120,
+                "title": "title",
+                "type": "string"
+              }
+            },
+            "title": "get_case_listArguments",
+            "type": "object"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "50000",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.05",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.05 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "incompatible_input": {
+      "request": {
+        "fulltext": "合成案例",
+        "pageSize": 1,
+        "sort": "judgmentDateDesc"
+      }
+    },
+    "provenance": "Public catalog contracts; synthetic business content for offline protocol tests. No real credentials or collected business content."
+  }
+]
