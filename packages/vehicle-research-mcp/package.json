@@ -38,7 +38,10 @@
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany"
+    "openany",
+    "ai-agents",
+    "claude",
+    "cursor"
   ],
   "repository": {
     "type": "git",

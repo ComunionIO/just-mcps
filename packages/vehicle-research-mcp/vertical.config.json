@@ -159,6 +159,9 @@
         "sort": "sort",
         "transmission": "transmission",
         "zip": "zip"
+      },
+      "resultHints": {
+        "itemsPath": "/data/listings"
       }
     },
     {
@@ -281,6 +284,9 @@
         "format": "format",
         "modelyear": "modelyear",
         "vin": "vin"
+      },
+      "resultHints": {
+        "itemsPath": "/data/Results"
       }
     },
     {
@@ -327,6 +333,9 @@
         "make_id": "makeId",
         "modelyear": "modelyear",
         "vehicle_type": "vehicleType"
+      },
+      "resultHints": {
+        "itemsPath": "/data/Results"
       }
     },
     {
@@ -363,6 +372,9 @@
         "facet": "facet",
         "output": "output",
         "query": "q"
+      },
+      "resultHints": {
+        "itemsPath": "/data/parts"
       }
     }
   ],
