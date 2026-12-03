@@ -1,0 +1,1169 @@
+[
+  {
+    "tool": "search_arxiv_papers",
+    "input": {
+      "request": {
+        "query": "retrieval augmented generation",
+        "limit": 1
+      }
+    },
+    "contract": {
+      "api": "treg_post_call_crawl4ai_research_search_papers",
+      "api_version": "52ecee082256446997d202e253435bbb32690a729590ce423eaa4e51c211dba8",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "additionalProperties": false,
+            "description": "Papers on arXiv that match a query, from the arXiv API: title, authors, the first 500 characters of the abstract, the paper's page, the PDF, submission time and primary category. `sort` is relevance or date; `category` narrows to one arXiv category such as cs.LG; `limit` up to 100.\nUsage limits: Up to 100 paper metadata records; abstracts are limited to 500 characters. Return source/PDF links; full-paper redistribution requires separate license checks.\nDraft retail price: USD 0.000150/successful call, equal to the TREG catalog rate; no markup.",
+            "properties": {
+              "category": {
+                "description": "default ",
+                "example": "cs.LG",
+                "type": "string"
+              },
+              "limit": {
+                "description": "default 20",
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "query": {
+                "description": "",
+                "example": "rust memory safety",
+                "type": "string"
+              },
+              "sort": {
+                "description": "default relevance",
+                "enum": [
+                  "relevance",
+                  "date"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "http_200_non_empty_string",
+          "pointer": "/rows/0/title",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "150",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.00015",
+        "charge_condition": {
+          "op": "http_200_non_empty_string",
+          "pointer": "/rows/0/title",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "description": "USD 0.00015 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  },
+  {
+    "tool": "search_papers",
+    "input": {
+      "query": "retrieval augmented generation"
+    },
+    "contract": {
+      "api": "apish_get_semantic_scholar_v1_search",
+      "api_version": "bdeff0ce79e3864b5a534ad3f77a962f41a4bc5528068192bf4e94ae7c2063f0",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "author": {
+            "description": "Comma-separated author names as in `facets.authors`.",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fields_of_study": {
+            "description": "Comma-separated fields: computer-science, medicine, chemistry, biology, materials-science, physics, geology, psychology, art, history, geography, sociology, business, political-science, economics, philosophy, mathematics, engineering, environmental-science, agricultural-and-food-sciences, education, law, linguistics.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "has_pdf": {
+            "description": "true: only papers with a readable PDF.",
+            "type": "boolean"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "Page number, from 1 (at most 100).",
+            "type": "integer"
+          },
+          "publication_type": {
+            "description": "Comma-separated types: review, journal_article, case_report, clinical_trial, conference, dataset, editorial, letters_and_comments, meta_analysis, news, study, book, book_section.",
+            "type": "string"
+          },
+          "q": {
+            "description": "Search words.",
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "Native CSV/NDJSON record selector; it has no effect on this JSON-only product.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Order of results.",
+            "enum": [
+              "relevance",
+              "citations",
+              "influence",
+              "newest"
+            ],
+            "type": "string"
+          },
+          "venue": {
+            "description": "Comma-separated venue names as in `facets.venues`, e.g. Nature.",
+            "type": "string"
+          },
+          "year_from": {
+            "description": "Only works from this year on.",
+            "type": "integer"
+          },
+          "year_to": {
+            "description": "Only works up to this year.",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "q"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  },
+  {
+    "tool": "get_references",
+    "input": {
+      "id": "ARXIV:2005.11401"
+    },
+    "contract": {
+      "api": "apish_get_semantic_scholar_v1_references",
+      "api_version": "f8a093cb12d579d277a148589f939ce9ca30bd768d568f388c6db03b862c1e0e",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "id": {
+            "description": "Paper id: a Semantic Scholar id (40 hex characters), `CorpusId:<n>`, `DOI:<doi>`, `ARXIV:<id>`, `PMID:<n>`, `PMCID:<id>`, `MAG:<n>`, `ACL:<id>`, `URL:<link>`, a bare DOI or arXiv id, or a semanticscholar.org / doi.org / arxiv.org link.",
+            "type": "string"
+          },
+          "intent": {
+            "description": "Only references with this intent.",
+            "enum": [
+              "all",
+              "background",
+              "methodology",
+              "result"
+            ],
+            "type": "string"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "Page number, from 1.",
+            "type": "integer"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "Native CSV/NDJSON record selector; it has no effect on this JSON-only product.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Order.",
+            "enum": [
+              "relevance",
+              "influential",
+              "newest"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  },
+  {
+    "tool": "search_research_data",
+    "input": {
+      "query": "machine learning",
+      "limit": 1
+    },
+    "contract": {
+      "api": "apish_get_zenodo_v1_search",
+      "api_version": "aee562e52f2dccd5c6e3b3803878a86b291d95b8796e85e665e5a70c0ae0fc64",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "access": {
+            "description": "Access status.",
+            "enum": [
+              "open",
+              "restricted",
+              "embargoed",
+              "metadata-only"
+            ],
+            "type": "string"
+          },
+          "all_versions": {
+            "description": "true includes every version of each record (default: latest versions only).",
+            "type": "boolean"
+          },
+          "creator": {
+            "description": "Creator (author) name.",
+            "type": "string"
+          },
+          "date_from": {
+            "description": "Published on or after (YYYY, YYYY-MM or YYYY-MM-DD).",
+            "type": "string"
+          },
+          "date_to": {
+            "description": "Published on or before (YYYY, YYYY-MM or YYYY-MM-DD).",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "file_type": {
+            "description": "File extension of the record's files, e.g. `csv`, `pdf`, `zip`.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "keyword": {
+            "description": "Keyword the record carries.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Results per page (default 10, max 10).",
+            "type": "integer"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "Page number, from 1.",
+            "type": "integer"
+          },
+          "q": {
+            "description": "Search words; Zenodo's query syntax works too (e.g. `title:\"sea level\"`, `creators.name:Smith`).",
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "Native CSV/NDJSON record selector; it has no effect on this JSON-only product.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Order (default `bestmatch` with `q`, else `newest`).",
+            "enum": [
+              "bestmatch",
+              "newest",
+              "oldest",
+              "mostviewed",
+              "mostdownloaded",
+              "updated-desc",
+              "updated-asc",
+              "version"
+            ],
+            "type": "string"
+          },
+          "subject": {
+            "description": "Subject (as in the `facets.subject` keys), e.g. `Biodiversity`.",
+            "type": "string"
+          },
+          "subtype": {
+            "description": "Resource subtype within `type`, e.g. `article`, `preprint`, `thesis`, `report`, `conferencepaper` for publication; `photo`, `figure` for image.",
+            "type": "string"
+          },
+          "type": {
+            "description": "Resource type: publication, dataset, software, image, video, poster, presentation, lesson, physicalobject, workflow, model, other (values in `/zenodo/v1/vocabulary?type=resource_types`).",
+            "type": "string"
+          },
+          "year": {
+            "description": "Publication year, e.g. `2023`.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  },
+  {
+    "tool": "get_research_record",
+    "input": {
+      "id": "3333333"
+    },
+    "contract": {
+      "api": "apish_get_zenodo_v1_record",
+      "api_version": "6cf5cd8cddebc931919878154ae3e49ecf0efdac18b6a1535c7f3bdfcaca0f72",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "id": {
+            "description": "Zenodo record id, a `10.5281/zenodo.<id>` DOI or a zenodo.org/records/<id> link. A concept id (all versions) answers its latest version.",
+            "type": "string"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "Native CSV/NDJSON record selector; it has no effect on this JSON-only product.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  },
+  {
+    "tool": "get_citation",
+    "input": {
+      "id": "3333333",
+      "format": "bibtex"
+    },
+    "contract": {
+      "api": "apish_get_zenodo_v1_cite",
+      "api_version": "9177cc6985d77f8f701da587979675e0b2e27bc64edbc79052a21748a6860668",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "format": {
+            "description": "Export format instead of a style.",
+            "enum": [
+              "bibtex",
+              "csl-json",
+              "datacite-json",
+              "datacite-xml",
+              "schema-org",
+              "dublin-core",
+              "marcxml",
+              "dcat",
+              "geojson"
+            ],
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "id": {
+            "description": "Zenodo record id, a `10.5281/zenodo.<id>` DOI or a zenodo.org/records/<id> link. A concept id (all versions) answers its latest version.",
+            "type": "string"
+          },
+          "locale": {
+            "description": "Citation language, e.g. `en-US`, `de-DE` (styles only).",
+            "type": "string"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "Native CSV/NDJSON record selector; it has no effect on this JSON-only product.",
+            "type": "string"
+          },
+          "style": {
+            "description": "Citation style id (default `apa`), e.g. `ieee`, `chicago-author-date`, `modern-language-association`, `harvard-cite-them-right`, `elsevier-vancouver`, `nature`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  },
+  {
+    "tool": "search_peer_review_papers",
+    "input": {
+      "query": "language models",
+      "limit": 1
+    },
+    "contract": {
+      "api": "apish_get_openreview_v1_search",
+      "api_version": "fb697b6dfede0d4db36c6d727f8c41514c37bb4babb62f848b253fdc45f772a2",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "field": {
+            "description": "Search in `all` fields (default), `title`, `abstract`, `authors`, `authorids`, `keywords`, `review` or `comment`.",
+            "enum": [
+              "all",
+              "title",
+              "abstract",
+              "authors",
+              "authorids",
+              "keywords",
+              "review",
+              "comment"
+            ],
+            "type": "string"
+          },
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "limit": {
+            "description": "Results per page (1-100, default 25).",
+            "type": "integer"
+          },
+          "match": {
+            "description": "`terms` (default) or `prefix` (words starting with the query).",
+            "enum": [
+              "terms",
+              "prefix"
+            ],
+            "type": "string"
+          },
+          "offset": {
+            "description": "Results to skip (paging).",
+            "type": "integer"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "query": {
+            "description": "Search words, e.g. `diffusion models`.",
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "Native CSV/NDJSON record selector; it has no effect on this JSON-only product.",
+            "type": "string"
+          },
+          "source": {
+            "description": "`forum` papers (default), `reply` reviews and comments, or `all`.",
+            "enum": [
+              "forum",
+              "reply",
+              "all"
+            ],
+            "type": "string"
+          },
+          "venue": {
+            "description": "Only notes of this venue (venue id), e.g. `ICLR.cc/2025/Conference`.",
+            "type": "string"
+          },
+          "venue_id": {
+            "description": "Only papers whose final venue id is this, e.g. `ICLR.cc/2025/Conference` for accepted ICLR 2025 papers.",
+            "type": "string"
+          },
+          "venue_name": {
+            "description": "Only papers with this venue label, e.g. `ICLR 2025 Poster`, `NeurIPS 2024 oral`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  },
+  {
+    "tool": "get_public_reviews",
+    "input": {
+      "id": "example-forum"
+    },
+    "contract": {
+      "api": "apish_get_openreview_v1_reviews",
+      "api_version": "d3a50567e4f7fb026cec1db140647cfedd79f1af664a84f2217057dfb396883d",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "id": {
+            "description": "Paper (forum) id or forum URL, e.g. `P42DbV2nuV`.",
+            "type": "string"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "Native CSV/NDJSON record selector; it has no effect on this JSON-only product.",
+            "type": "string"
+          },
+          "type": {
+            "description": "Only these reply types, comma-separated, e.g. `official_review,meta_review,decision` (also `official_comment`, `public_comment`, `rebuttal`; names follow the venue).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "10000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "5",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  },
+  {
+    "tool": "get_peer_review_paper",
+    "input": {
+      "id": "example-forum"
+    },
+    "contract": {
+      "api": "apish_get_openreview_v1_paper",
+      "api_version": "d7fab86d1bd599784a97621ecf419c0b074122f0548d8148d59ef5015d4c4296",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "id": {
+            "description": "Paper id or forum URL, e.g. `P42DbV2nuV`.",
+            "type": "string"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "Native CSV/NDJSON record selector; it has no effect on this JSON-only product.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "10000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "5",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  }
+]

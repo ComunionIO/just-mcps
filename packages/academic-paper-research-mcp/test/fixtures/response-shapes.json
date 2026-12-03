@@ -1,0 +1,30 @@
+[
+  {
+    "tool": "search_papers",
+    "hints": {
+      "itemsPath": "/data/items"
+    },
+    "evidence": "Shape derived from the authorized 2026-12-03 response; test values are synthetic."
+  },
+  {
+    "tool": "get_references",
+    "hints": {
+      "itemsPath": "/data/items"
+    },
+    "evidence": "Shape derived from the authorized 2026-12-03 response; test values are synthetic."
+  },
+  {
+    "tool": "search_research_data",
+    "hints": {
+      "itemsPath": "/data/items"
+    },
+    "evidence": "Shape derived from the authorized 2026-12-03 response; test values are synthetic."
+  },
+  {
+    "tool": "search_peer_review_papers",
+    "hints": {
+      "itemsPath": "/data/results"
+    },
+    "evidence": "Shape derived from the authorized 2026-12-03 response; test values are synthetic."
+  }
+]

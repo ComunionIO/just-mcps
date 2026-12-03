@@ -1,0 +1,409 @@
+{
+  "packageName": "@openanysi/academic-paper-research-mcp",
+  "instructions": "Academic Paper Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_arxiv_papers",
+      "api": "treg_post_call_crawl4ai_research_search_papers",
+      "title": "Search arXiv paper metadata",
+      "description": "Search arXiv paper metadata. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request": {
+            "additionalProperties": false,
+            "properties": {
+              "category": {
+                "type": "string"
+              },
+              "limit": {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "query": {
+                "type": "string"
+              },
+              "sort": {
+                "enum": [
+                  "relevance",
+                  "date"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "type": "object",
+            "description": "Request fields for this operation; use the object or array structure shown in the example."
+          }
+        },
+        "required": [
+          "request"
+        ]
+      },
+      "inputMapping": {
+        "request": "body"
+      }
+    },
+    {
+      "name": "search_papers",
+      "api": "apish_get_semantic_scholar_v1_search",
+      "title": "Search scholarly paper metadata",
+      "description": "Search scholarly paper metadata. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Query."
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page."
+          },
+          "sort": {
+            "enum": [
+              "relevance",
+              "citations",
+              "influence",
+              "newest"
+            ],
+            "type": "string",
+            "description": "Sort."
+          },
+          "year_from": {
+            "type": "integer",
+            "description": "Year from."
+          },
+          "year_to": {
+            "type": "integer",
+            "description": "Year to."
+          },
+          "has_pdf": {
+            "type": "boolean",
+            "description": "Has pdf."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "inputMapping": {
+        "query": "q",
+        "page": "page",
+        "sort": "sort",
+        "year_from": "year_from",
+        "year_to": "year_to",
+        "has_pdf": "has_pdf"
+      },
+      "resultHints": {
+        "itemsPath": "/data/items"
+      }
+    },
+    {
+      "name": "get_references",
+      "api": "apish_get_semantic_scholar_v1_references",
+      "title": "Read references for a known scholarly paper",
+      "description": "Read references for a known scholarly paper. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Id."
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page."
+          },
+          "intent": {
+            "enum": [
+              "all",
+              "background",
+              "methodology",
+              "result"
+            ],
+            "type": "string",
+            "description": "Intent."
+          },
+          "sort": {
+            "enum": [
+              "relevance",
+              "influential",
+              "newest"
+            ],
+            "type": "string",
+            "description": "Sort."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "inputMapping": {
+        "id": "id",
+        "page": "page",
+        "intent": "intent",
+        "sort": "sort"
+      },
+      "resultHints": {
+        "itemsPath": "/data/items"
+      }
+    },
+    {
+      "name": "search_research_data",
+      "api": "apish_get_zenodo_v1_search",
+      "title": "Search research-data records",
+      "description": "Search research-data records. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Query."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Limit."
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page."
+          },
+          "type": {
+            "type": "string",
+            "description": "Type."
+          },
+          "all_versions": {
+            "type": "boolean",
+            "description": "All versions."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "inputMapping": {
+        "query": "q",
+        "limit": "limit",
+        "page": "page",
+        "type": "type",
+        "all_versions": "all_versions"
+      },
+      "resultHints": {
+        "itemsPath": "/data/items"
+      }
+    },
+    {
+      "name": "get_research_record",
+      "api": "apish_get_zenodo_v1_record",
+      "title": "Read a research-data record",
+      "description": "Read a research-data record. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Id."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "inputMapping": {
+        "id": "id"
+      }
+    },
+    {
+      "name": "get_citation",
+      "api": "apish_get_zenodo_v1_cite",
+      "title": "Read citation data for a research record",
+      "description": "Read citation data for a research record. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Id."
+          },
+          "format": {
+            "enum": [
+              "bibtex",
+              "csl-json",
+              "datacite-json",
+              "datacite-xml",
+              "schema-org",
+              "dublin-core",
+              "marcxml",
+              "dcat",
+              "geojson"
+            ],
+            "type": "string",
+            "description": "Format."
+          },
+          "style": {
+            "type": "string",
+            "description": "Style."
+          },
+          "locale": {
+            "type": "string",
+            "description": "Locale."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "inputMapping": {
+        "id": "id",
+        "format": "format",
+        "style": "style",
+        "locale": "locale"
+      }
+    },
+    {
+      "name": "search_peer_review_papers",
+      "api": "apish_get_openreview_v1_search",
+      "title": "Search papers with public peer-review records",
+      "description": "Search papers with public peer-review records. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Query."
+          },
+          "field": {
+            "enum": [
+              "all",
+              "title",
+              "abstract",
+              "authors",
+              "authorids",
+              "keywords",
+              "review",
+              "comment"
+            ],
+            "type": "string",
+            "description": "Field."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Limit."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Offset."
+          },
+          "venue": {
+            "type": "string",
+            "description": "Venue."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "inputMapping": {
+        "query": "query",
+        "field": "field",
+        "limit": "limit",
+        "offset": "offset",
+        "venue": "venue"
+      },
+      "resultHints": {
+        "itemsPath": "/data/results"
+      }
+    },
+    {
+      "name": "get_public_reviews",
+      "api": "apish_get_openreview_v1_reviews",
+      "title": "Read public reviews for a known paper",
+      "description": "Read public reviews for a known paper. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Id."
+          },
+          "type": {
+            "type": "string",
+            "description": "Type."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "inputMapping": {
+        "id": "id",
+        "type": "type"
+      }
+    },
+    {
+      "name": "get_peer_review_paper",
+      "api": "apish_get_openreview_v1_paper",
+      "title": "Read a paper from its public review record",
+      "description": "Read a paper from its public review record. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Id."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "inputMapping": {
+        "id": "id"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}
