@@ -115,7 +115,7 @@ The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `search_pins` | `cursor` (string, optional); `limit` (integer, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `query` (string, required); `type` (string, optional); values: `all-pins`, `videos`, `boards`, `profiles` | Search pins | `id`, `title`, `url`, `image`, `authorName`; provider-dependent. |
+| `search_pins` | `cursor` (string, optional); `limit` (integer, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `query` (string, required); `type` (string, optional); values: `all-pins`, `videos`, `boards`, `profiles`; `allow_fallback` (optional boolean, default `true`); `max_total_cost_usd` (optional positive USD string) | Search pins | Source-dependent; backup records may include `id`, `title`, `description`, `url`, `pinner`. |
 | `get_pin` | `trim` (boolean, optional); `url` (string, required) | Get pin | Original API response; business fields and completeness are provider-dependent. |
 | `get_board` | `cursor` (string, optional); `trim` (boolean, optional); `url` (string, required) | Get board | Original API response; business fields and completeness are provider-dependent. |
 
@@ -138,7 +138,7 @@ A compatible backup is enabled by default for `search_pins`. `get_tool_info` ins
 
 | Tool | Supported backup scope |
 | --- | --- |
-| `search_pins` | First-page all-pins keyword search only; no board/profile/video-only filter or source cursor. |
+| `search_pins` | Source-dependent; backup records may include `id`, `title`, `description`, `url`, `pinner`. |
 
 For these tools only, `allow_fallback` is an optional boolean (default `true`); `max_total_cost_usd` is an optional positive decimal USD string with at most six decimal places. The default total ceiling is the larger inspected route quote. An existing `max_cost_usd` remains a stricter cap. Set `allow_fallback: false` to use only the primary route.
 
@@ -189,7 +189,7 @@ Your client agent writes the report. `get_workflow` supplies instructions and a 
 
 ### Does it paginate or retry automatically?
 
-No. The client selects each subsequent page, and uncertain requests are not replayed automatically. Keep cursors within their original operation and query context.
+The client chooses subsequent pages. Eligible tools can use one compatible backup after a confirmed safe, uncharged failure; uncertain requests are never replayed. Keep cursors within their original route and query context.
 
 ### What if I need another capability?
 
