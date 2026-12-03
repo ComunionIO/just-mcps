@@ -1,0 +1,181 @@
+[
+  {
+    "tool": "search_trains",
+    "input": {
+      "from": "London",
+      "output": "json",
+      "to": "Paris"
+    },
+    "contract": {
+      "api": "apish_get_eurostar_v1_search",
+      "api_version": "b015cf9de2bc5bd9ece23d8f8953b0c6cc2852ccb0a52d58eb346403c73374a6",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "adults": {
+            "description": "Adults (default 1).",
+            "type": "integer"
+          },
+          "child_ages": {
+            "description": "Ages of the children, comma separated.",
+            "type": "string"
+          },
+          "children": {
+            "description": "Children 4-11.",
+            "type": "integer"
+          },
+          "class": {
+            "description": "Only these classes, comma separated.",
+            "type": "string"
+          },
+          "currency": {
+            "description": "Price currency. Default `GBP`.",
+            "enum": [
+              "GBP",
+              "EUR",
+              "USD"
+            ],
+            "type": "string"
+          },
+          "date": {
+            "description": "Outbound date (YYYY-MM-DD). Default: `days_ahead` days from today.",
+            "type": "string"
+          },
+          "days_ahead": {
+            "description": "Days from today when no `date` is given (default 30).",
+            "type": "integer"
+          },
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "from": {
+            "description": "Origin station: UIC code (e.g. `7015400`) or name/city.",
+            "type": "string"
+          },
+          "infants": {
+            "description": "Infants under 4.",
+            "type": "integer"
+          },
+          "max_changes": {
+            "description": "At most this many changes.",
+            "type": "integer"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "With output=csv|ndjson: the top-level list to turn into rows (e.g. `reviews`), or `.` for the whole object as one row.",
+            "type": "string"
+          },
+          "return_date": {
+            "description": "Return date (YYYY-MM-DD) for a return search.",
+            "type": "string"
+          },
+          "return_days_ahead": {
+            "description": "Return date as days from today.",
+            "type": "integer"
+          },
+          "senior_ages": {
+            "description": "Ages of the seniors, comma separated.",
+            "type": "string"
+          },
+          "seniors": {
+            "description": "Seniors 60+.",
+            "type": "integer"
+          },
+          "to": {
+            "description": "Destination station: UIC code or name/city.",
+            "type": "string"
+          },
+          "youth_ages": {
+            "description": "Ages of the youths, comma separated.",
+            "type": "string"
+          },
+          "youths": {
+            "description": "Youths 12-25.",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  }
+]

@@ -1,0 +1,145 @@
+{
+  "packageName": "@openanysi/eurostar-fare-research-mcp",
+  "instructions": "Eurostar Fare Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_trains",
+      "api": "apish_get_eurostar_v1_search",
+      "title": "Search trains",
+      "description": "Search trains. Inspect get_tool_info before this atomic read-only request. Research Eurostar passenger services for supplied origins, destinations and travel dates. Stations, passenger ages, travel class, currency and availability are distinct. No booking or price lock is performed.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "adults": {
+            "description": "Adults.",
+            "type": "integer"
+          },
+          "child_ages": {
+            "description": "Child ages.",
+            "type": "string"
+          },
+          "children": {
+            "description": "Children.",
+            "type": "integer"
+          },
+          "travel_class": {
+            "description": "Travel class.",
+            "type": "string"
+          },
+          "currency": {
+            "description": "Currency.",
+            "enum": [
+              "GBP",
+              "EUR",
+              "USD"
+            ],
+            "type": "string"
+          },
+          "date": {
+            "description": "Date.",
+            "type": "string"
+          },
+          "days_ahead": {
+            "description": "Days ahead.",
+            "type": "integer"
+          },
+          "from": {
+            "description": "From.",
+            "type": "string"
+          },
+          "infants": {
+            "description": "Infants.",
+            "type": "integer"
+          },
+          "max_changes": {
+            "description": "Max changes.",
+            "type": "integer"
+          },
+          "output": {
+            "description": "Output.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "return_date": {
+            "description": "Return date.",
+            "type": "string"
+          },
+          "return_days_ahead": {
+            "description": "Return days ahead.",
+            "type": "integer"
+          },
+          "senior_ages": {
+            "description": "Senior ages.",
+            "type": "string"
+          },
+          "seniors": {
+            "description": "Seniors.",
+            "type": "integer"
+          },
+          "to": {
+            "description": "To.",
+            "type": "string"
+          },
+          "youth_ages": {
+            "description": "Youth ages.",
+            "type": "string"
+          },
+          "youths": {
+            "description": "Youths.",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ]
+      },
+      "inputMapping": {
+        "adults": "adults",
+        "child_ages": "child_ages",
+        "children": "children",
+        "travel_class": "class",
+        "currency": "currency",
+        "date": "date",
+        "days_ahead": "days_ahead",
+        "from": "from",
+        "infants": "infants",
+        "max_changes": "max_changes",
+        "output": "output",
+        "return_date": "return_date",
+        "return_days_ahead": "return_days_ahead",
+        "senior_ages": "senior_ages",
+        "seniors": "seniors",
+        "to": "to",
+        "youth_ages": "youth_ages",
+        "youths": "youths"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}
