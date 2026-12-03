@@ -14,13 +14,16 @@
         "properties": {
           "request": {
             "additionalProperties": false,
+            "description": "Request object fields are listed in this schema; preserve exact identifiers and context.",
             "properties": {
               "page": {
+                "description": "One-based result page.",
                 "maximum": 100,
                 "minimum": 1,
                 "type": "integer"
               },
               "query": {
+                "description": "Product keywords to search for.",
                 "maxLength": 500,
                 "minLength": 1,
                 "type": "string"
@@ -29,8 +32,7 @@
             "required": [
               "query"
             ],
-            "type": "object",
-            "description": "Request object fields are listed in this schema; preserve exact identifiers and context."
+            "type": "object"
           }
         },
         "required": [
@@ -39,6 +41,9 @@
       },
       "inputMapping": {
         "request": "body"
+      },
+      "resultHints": {
+        "itemsPath": "/data/products"
       }
     },
     {
@@ -53,8 +58,10 @@
         "properties": {
           "request": {
             "additionalProperties": false,
+            "description": "Request object fields are listed in this schema; preserve exact identifiers and context.",
             "properties": {
               "url": {
+                "description": "Public HTTPS product URL on this retailer's site.",
                 "maxLength": 4096,
                 "minLength": 1,
                 "type": "string"
@@ -63,8 +70,7 @@
             "required": [
               "url"
             ],
-            "type": "object",
-            "description": "Request object fields are listed in this schema; preserve exact identifiers and context."
+            "type": "object"
           }
         },
         "required": [

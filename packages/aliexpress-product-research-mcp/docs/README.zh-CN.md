@@ -116,8 +116,8 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `search_products` | `request` (object, required): `page` optional, `query` required | Search products | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `get_product` | `request` (object, required): `url` required | Get product | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `search_products` | `request` (object, required): `page` optional, `query` required | Search products | `product_id`, `title`, `url`, `price`, `image`, `rating`；字段及完整性由来源决定。 |
+| `get_product` | `request` (object, required): `url` required | Get product | `product_id`, `title`, `url`, `image`；字段及完整性由来源决定。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 
