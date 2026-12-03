@@ -114,8 +114,8 @@ The server exposes **5 tools**: 2 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `get_video_comments` | `video_id` (string, required); `count` (integer, optional); `cursor` (integer, optional); `current_region` (string, optional) | Read international TikTok video comments | Original API response; business fields and completeness are provider-dependent. |
-| `search_videos` | `query` (string, required); `count` (integer, optional); `offset` (integer, optional); `search_id` (string, optional) | Search international TikTok videos | Original API response; business fields and completeness are provider-dependent. |
+| `get_video_comments` | `video_id` (string, required); `count` (integer, optional); `cursor` (integer, optional); `current_region` (string, optional) | Read international TikTok video comments | `aweme_id`, `cid`, `text`, `user`; provider-dependent. |
+| `search_videos` | `query` (string, required); `cursor` (string, optional); `sort_by` (string, optional; relevance, most-liked, date-posted); `publish_time` (string, optional; yesterday, this-week, this-month, last-3-months, last-6-months, all-time); `region` (string, optional; proxy region); `max_cost_usd` (string, optional) | Search international TikTok videos | `author`, `caption`, `createdUtc`, `id`, `image`, `likes`, `shares`, `url`; provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 

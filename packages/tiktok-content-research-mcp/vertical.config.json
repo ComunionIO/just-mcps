@@ -38,11 +38,14 @@
         "count": "count",
         "cursor": "cursor",
         "current_region": "current_region"
+      },
+      "resultHints": {
+        "itemsPath": "/data/data/comments"
       }
     },
     {
       "name": "search_videos",
-      "api": "tikhub_get_api_v1_tiktok_web_fetch_search_video",
+      "api": "anyapi_post_v1_run_tiktok_search_top",
       "title": "Search international TikTok videos",
       "description": "Search international TikTok videos. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
       "readOnly": true,
@@ -52,19 +55,40 @@
         "properties": {
           "query": {
             "type": "string",
-            "description": "Query."
+            "description": "Keyword to search for."
           },
-          "count": {
-            "type": "integer",
-            "description": "Count."
-          },
-          "offset": {
-            "type": "integer",
-            "description": "Offset."
-          },
-          "search_id": {
+          "cursor": {
             "type": "string",
-            "description": "Search id."
+            "description": "Cursor returned by this search operation."
+          },
+          "sort_by": {
+            "type": "string",
+            "description": "Search order.",
+            "enum": [
+              "relevance",
+              "most-liked",
+              "date-posted"
+            ]
+          },
+          "publish_time": {
+            "type": "string",
+            "description": "Publication time window.",
+            "enum": [
+              "yesterday",
+              "this-week",
+              "this-month",
+              "last-3-months",
+              "last-6-months",
+              "all-time"
+            ]
+          },
+          "region": {
+            "type": "string",
+            "description": "Two-letter proxy region; does not guarantee the origin of returned videos."
+          },
+          "max_cost_usd": {
+            "type": "string",
+            "description": "Optional spending cap for this physical request, expressed in USD."
           }
         },
         "required": [
@@ -72,10 +96,15 @@
         ]
       },
       "inputMapping": {
-        "query": "keyword",
-        "count": "count",
-        "offset": "offset",
-        "search_id": "search_id"
+        "query": "query",
+        "cursor": "cursor",
+        "sort_by": "sortBy",
+        "publish_time": "publishTime",
+        "region": "region",
+        "max_cost_usd": "max_cost_usd"
+      },
+      "resultHints": {
+        "itemsPath": "/data/output/data/items"
       }
     }
   ],

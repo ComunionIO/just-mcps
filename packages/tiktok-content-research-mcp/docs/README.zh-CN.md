@@ -116,8 +116,8 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `get_video_comments` | `video_id` (string, required); `count` (integer, optional); `cursor` (integer, optional); `current_region` (string, optional) | Read international TikTok video comments | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `search_videos` | `query` (string, required); `count` (integer, optional); `offset` (integer, optional); `search_id` (string, optional) | Search international TikTok videos | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `get_video_comments` | `video_id` (string, required); `count` (integer, optional); `cursor` (integer, optional); `current_region` (string, optional) | Read international TikTok video comments | `aweme_id`, `cid`, `text`, `user`; provider-dependent. |
+| `search_videos` | `query` (string, required); `cursor` (string, optional); `sort_by` (string, optional; relevance, most-liked, date-posted); `publish_time` (string, optional; yesterday, this-week, this-month, last-3-months, last-6-months, all-time); `region` (string, optional; proxy region); `max_cost_usd` (string, optional) | Search international TikTok videos | `author`, `caption`, `createdUtc`, `id`, `image`, `likes`, `shares`, `url`; provider-dependent. |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 

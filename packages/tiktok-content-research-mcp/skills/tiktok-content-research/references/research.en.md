@@ -21,3 +21,5 @@ Stop on missing required input, an unaffordable quote, an uncertain execution or
 Search international TikTok videos and read available video-comment samples for content research.
 
 These tools target international TikTok, with keyword search and video-comment samples only. Video IDs must be verified from actual results. No Shop sales data, transcripts, creator demographics or publishing are included.
+
+Use the returned video URL and exact string ID for comment reads. Search cursors are strings; comment cursors are integers and cannot be interchanged. The search region controls the proxy location, not the origin of every result.

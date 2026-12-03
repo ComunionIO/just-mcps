@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "tool": "get_video_comments",
+    "hints": {
+      "itemsPath": "/data/data/comments"
+    },
+    "evidence": "Shape derived from the authorized 2026-12-03 response; test values are synthetic."
+  },
+  {
+    "tool": "search_videos",
+    "hints": {
+      "itemsPath": "/data/output/data/items"
+    },
+    "evidence": "Shape derived from the authorized 2026-12-03 response; test values are synthetic."
+  }
+]
