@@ -114,9 +114,9 @@ The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `get_steam_app` | `request` (object, required) | Get steam app | Original API response; business fields and completeness are provider-dependent. |
-| `get_critic_scores` | `id` (string, optional); `output` (string, optional; json); `url` (string, optional) | Get critic scores | Original API response; business fields and completeness are provider-dependent. |
-| `get_professional_reviews` | `id` (string, optional); `output` (string, optional; json); `page` (integer, optional); `url` (string, optional) | Get professional reviews | Original API response; business fields and completeness are provider-dependent. |
+| `get_steam_app` | `request` (object, required) | Get steam app | `app_id`, `name`, `description`, `reviews`; fields and completeness are provider-dependent. |
+| `get_critic_scores` | `id` (string, optional); `output` (string, optional; json); `url` (string, optional) | Get critic scores | `id`, `name`, `num_reviews`, `top_critic_score`, `url`; fields and completeness are provider-dependent. |
+| `get_professional_reviews` | `id` (string, optional); `output` (string, optional; json); `page` (integer, optional); `url` (string, optional) | Get professional reviews | `id`, `outlet`, `title`, `snippet`, `url`; fields and completeness are provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 

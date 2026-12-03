@@ -116,9 +116,9 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `get_steam_app` | `request` (object, required) | Get steam app | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `get_critic_scores` | `id` (string, optional); `output` (string, optional; json); `url` (string, optional) | Get critic scores | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `get_professional_reviews` | `id` (string, optional); `output` (string, optional; json); `page` (integer, optional); `url` (string, optional) | Get professional reviews | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `get_steam_app` | `request` (object, required) | Get steam app | `app_id`, `name`, `description`, `reviews`；字段与完整性取决于实际来源。 |
+| `get_critic_scores` | `id` (string, optional); `output` (string, optional; json); `url` (string, optional) | Get critic scores | `id`, `name`, `num_reviews`, `top_critic_score`, `url`；字段与完整性取决于实际来源。 |
+| `get_professional_reviews` | `id` (string, optional); `output` (string, optional; json); `page` (integer, optional); `url` (string, optional) | Get professional reviews | `id`, `outlet`, `title`, `snippet`, `url`；字段与完整性取决于实际来源。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 

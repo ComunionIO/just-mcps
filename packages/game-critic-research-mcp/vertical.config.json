@@ -37,6 +37,9 @@
       },
       "inputMapping": {
         "request": "body"
+      },
+      "resultHints": {
+        "itemsPath": "/data/rows"
       }
     },
     {
@@ -158,6 +161,9 @@
         "output": "output",
         "page": "page",
         "url": "url"
+      },
+      "resultHints": {
+        "itemsPath": "/data/reviews"
       }
     }
   ],
