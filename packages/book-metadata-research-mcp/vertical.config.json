@@ -123,6 +123,9 @@
         "time": "time",
         "title": "title",
         "to_year": "to_year"
+      },
+      "resultHints": {
+        "itemsPath": "/data/items"
       }
     },
     {

@@ -116,9 +116,9 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `search_books` | `author` (string, optional); `ebook_access` (string, optional; public, borrowable, printdisabled); `from_year` (integer, optional); `has_fulltext` (boolean, optional); `isbn` (string, optional); `language` (string, optional); `limit` (integer, optional); `output` (string, optional; json); `page` (integer, optional); `person` (string, optional); `place` (string, optional); `publisher` (string, optional); `query` (string, optional); `sort` (string, optional; relevance, new, old, rating, editions, title, random); `subject` (string, optional); `time` (string, optional); `title` (string, optional); `to_year` (integer, optional) | Search books | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `get_book_by_isbn` | `isbn` (string, required); `output` (string, optional; json) | Get book by isbn | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `get_edition` | `id` (string, required); `output` (string, optional; json) | Get edition | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `search_books` | `author` (string, optional); `ebook_access` (string, optional; public, borrowable, printdisabled); `from_year` (integer, optional); `has_fulltext` (boolean, optional); `isbn` (string, optional); `language` (string, optional); `limit` (integer, optional); `output` (string, optional; json); `page` (integer, optional); `person` (string, optional); `place` (string, optional); `publisher` (string, optional); `query` (string, optional); `sort` (string, optional; relevance, new, old, rating, editions, title, random); `subject` (string, optional); `time` (string, optional); `title` (string, optional); `to_year` (integer, optional) | Search books | `work_id`, `title`, `authors`, `url`；字段与完整性取决于实际来源。 |
+| `get_book_by_isbn` | `isbn` (string, required); `output` (string, optional; json) | Get book by isbn | `id`, `title`, `authors`, `publishers`；字段与完整性取决于实际来源。 |
+| `get_edition` | `id` (string, required); `output` (string, optional; json) | Get edition | `id`, `title`, `authors`, `publishers`；字段与完整性取决于实际来源。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 
