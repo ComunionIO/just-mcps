@@ -116,9 +116,9 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `get_electricity_prices` | `date` (string, optional); `end_date` (string, optional); `output` (string, optional; json); `start_date` (string, optional); `zone` (string, optional; AT, BE, BG, CH, CZ, DE-LU, DE-AT-LU, DK1, DK2, EE, ES, FI, FR, GR, HR, HU, IT-Calabria, IT-Centre-North, IT-Centre-South, IT-North, IT-SACOAC, IT-SACODC, IT-Sardinia, IT-Sicily, IT-South, LT, LV, ME, NL, NO1, NO2, NO2NSL, NO3, NO4, NO5, PL, PT, RO, RS, SE1, SE2, SE3, SE4, SI, SK) | Get electricity prices | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `get_demand` | `country` (string, optional); `date` (string, optional); `end_date` (string, optional); `output` (string, optional; json); `resolution` (string, optional; hour, raw); `start_date` (string, optional) | Get demand | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `get_carbon_intensity` | `from` (string, optional); `hours` (integer, optional); `output` (string, optional; json); `postcode` (string, optional); `region_id` (integer, optional) | Get carbon intensity | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `get_electricity_prices` | `date` (string, optional); `end_date` (string, optional); `output` (string, optional; json); `start_date` (string, optional); `zone` (string, optional; AT, BE, BG, CH, CZ, DE-LU, DE-AT-LU, DK1, DK2, EE, ES, FI, FR, GR, HR, HU, IT-Calabria, IT-Centre-North, IT-Centre-South, IT-North, IT-SACOAC, IT-SACODC, IT-Sardinia, IT-Sicily, IT-South, LT, LV, ME, NL, NO1, NO2, NO2NSL, NO3, NO4, NO5, PL, PT, RO, RS, SE1, SE2, SE3, SE4, SI, SK) | Get electricity prices | `price`, `time`；字段与完整性取决于实际来源。 |
+| `get_demand` | `country` (string, optional); `date` (string, optional); `end_date` (string, optional); `output` (string, optional; json); `resolution` (string, optional; hour, raw); `start_date` (string, optional) | Get demand | `time`, `load_mw`；字段与完整性取决于实际来源。 |
+| `get_carbon_intensity` | `from` (string, optional); `hours` (integer, optional); `output` (string, optional; json); `postcode` (string, optional); `region_id` (integer, optional) | Get carbon intensity | `from`, `to`, `forecast_gco2_kwh`；字段与完整性取决于实际来源。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 

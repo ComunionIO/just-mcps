@@ -91,6 +91,9 @@
         "output": "output",
         "start_date": "start_date",
         "zone": "zone"
+      },
+      "resultHints": {
+        "itemsPath": "/data/prices"
       }
     },
     {
@@ -144,6 +147,9 @@
         "output": "output",
         "resolution": "resolution",
         "start_date": "start_date"
+      },
+      "resultHints": {
+        "itemsPath": "/data/series"
       }
     },
     {
@@ -188,6 +194,9 @@
         "output": "output",
         "postcode": "postcode",
         "region_id": "region_id"
+      },
+      "resultHints": {
+        "itemsPath": "/data/periods"
       }
     }
   ],
