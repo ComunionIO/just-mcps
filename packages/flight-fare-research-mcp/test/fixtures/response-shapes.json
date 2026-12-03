@@ -1,0 +1,9 @@
+[
+  {
+    "tool": "search_flights",
+    "hints": {
+      "itemsPath": "/data/flights"
+    },
+    "evidence": "Pointer observed in authorized real response; test values are synthetic."
+  }
+]
