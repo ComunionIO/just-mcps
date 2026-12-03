@@ -83,6 +83,7 @@
 | `@openanysi/macro-economic-research-mcp` | 6 | 宏观序列发现、观测值与数据版本比较 | [EN](../packages/macro-economic-research-mcp/README.md) · [中文](../packages/macro-economic-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/linkedin-research-mcp` | 6 | LinkedIn 公司发现、公开公司资料与帖子调研 | [EN](../packages/linkedin-research-mcp/README.md) · [中文](../packages/linkedin-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/tiktok-content-research-mcp` | 5 | 国际 TikTok 关键词视频搜索与指定视频评论样本调研 | [EN](../packages/tiktok-content-research-mcp/README.md) · [中文](../packages/tiktok-content-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/kuaishou-content-research-mcp` | 6 | 快手内容和公开账号比较 | [EN](../packages/kuaishou-content-research-mcp/README.md) · [中文](../packages/kuaishou-content-research-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 

@@ -1,0 +1,107 @@
+{
+  "packageName": "@openanysi/kuaishou-content-research-mcp",
+  "instructions": "Kuaishou Content Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_videos",
+      "api": "justoneapi_get_api_kuaishou_search_video_v2",
+      "title": "Search videos",
+      "description": "Search videos. Inspect get_tool_info before this single read-only request. Video search, details and comment samples use platform video identifiers. Preserve the exact identifier from results; this package does not publish or provide platform-wide rankings.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The search keyword to find videos."
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page number for results, starting from 1."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "inputMapping": {
+        "query": "keyword",
+        "page": "page"
+      }
+    },
+    {
+      "name": "get_video",
+      "api": "justoneapi_get_api_kuaishou_get_video_detail_v2",
+      "title": "Get video",
+      "description": "Get video. Inspect get_tool_info before this single read-only request. Video search, details and comment samples use platform video identifiers. Preserve the exact identifier from results; this package does not publish or provide platform-wide rankings.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "video_id": {
+            "type": "string",
+            "description": "The unique video identifier returned by Kuaishou."
+          }
+        },
+        "required": [
+          "video_id"
+        ]
+      },
+      "inputMapping": {
+        "video_id": "videoId"
+      }
+    },
+    {
+      "name": "get_video_comments",
+      "api": "tikhub_get_api_v1_kuaishou_app_fetch_video_comment",
+      "title": "Get video comments",
+      "description": "Get video comments. Inspect get_tool_info before this single read-only request. Video search, details and comment samples use platform video identifiers. Preserve the exact identifier from results; this package does not publish or provide platform-wide rankings.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "pcursor": {
+            "type": "string",
+            "description": "Pcursor."
+          },
+          "video_id": {
+            "type": "string",
+            "description": "Video id."
+          }
+        },
+        "required": [
+          "video_id"
+        ]
+      },
+      "inputMapping": {
+        "pcursor": "pcursor",
+        "video_id": "photo_id"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}
