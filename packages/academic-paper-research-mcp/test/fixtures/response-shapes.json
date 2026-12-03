@@ -26,5 +26,19 @@
       "itemsPath": "/data/results"
     },
     "evidence": "Shape derived from the authorized 2026-12-03 response; test values are synthetic."
+  },
+  {
+    "tool": "search_arxiv_papers",
+    "hints": {
+      "itemsPath": "/data/rows"
+    },
+    "evidence": "Collection shape confirmed by authorized 2026-12-03 response; test values are synthetic."
+  },
+  {
+    "tool": "get_public_reviews",
+    "hints": {
+      "itemsPath": "/data/replies"
+    },
+    "evidence": "Collection shape confirmed by authorized 2026-12-03 response; test values are synthetic."
   }
 ]

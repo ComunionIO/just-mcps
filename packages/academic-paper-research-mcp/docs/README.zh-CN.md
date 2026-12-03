@@ -123,7 +123,7 @@
 | `get_research_record` | `id` (string, required) | Read a research-data record | `description`, `doi`, `id`, `license`, `references`, `title`, `url`, `version`; provider-dependent. |
 | `get_citation` | `id` (string, required); `format` (string, optional; bibtex, csl-json, datacite-json, datacite-xml, schema-org, dublin-core, marcxml, dcat, geojson); `style` (string, optional); `locale` (string, optional) | Read citation data for a research record | `citation`, `format`, `id`, `locale`, `style`; provider-dependent. |
 | `search_peer_review_papers` | `query` (string, required); `field` (string, optional; all, title, abstract, authors, authorids, keywords, review, comment); `limit` (integer, optional); `offset` (integer, optional); `venue` (string, optional) | Search papers with public peer-review records | `abstract`, `authors`, `bibtex`, `code`, `content`, `forum`, `id`, `license`, `title`, `url`; provider-dependent. |
-| `get_public_reviews` | `id` (string, required); `type` (string, optional) | Read public reviews for a known paper | `abstract`, `authors`, `bibtex`, `code`, `content`, `forum`, `id`, `license`, `title`, `url`; provider-dependent. |
+| `get_public_reviews` | `id` (string, required); `type` (string, optional) | Read public reviews for a known paper | `paper`, `replies`, `review_count`, `ratings`, `average_rating`; provider-dependent. |
 | `get_peer_review_paper` | `id` (string, required) | Read a paper from its public review record | `abstract`, `authors`, `bibtex`, `code`, `content`, `forum`, `id`, `license`, `title`, `url`; provider-dependent. |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。

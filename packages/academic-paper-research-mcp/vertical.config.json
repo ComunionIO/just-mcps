@@ -47,6 +47,9 @@
       },
       "inputMapping": {
         "request": "body"
+      },
+      "resultHints": {
+        "itemsPath": "/data/rows"
       }
     },
     {
@@ -358,6 +361,9 @@
       "inputMapping": {
         "id": "id",
         "type": "type"
+      },
+      "resultHints": {
+        "itemsPath": "/data/replies"
       }
     },
     {
