@@ -115,9 +115,9 @@ The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `search_places` | `currency` (string, optional); `include_attractions` (boolean, optional); `include_hotels` (boolean, optional); `include_restaurants` (boolean, optional); `limit` (integer, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `query` (string, required) | Search places | `id`, `title`, `url`, `category`, `rating`; provider-dependent. |
+| `search_places` | `currency` (string, optional); `include_attractions` (boolean, optional); `include_hotels` (boolean, optional); `include_restaurants` (boolean, optional); `limit` (integer, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `query` (string, required); `allow_fallback` (optional boolean, default `true`); `max_total_cost_usd` (optional positive USD string) | Search places | Source-dependent; backup records may include `place_id`, `title`, `link`, `rating`, `location`. |
 | `get_place` | `request` (object, required): `currency` optional, `geo_id` optional, `locale` optional, `place_id` required, `tripadvisor_domain` optional | Get place | `place_id`, `title`, `link`, `location`, `rating`; provider-dependent. |
-| `get_place_reviews` | `languages` (array, optional); `limit` (integer, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `ratings` (array, optional); `since` (string, optional); `url` (string, required) | Get place reviews | `id`, `placeId`, `text`, `rating`, `createdUtc`; provider-dependent. |
+| `get_place_reviews` | `languages` (array, optional); `limit` (integer, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `ratings` (array, optional); `since` (string, optional); `url` (string, required); `allow_fallback` (optional boolean, default `true`); `max_total_cost_usd` (optional positive USD string) | Get place reviews | Source-dependent; backup records may include `id`, `text`, `rating`, `published_date`, `user`. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 
@@ -138,8 +138,8 @@ A compatible backup is enabled by default for `search_places`, `get_place_review
 
 | Tool | Supported backup scope |
 | --- | --- |
-| `search_places` | First-page place search; only a single explicit place category or all categories, without currency-specific fields. |
-| `get_place_reviews` | First review sample for the same place URL; date/rating/language filters and cross-route cursors are not dropped. |
+| `search_places` | Source-dependent; backup records may include `place_id`, `title`, `link`, `rating`, `location`. |
+| `get_place_reviews` | Source-dependent; backup records may include `id`, `text`, `rating`, `published_date`, `user`. |
 
 For these tools only, `allow_fallback` is an optional boolean (default `true`); `max_total_cost_usd` is an optional positive decimal USD string with at most six decimal places. The default total ceiling is the larger inspected route quote. An existing `max_cost_usd` remains a stricter cap. Set `allow_fallback: false` to use only the primary route.
 
@@ -190,7 +190,7 @@ Your client agent writes the report. `get_workflow` supplies instructions and a 
 
 ### Does it paginate or retry automatically?
 
-No. The client selects each subsequent page, and uncertain requests are not replayed automatically. Keep cursors within their original operation and query context.
+The client chooses subsequent pages. Eligible tools can use one compatible backup after a confirmed safe, uncharged failure; uncertain requests are never replayed. Keep cursors within their original route and query context.
 
 ### What if I need another capability?
 
