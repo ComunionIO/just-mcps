@@ -1,0 +1,98 @@
+[
+  {
+    "tool": "search_questions",
+    "input": {
+      "request": {
+        "limit": 1,
+        "sort": "votes",
+        "tag": "python"
+      }
+    },
+    "contract": {
+      "api": "treg_post_call_crawl4ai_stackoverflow_search_questions",
+      "api_version": "6d781bae42fc6522b3f622ffa23054d9f77aa0a8660a07f5cda9eb8264f35211",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "additionalProperties": false,
+            "description": "Questions on Stack Overflow with a tag, from the Stack Exchange API: title, link, score, answer count, views, whether an answer is accepted, time, tags, author, id and the first 300 characters of the question. `sort` is activity, votes, creation, hot, week or month; `limit` up to 100 in one call.\nUsage limits: Tag-based question discovery, not full answers. Up to 100 questions. Preserve source URLs, author attribution and the applicable CC BY-SA license.\nDraft retail price: USD 0.000150/successful call, equal to the TREG catalog rate; no markup.",
+            "properties": {
+              "limit": {
+                "description": "default 20",
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "sort": {
+                "description": "default activity",
+                "enum": [
+                  "activity",
+                  "votes",
+                  "creation",
+                  "hot",
+                  "week",
+                  "month"
+                ],
+                "type": "string"
+              },
+              "tag": {
+                "description": "",
+                "example": "rust",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tag"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "http_200_non_empty_string",
+          "pointer": "/rows/0/title",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "150",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.00015",
+        "charge_condition": {
+          "op": "http_200_non_empty_string",
+          "pointer": "/rows/0/title",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "description": "USD 0.00015 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  }
+]

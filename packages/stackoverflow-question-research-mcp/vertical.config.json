@@ -1,0 +1,79 @@
+{
+  "packageName": "@openanysi/stackoverflow-question-research-mcp",
+  "instructions": "Stackoverflow Question Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_questions",
+      "api": "treg_post_call_crawl4ai_stackoverflow_search_questions",
+      "title": "Search questions",
+      "description": "Search questions. Inspect get_tool_info before this atomic read-only request. Search public Stack Overflow questions by tag with the declared sort and limit. Returned text may be excerpts; there is no answer/thread-detail tool or automatic code execution.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request": {
+            "additionalProperties": false,
+            "description": "Request fields are declared in this schema; retain exact identifiers, units and context.",
+            "properties": {
+              "limit": {
+                "description": "default 20",
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "sort": {
+                "description": "default activity",
+                "enum": [
+                  "activity",
+                  "votes",
+                  "creation",
+                  "hot",
+                  "week",
+                  "month"
+                ],
+                "type": "string"
+              },
+              "tag": {
+                "description": "",
+                "type": "string"
+              }
+            },
+            "required": [
+              "tag"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "request"
+        ]
+      },
+      "inputMapping": {
+        "request": "body"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}

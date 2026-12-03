@@ -127,6 +127,7 @@
 | `@openanysi/serp-result-research-mcp` | 6 | 搜索结果、页面与问答展示样本研究 | [EN](../packages/serp-result-research-mcp/README.md) · [中文](../packages/serp-result-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/github-repository-research-mcp` | 6 | 公开仓库、趋势榜与用户仓库研究 | [EN](../packages/github-repository-research-mcp/README.md) · [中文](../packages/github-repository-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/huggingface-model-research-mcp` | 6 | 模型卡、数据集与公开模型比较 | [EN](../packages/huggingface-model-research-mcp/README.md) · [中文](../packages/huggingface-model-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/stackoverflow-question-research-mcp` | 4 | 按标签搜索 Stack Overflow 问题并整理问题线索 | [EN](../packages/stackoverflow-question-research-mcp/README.md) · [中文](../packages/stackoverflow-question-research-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 
