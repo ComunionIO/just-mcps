@@ -116,8 +116,8 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `search_phones` | `brand` (string, optional); `limit` (integer, optional); `output` (string, optional; json); `page` (integer, optional); `query` (string, optional) | Search phones | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `get_phone` | `id` (string, optional); `include` (string, optional); `output` (string, optional; json); `query` (string, optional); `url` (string, optional) | Get phone | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `search_phones` | `brand` (string, optional); `limit` (integer, optional); `output` (string, optional; json); `page` (integer, optional); `query` (string, optional) | Search phones | `id`, `name`, `url`, `brand`；字段与完整性取决于实际来源。 |
+| `get_phone` | `id` (string, optional); `include` (string, optional); `output` (string, optional; json); `query` (string, optional); `url` (string, optional) | Get phone | `id`, `name`, `specs`, `url`；字段与完整性取决于实际来源。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 

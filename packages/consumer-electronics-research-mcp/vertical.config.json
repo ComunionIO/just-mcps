@@ -44,6 +44,9 @@
         "output": "output",
         "page": "page",
         "query": "q"
+      },
+      "resultHints": {
+        "itemsPath": "/data/results"
       }
     },
     {
