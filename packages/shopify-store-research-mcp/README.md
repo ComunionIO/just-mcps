@@ -114,7 +114,7 @@ The server exposes **4 tools**: 1 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `list_store_products` | `request` (object, required) | List store products | Original API response; business fields and completeness are provider-dependent. |
+| `list_store_products` | `request` (object, required) | List store products | `handle`, `title`, `url`, `price`, `available`; fields and completeness are provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 

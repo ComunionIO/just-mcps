@@ -44,6 +44,9 @@
       },
       "inputMapping": {
         "request": "body"
+      },
+      "resultHints": {
+        "itemsPath": "/data/rows"
       }
     }
   ],
