@@ -115,8 +115,8 @@ The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `search_similar_cases` | `request` (object, required): `case_grade` optional, `case_type` optional, `courthouse_name` optional, `courthouse_province` optional, `decision_date_end` optional, `decision_date_start` optional, `doc_type` optional, `size` optional, `text` required | Search similar cases | Original API response; business fields and completeness are provider-dependent. |
-| `search_case_keywords` | `request` (object, required): `accusation` optional, `caseClassName` optional, `caseFlag` optional, `caseGrade` optional, `category` optional, `court` optional, `courtLevel` optional, `cursor` optional, `documentAttr` optional, `endLastInstanceDate` optional, `finalResult` optional, `fulltext` optional, `gist` optional, `judge` optional, `pageSize` optional, `party` optional, `penalty` optional, `procedure` optional, `sort` optional, `startLastInstanceDate` optional, `subjectAmount` optional | Search case keywords | Original API response; business fields and completeness are provider-dependent. |
+| `search_similar_cases` | `request` (object, required): `case_grade` optional, `case_type` optional, `courthouse_name` optional, `courthouse_province` optional, `decision_date_end` optional, `decision_date_start` optional, `doc_type` optional, `size` optional, `text` required; `allow_fallback` (optional boolean, default `true`); `max_total_cost_usd` (optional positive USD string) | Search similar cases | Source-dependent; backup records may include `title`, `ah`, `content`, `url`, `jaDate`. |
+| `search_case_keywords` | `request` (object, required): `accusation` optional, `caseClassName` optional, `caseFlag` optional, `caseGrade` optional, `category` optional, `court` optional, `courtLevel` optional, `cursor` optional, `documentAttr` optional, `endLastInstanceDate` optional, `finalResult` optional, `fulltext` optional, `gist` optional, `judge` optional, `pageSize` optional, `party` optional, `penalty` optional, `procedure` optional, `sort` optional, `startLastInstanceDate` optional, `subjectAmount` optional; `allow_fallback` (optional boolean, default `true`); `max_total_cost_usd` (optional positive USD string) | Search case keywords | Source-dependent; backup records may include `id`, `title`, `content`, `url`, `cprq`. |
 | `search_laws` | `fatiao_filter` (object, optional); `query` (string, required); `return_num` (integer, optional); `rewrite_flag` (boolean, optional) | Search laws | `fgtitle`, `content`, `ftid`, `url`, `effect1`, `location`; provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
@@ -138,8 +138,8 @@ A compatible backup is enabled by default for `search_similar_cases`, `search_ca
 
 | Tool | Supported backup scope |
 | --- | --- |
-| `search_similar_cases` | Unfiltered natural-language Chinese case search with a bounded requested size; preserve case jurisdiction and dates. |
-| `search_case_keywords` | First-page plain full-text keyword search over ordinary cases; advanced filters, OR operators and cursors cannot be silently discarded. |
+| `search_similar_cases` | Source-dependent; backup records may include `title`, `ah`, `content`, `url`, `jaDate`. |
+| `search_case_keywords` | Source-dependent; backup records may include `id`, `title`, `content`, `url`, `cprq`. |
 
 For these tools only, `allow_fallback` is an optional boolean (default `true`); `max_total_cost_usd` is an optional positive decimal USD string with at most six decimal places. The default total ceiling is the larger inspected route quote. An existing `max_cost_usd` remains a stricter cap. Set `allow_fallback: false` to use only the primary route.
 
@@ -190,7 +190,7 @@ Your client agent writes the report. `get_workflow` supplies instructions and a 
 
 ### Does it paginate or retry automatically?
 
-No. The client selects each subsequent page, and uncertain requests are not replayed automatically. Keep cursors within their original operation and query context.
+The client chooses subsequent pages. Eligible tools can use one compatible backup after a confirmed safe, uncharged failure; uncertain requests are never replayed. Keep cursors within their original route and query context.
 
 ### What if I need another capability?
 

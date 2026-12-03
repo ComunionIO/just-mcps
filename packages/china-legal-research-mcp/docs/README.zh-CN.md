@@ -117,8 +117,8 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `search_similar_cases` | `request` (object, required): `case_grade` optional, `case_type` optional, `courthouse_name` optional, `courthouse_province` optional, `decision_date_end` optional, `decision_date_start` optional, `doc_type` optional, `size` optional, `text` required | Search similar cases | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `search_case_keywords` | `request` (object, required): `accusation` optional, `caseClassName` optional, `caseFlag` optional, `caseGrade` optional, `category` optional, `court` optional, `courtLevel` optional, `cursor` optional, `documentAttr` optional, `endLastInstanceDate` optional, `finalResult` optional, `fulltext` optional, `gist` optional, `judge` optional, `pageSize` optional, `party` optional, `penalty` optional, `procedure` optional, `sort` optional, `startLastInstanceDate` optional, `subjectAmount` optional | Search case keywords | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `search_similar_cases` | `request` (object, required): `case_grade` optional, `case_type` optional, `courthouse_name` optional, `courthouse_province` optional, `decision_date_end` optional, `decision_date_start` optional, `doc_type` optional, `size` optional, `text` required；`allow_fallback`（可选布尔值，默认 true）；`max_total_cost_usd`（可选正十进制 USD 字符串） | Search similar cases | 字段随路径变化；备用记录可能包含 `title`, `ah`, `content`, `url`, `jaDate`。 |
+| `search_case_keywords` | `request` (object, required): `accusation` optional, `caseClassName` optional, `caseFlag` optional, `caseGrade` optional, `category` optional, `court` optional, `courtLevel` optional, `cursor` optional, `documentAttr` optional, `endLastInstanceDate` optional, `finalResult` optional, `fulltext` optional, `gist` optional, `judge` optional, `pageSize` optional, `party` optional, `penalty` optional, `procedure` optional, `sort` optional, `startLastInstanceDate` optional, `subjectAmount` optional；`allow_fallback`（可选布尔值，默认 true）；`max_total_cost_usd`（可选正十进制 USD 字符串） | Search case keywords | 字段随路径变化；备用记录可能包含 `id`, `title`, `content`, `url`, `cprq`。 |
 | `search_laws` | `fatiao_filter` (object, optional); `query` (string, required); `return_num` (integer, optional); `rewrite_flag` (boolean, optional) | Search laws | `fgtitle`, `content`, `ftid`, `url`, `effect1`, `location`；字段及完整性由来源决定。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
@@ -140,8 +140,8 @@
 
 | 工具 | 备用支持范围 |
 | --- | --- |
-| `search_similar_cases` | 无额外筛选的中文自然语言案例检索，限制请求样本量；保留司法辖区与日期。 |
-| `search_case_keywords` | 普通案例的首屏纯全文关键词检索；不静默丢弃高级筛选、OR 操作符或游标。 |
+| `search_similar_cases` | 字段随路径变化；备用记录可能包含 `title`, `ah`, `content`, `url`, `jaDate`。 |
+| `search_case_keywords` | 字段随路径变化；备用记录可能包含 `id`, `title`, `content`, `url`, `cprq`。 |
 
 仅上述工具提供 `allow_fallback`（可选布尔值，默认 `true`）与 `max_total_cost_usd`（可选正十进制 USD 字符串，最多六位小数）。默认总额上限取已检查的主备报价较大值；已有 `max_cost_usd` 仍作为更严格限制。设置 `allow_fallback: false` 仅使用主路径。
 
@@ -190,7 +190,7 @@ Apache-2.0 软件包免费，3 个辅助工具免费免 Key；3 个数据工具�
 
 ### 会自动分页或重试吗？
 
-不会。客户端选择每一页，执行不明的请求不会自动重放。游标必须与原工具和查询条件匹配。
+客户端选择后续页面。符合条件的工具可在明确安全、未收费的失败后使用一次兼容备用；执行不明的请求不重放。游标只用于原路径及原查询条件。
 
 ### 缺少能力怎么办？
 
