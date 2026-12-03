@@ -1,0 +1,286 @@
+{
+  "packageName": "@openanysi/chess-game-research-mcp",
+  "instructions": "Chess Game Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "get_player",
+      "api": "apish_get_chess_v1_player",
+      "title": "Get player",
+      "description": "Get player. Inspect get_tool_info before this atomic read-only request. Known player profiles, supplied-player game samples and tournament details use source-specific IDs. Preserve site, time control, rating pool, dates and PGN availability; no engine analysis, live play or account actions.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "output": {
+            "description": "Output.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "site": {
+            "description": "Site.",
+            "enum": [
+              "chesscom",
+              "lichess"
+            ],
+            "type": "string"
+          },
+          "username": {
+            "description": "Username.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "username"
+        ]
+      },
+      "inputMapping": {
+        "output": "output",
+        "site": "site",
+        "username": "username"
+      }
+    },
+    {
+      "name": "get_player_games",
+      "api": "apish_get_chess_v1_games",
+      "title": "Get player games",
+      "description": "Get player games. Inspect get_tool_info before this atomic read-only request. Known player profiles, supplied-player game samples and tournament details use source-specific IDs. Preserve site, time control, rating pool, dates and PGN availability; no engine analysis, live play or account actions.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "after": {
+            "description": "After.",
+            "type": "string"
+          },
+          "analysed": {
+            "description": "Analysed.",
+            "enum": [
+              "true",
+              "false"
+            ],
+            "type": "string"
+          },
+          "clocks": {
+            "description": "Clocks.",
+            "type": "boolean"
+          },
+          "color": {
+            "description": "Color.",
+            "enum": [
+              "white",
+              "black"
+            ],
+            "type": "string"
+          },
+          "eco": {
+            "description": "Eco.",
+            "type": "string"
+          },
+          "from": {
+            "description": "From.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Limit.",
+            "type": "integer"
+          },
+          "month": {
+            "description": "Month.",
+            "type": "string"
+          },
+          "ongoing": {
+            "description": "Ongoing.",
+            "enum": [
+              "true",
+              "false"
+            ],
+            "type": "string"
+          },
+          "opening": {
+            "description": "Opening.",
+            "type": "string"
+          },
+          "opponent": {
+            "description": "Opponent.",
+            "type": "string"
+          },
+          "output": {
+            "description": "Output.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "perf": {
+            "description": "Perf.",
+            "type": "string"
+          },
+          "rated": {
+            "description": "Rated.",
+            "type": "boolean"
+          },
+          "result": {
+            "description": "Result.",
+            "enum": [
+              "win",
+              "loss",
+              "draw"
+            ],
+            "type": "string"
+          },
+          "since": {
+            "description": "Since.",
+            "type": "string"
+          },
+          "site": {
+            "description": "Site.",
+            "enum": [
+              "chesscom",
+              "lichess"
+            ],
+            "type": "string"
+          },
+          "sort": {
+            "description": "Sort.",
+            "enum": [
+              "newest",
+              "oldest"
+            ],
+            "type": "string"
+          },
+          "time_class": {
+            "description": "Time class.",
+            "enum": [
+              "bullet",
+              "blitz",
+              "rapid",
+              "daily",
+              "classical"
+            ],
+            "type": "string"
+          },
+          "to": {
+            "description": "To.",
+            "type": "string"
+          },
+          "until": {
+            "description": "Until.",
+            "type": "string"
+          },
+          "username": {
+            "description": "Username.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "username"
+        ]
+      },
+      "inputMapping": {
+        "after": "after",
+        "analysed": "analysed",
+        "clocks": "clocks",
+        "color": "color",
+        "eco": "eco",
+        "from": "from",
+        "limit": "limit",
+        "month": "month",
+        "ongoing": "ongoing",
+        "opening": "opening",
+        "opponent": "opponent",
+        "output": "output",
+        "perf": "perf",
+        "rated": "rated",
+        "result": "result",
+        "since": "since",
+        "site": "site",
+        "sort": "sort",
+        "time_class": "time_class",
+        "to": "to",
+        "until": "until",
+        "username": "username"
+      }
+    },
+    {
+      "name": "get_tournament",
+      "api": "apish_get_chess_v1_tournament",
+      "title": "Get tournament",
+      "description": "Get tournament. Inspect get_tool_info before this atomic read-only request. Known player profiles, supplied-player game samples and tournament details use source-specific IDs. Preserve site, time control, rating pool, dates and PGN availability; no engine analysis, live play or account actions.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "groups": {
+            "description": "Groups.",
+            "type": "integer"
+          },
+          "output": {
+            "description": "Output.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "Page.",
+            "type": "integer"
+          },
+          "round": {
+            "description": "Round.",
+            "type": "integer"
+          },
+          "site": {
+            "description": "Site.",
+            "enum": [
+              "chesscom",
+              "lichess"
+            ],
+            "type": "string"
+          },
+          "tournament": {
+            "description": "Tournament.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tournament"
+        ]
+      },
+      "inputMapping": {
+        "groups": "groups",
+        "output": "output",
+        "page": "page",
+        "round": "round",
+        "site": "site",
+        "tournament": "tournament"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}

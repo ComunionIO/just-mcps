@@ -1,0 +1,467 @@
+[
+  {
+    "tool": "get_player",
+    "input": {
+      "output": "json",
+      "username": "hikaru"
+    },
+    "contract": {
+      "api": "apish_get_chess_v1_player",
+      "api_version": "6b0c86c0785d6da1e09d16f768519a4fe6017fa033c9493ca87af9c186268e7a",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "With output=csv|ndjson: the top-level list to turn into rows (e.g. `reviews`), or `.` for the whole object as one row.",
+            "type": "string"
+          },
+          "site": {
+            "description": "chesscom (default) or lichess.",
+            "enum": [
+              "chesscom",
+              "lichess"
+            ],
+            "type": "string"
+          },
+          "username": {
+            "description": "Username.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "username"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  },
+  {
+    "tool": "get_player_games",
+    "input": {
+      "limit": 1,
+      "output": "json",
+      "username": "hikaru"
+    },
+    "contract": {
+      "api": "apish_get_chess_v1_games",
+      "api_version": "62bf89b37b62e9241924cc3127911d8b6b03b4c84d791a9bf013613e70093578",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "after": {
+            "description": "lichess only, with sort=oldest: `next_after` from the previous page.",
+            "type": "string"
+          },
+          "analysed": {
+            "description": "lichess only: true for games with computer analysis, false for games without.",
+            "enum": [
+              "true",
+              "false"
+            ],
+            "type": "string"
+          },
+          "clocks": {
+            "description": "lichess only: true adds the clock after every move (`clocks_centiseconds`).",
+            "type": "boolean"
+          },
+          "color": {
+            "description": "Only games the player had this colour in.",
+            "enum": [
+              "white",
+              "black"
+            ],
+            "type": "string"
+          },
+          "eco": {
+            "description": "Only games whose ECO code starts with this (e.g. B90, B9 or B).",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "from": {
+            "description": "Games played from this date (YYYY-MM-DD or epoch milliseconds).",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Games to return (chess.com 1-500, lichess 1-100; default 50).",
+            "type": "integer"
+          },
+          "month": {
+            "description": "YYYY-MM: games of that month.",
+            "type": "string"
+          },
+          "ongoing": {
+            "description": "lichess only: true also returns games still being played.",
+            "enum": [
+              "true",
+              "false"
+            ],
+            "type": "string"
+          },
+          "opening": {
+            "description": "Only games whose opening name contains this text (e.g. sicilian defense, queens gambit declined).",
+            "type": "string"
+          },
+          "opponent": {
+            "description": "Only games against this username.",
+            "type": "string"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "perf": {
+            "description": "lichess only: bullet, blitz, rapid, classical, correspondence, chess960 ...",
+            "type": "string"
+          },
+          "rated": {
+            "description": "lichess only: true rated games only, false casual only.",
+            "type": "boolean"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "With output=csv|ndjson: the top-level list to turn into rows (e.g. `reviews`), or `.` for the whole object as one row.",
+            "type": "string"
+          },
+          "result": {
+            "description": "Only games the player won, lost or drew. On lichess it is applied to the page of games fetched, so a page can hold fewer than `limit` games; keep paging with `next_until`.",
+            "enum": [
+              "win",
+              "loss",
+              "draw"
+            ],
+            "type": "string"
+          },
+          "since": {
+            "description": "Games played from this date (YYYY-MM-DD or epoch milliseconds). Same as `from`.",
+            "type": "string"
+          },
+          "site": {
+            "description": "chesscom or lichess.",
+            "enum": [
+              "chesscom",
+              "lichess"
+            ],
+            "type": "string"
+          },
+          "sort": {
+            "description": "lichess only: newest first (default) or oldest first (page with `next_after` as `after`).",
+            "enum": [
+              "newest",
+              "oldest"
+            ],
+            "type": "string"
+          },
+          "time_class": {
+            "description": "Only games of this time class: bullet, blitz, rapid, daily (lichess: correspondence) or classical (lichess). On lichess it stands in for `perf` when `perf` is not given.",
+            "enum": [
+              "bullet",
+              "blitz",
+              "rapid",
+              "daily",
+              "classical"
+            ],
+            "type": "string"
+          },
+          "to": {
+            "description": "Games played up to this date, inclusive (YYYY-MM-DD or epoch milliseconds). chess.com pages with `next_to`.",
+            "type": "string"
+          },
+          "until": {
+            "description": "lichess only: `next_until` from the previous page.",
+            "type": "string"
+          },
+          "username": {
+            "description": "Username.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "username"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  },
+  {
+    "tool": "get_tournament",
+    "input": {
+      "output": "json",
+      "tournament": "-33rd-chesscom-quick-knockouts-1401-1600"
+    },
+    "contract": {
+      "api": "apish_get_chess_v1_tournament",
+      "api_version": "1d4e56a641b7e5de7fa844584c634b7ec030ccc7d518687a112588c9e59cc9af",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "groups": {
+            "description": "chess.com: how many groups of the round to include (0-20, default 5).",
+            "type": "integer"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "lichess: standings page (10 players each).",
+            "type": "integer"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "With output=csv|ndjson: the top-level list to turn into rows (e.g. `reviews`), or `.` for the whole object as one row.",
+            "type": "string"
+          },
+          "round": {
+            "description": "chess.com: also return this round's groups, standings and games.",
+            "type": "integer"
+          },
+          "site": {
+            "description": "chesscom (default) or lichess; a pasted link picks the site.",
+            "enum": [
+              "chesscom",
+              "lichess"
+            ],
+            "type": "string"
+          },
+          "tournament": {
+            "description": "Tournament url-id or link (chess.com/tournament/<id>, lichess.org/tournament/<id>).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tournament"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  }
+]
