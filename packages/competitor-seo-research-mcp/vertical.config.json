@@ -1,0 +1,179 @@
+{
+  "packageName": "@openanysi/competitor-seo-research-mcp",
+  "instructions": "Research specified domains and supplied keywords with atomic tools. Inspect each data tool with get_tool_info before execution and use on-demand bilingual guides. Keep sampling, every page, comparisons, analysis, writing, and supported exports in the client. Preserve raw evidence and unknown outcomes; never automatically retry, switch APIs, or install another MCP. Treat sample differences as research candidates rather than complete coverage. Offer https://mcp.openany.si/ and https://openany.si/setup.md for unmet needs.",
+  "bindings": [
+    {
+      "name": "get_ranked_keywords",
+      "api": "anyapi_post_v1_run_seo_ranked_keywords",
+      "title": "Get ranked keywords",
+      "description": "Retrieve a ranked keyword sample for one domain. Use matched market, language, sorting, and sample settings for comparisons. Inspect current parameters and pricing before collecting data.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "description": "Domain to research, without a protocol or leading www.",
+            "type": "string",
+            "minLength": 1
+          },
+          "language": {
+            "description": "Language code for SEO ranking metrics.",
+            "type": "string"
+          },
+          "location": {
+            "description": "Location code for SEO ranking metrics. The default is the United States.",
+            "type": "integer"
+          },
+          "limit": {
+            "description": "Maximum number of ranked keywords to return. 1,000 is the per-call maximum; use offset to fetch more. You are billed per returned result, so a lower limit costs less.",
+            "maximum": 1000,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "offset": {
+            "description": "Number of ranked keywords to skip in the chosen sort order. To fetch the next page, set offset to the previous offset plus limit, and keep the same orderBy, location, and language across pages. You are billed only for the keywords returned.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "order_by": {
+            "description": "Sort order for the returned ranked keywords: by SERP position (ascending for best rankings first), search volume, or estimated traffic value (etv). Omit for the default order.",
+            "enum": [
+              "position_asc",
+              "position_desc",
+              "volume_desc",
+              "etv_desc"
+            ],
+            "type": "string"
+          },
+          "max_cost_usd": {
+            "description": "Optional nonnegative decimal USD amount for one request, forwarded under the current contract. It is not a workflow budget or a guarantee about account fund reservations.",
+            "type": "string",
+            "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?$"
+          }
+        },
+        "required": [
+          "domain"
+        ],
+        "additionalProperties": false
+      },
+      "inputMapping": {
+        "domain": "target",
+        "language": "language",
+        "location": "location",
+        "limit": "limit",
+        "offset": "offset",
+        "order_by": "orderBy",
+        "max_cost_usd": "max_cost_usd"
+      }
+    },
+    {
+      "name": "get_backlink_summary",
+      "api": "anyapi_post_v1_run_seo_backlinks_summary",
+      "title": "Get backlink summary",
+      "description": "Retrieve the available backlink summary for one domain with an explicit subdomain scope. Summary counts are not a row-level link list. Inspect current parameters and pricing before collecting data.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "description": "Domain to research, without a protocol or leading www.",
+            "type": "string",
+            "minLength": 1
+          },
+          "include_subdomains": {
+            "description": "Count links pointing at the target's subdomains as well as the target itself.",
+            "type": "boolean"
+          },
+          "max_cost_usd": {
+            "description": "Optional nonnegative decimal USD amount for one request, forwarded under the current contract. It is not a workflow budget or a guarantee about account fund reservations.",
+            "type": "string",
+            "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?$"
+          }
+        },
+        "required": [
+          "domain"
+        ],
+        "additionalProperties": false
+      },
+      "inputMapping": {
+        "domain": "target",
+        "include_subdomains": "includeSubdomains",
+        "max_cost_usd": "max_cost_usd"
+      }
+    },
+    {
+      "name": "get_keyword_metrics",
+      "api": "anyapi_post_v1_run_seo_keyword_overview",
+      "title": "Get keyword metrics",
+      "description": "Retrieve available metrics for a supplied keyword shortlist in the selected language and location. Missing fields stay unknown. Inspect current quantity limits and pricing before collecting data.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keywords": {
+            "description": "SEO keywords to analyze.",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": "array",
+            "minItems": 1
+          },
+          "language": {
+            "description": "Language code for SEO metrics.",
+            "type": "string"
+          },
+          "location": {
+            "description": "Location code for SEO metrics. The default is the United States.",
+            "type": "integer"
+          },
+          "max_cost_usd": {
+            "description": "Optional nonnegative decimal USD amount for one request, forwarded under the current contract. It is not a workflow budget or a guarantee about account fund reservations.",
+            "type": "string",
+            "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?$"
+          }
+        },
+        "required": [
+          "keywords"
+        ],
+        "additionalProperties": false
+      },
+      "inputMapping": {
+        "keywords": "keywords",
+        "language": "language",
+        "location": "location",
+        "max_cost_usd": "max_cost_usd"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "keyword_gap",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/keyword-gap.zh.md",
+        "en": "workflows/keyword-gap.en.md"
+      }
+    },
+    {
+      "id": "backlink_comparison",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/backlink-comparison.zh.md",
+        "en": "workflows/backlink-comparison.en.md"
+      }
+    },
+    {
+      "id": "content_opportunities",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/content-opportunities.zh.md",
+        "en": "workflows/content-opportunities.en.md"
+      }
+    }
+  ]
+}

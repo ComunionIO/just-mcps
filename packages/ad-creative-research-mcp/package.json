@@ -1,0 +1,69 @@
+{
+  "name": "@openanysi/ad-creative-research-mcp",
+  "version": "0.2.1",
+  "description": "MCP server for competitor ad research across Meta Ad Library & Google Ads Transparency: search ads, inspect creatives, and get Meta video ad transcripts. For Claude, Cursor, and other AI agents. Powered by OpenAny.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "Apache-2.0",
+  "bin": {
+    "ad-creative-research-mcp": "./bin/server.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "vertical.config.json",
+    "workflows",
+    "README.md",
+    "docs/README.zh-CN.md",
+    "CONTRIBUTING.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check.mjs",
+    "smoke:package": "node scripts/smoke-package.mjs",
+    "verify:fallbacks": "node scripts/verify-fallbacks.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "meta-ad-library",
+    "google-ads-transparency",
+    "meta-ads",
+    "facebook-ads",
+    "google-ads",
+    "ad-library",
+    "advertising",
+    "ad-creative-research",
+    "creative-brief",
+    "competitor-research",
+    "ai-agents",
+    "claude",
+    "cursor",
+    "no-cookie",
+    "meta",
+    "facebook",
+    "google-ads-transparency-center",
+    "广告创意",
+    "广告资料库"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/openanysi/mcp-servers.git",
+    "directory": "packages/ad-creative-research-mcp"
+  },
+  "dependencies": {
+    "@openanysi/openany-core": "0.1.2"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0"
+  },
+  "homepage": "https://github.com/openanysi/mcp-servers/tree/main/packages/ad-creative-research-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/openanysi/mcp-servers/issues"
+  }
+}
