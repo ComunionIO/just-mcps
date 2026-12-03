@@ -1,0 +1,204 @@
+[
+  {
+    "tool": "search_products",
+    "input": {
+      "request": {
+        "query": "coffee mug",
+        "page": 1
+      }
+    },
+    "contract": {
+      "api": "litescrape_post_api_aliexpress_search",
+      "api_version": "b02cb0b8916ee51b036cdb226194ed1c2c8476a1cc6627a45cb68fcfd245dd53",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "additionalProperties": false,
+            "description": "Search AliExpress products with prices.",
+            "examples": [
+              {
+                "query": "coffee mug"
+              }
+            ],
+            "properties": {
+              "page": {
+                "default": 1,
+                "description": "One-based result page.",
+                "maximum": 100,
+                "minimum": 1,
+                "title": "Page",
+                "type": "integer",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "summary": "One-based result page."
+                }
+              },
+              "query": {
+                "description": "Product keywords to search for.",
+                "maxLength": 500,
+                "minLength": 1,
+                "title": "Query",
+                "type": "string",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "summary": "Product keywords to search for."
+                },
+                "x-retail-text": true
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "title": "Request",
+            "type": "object"
+          },
+          "timeout": {
+            "description": "Total request execution budget in seconds, greater than 0 and at most 90. Supply in the query string for GET or POST. page_timeout cannot extend this budget.",
+            "maximum": 90,
+            "type": "number"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "150",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.00015",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.00015 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api retrieved 2026-12-03. Fixture examples validate the input contract only and do not establish business availability."
+  },
+  {
+    "tool": "get_product",
+    "input": {
+      "request": {
+        "url": "https://www.aliexpress.com/item/1005008176579188.html"
+      }
+    },
+    "contract": {
+      "api": "litescrape_post_api_aliexpress_product",
+      "api_version": "373b2dcb7e24683a2a03e7daaf85715e119a6cb9322b663f70afdb1003492114",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "additionalProperties": false,
+            "description": "Get an AliExpress product's details and price.",
+            "examples": [
+              {
+                "url": "https://www.aliexpress.com/item/1005008176579188.html"
+              }
+            ],
+            "properties": {
+              "url": {
+                "description": "Public HTTPS product URL on this retailer's site.",
+                "maxLength": 4096,
+                "minLength": 1,
+                "title": "Url",
+                "type": "string",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "summary": "Public HTTPS product URL on this retailer's site."
+                },
+                "x-retail-product": {
+                  "hosts": [
+                    "www.aliexpress.com",
+                    "www.aliexpress.us"
+                  ],
+                  "pathPattern": "/item/(\\d+)\\.html"
+                }
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "title": "Request",
+            "type": "object"
+          },
+          "timeout": {
+            "description": "Total request execution budget in seconds, greater than 0 and at most 90. Supply in the query string for GET or POST. page_timeout cannot extend this budget.",
+            "maximum": 90,
+            "type": "number"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "150",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.00015",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.00015 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api retrieved 2026-12-03. Fixture examples validate the input contract only and do not establish business availability."
+  }
+]

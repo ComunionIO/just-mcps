@@ -86,6 +86,7 @@
 | `@openanysi/kuaishou-content-research-mcp` | 6 | 快手内容和公开账号比较 | [EN](../packages/kuaishou-content-research-mcp/README.md) · [中文](../packages/kuaishou-content-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/pinterest-content-research-mcp` | 6 | Pinterest Pin 与视觉选题研究 | [EN](../packages/pinterest-content-research-mcp/README.md) · [中文](../packages/pinterest-content-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/facebook-page-research-mcp` | 6 | Facebook 公开页面与内容研究 | [EN](../packages/facebook-page-research-mcp/README.md) · [中文](../packages/facebook-page-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/aliexpress-product-research-mcp` | 5 | AliExpress 商品搜索与商品资料比较 | [EN](../packages/aliexpress-product-research-mcp/README.md) · [中文](../packages/aliexpress-product-research-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 

@@ -86,6 +86,7 @@ English | [简体中文](docs/README.zh-CN.md)
 | `@openanysi/kuaishou-content-research-mcp` | 6 | Research Kuaishou videos and public creator data for content comparisons. | [EN](packages/kuaishou-content-research-mcp/README.md) · [中文](packages/kuaishou-content-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/pinterest-content-research-mcp` | 6 | Research Pinterest pins and boards for sourced visual content planning. | [EN](packages/pinterest-content-research-mcp/README.md) · [中文](packages/pinterest-content-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/facebook-page-research-mcp` | 6 | Research public Facebook pages, posts and available comment samples. | [EN](packages/facebook-page-research-mcp/README.md) · [中文](packages/facebook-page-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/aliexpress-product-research-mcp` | 5 | Research AliExpress product search results and available product information. | [EN](packages/aliexpress-product-research-mcp/README.md) · [中文](packages/aliexpress-product-research-mcp/docs/README.zh-CN.md) |
 
 ## Quick Start
 
