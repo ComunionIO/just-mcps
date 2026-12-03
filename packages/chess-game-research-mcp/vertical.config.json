@@ -203,6 +203,9 @@
         "to": "to",
         "until": "until",
         "username": "username"
+      },
+      "resultHints": {
+        "itemsPath": "/data/games"
       }
     },
     {
