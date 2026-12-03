@@ -14,4 +14,4 @@ If drafting content, use confirmed product facts and write original material; sa
 
 ## Domain limits
 
-Find tender-participating companies and read records for a known registered company name or credit code. Keep participation roles distinct; this is not a global notice-fulltext search or a procurement action.
+Some business records arrive as JSON text inside content blocks; the client reads those original field names. Find tender-participating companies and read records for a known registered company name or credit code. Keep participation roles distinct; this is not a global notice-fulltext search or a procurement action.

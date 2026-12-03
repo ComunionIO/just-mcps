@@ -116,12 +116,12 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `get_company_tender_records` | `request` (object, required): `date_from` optional, `role` optional, `searchKey` required | Get company tender records | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `search_tender_companies` | `request` (object, required): `industries` optional, `keywords` optional, `regions` optional, `registrationStatuses` optional, `roles` optional | Search tender companies | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `get_company_tender_records` | `request` (object, required): `date_from` optional, `role` optional, `searchKey` required | Get company tender records | JSON 文本中的企业身份、标讯角色、招投标记录与日期；字段由来源决定。 |
+| `search_tender_companies` | `request` (object, required): `industries` optional, `keywords` optional, `regions` optional, `registrationStatuses` optional, `roles` optional | Search tender companies | JSON 文本中的企业身份、标讯角色、招投标记录与日期；字段由来源决定。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 
-当前是企业招投标参与与已知企业记录；不承诺全网公告全文搜索或拟建项目库。请求 body 保持对象映射，注意中文角色枚举。
+当前是企业招投标参与与已知企业记录；不承诺全网公告全文搜索或拟建项目库。请求 body 保持对象映射，注意中文角色枚举。 业务记录可能位于 content 文本块中的 JSON；由客户端读取原始字段。
 
 ### 免费辅助工具
 
@@ -195,7 +195,7 @@ Apache-2.0 软件包免费，3 个辅助工具免费免 Key；2 个数据工具�
 ## 范围、数据与计费
 
 - **执行和计费：**逐次检查并执行；空结果也可能按所选规则收费。
-- **采样边界：**当前是企业招投标参与与已知企业记录；不承诺全网公告全文搜索或拟建项目库。请求 body 保持对象映射，注意中文角色枚举。
+- **采样边界：**当前是企业招投标参与与已知企业记录；不承诺全网公告全文搜索或拟建项目库。请求 body 保持对象映射，注意中文角色枚举。 业务记录可能位于 content 文本块中的 JSON；由客户端读取原始字段。
 - **报告规范：**区分原始数据、观察、假设与草稿；缺失事实标未知。
 - **网络和隐私：**服务在本地运行，目录查询和业务输入会发送到 OpenAny。
 

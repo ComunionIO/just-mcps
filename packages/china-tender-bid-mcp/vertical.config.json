@@ -6,7 +6,7 @@
       "name": "get_company_tender_records",
       "api": "qcc_post_operation_get_bidding_info",
       "title": "Get company tender records",
-      "description": "Get company tender records. Inspect get_tool_info before this single read-only request. Find tender-participating companies and read records for a known registered company name or credit code. Keep participation roles distinct; this is not a global notice-fulltext search or a procurement action.",
+      "description": "Get company tender records. Inspect get_tool_info before this single read-only request. Some business records arrive as JSON text inside content blocks; the client reads those original field names. Find tender-participating companies and read records for a known registered company name or credit code. Keep participation roles distinct; this is not a global notice-fulltext search or a procurement action.",
       "readOnly": true,
       "inputSchema": {
         "type": "object",
@@ -54,7 +54,7 @@
       "name": "search_tender_companies",
       "api": "qcc_post_tender_search_companies",
       "title": "Search tender companies",
-      "description": "Search tender companies. Inspect get_tool_info before this single read-only request. Find tender-participating companies and read records for a known registered company name or credit code. Keep participation roles distinct; this is not a global notice-fulltext search or a procurement action.",
+      "description": "Search tender companies. Inspect get_tool_info before this single read-only request. Some business records arrive as JSON text inside content blocks; the client reads those original field names. Find tender-participating companies and read records for a known registered company name or credit code. Keep participation roles distinct; this is not a global notice-fulltext search or a procurement action.",
       "readOnly": true,
       "inputSchema": {
         "type": "object",

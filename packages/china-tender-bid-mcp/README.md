@@ -114,12 +114,12 @@ The server exposes **5 tools**: 2 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `get_company_tender_records` | `request` (object, required): `date_from` optional, `role` optional, `searchKey` required | Get company tender records | Original API response; business fields and completeness are provider-dependent. |
-| `search_tender_companies` | `request` (object, required): `industries` optional, `keywords` optional, `regions` optional, `registrationStatuses` optional, `roles` optional | Search tender companies | Original API response; business fields and completeness are provider-dependent. |
+| `get_company_tender_records` | `request` (object, required): `date_from` optional, `role` optional, `searchKey` required | Get company tender records | JSON text with company identity, notice roles, tender records and dates; provider-dependent. |
+| `search_tender_companies` | `request` (object, required): `industries` optional, `keywords` optional, `regions` optional, `registrationStatuses` optional, `roles` optional | Search tender companies | JSON text with company identity, notice roles, tender records and dates; provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 
-Find tender-participating companies and read records for a known registered company name or credit code. Keep participation roles distinct; this is not a global notice-fulltext search or a procurement action.
+Some business records arrive as JSON text inside content blocks; the client reads those original field names. Find tender-participating companies and read records for a known registered company name or credit code. Keep participation roles distinct; this is not a global notice-fulltext search or a procurement action.
 
 ### Utility Tools (Free, No API Key Required)
 
@@ -195,7 +195,7 @@ Keep the request ID and check the original outcome before another call. A missin
 ## Scope, Data & Billing Notes
 
 - **Execution & Billing:** Each call is inspected and executed separately. Empty results may incur a charge when the selected rule applies.
-- **Sampling & Data Boundaries:** Find tender-participating companies and read records for a known registered company name or credit code. Keep participation roles distinct; this is not a global notice-fulltext search or a procurement action.
+- **Sampling & Data Boundaries:** Some business records arrive as JSON text inside content blocks; the client reads those original field names. Find tender-participating companies and read records for a known registered company name or credit code. Keep participation roles distinct; this is not a global notice-fulltext search or a procurement action.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
 

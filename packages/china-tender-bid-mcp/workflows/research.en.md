@@ -20,4 +20,4 @@ Stop on missing required input, an unaffordable quote, an uncertain execution or
 
 Research Chinese tender participants and company tender or award records for procurement research.
 
-Find tender-participating companies and read records for a known registered company name or credit code. Keep participation roles distinct; this is not a global notice-fulltext search or a procurement action.
+Some business records arrive as JSON text inside content blocks; the client reads those original field names. Find tender-participating companies and read records for a known registered company name or credit code. Keep participation roles distinct; this is not a global notice-fulltext search or a procurement action.
