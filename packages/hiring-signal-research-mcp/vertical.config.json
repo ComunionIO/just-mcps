@@ -1,0 +1,175 @@
+{
+  "packageName": "@openanysi/hiring-signal-research-mcp",
+  "instructions": "Hiring Signal Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_jobs",
+      "api": "harvestapi_get_linkedin_job_search",
+      "title": "Search jobs",
+      "description": "Search jobs. Inspect get_tool_info before this atomic read-only request. LinkedIn job postings and classified company news are separate signals; LinkedIn company IDs and company-event domains are different namespaces and are never resolved implicitly; a posting is not proof of growth, headcount or hiring intent. Match the supplied company domain, date window and job location. Contact discovery and outreach are excluded.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "company_id": {
+            "description": "Company id.",
+            "type": "string"
+          },
+          "easy_apply": {
+            "description": "Easy apply.",
+            "type": "string"
+          },
+          "employment_type": {
+            "description": "Employment type.",
+            "type": "string"
+          },
+          "experience_level": {
+            "description": "Experience level.",
+            "type": "string"
+          },
+          "function_id": {
+            "description": "Function id.",
+            "type": "string"
+          },
+          "geo_id": {
+            "description": "Geo id.",
+            "type": "string"
+          },
+          "industry_id": {
+            "description": "Industry id.",
+            "type": "string"
+          },
+          "location": {
+            "description": "Location.",
+            "type": "string"
+          },
+          "page": {
+            "description": "Page.",
+            "type": "integer"
+          },
+          "posted_limit": {
+            "description": "Posted limit.",
+            "type": "string"
+          },
+          "salary": {
+            "description": "Salary.",
+            "type": "string"
+          },
+          "search": {
+            "description": "Search.",
+            "type": "string"
+          },
+          "sort_by": {
+            "description": "Sort by.",
+            "type": "string"
+          },
+          "under10_applicants": {
+            "description": "Under10 applicants.",
+            "type": "string"
+          },
+          "workplace_type": {
+            "description": "Workplace type.",
+            "type": "string"
+          }
+        },
+        "required": []
+      },
+      "inputMapping": {
+        "company_id": "companyId",
+        "easy_apply": "easyApply",
+        "employment_type": "employmentType",
+        "experience_level": "experienceLevel",
+        "function_id": "functionId",
+        "geo_id": "geoId",
+        "industry_id": "industryId",
+        "location": "location",
+        "page": "page",
+        "posted_limit": "postedLimit",
+        "salary": "salary",
+        "search": "search",
+        "sort_by": "sortBy",
+        "under10_applicants": "under10Applicants",
+        "workplace_type": "workplaceType"
+      }
+    },
+    {
+      "name": "get_company_events",
+      "api": "treg_get_call_predictleads_companies_news_events",
+      "title": "Get company events",
+      "description": "Get company events. Inspect get_tool_info before this atomic read-only request. LinkedIn job postings and classified company news are separate signals; LinkedIn company IDs and company-event domains are different namespaces and are never resolved implicitly; a posting is not proof of growth, headcount or hiring intent. Match the supplied company domain, date window and job location. Contact discovery and outreach are excluded.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "categories": {
+            "description": "Categories.",
+            "type": "string"
+          },
+          "company_id_or_domain": {
+            "description": "Company id or domain.",
+            "type": "string"
+          },
+          "found_at_from": {
+            "description": "Found at from.",
+            "type": "string"
+          },
+          "found_at_until": {
+            "description": "Found at until.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Limit.",
+            "maximum": 1000,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "location": {
+            "description": "Location.",
+            "type": "string"
+          },
+          "page": {
+            "minimum": 1,
+            "type": "integer",
+            "description": "Page."
+          }
+        },
+        "required": [
+          "company_id_or_domain"
+        ]
+      },
+      "inputMapping": {
+        "categories": "categories",
+        "company_id_or_domain": "company_id_or_domain",
+        "found_at_from": "found_at_from",
+        "found_at_until": "found_at_until",
+        "limit": "limit",
+        "location": "location",
+        "page": "page"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}

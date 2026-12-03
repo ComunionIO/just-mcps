@@ -1,0 +1,206 @@
+[
+  {
+    "tool": "search_jobs",
+    "input": {
+      "company_id": "1441",
+      "location": "US",
+      "page": 1,
+      "posted_limit": "month",
+      "search": "Software Engineer",
+      "sort_by": "date",
+      "workplace_type": "hybrid"
+    },
+    "contract": {
+      "api": "harvestapi_get_linkedin_job_search",
+      "api_version": "c19e060d827b587adfa48dbdcbe1cc084d64545cfa9cf360f3840f8e490fc247",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "companyId": {
+            "description": "Filter by company ID. One value or multiple comma-separated.",
+            "type": "string"
+          },
+          "easyApply": {
+            "description": "Set this parameter to 'true' filter jobs with Easy Apply option or 'false' to exclude. Values can be 'true' or 'false'",
+            "type": "string"
+          },
+          "employmentType": {
+            "description": "Filter by employment type. One or multiple values comma-separated. Supported values: 'full-time', 'part-time', 'contract', 'temporary', 'internship'",
+            "type": "string"
+          },
+          "experienceLevel": {
+            "description": "Filter by experience level. One or multiple values comma-separated. Supported values: 'internship', 'entry', 'associate', 'mid-senior', 'director', 'executive'",
+            "type": "string"
+          },
+          "functionId": {
+            "description": "Filter by job function ID. One value or multiple comma-separated function IDs. Full list of IDs: https://github.com/HarvestAPI/apify-linkedin-profile-search/blob/main/.actor/input_schema.json#L142",
+            "type": "string"
+          },
+          "geoId": {
+            "description": "Filter by location as LinkedIn Geo ID. Overrides the location query param. Use the /linkedin/geo-id-search endpoint to find the Geo ID",
+            "type": "string"
+          },
+          "industryId": {
+            "description": "Filter by industry ID. One value or multiple comma-separated industry IDs. Full list of IDs: https://github.com/HarvestAPI/linkedin-industry-codes-v2/blob/main/linkedin_industry_code_v2_all_eng.csv",
+            "type": "string"
+          },
+          "location": {
+            "description": "Filter by location text",
+            "type": "string"
+          },
+          "page": {
+            "description": "Page number for pagination",
+            "type": "integer"
+          },
+          "postedLimit": {
+            "description": "Filter posts by maximum posted date. Supported values: '24h', 'week', 'month'",
+            "type": "string"
+          },
+          "salary": {
+            "description": "Filter by salary range. Supported values: '40k+', '60k+', '80k+', '100k+', '120k+', '140k+', '160k+', '180k+', '200k+'",
+            "type": "string"
+          },
+          "search": {
+            "description": "Search jobs by title",
+            "type": "string"
+          },
+          "sortBy": {
+            "description": "Sort by field. Supported values: 'relevance', 'date'",
+            "type": "string"
+          },
+          "under10Applicants": {
+            "description": "Include this parameter to filter jobs with under 10 applicants",
+            "type": "string"
+          },
+          "workplaceType": {
+            "description": "Filter by workplace type. One or multiple values comma-separated. Supported values: 'office', 'hybrid', 'remote'",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "1000",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.001",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.001 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  },
+  {
+    "tool": "get_company_events",
+    "input": {
+      "company_id_or_domain": "stripe.com",
+      "limit": 1
+    },
+    "contract": {
+      "api": "treg_get_call_predictleads_companies_news_events",
+      "api_version": "5556e0c40a6c2dc44b8790f53853d9148cd069726c573c97eca385beddfde117",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "categories": {
+            "description": "comma-separated event categories, e.g. partners_with,hires,opens_new_location,receives_financing",
+            "type": "string"
+          },
+          "company_id_or_domain": {
+            "description": "company domain or PredictLeads company UUID",
+            "type": "string"
+          },
+          "found_at_from": {
+            "description": "ISO 8601 date — filters on found_at, when PredictLeads found the event, not when the event happened: the polling dial for 'what changed since my last run', not a recency filter for events; a recently found row can describe an event months or years old",
+            "type": "string"
+          },
+          "found_at_until": {
+            "description": "ISO 8601 date — filters on found_at (discovery time), not the event date",
+            "type": "string"
+          },
+          "limit": {
+            "description": "default 100, max 1000 — raising it costs nothing extra",
+            "maximum": 1000,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "location": {
+            "description": "country name or US state name/abbreviation",
+            "type": "string"
+          },
+          "page": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "company_id_or_domain"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "40000",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.04",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.04 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  }
+]
