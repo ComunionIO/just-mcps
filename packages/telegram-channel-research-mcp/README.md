@@ -114,9 +114,9 @@ The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `get_channel` | `handle` (string, required) | Get channel | Original API response; business fields and completeness are provider-dependent. |
-| `list_channel_posts` | `cursor` (string, optional); `handle` (string, required) | List channel posts | Original API response; business fields and completeness are provider-dependent. |
-| `get_post` | `url` (string, required) | Get post | Original API response; business fields and completeness are provider-dependent. |
+| `get_channel` | `handle` (string, required) | Get channel | `handle`, `name`, `url`, `description`, `subscriber_count`; provider-dependent. |
+| `list_channel_posts` | `cursor` (string, optional); `handle` (string, required) | List channel posts | `id`, `channel_handle`, `text`, `published_at`, `url`, `view_count`; provider-dependent. |
+| `get_post` | `url` (string, required) | Get post | `id`, `channel_handle`, `text`, `published_at`, `url`, `view_count`; provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 

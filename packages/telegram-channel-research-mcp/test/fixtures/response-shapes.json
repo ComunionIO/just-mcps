@@ -1,0 +1,9 @@
+[
+  {
+    "tool": "list_channel_posts",
+    "hints": {
+      "itemsPath": "/data/posts"
+    },
+    "evidence": "Pointer observed in authorized real response; test values are synthetic."
+  }
+]
