@@ -1,0 +1,232 @@
+[
+  {
+    "tool": "search_events",
+    "input": {
+      "request": {
+        "q": "technology",
+        "location": "ca--san-francisco",
+        "page": 1
+      }
+    },
+    "contract": {
+      "api": "litescrape_post_api_eventbrite_search",
+      "api_version": "13f6f8ab1dbe0be2b566305b09e4529ea6e5b635b48c215e3d4823c28d4e82bc",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "additionalProperties": false,
+            "description": "Search Eventbrite events by location and keyword.",
+            "examples": [
+              {
+                "location": "tx--austin",
+                "q": "music"
+              }
+            ],
+            "properties": {
+              "location": {
+                "default": "online",
+                "description": "Eventbrite location slug, such as tx--austin, ny--new-york, or online.",
+                "maxLength": 150,
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+|--[a-z0-9]+)*$",
+                "title": "Location",
+                "type": "string",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Location",
+                  "summary": "Eventbrite location slug, such as tx--austin, ny--new-york, or online."
+                }
+              },
+              "page": {
+                "default": 1,
+                "description": "Results page, starting at 1.",
+                "maximum": 100,
+                "minimum": 1,
+                "title": "Page",
+                "type": "integer",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Page",
+                  "summary": "Results page, starting at 1."
+                }
+              },
+              "q": {
+                "default": "events",
+                "description": "Search keywords, such as music or python workshops.",
+                "maxLength": 200,
+                "minLength": 1,
+                "pattern": "^\\S+(?: \\S+)*$",
+                "title": "Q",
+                "type": "string",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Q",
+                  "summary": "Search keywords, such as music or python workshops."
+                }
+              }
+            },
+            "title": "Request",
+            "type": "object"
+          },
+          "timeout": {
+            "description": "Total request execution budget in seconds, greater than 0 and at most 90. Supply in the query string for GET or POST. page_timeout cannot extend this budget.",
+            "maximum": 90,
+            "type": "number"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "150",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.00015",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.00015 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api retrieved 2026-12-03. Fixture examples validate the input contract only and do not establish business availability."
+  },
+  {
+    "tool": "get_event",
+    "input": {
+      "event": "sema-show",
+      "output": "json"
+    },
+    "contract": {
+      "api": "apish_get_10times_v1_event",
+      "api_version": "5bdf9215e4278a5a4afdba56b96fef0e61c76135cc6490e3feb0e47064925401",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "event": {
+            "description": "A 10times event slug, e.g. sema-show (as in 10times.com/sema-show).",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "Native CSV/NDJSON record selector; it has no effect on this JSON-only product.",
+            "type": "string"
+          },
+          "url": {
+            "description": "Instead of event: the event page url.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api retrieved 2026-12-03. Fixture examples validate the input contract only and do not establish business availability."
+  }
+]

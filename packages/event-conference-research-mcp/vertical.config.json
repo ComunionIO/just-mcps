@@ -1,0 +1,128 @@
+{
+  "packageName": "@openanysi/event-conference-research-mcp",
+  "instructions": "Event Conference Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_events",
+      "api": "litescrape_post_api_eventbrite_search",
+      "title": "Search events",
+      "description": "Search events. Inspect get_tool_info before this single read-only request. Event search and a known event detail page are separate operations. Verify dates, location, organizer and ticket terms from the source. No tickets are purchased and no organizer is contacted.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request": {
+            "additionalProperties": false,
+            "properties": {
+              "location": {
+                "maxLength": 150,
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+|--[a-z0-9]+)*$",
+                "type": "string"
+              },
+              "page": {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "q": {
+                "maxLength": 200,
+                "minLength": 1,
+                "pattern": "^\\S+(?: \\S+)*$",
+                "type": "string"
+              }
+            },
+            "type": "object",
+            "description": "Request object fields are listed in this schema; preserve exact identifiers and context."
+          }
+        },
+        "required": [
+          "request"
+        ]
+      },
+      "inputMapping": {
+        "request": "body"
+      }
+    },
+    {
+      "name": "get_event",
+      "api": "apish_get_10times_v1_event",
+      "title": "Get event",
+      "description": "Get event. Inspect get_tool_info before this single read-only request. Event search and a known event detail page are separate operations. Verify dates, location, organizer and ticket terms from the source. No tickets are purchased and no organizer is contacted.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "event": {
+            "type": "string",
+            "description": "A 10times event slug, e.g. sema-show (as in 10times.com/sema-show)."
+          },
+          "output": {
+            "enum": [
+              "json"
+            ],
+            "type": "string",
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed."
+          },
+          "url": {
+            "type": "string",
+            "description": "Instead of event: the event page url."
+          }
+        },
+        "required": [],
+        "anyOf": [
+          {
+            "required": [
+              "event"
+            ],
+            "properties": {
+              "event": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          {
+            "required": [
+              "url"
+            ],
+            "properties": {
+              "url": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        ]
+      },
+      "inputMapping": {
+        "event": "event",
+        "output": "output",
+        "url": "url"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}
