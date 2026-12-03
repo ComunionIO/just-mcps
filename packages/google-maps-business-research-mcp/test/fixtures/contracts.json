@@ -1,0 +1,481 @@
+[
+  {
+    "tool": "search_businesses",
+    "input": {
+      "query": "coffee shops in Seattle",
+      "max_results": 1
+    },
+    "contract": {
+      "api": "search1api_post_maps",
+      "api_version": "5b23392c694fcfc67fb1b8f189bb4697b09a6899d97754b02b4da3e84a1bf4a4",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "country": {
+            "description": "Two-letter country code, normalized to lowercase. Defaults to us.",
+            "type": "string"
+          },
+          "language": {
+            "description": "Result language, for example en, de or zh-CN. Defaults to en.",
+            "type": "string"
+          },
+          "location": {
+            "description": "Search origin coordinates and map zoom (default 14). Required for page > 1. Latitude must be -90 to 90, longitude -180 to 180, and zoom 3 to 30. Example: {\"latitude\":40.7455,\"longitude\":-74.0083,\"zoom\":15}.",
+            "type": "object"
+          },
+          "max_results": {
+            "description": "Maximum places to return from this page, 1–20; default 20. Accepts an integer or canonical integer string such as \"10\". Empty strings use the default. Truncation does not reduce the page charge or carry places to the next page.",
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "page": {
+            "description": "Page number, 1–6; default 1. Accepts an integer or canonical integer string such as \"2\". Empty strings use the default. Pages after the first require location.",
+            "maximum": 6,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "query": {
+            "description": "Google Maps search phrase; leading and trailing whitespace is removed.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "3000",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.003",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.003 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  },
+  {
+    "tool": "get_business_info",
+    "input": {
+      "request": [
+        {
+          "keyword": "Starbucks Seattle",
+          "location_name": "Seattle,Washington,United States",
+          "language_code": "en"
+        }
+      ]
+    },
+    "contract": {
+      "api": "dataforseo_post_v3_business_data_google_my_business_info_live",
+      "api_version": "2cff2b3eaecf332bc5ed9b015286262087d13650b9268171b422e729b86d7c30",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "description": "‌‌ Business Data API provides results containing information about specific business entity from Google. The provided results are specific to the selected location (see the List of Locations) and language (see the List of Languages) settings.",
+            "example": [
+              {
+                "keyword": "RustyBrick, Inc.",
+                "language_code": "en",
+                "location_name": "New York,New York,United States"
+              }
+            ],
+            "items": {
+              "example": [
+                {
+                  "keyword": "RustyBrick, Inc.",
+                  "language_code": "en",
+                  "location_name": "New York,New York,United States"
+                }
+              ],
+              "properties": {
+                "keyword": {
+                  "description": "keyword required field the keyword you specify should indicate the name of the local establishment you can specify up to 700 characters in the keyword filed all %## will be decoded (plus character ‘+’ will be decoded to a space character) if you need to use the “%” character for your keyword, please specify it as “%25”; this field can also be used to pass the following parameters: cid - a unique, google-defined id of the business entity; place_id - an identifier of the business entity in Google Maps; example: cid:194604053573767737 place_id:GhIJQWDl0CIeQUARxks3icF8U8A learn more about the cid and place_id identifiers in this help center article learn more about rules and limitations of keyword and keywords fields in DataForSEO APIs in this Help Center article",
+                  "type": "string",
+                  "x-original-openapi-description": "keyword required field the keyword you specify should indicate the name of the local establishment you can specify up to 700 characters in the keyword filed all %## will be decoded (plus character ‘+’ will be decoded to a space character) if you need to use the “%” character for your keyword , please specify it as “%25”; this field can also be used to pass the following parameters: cid - a unique, google-defined id of the business entity; place_id - an identifier of the business entity in Google Maps; example: cid:194604053573767737 place_id:GhIJQWDl0CIeQUARxks3icF8U8A learn more about the cid and place_id identifiers in this help center article learn more about rules and limitations of keyword and keywords fields in DataForSEO APIs in this Help Center article",
+                  "x-required-status": "required"
+                },
+                "language_code": {
+                  "description": "search engine language code required field if you don't specify language_name if you use this field, you don't need to specify language_name you can receive the list of available languages with their language_code_by making a separate request to https://api.dataforseo.com/v3/business_data/google/languages example: enn",
+                  "type": "string",
+                  "x-original-openapi-description": "search engine language code required field if you don't specify language_name if you use this field, you don't need to specify language_name you can receive the list of available languages with their language_code _by making a separate request to https://api.dataforseo.com/v3/business_data/google/languages example: en n",
+                  "x-required-status": "conditional"
+                },
+                "language_name": {
+                  "description": "full name of search engine language required field if you don't specify language_code if you use this field, you don't need to specify language_code you can receive the list of available languages with language_name by making a separate request to https://api.dataforseo.com/v3/business_data/google/languages example: English",
+                  "type": "string",
+                  "x-required-status": "conditional"
+                },
+                "location_code": {
+                  "description": "search engine location code required field if you don't specify location_name_or location_coordinate if you use this field, you don't need to specify location_name or location_coordinate you can receive the list of available locations with location_code by making a separate request to the https://api.dataforseo.com/v3/business_data/google/locations example: 2840n",
+                  "type": "integer",
+                  "x-original-openapi-description": "search engine location code required field if you don't specify location_name _or location_coordinate if you use this field, you don't need to specify location_name or location_coordinate you can receive the list of available locations with location_code by making a separate request to the https://api.dataforseo.com/v3/business_data/google/locations example: 2840 n",
+                  "x-required-status": "conditional"
+                },
+                "location_coordinate": {
+                  "description": "GPS coordinates of a location required field if you don't specify location_name_or location_code if you use this field, you don't need to specify location_name or location_code location_coordinate parameter should be specified in the \"latitude,longitude,radius\" format the maximum number of decimal digits for \"latitude\" and \"longitude\": 7 the minimum value for \"radius\": 199.9 (mm) the maximum value for \"radius\": 199999 (mm) example: 53.476225,-2.243572,200n",
+                  "type": "string",
+                  "x-original-openapi-description": "GPS coordinates of a location required field if you don't specify location_name _or location_code if you use this field, you don't need to specify location_name or location_code location_coordinate parameter should be specified in the \"latitude,longitude,radius\" format the maximum number of decimal digits for \"latitude\" and \"longitude\" : 7 the minimum value for \"radius\" : 199.9 (mm) the maximum value for \"radius\" : 199999 (mm) example: 53.476225,-2.243572,200 n",
+                  "x-required-status": "conditional"
+                },
+                "location_name": {
+                  "description": "full name of search engine location required field if you don't specify location_code or location_coordinate if you use this field, you don't need to specify location_code or location_coordinate you can receive the list of available locations with location_name by making a separate request to https://api.dataforseo.com/v3/business_data/google/locations example: London,England,United Kingdom",
+                  "type": "string",
+                  "x-required-status": "conditional"
+                },
+                "tag": {
+                  "description": "user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the task and match it with the result you will find the specified tag value in the data object of the response",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-required-status": "optional"
+                }
+              },
+              "required": [
+                "keyword"
+              ],
+              "type": [
+                "object",
+                "null"
+              ],
+              "x-required-origin": "official_required_array_plus_explicit_unconditional_required_field_prose"
+            },
+            "maxItems": 1,
+            "minItems": 1,
+            "type": "array",
+            "x-openany-retail-scope": "single_native_task_per_sale_execution",
+            "x-openapi-version": "3.0.1",
+            "x-schema-origin": "official_openapi_with_local_refs_rebased"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/status_code",
+          "source": "body",
+          "value": 20000
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "5400",
+            "max_cost_micro_usd": "5400",
+            "quantities": [
+              {
+                "id": "task_errors",
+                "label": "任务错误数必须为零",
+                "max_quantity": "0",
+                "measure": "value",
+                "pointer": "/tasks_error",
+                "price_micro_usd": "0",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "task_error",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  },
+  {
+    "tool": "search_map_results",
+    "input": {
+      "request": [
+        {
+          "keyword": "coffee shops",
+          "location_name": "Seattle,Washington,United States",
+          "language_code": "en",
+          "depth": 10
+        }
+      ]
+    },
+    "contract": {
+      "api": "dataforseo_post_v3_serp_google_maps_live_advanced",
+      "api_version": "4ca577b8ce2a7b3d7143779b91f62515193050a4ea7c601096c3a0cb477cb2d5",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "description": "‌‌ Live Google Maps SERP provides real-time data on top 100 search engine results for the specified keyword, search engine, and location.",
+            "example": [
+              {
+                "keyword": "albert einstein",
+                "language_code": "en",
+                "location_code": 2840
+              }
+            ],
+            "items": {
+              "example": [
+                {
+                  "keyword": "albert einstein",
+                  "language_code": "en",
+                  "location_code": 2840
+                }
+              ],
+              "properties": {
+                "depth": {
+                  "default": 100,
+                  "description": "parsing depth optional field number of results in SERP default value: 100 max value: 700 Your account will be billed per each SERP containing up to 100 results; Setting depth above 100 may result in additional charges if the search engine returns more than 100 results; The cost can be calculated on the Pricing page.",
+                  "maximum": 700,
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "x-constraints-from-official-description": [
+                    "default",
+                    "maximum"
+                  ],
+                  "x-required-status": "optional"
+                },
+                "device": {
+                  "description": "device type optional field return results for a specific device type can take the values: desktop, mobile default value: desktop",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "device type optional field return results for a specific device type can take the values: desktop , mobile default value: desktop note: for mobile device, only 20 results are returned for every SERP",
+                  "x-required-status": "optional"
+                },
+                "keyword": {
+                  "description": "keyword required field you can specify up to 700 characters in the keyword field all %## will be decoded (plus character '+' will be decoded to a space character) if you need to use the \"%\" character for your keyword, please specify it as \"%25\"; if you need to use the “+” character for your keyword, please specify it as “%2B”; learn more about rules and limitations of keyword and keywords fields in DataForSEO APIs in this Help Center article",
+                  "type": "string",
+                  "x-original-openapi-description": "keyword required field you can specify up to 700 characters in the keyword field all %## will be decoded (plus character '+' will be decoded to a space character) if you need to use the \"%\" character for your keyword , please specify it as \"%25\"; if you need to use the “+” character for your keyword , please specify it as “%2B”; learn more about rules and limitations of keyword and keywords fields in DataForSEO APIs in this Help Center article",
+                  "x-required-status": "required"
+                },
+                "language_code": {
+                  "description": "search engine language code required field if you don't specify language_name if you use this field, you don't need to specify language_name you can receive the list of available languages of the search engine with their language_code by making a separate request to the https://api.dataforseo.com/v3/serp/google/languages example: en",
+                  "type": "string",
+                  "x-required-status": "conditional"
+                },
+                "language_name": {
+                  "description": "full name of search engine language required field if you don't specify language_code if you use this field, you don't need to specify language_code you can receive the list of available languages of the search engine with their language_name by making a separate request to the https://api.dataforseo.com/v3/serp/google/languages example: English",
+                  "type": "string",
+                  "x-required-status": "conditional"
+                },
+                "location_code": {
+                  "description": "search engine location code required field if you don't specify location_name or location_coordinate if you use this field, you don't need to specify location_name or location_coordinate you can receive the list of available locations of the search engines with their location_code by making a separate request to the https://api.dataforseo.com/v3/serp/google/locations example: 2840",
+                  "type": "integer",
+                  "x-required-status": "conditional"
+                },
+                "location_coordinate": {
+                  "description": "GPS coordinates of a location required field if you don't specify location_name or location_code if you use this field, you don't need to specify location_name or location_code location_coordinate parameter should be specified in the \"latitude,longitude,zoom\" format if \"zoom\" is not specified, 17z will be applied as a default value the maximum number of decimal digits for \"latitude\" and \"longitude\": 7 the minimum value for \"zoom\": 3z the maximum value for \"zoom\": 21z example: 52.6178549,-155.352142,20z",
+                  "type": "string",
+                  "x-original-openapi-description": "GPS coordinates of a location required field if you don't specify location_name or location_code if you use this field, you don't need to specify location_name or location_code location_coordinate parameter should be specified in the \"latitude,longitude,zoom\" format if \"zoom\" is not specified, 17z will be applied as a default value the maximum number of decimal digits for \"latitude\" and \"longitude\" : 7 the minimum value for \"zoom\" : 3z the maximum value for \"zoom\" : 21z example: 52.6178549,-155.352142,20z",
+                  "x-required-status": "conditional"
+                },
+                "location_name": {
+                  "description": "full name of search engine location required field if you don't specify location_code or location_coordinate if you use this field, you don't need to specify location_code or location_coordinate you can receive the list of available locations of the search engine with their location_name by making a separate request to the https://api.dataforseo.com/v3/serp/google/locations example: London,England,United Kingdom",
+                  "type": "string",
+                  "x-required-status": "conditional"
+                },
+                "max_crawl_pages": {
+                  "description": "page crawl limit optional field number of search results pages to crawl max value: 100 Note: the max_crawl_pages and depth parameters complement each other; learn more at our help center",
+                  "maximum": 100,
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "x-constraints-from-official-description": [
+                    "maximum"
+                  ],
+                  "x-required-status": "optional"
+                },
+                "os": {
+                  "description": "device operating system optional field if you specify desktop in the device field, choose from the following values: windows, macos default value: windows if you specify mobile in the device field, choose from the following values: android, ios default value: android",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "device operating system optional field if you specify desktop in the device field, choose from the following values: windows , macos default value: windows if you specify mobile in the device field, choose from the following values: android , ios default value: android",
+                  "x-required-status": "optional"
+                },
+                "se_domain": {
+                  "description": "search engine domain optional field we choose the relevant search engine domain automatically according to the location and language you specify however, you can set a custom search engine domain in this field example: google.co.uk, google.com.au, google.de, etc.",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "search engine domain optional field we choose the relevant search engine domain automatically according to the location and language you specify however, you can set a custom search engine domain in this field example: google.co.uk , google.com.au , google.de , etc.",
+                  "x-required-status": "optional"
+                },
+                "search_places": {
+                  "default": true,
+                  "description": "search places mode optional field the search places mode allows to obtain Google Maps results on a certain place (e.g., Apple Store in New York) however, due to the pecularities of our data mining algorithm, this mode might interfere with some local-intent queries - and display results for a location that is different from that specified in the request; to prevent this interference and obtain correct results for keywords with local intent you may set this parameter to false; default value: true Note: if the search_places mode is turned off and no results were found in the search area, the results array will be empty",
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "x-constraints-from-official-description": [
+                    "default"
+                  ],
+                  "x-original-openapi-description": "search places mode optional field the search places mode allows to obtain Google Maps results on a certain place (e.g., Apple Store in New York) however, due to the pecularities of our data mining algorithm, this mode might interfere with some local-intent queries - and display results for a location that is different from that specified in the request; to prevent this interference and obtain correct results for keywords with local intent you may set this parameter to false ; default value: true Note: if the search_places mode is turned off and no results were found in the search area, the results array will be empty",
+                  "x-required-status": "optional"
+                },
+                "search_this_area": {
+                  "default": true,
+                  "description": "show results from the displayed area optional field can take the values: true, false default value: true if set to false, the search_this_area mode will be turned off Note: if the search_this_area mode is turned off, Google Maps listings might contain results beyond the displayed area",
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "x-constraints-from-official-description": [
+                    "default"
+                  ],
+                  "x-original-openapi-description": "show results from the displayed area optional field can take the values: true , false default value: true if set to false , the search_this_area mode will be turned off Note: if the search_this_area mode is turned off, Google Maps listings might contain results beyond the displayed area",
+                  "x-required-status": "optional"
+                },
+                "tag": {
+                  "description": "user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the task and match it with the result you will find the specified tag value in the data object of the response",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-required-status": "optional"
+                },
+                "url": {
+                  "description": "direct URL of the search query optional field you can specify a direct URL and we will sort it out to the necessary fields. Note that this method is the most difficult for our API to process and also requires you to specify the exact language and location in the URL. In most cases, we wouldn’t recommend using this method. example: https://google.com/maps/search/pizza/@37.09024,-95.712891,4z Note: the following search engine parameters are not supported and will be automatically unset if specified in the URL: allinanchor:, allintext:, allintitle:, allinurl:, cache:, define:, definition:, filetype:, id:, inanchor:, info:, intext:, intitle:, inurl:, link:, site:.",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "direct URL of the search query optional field you can specify a direct URL and we will sort it out to the necessary fields. Note that this method is the most difficult for our API to process and also requires you to specify the exact language and location in the URL. In most cases, we wouldn’t recommend using this method. example: https://google.com/maps/search/pizza/@37.09024,-95.712891,4z Note: the following search engine parameters are not supported and will be automatically unset if specified in the URL: allinanchor: , allintext: , allintitle: , allinurl: , cache: , define: , definition: , filetype: , id: , inanchor: , info: , intext: , intitle: , inurl: , link: , site: .",
+                  "x-required-status": "optional"
+                }
+              },
+              "required": [
+                "keyword"
+              ],
+              "type": [
+                "object",
+                "null"
+              ],
+              "x-required-origin": "official_required_array_plus_explicit_unconditional_required_field_prose"
+            },
+            "maxItems": 1,
+            "minItems": 1,
+            "type": "array",
+            "x-openany-retail-scope": "single_native_task_per_sale_execution",
+            "x-openapi-version": "3.0.1",
+            "x-schema-origin": "official_openapi_with_local_refs_rebased"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/status_code",
+          "source": "body",
+          "value": 20000
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "2000",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "task_errors",
+                "label": "任务错误数必须为零",
+                "max_quantity": "0",
+                "measure": "value",
+                "pointer": "/tasks_error",
+                "price_micro_usd": "0",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "task_error",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  }
+]

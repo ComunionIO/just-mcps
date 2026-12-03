@@ -75,6 +75,7 @@
 | `@openanysi/taobao-product-research-mcp` | 6 | 淘宝天猫商品与评论研究 | [EN](../packages/taobao-product-research-mcp/README.md) · [中文](../packages/taobao-product-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/shopee-product-research-mcp` | 6 | Shopee 站点商品与评论比较 | [EN](../packages/shopee-product-research-mcp/README.md) · [中文](../packages/shopee-product-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/app-review-research-mcp` | 6 | App Store 与 Google Play 评论及需求研究 | [EN](../packages/app-review-research-mcp/README.md) · [中文](../packages/app-review-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/google-maps-business-research-mcp` | 6 | 本地商家发现与公开商家资料研究 | [EN](../packages/google-maps-business-research-mcp/README.md) · [中文](../packages/google-maps-business-research-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 

@@ -1,0 +1,16 @@
+[
+  {
+    "tool": "search_businesses",
+    "hints": {
+      "itemsPath": "/data/results"
+    },
+    "evidence": "Shape derived from the authorized 2026-12-03 response; test values are synthetic."
+  },
+  {
+    "tool": "search_map_results",
+    "hints": {
+      "itemsPath": "/data/tasks/0/result/0/items"
+    },
+    "evidence": "Shape derived from the authorized 2026-12-03 response; test values are synthetic."
+  }
+]

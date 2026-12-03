@@ -1,0 +1,195 @@
+{
+  "packageName": "@openanysi/google-maps-business-research-mcp",
+  "instructions": "Google Maps Business Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_businesses",
+      "api": "search1api_post_maps",
+      "title": "Search Google Maps business listings",
+      "description": "Search Google Maps business listings. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Query."
+          },
+          "country": {
+            "type": "string",
+            "description": "Country."
+          },
+          "language": {
+            "type": "string",
+            "description": "Language."
+          },
+          "max_results": {
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Max results."
+          },
+          "page": {
+            "maximum": 6,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Page."
+          },
+          "location": {
+            "type": "object",
+            "description": "Location."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "inputMapping": {
+        "query": "query",
+        "country": "country",
+        "language": "language",
+        "max_results": "max_results",
+        "page": "page",
+        "location": "location"
+      },
+      "resultHints": {
+        "itemsPath": "/data/results"
+      }
+    },
+    {
+      "name": "get_business_info",
+      "api": "dataforseo_post_v3_business_data_google_my_business_info_live",
+      "title": "Read Google business information for one task",
+      "description": "Read Google business information for one task. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request": {
+            "items": {
+              "properties": {
+                "keyword": {
+                  "type": "string"
+                },
+                "language_code": {
+                  "type": "string"
+                },
+                "location_code": {
+                  "type": "integer"
+                },
+                "location_name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "keyword",
+                "language_code",
+                "location_name"
+              ],
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1,
+            "minItems": 1,
+            "type": "array",
+            "description": "Request fields for this operation; use the object or array structure shown in the example."
+          }
+        },
+        "required": [
+          "request"
+        ]
+      },
+      "inputMapping": {
+        "request": "body"
+      }
+    },
+    {
+      "name": "search_map_results",
+      "api": "dataforseo_post_v3_serp_google_maps_live_advanced",
+      "title": "Read Google Maps search results for one task",
+      "description": "Read Google Maps search results for one task. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request": {
+            "items": {
+              "properties": {
+                "depth": {
+                  "maximum": 700,
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "keyword": {
+                  "type": "string"
+                },
+                "language_code": {
+                  "type": "string"
+                },
+                "location_code": {
+                  "type": "integer"
+                },
+                "location_name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "keyword",
+                "language_code",
+                "location_name"
+              ],
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1,
+            "minItems": 1,
+            "type": "array",
+            "description": "Request fields for this operation; use the object or array structure shown in the example."
+          }
+        },
+        "required": [
+          "request"
+        ]
+      },
+      "inputMapping": {
+        "request": "body"
+      },
+      "resultHints": {
+        "itemsPath": "/data/tasks/0/result/0/items"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}
