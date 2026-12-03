@@ -1,0 +1,159 @@
+{
+  "packageName": "@openanysi/weather-location-research-mcp",
+  "instructions": "Weather Location Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "get_forecast",
+      "api": "open_meteo_free_get_v1_forecast",
+      "title": "Get forecast",
+      "description": "Get forecast. Inspect get_tool_info before this atomic read-only request. Coordinate forecasts and US office/grid hourly forecasts are independent inputs. Preserve coordinates, timezone, units, forecast issue time and lead time. The coordinate endpoint is catalogued as a public-test service, not a production uptime guarantee.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "current": {
+            "description": "Current.",
+            "type": "string"
+          },
+          "daily": {
+            "description": "Daily.",
+            "type": "string"
+          },
+          "end_date": {
+            "description": "End date.",
+            "type": "string"
+          },
+          "forecast_days": {
+            "description": "Forecast days.",
+            "maximum": 16,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "hourly": {
+            "description": "Hourly.",
+            "type": "string"
+          },
+          "latitude": {
+            "description": "Latitude.",
+            "type": "string"
+          },
+          "longitude": {
+            "description": "Longitude.",
+            "type": "string"
+          },
+          "past_days": {
+            "description": "Past days.",
+            "maximum": 92,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "precipitation_unit": {
+            "description": "Precipitation unit.",
+            "enum": [
+              "mm",
+              "inch"
+            ],
+            "type": "string"
+          },
+          "start_date": {
+            "description": "Start date.",
+            "type": "string"
+          },
+          "temperature_unit": {
+            "description": "Temperature unit.",
+            "enum": [
+              "celsius",
+              "fahrenheit"
+            ],
+            "type": "string"
+          },
+          "timezone": {
+            "description": "Timezone.",
+            "type": "string"
+          },
+          "wind_speed_unit": {
+            "description": "Wind speed unit.",
+            "enum": [
+              "kmh",
+              "ms",
+              "mph",
+              "kn"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "latitude",
+          "longitude"
+        ]
+      },
+      "inputMapping": {
+        "current": "current",
+        "daily": "daily",
+        "end_date": "end_date",
+        "forecast_days": "forecast_days",
+        "hourly": "hourly",
+        "latitude": "latitude",
+        "longitude": "longitude",
+        "past_days": "past_days",
+        "precipitation_unit": "precipitation_unit",
+        "start_date": "start_date",
+        "temperature_unit": "temperature_unit",
+        "timezone": "timezone",
+        "wind_speed_unit": "wind_speed_unit"
+      }
+    },
+    {
+      "name": "get_us_hourly_forecast",
+      "api": "nws_get_hourly_office_grid",
+      "title": "Get us hourly forecast",
+      "description": "Get us hourly forecast. Inspect get_tool_info before this atomic read-only request. Coordinate forecasts and US office/grid hourly forecasts are independent inputs. Preserve coordinates, timezone, units, forecast issue time and lead time. The coordinate endpoint is catalogued as a public-test service, not a production uptime guarantee.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "grid": {
+            "description": "Grid.",
+            "type": "string"
+          },
+          "office": {
+            "description": "Office.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "grid",
+          "office"
+        ]
+      },
+      "inputMapping": {
+        "grid": "grid",
+        "office": "office"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}

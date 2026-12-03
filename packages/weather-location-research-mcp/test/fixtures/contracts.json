@@ -1,0 +1,335 @@
+[
+  {
+    "tool": "get_forecast",
+    "input": {
+      "latitude": "31.23",
+      "longitude": "121.47",
+      "current": "temperature_2m,weather_code",
+      "forecast_days": 1,
+      "timezone": "Asia/Shanghai"
+    },
+    "contract": {
+      "api": "open_meteo_free_get_v1_forecast",
+      "api_version": "1576a1ec1297179ae3c099e506695916a076343d91c54d7bd8c1ff8aac21da03",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "azimuth": {
+            "description": "Solar-panel azimuth: numeric -180–180 degrees (0 south, -90 east, 90 west), or literal string nan for a vertical tracker. Both tilt and azimuth set to nan select a biaxial tracker. Checked upstream.",
+            "type": "string"
+          },
+          "bounding_box": {
+            "description": "Optional area query in south,west,north,east order, e.g. 31.20,121.40,31.30,121.50. Use instead of latitude/longitude. South<north, west<east; coordinate ranges apply. Choose an explicit model supporting grid queries; best_match and some grids may reject bounding boxes. One fixed timezone only; auto is unsupported. Subject to upstream location/grid-cell limits.",
+            "type": "string"
+          },
+          "cell_selection": {
+            "description": "Weather grid-cell preference.",
+            "enum": [
+              "land",
+              "sea",
+              "nearest"
+            ],
+            "type": "string"
+          },
+          "current": {
+            "description": "Comma-separated current variable identifiers, e.g. temperature_2m,relative_humidity_2m,weather_code. Accepts all identifiers supported by this operation and selected models, not just these examples. Variable availability depends on model, region and horizon. No former 256-character selection cap; total request size still applies.",
+            "type": "string"
+          },
+          "current_weather": {
+            "description": "Legacy convenience flag: true returns the predefined current-weather group and current_weather response section. Prefer current for explicit variable selection; when both are supplied true takes precedence.",
+            "type": "boolean"
+          },
+          "daily": {
+            "description": "Comma-separated daily variable identifiers, e.g. temperature_2m_max,temperature_2m_min,sunrise,sunset. Accepts all identifiers supported by this operation and selected models, not just these examples. Variable availability depends on model, region and horizon. No former 256-character selection cap; total request size still applies. Supply timezone when daily is selected.",
+            "type": "string"
+          },
+          "elevation": {
+            "description": "Elevation in metres, comma-separated elevations for multiple locations, or the literal string nan to disable statistical elevation downscaling. With a list, supply one entry per location. Omit to use the digital elevation model.",
+            "type": "string"
+          },
+          "end_date": {
+            "description": "Daily window boundary in YYYY-MM-DD; the end boundary is inclusive. Supply together with start_date. Repeated windows can be encoded as comma-separated values. Omit nonzero past/forecast length parameters when specifying explicit windows. Only dates available to this Forecast operation are allowed; this does not unlock an unlimited archive. Syntax, ordering, window counts and model availability are checked upstream.",
+            "type": "string"
+          },
+          "end_hour": {
+            "description": "Hourly window boundary in YYYY-MM-DDTHH:MM; the end boundary is inclusive. Supply together with start_hour. Repeated windows can be encoded as comma-separated values. Omit nonzero past/forecast length parameters when specifying explicit windows. Only dates available to this Forecast operation are allowed; this does not unlock an unlimited archive. Syntax, ordering, window counts and model availability are checked upstream.",
+            "type": "string"
+          },
+          "end_minutely_15": {
+            "description": "15-minute window boundary in YYYY-MM-DDTHH:MM; the end boundary is inclusive. Supply together with start_minutely_15. Repeated windows can be encoded as comma-separated values. Omit nonzero past/forecast length parameters when specifying explicit windows. Only dates available to this Forecast operation are allowed; this does not unlock an unlimited archive. Syntax, ordering, window counts and model availability are checked upstream.",
+            "type": "string"
+          },
+          "forecast_days": {
+            "description": "Forecast calendar days, default 7; up to 16. Native model coverage may be shorter. Omit when using explicit start/end windows; a nonzero value conflicts with those windows.",
+            "maximum": 16,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "forecast_hours": {
+            "description": "Number of future hourly steps, anchored at the current hour or current 15-minute interval rather than midnight. Supply a positive integer; 0 can suppress that component. Available dates and maximum horizon are enforced upstream. Omit or set 0 with explicit start/end windows.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "forecast_minutely_15": {
+            "description": "Number of future 15-minute steps, anchored at the current hour or current 15-minute interval rather than midnight. Supply a positive integer; 0 can suppress that component. Available dates and maximum horizon are enforced upstream. Omit or set 0 with explicit start/end windows.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "format": {
+            "description": "Response format. Default json. csv is text; xlsx and flatbuffers are binary and must be handled as bytes by the client. JSON response schema and the retained complete example apply to json only. Subject to 8 MiB response size.",
+            "enum": [
+              "json",
+              "csv",
+              "xlsx",
+              "flatbuffers"
+            ],
+            "type": "string"
+          },
+          "hourly": {
+            "description": "Comma-separated hourly variable identifiers, e.g. temperature_2m,relative_humidity_2m,wind_speed_10m. Accepts all identifiers supported by this operation and selected models, not just these examples. Variable availability depends on model, region and horizon. No former 256-character selection cap; total request size still applies.",
+            "type": "string"
+          },
+          "initial_hours": {
+            "description": "Optional start hour within the current local day when using forecast_hours, e.g. initial_hours=0 with forecast_hours=12 selects the first 12 hours. Upstream validates the initial-step value.",
+            "type": "integer"
+          },
+          "initial_minutely_15": {
+            "description": "Optional starting 15-minute step within the current local day when using forecast_minutely_15, e.g. 0 starts at midnight. Upstream validates the initial-step value.",
+            "type": "integer"
+          },
+          "latitude": {
+            "description": "WGS84 latitude: one number or comma-separated values, e.g. 31.23,39.90; each value must be -90 to 90. Required with its coordinate counterpart unless bounding_box is used. Latitude and longitude counts must match. Range and list alignment are checked by Open-Meteo.",
+            "type": "string"
+          },
+          "length_unit": {
+            "description": "Compatibility unit selection. imperial provides an inch precipitation fallback when precipitation_unit is omitted; do not assume every length-valued variable is converted.",
+            "enum": [
+              "metric",
+              "imperial"
+            ],
+            "type": "string"
+          },
+          "location_id": {
+            "description": "Optional comma-separated integer location IDs for multi-location response identification. If supplied, count must match coordinates; one ID can be a single integer string.",
+            "type": "string"
+          },
+          "location_information": {
+            "description": "Location metadata layout for CSV/XLSX export: section includes a metadata section; omit excludes it. This does not change JSON forecast variable selection.",
+            "enum": [
+              "section",
+              "omit"
+            ],
+            "type": "string"
+          },
+          "longitude": {
+            "description": "WGS84 longitude: one number or comma-separated values, e.g. 121.47,116.40; each value must be -180 to 180. Required with its coordinate counterpart unless bounding_box is used. Latitude and longitude counts must match. Range and list alignment are checked by Open-Meteo.",
+            "type": "string"
+          },
+          "minutely_15": {
+            "description": "Comma-separated minutely_15 variable identifiers, e.g. temperature_2m,precipitation,wind_speed_10m. Accepts all identifiers supported by this operation and selected models, not just these examples. Variable availability depends on model, region and horizon. No former 256-character selection cap; total request size still applies. Native 15-minute coverage is regional; other regions may use hourly interpolation.",
+            "type": "string"
+          },
+          "models": {
+            "description": "One model identifier or a comma-separated list, e.g. best_match or gfs_seamless,ecmwf_ifs025. Omit for automatic selection. All currently supported Forecast model identifiers are forwarded; no best_match-only restriction. Multiple models add model suffixes to returned variable keys and consume more upstream calls. Deprecated or regional models may be unavailable.",
+            "type": "string"
+          },
+          "past_days": {
+            "description": "Recent past calendar days, default 0; 0–92 for this Forecast API. Omit or set 0 with explicit windows. Earlier data use a separate historical endpoint.",
+            "maximum": 92,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "past_hours": {
+            "description": "Number of past hourly steps, anchored at the current hour or current 15-minute interval rather than midnight. Supply a positive integer; 0 can suppress that component. Available dates and maximum horizon are enforced upstream. Omit or set 0 with explicit start/end windows.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "past_minutely_15": {
+            "description": "Number of past 15-minute steps, anchored at the current hour or current 15-minute interval rather than midnight. Supply a positive integer; 0 can suppress that component. Available dates and maximum horizon are enforced upstream. Omit or set 0 with explicit start/end windows.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "precipitation_unit": {
+            "description": "Precipitation unit; explicit value takes precedence over length_unit fallback.",
+            "enum": [
+              "mm",
+              "inch"
+            ],
+            "type": "string"
+          },
+          "start_date": {
+            "description": "Daily window boundary in YYYY-MM-DD; the end boundary is inclusive. Supply together with end_date. Repeated windows can be encoded as comma-separated values. Omit nonzero past/forecast length parameters when specifying explicit windows. Only dates available to this Forecast operation are allowed; this does not unlock an unlimited archive. Syntax, ordering, window counts and model availability are checked upstream.",
+            "type": "string"
+          },
+          "start_hour": {
+            "description": "Hourly window boundary in YYYY-MM-DDTHH:MM; the end boundary is inclusive. Supply together with end_hour. Repeated windows can be encoded as comma-separated values. Omit nonzero past/forecast length parameters when specifying explicit windows. Only dates available to this Forecast operation are allowed; this does not unlock an unlimited archive. Syntax, ordering, window counts and model availability are checked upstream.",
+            "type": "string"
+          },
+          "start_minutely_15": {
+            "description": "15-minute window boundary in YYYY-MM-DDTHH:MM; the end boundary is inclusive. Supply together with end_minutely_15. Repeated windows can be encoded as comma-separated values. Omit nonzero past/forecast length parameters when specifying explicit windows. Only dates available to this Forecast operation are allowed; this does not unlock an unlimited archive. Syntax, ordering, window counts and model availability are checked upstream.",
+            "type": "string"
+          },
+          "temperature_unit": {
+            "description": "Temperature unit.",
+            "enum": [
+              "celsius",
+              "fahrenheit"
+            ],
+            "type": "string"
+          },
+          "temporal_resolution": {
+            "description": "Output timestep for hourly variables: native preserves model resolution; minutely_15/minutely_30 may interpolate; hourly/hourly_1, hourly_3 and hourly_6 select fixed steps.",
+            "enum": [
+              "native",
+              "minutely_15",
+              "minutely_30",
+              "hourly",
+              "hourly_1",
+              "hourly_3",
+              "hourly_6"
+            ],
+            "type": "string"
+          },
+          "tilt": {
+            "description": "Solar-panel tilt: numeric 0–90 degrees, or literal string nan for a horizontal tracker. Used by global_tilted_irradiance variables. Range and special value are checked upstream.",
+            "type": "string"
+          },
+          "timeformat": {
+            "description": "ISO 8601 local timestamps or Unix seconds. For daylight-saving-aware times, request unixtime and convert using the returned timezone.",
+            "enum": [
+              "iso8601",
+              "unixtime"
+            ],
+            "type": "string"
+          },
+          "timezone": {
+            "description": "IANA timezone, auto, or a comma-separated list for multiple locations. Default GMT. One timezone applies to all locations, otherwise count must match coordinates. Required with daily. Bounding-box queries allow one fixed timezone and do not allow auto.",
+            "type": "string"
+          },
+          "wind_speed_unit": {
+            "description": "Wind-speed unit; use this current spelling.",
+            "enum": [
+              "kmh",
+              "ms",
+              "mph",
+              "kn"
+            ],
+            "type": "string"
+          },
+          "windspeed_unit": {
+            "description": "Legacy alias for wind_speed_unit. Avoid supplying both: this legacy spelling takes precedence upstream.",
+            "enum": [
+              "kmh",
+              "ms",
+              "mph",
+              "kn"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "10000",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.01",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.01 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  },
+  {
+    "tool": "get_us_hourly_forecast",
+    "input": {
+      "grid": "97,71",
+      "office": "LWX"
+    },
+    "contract": {
+      "api": "nws_get_hourly_office_grid",
+      "api_version": "981214bdef972d01b2af65feb421548b5fd0cf54e0db5744d2d77cdf0a5d1815",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "grid": {
+            "description": "Grid coordinates as one comma-separated path segment, such as 97,71.",
+            "type": "string"
+          },
+          "office": {
+            "description": "NWS forecast office identifier, such as LWX.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "grid",
+          "office"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "0",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  }
+]
