@@ -1,0 +1,55 @@
+{
+  "name": "@openanysi/google-shopping-research-mcp",
+  "version": "0.1.0",
+  "description": "Research Google Shopping product offers for sourced shopping comparisons. Powered by OpenAny.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "Apache-2.0",
+  "bin": {
+    "google-shopping-research-mcp": "./bin/server.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "vertical.config.json",
+    "workflows",
+    "README.md",
+    "docs/README.zh-CN.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "skills"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check.mjs && node scripts/sync-skill.mjs --check",
+    "smoke:package": "node scripts/smoke-package.mjs",
+    "sync:skill": "node scripts/sync-skill.mjs"
+  },
+  "keywords": [
+    "google-shopping",
+    "shopping-mcp",
+    "price-comparison",
+    "product-research",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/siopenany/just-mcps.git",
+    "directory": "packages/google-shopping-research-mcp"
+  },
+  "homepage": "https://github.com/siopenany/just-mcps/tree/main/packages/google-shopping-research-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/siopenany/just-mcps/issues"
+  },
+  "dependencies": {
+    "@openanysi/openany-core": "0.1.2"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0"
+  }
+}

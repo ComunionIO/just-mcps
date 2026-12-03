@@ -1,0 +1,74 @@
+{
+  "packageName": "@openanysi/google-shopping-research-mcp",
+  "instructions": "Google Shopping Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_shopping",
+      "api": "serper_post_shopping",
+      "title": "Search shopping",
+      "description": "Search shopping. Inspect get_tool_info before this atomic read-only request. Read Google Shopping result samples with explicit country and language where supported. Advertised price, shipping, tax, stock and seller identity are separate fields; results are not checkout offers or guaranteed lowest prices.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "gl": {
+            "description": "Gl.",
+            "type": "string"
+          },
+          "hl": {
+            "description": "Hl.",
+            "type": "string"
+          },
+          "num": {
+            "description": "Num.",
+            "enum": [
+              40
+            ],
+            "type": "integer"
+          },
+          "page": {
+            "description": "Page.",
+            "type": "integer"
+          },
+          "query": {
+            "description": "Query.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "inputMapping": {
+        "gl": "gl",
+        "hl": "hl",
+        "num": "num",
+        "page": "page",
+        "query": "q"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}

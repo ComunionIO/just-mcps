@@ -1,0 +1,83 @@
+[
+  {
+    "tool": "search_shopping",
+    "input": {
+      "query": "portable coffee grinder",
+      "num": 40,
+      "gl": "us",
+      "hl": "en"
+    },
+    "contract": {
+      "api": "serper_post_shopping",
+      "api_version": "b22268eb37d41991997d3534e1f260110aec710c27779a52604cfdf8d1c89bd2",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "gl": {
+            "description": "Country code from the official selector. The UI initially selects us; server default is not verified.",
+            "type": "string"
+          },
+          "hl": {
+            "description": "Language code from the official selector. The UI initially selects en; server default is not verified.",
+            "type": "string"
+          },
+          "num": {
+            "description": "Result count. Images offers 10 or 100 with different prices; Shopping/Patents emit 40 in official generated code.",
+            "enum": [
+              40
+            ],
+            "type": "integer"
+          },
+          "page": {
+            "description": "Results page. UI starts at 1; each page is a separate single-query request. Server bounds are not published here.",
+            "type": "integer"
+          },
+          "q": {
+            "description": "Text query for this search. Supply a non-empty query for keyword search modes.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "q"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "2000",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.002",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.002 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  }
+]
