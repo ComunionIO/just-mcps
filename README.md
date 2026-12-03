@@ -142,6 +142,7 @@ English | [简体中文](docs/README.zh-CN.md)
 | `@openanysi/hyperliquid-perps-research-mcp` | 6 | Research Hyperliquid perpetual-market metadata, candles and historical funding rates. | [EN](packages/hyperliquid-perps-research-mcp/README.md) · [中文](packages/hyperliquid-perps-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/energy-data-research-mcp` | 6 | Research regional electricity demand, day-ahead prices and carbon-intensity data. | [EN](packages/energy-data-research-mcp/README.md) · [中文](packages/energy-data-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/vehicle-research-mcp` | 8 | Research used-car listings, decode VIN data and search auto-parts catalogues with separate evidence for each task. | [EN](packages/vehicle-research-mcp/README.md) · [中文](packages/vehicle-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/consumer-electronics-research-mcp` | 5 | Research phone specifications and available device comparison data. | [EN](packages/consumer-electronics-research-mcp/README.md) · [中文](packages/consumer-electronics-research-mcp/docs/README.zh-CN.md) |
 
 ## Quick Start
 

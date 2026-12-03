@@ -1,0 +1,151 @@
+{
+  "packageName": "@openanysi/consumer-electronics-research-mcp",
+  "instructions": "Consumer Electronics Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_phones",
+      "api": "apish_get_gsmarena_v1_search",
+      "title": "Search phones",
+      "description": "Search phones. Inspect get_tool_info before this atomic read-only request. Search phone models and read a supplied model ID/URL or explicit model query. Marketing names can cover regional variants; preserve version, dimensions, units and source date. Specifications are not lab measurements or purchase availability.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "brand": {
+            "description": "Brand.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Limit.",
+            "type": "integer"
+          },
+          "output": {
+            "description": "Output.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "Page.",
+            "type": "integer"
+          },
+          "query": {
+            "description": "Query.",
+            "type": "string"
+          }
+        },
+        "required": []
+      },
+      "inputMapping": {
+        "brand": "brand",
+        "limit": "limit",
+        "output": "output",
+        "page": "page",
+        "query": "q"
+      }
+    },
+    {
+      "name": "get_phone",
+      "api": "apish_get_gsmarena_v1_phone",
+      "title": "Get phone",
+      "description": "Get phone. Inspect get_tool_info before this atomic read-only request. Search phone models and read a supplied model ID/URL or explicit model query. Marketing names can cover regional variants; preserve version, dimensions, units and source date. Specifications are not lab measurements or purchase availability.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "Id.",
+            "type": "string"
+          },
+          "include": {
+            "description": "Include.",
+            "type": "string"
+          },
+          "output": {
+            "description": "Output.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "query": {
+            "description": "Query.",
+            "type": "string"
+          },
+          "url": {
+            "description": "Url.",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "anyOf": [
+          {
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "description": "Id.",
+                "type": "string"
+              }
+            }
+          },
+          {
+            "required": [
+              "url"
+            ],
+            "properties": {
+              "url": {
+                "description": "Url.",
+                "type": "string"
+              }
+            }
+          },
+          {
+            "required": [
+              "query"
+            ],
+            "properties": {
+              "query": {
+                "description": "Query.",
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "inputMapping": {
+        "id": "id",
+        "include": "include",
+        "output": "output",
+        "query": "q",
+        "url": "url"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}
