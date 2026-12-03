@@ -1,0 +1,193 @@
+[
+  {
+    "tool": "get_pairs",
+    "input": {
+      "chain_id": "solana",
+      "pair_id": "Ak7hDCxDSocD2ZgJBCa1ZwLcuDQz5F6n747a7rQtpXE3"
+    },
+    "contract": {
+      "api": "dexscreener_get_latest_dex_pairs_chainid_pairid",
+      "api_version": "8035523501125e2a7d252d0281428fed897918102fe410dd7da9059047f7a116",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "chainId": {
+            "description": "DEX Screener chain slug, such as solana or ethereum. Use the chainId returned by a pair or token-profile response; do not pass a numeric EVM chain ID.",
+            "type": "string"
+          },
+          "pairId": {
+            "description": "DEX pair or liquidity-pool address on the selected chain. Obtain pairAddress from search or token-pairs results; a token mint address is not a pair address.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "chainId",
+          "pairId"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "0",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  },
+  {
+    "tool": "list_new_pools",
+    "input": {
+      "include": "base_token",
+      "include_gt_community_data": false,
+      "page": 1
+    },
+    "contract": {
+      "api": "geckoterminal_get_api_v2_networks_new_pools",
+      "api_version": "60e5415e07cb465314c50c21a693a8dad4eb19326cf5d0bc1d08f8e370f57c2c",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "include": {
+            "description": "attributes to include, comma-separated if more than one to include<br><br><b>Available values:</b> `base_token`, `quote_token`, `dex`, `network`",
+            "type": "string"
+          },
+          "include_gt_community_data": {
+            "description": "include GT community data",
+            "type": "boolean"
+          },
+          "page": {
+            "description": "page through results (maximum: 10)",
+            "maximum": 10,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "0",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  },
+  {
+    "tool": "search_pairs",
+    "input": {
+      "query": "SOL/USDC"
+    },
+    "contract": {
+      "api": "dexscreener_get_latest_dex_search",
+      "api_version": "ef296ff9dc441533360de68e1164d575bdd38d096c24856740bccdc840f218be",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "q": {
+            "description": "Search text, such as a token symbol, token address, or pair name like SOL/USDC. Results can span chains; use each returned pair chainId in follow-up requests.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "q"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "0",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  }
+]

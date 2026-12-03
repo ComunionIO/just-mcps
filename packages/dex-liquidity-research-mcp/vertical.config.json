@@ -1,0 +1,112 @@
+{
+  "packageName": "@openanysi/dex-liquidity-research-mcp",
+  "instructions": "Dex Liquidity Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "get_pairs",
+      "api": "dexscreener_get_latest_dex_pairs_chainid_pairid",
+      "title": "Get pairs",
+      "description": "Get pairs. Inspect get_tool_info before this atomic read-only request. Exact chain/pair lookups, new-pool samples and pair search are separate operations. Preserve chain, pool address, quote token, currency, observation time and liquidity units. No swaps, trading recommendations or safety guarantees.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "chain_id": {
+            "description": "Chain id.",
+            "type": "string"
+          },
+          "pair_id": {
+            "description": "Pair id.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "chain_id",
+          "pair_id"
+        ]
+      },
+      "inputMapping": {
+        "chain_id": "chainId",
+        "pair_id": "pairId"
+      }
+    },
+    {
+      "name": "list_new_pools",
+      "api": "geckoterminal_get_api_v2_networks_new_pools",
+      "title": "List new pools",
+      "description": "List new pools. Inspect get_tool_info before this atomic read-only request. Exact chain/pair lookups, new-pool samples and pair search are separate operations. Preserve chain, pool address, quote token, currency, observation time and liquidity units. No swaps, trading recommendations or safety guarantees.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "include": {
+            "description": "Include.",
+            "type": "string"
+          },
+          "include_gt_community_data": {
+            "description": "Include gt community data.",
+            "type": "boolean"
+          },
+          "page": {
+            "description": "Page.",
+            "maximum": 10,
+            "type": "integer"
+          }
+        },
+        "required": []
+      },
+      "inputMapping": {
+        "include": "include",
+        "include_gt_community_data": "include_gt_community_data",
+        "page": "page"
+      }
+    },
+    {
+      "name": "search_pairs",
+      "api": "dexscreener_get_latest_dex_search",
+      "title": "Search pairs",
+      "description": "Search pairs. Inspect get_tool_info before this atomic read-only request. Exact chain/pair lookups, new-pool samples and pair search are separate operations. Preserve chain, pool address, quote token, currency, observation time and liquidity units. No swaps, trading recommendations or safety guarantees.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "description": "Query.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "inputMapping": {
+        "query": "q"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}
