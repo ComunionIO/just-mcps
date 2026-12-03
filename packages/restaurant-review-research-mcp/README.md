@@ -115,7 +115,7 @@ The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `search_restaurants` | `limit` (integer, optional); `location` (string, required); `max_cost_usd` (string, optional); `max_items` (integer, optional); `query` (string, required) | Search restaurants | Original API response; business fields and completeness are provider-dependent. |
+| `search_restaurants` | `limit` (integer, optional); `location` (string, required); `max_cost_usd` (string, optional); `max_items` (integer, optional); `query` (string, required); `allow_fallback` (optional boolean, default `true`); `max_total_cost_usd` (optional positive USD string) | Search restaurants | Source-dependent; backup records may include `place_id`, `title`, `link`, `rating`, `address`. |
 | `get_business_reviews` | `request` (object, required): `hl` optional, `not_recommended` optional, `not_recommended_start` optional, `num` optional, `place_id` required, `q` optional, `rating` optional, `sortby` optional, `start` optional, `yelp_domain` optional | Get business reviews | Original API response; business fields and completeness are provider-dependent. |
 | `search_restaurant_availability` | `awards` (string, optional); `cuisines` (string, optional); `date` (string, optional); `features` (string, optional); `latitude` (number, optional); `longitude` (number, optional); `neighborhoods` (string, optional); `output` (string, optional); values: `json`; `page` (integer, optional); `party_size` (integer, optional); `price_bands` (string, optional); `seating` (string, optional); `sort` (string, optional); values: `featured`, `rating`, `distance`, `name`, `newest`; `tags` (string, optional); `term` (string, optional); `time` (string, optional) | Search restaurant availability | `id`, `name`, `cuisine`, `address`, `rating`, `times`; provider-dependent. |
 
@@ -138,7 +138,7 @@ A compatible backup is enabled by default for `search_restaurants`. `get_tool_in
 
 | Tool | Supported backup scope |
 | --- | --- |
-| `search_restaurants` | First-page Yelp query and location; the requested limit is a local sample cap, not an encoded business-ID conversion. |
+| `search_restaurants` | Source-dependent; backup records may include `place_id`, `title`, `link`, `rating`, `address`. |
 
 For these tools only, `allow_fallback` is an optional boolean (default `true`); `max_total_cost_usd` is an optional positive decimal USD string with at most six decimal places. The default total ceiling is the larger inspected route quote. An existing `max_cost_usd` remains a stricter cap. Set `allow_fallback: false` to use only the primary route.
 
@@ -189,7 +189,7 @@ Your client agent writes the report. `get_workflow` supplies instructions and a 
 
 ### Does it paginate or retry automatically?
 
-No. The client selects each subsequent page, and uncertain requests are not replayed automatically. Keep cursors within their original operation and query context.
+The client chooses subsequent pages. Eligible tools can use one compatible backup after a confirmed safe, uncharged failure; uncertain requests are never replayed. Keep cursors within their original route and query context.
 
 ### What if I need another capability?
 
