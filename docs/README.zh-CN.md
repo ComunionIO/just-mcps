@@ -115,6 +115,7 @@
 | `@openanysi/hiring-signal-research-mcp` | 5 | 公司招聘与业务变化信号研究 | [EN](../packages/hiring-signal-research-mcp/README.md) · [中文](../packages/hiring-signal-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/threads-conversation-research-mcp` | 6 | Threads 帖子与讨论样本研究 | [EN](../packages/threads-conversation-research-mcp/README.md) · [中文](../packages/threads-conversation-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/bluesky-community-research-mcp` | 6 | 已知 Bluesky 账号与公开帖子研究 | [EN](../packages/bluesky-community-research-mcp/README.md) · [中文](../packages/bluesky-community-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/shopify-store-research-mcp` | 4 | 已知 Shopify 店铺公开商品目录研究 | [EN](../packages/shopify-store-research-mcp/README.md) · [中文](../packages/shopify-store-research-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 

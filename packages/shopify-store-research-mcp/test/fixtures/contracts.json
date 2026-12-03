@@ -1,0 +1,93 @@
+[
+  {
+    "tool": "list_store_products",
+    "input": {
+      "request": {
+        "limit": 1,
+        "page": 1,
+        "store": "allbirds.com"
+      }
+    },
+    "contract": {
+      "api": "treg_post_call_crawl4ai_shopify_store_products",
+      "api_version": "f8ce53b7f0d9170bca45ebc2a32c6d755b710c6d8384fc807d627f1ef4f029c8",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "additionalProperties": false,
+            "description": "The products a Shopify store lists at its public /products.json, one row per product: title, handle, product URL, vendor, product type, the lowest and the highest variant price as the store's own text (no currency code: the store's default currency), whether any variant is in stock, the variant count, the first image, the tags, and the update time. `store` is the store's host (allbirds.com) or its URL, with a market path (www.x.com/en-ca) when the store has one; `limit` is products per page (up to 250); `page` picks a later page. A store with products.json off answers 404 or HTML: no rows.\nUsage limits: Public products.json only; disabled stores return no rows. Up to 250 products/page. Price strings lack a currency code. No orders or customer data.\nDraft retail price: USD 0.000150/successful call, equal to the TREG catalog rate; no markup.",
+            "properties": {
+              "limit": {
+                "description": "default 50",
+                "example": 20,
+                "maximum": 250,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "page": {
+                "description": "default 1",
+                "example": 1,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "store": {
+                "description": "",
+                "example": "allbirds.com",
+                "type": "string"
+              }
+            },
+            "required": [
+              "store"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "http_200_non_empty_string",
+          "pointer": "/rows/0/title",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "150",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.00015",
+        "charge_condition": {
+          "op": "http_200_non_empty_string",
+          "pointer": "/rows/0/title",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "description": "USD 0.00015 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  }
+]

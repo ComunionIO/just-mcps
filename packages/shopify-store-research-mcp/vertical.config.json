@@ -1,0 +1,72 @@
+{
+  "packageName": "@openanysi/shopify-store-research-mcp",
+  "instructions": "Shopify Store Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "list_store_products",
+      "api": "treg_post_call_crawl4ai_shopify_store_products",
+      "title": "List store products",
+      "description": "List store products. Inspect get_tool_info before this atomic read-only request. Read a known store's public product catalogue one page at a time. A disabled public catalogue may return no data. Prices may lack currency and are not orders, sales, revenue or customer information.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request": {
+            "additionalProperties": false,
+            "description": "Request fields are declared in this schema; retain exact identifiers, units and context.",
+            "properties": {
+              "limit": {
+                "description": "default 50",
+                "maximum": 250,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "page": {
+                "description": "default 1",
+                "minimum": 1,
+                "type": "integer"
+              },
+              "store": {
+                "description": "",
+                "type": "string"
+              }
+            },
+            "required": [
+              "store"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "request"
+        ]
+      },
+      "inputMapping": {
+        "request": "body"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}
