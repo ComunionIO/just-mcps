@@ -1,6 +1,6 @@
 {
   "packageName": "@openanysi/restaurant-review-research-mcp",
-  "instructions": "Restaurant Review Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "instructions": "Restaurant Review Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically. Compatible fallbacks are enabled by default where listed in get_tool_info. Inspect both quotes. Unknown execution or billing, parameter errors and successful empty/partial results never trigger another route. Preserve sample scope and source identities.",
   "bindings": [
     {
       "name": "search_restaurants",
@@ -264,7 +264,7 @@
   "workflows": [
     {
       "id": "research",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": {
         "zh": "workflows/research.zh.md",
         "en": "workflows/research.en.md"
@@ -272,11 +272,127 @@
     },
     {
       "id": "evidence_brief",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": {
         "zh": "workflows/evidence-brief.zh.md",
         "en": "workflows/evidence-brief.en.md"
       }
     }
-  ]
+  ],
+  "fallbacks": {
+    "search_restaurants": {
+      "adapter": "yelp_search",
+      "rows": "/data/organic_results",
+      "fields": [
+        "place_id",
+        "title"
+      ],
+      "identity": null,
+      "scope": "First-page Yelp query and location; the requested limit is a local sample cap, not an encoded business-ID conversion.",
+      "codes": null,
+      "binding": {
+        "name": "search_restaurants_backup",
+        "api": "litescrape_post_api_yelp_search",
+        "title": "Compatible read-only backup",
+        "description": "Internal alternative for the same research task.",
+        "readOnly": true,
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "body": {
+              "additionalProperties": false,
+              "description": "Search Yelp businesses by location and category.",
+              "properties": {
+                "attrs": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Yelp-native comma-separated attribute filters."
+                },
+                "cflt": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Yelp category identifier containing letters, numbers, _ or -."
+                },
+                "find_desc": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Business name, category, or search terms."
+                },
+                "find_loc": {
+                  "description": "Required Yelp search location.",
+                  "type": "string"
+                },
+                "l": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Optional Yelp-native map bounds token."
+                },
+                "sortby": {
+                  "description": "Native Yelp ordering.",
+                  "enum": [
+                    "recommended",
+                    "rating",
+                    "review_count"
+                  ],
+                  "type": "string"
+                },
+                "start": {
+                  "description": "Result offset from 0 through 10,000.",
+                  "type": "integer"
+                },
+                "yelp_domain": {
+                  "description": "Supported Yelp hostname. Results use the language of the selected domain.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "find_loc"
+              ],
+              "type": "object"
+            },
+            "timeout": {
+              "description": "Total request execution budget in seconds, greater than 0 and at most 90. Supply in the query string for GET or POST. page_timeout cannot extend this budget.",
+              "maximum": 90,
+              "type": "number"
+            }
+          },
+          "required": [
+            "body"
+          ],
+          "type": "object"
+        },
+        "inputMapping": {
+          "body": "body",
+          "timeout": "timeout"
+        },
+        "resultHints": {
+          "itemsPath": "/data/organic_results"
+        }
+      }
+    }
+  }
 }
