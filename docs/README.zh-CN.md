@@ -102,6 +102,7 @@
 | `@openanysi/docker-image-research-mcp` | 6 | 容器镜像、标签与公开项目资料比较 | [EN](../packages/docker-image-research-mcp/README.md) · [中文](../packages/docker-image-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/news-source-research-mcp` | 5 | 新闻检索与来源对照研究 | [EN](../packages/news-source-research-mcp/README.md) · [中文](../packages/news-source-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/web-archive-research-mcp` | 6 | 历史网页、快照与版本变化研究 | [EN](../packages/web-archive-research-mcp/README.md) · [中文](../packages/web-archive-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/kaggle-dataset-research-mcp` | 5 | 数据集发现、数据卡与可用性研究 | [EN](../packages/kaggle-dataset-research-mcp/README.md) · [中文](../packages/kaggle-dataset-research-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 

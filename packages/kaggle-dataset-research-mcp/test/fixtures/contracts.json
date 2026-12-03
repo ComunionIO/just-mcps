@@ -1,0 +1,280 @@
+[
+  {
+    "tool": "search_datasets",
+    "input": {
+      "query": "titanic",
+      "page": 1,
+      "output": "json"
+    },
+    "contract": {
+      "api": "apish_get_kaggle_v1_datasets",
+      "api_version": "c3b70b6de321f04710b33d8c6da913ebd2fdf24ef1af14e4b4a28c76de5882c0",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "file_type": {
+            "description": "File type.",
+            "enum": [
+              "all",
+              "csv",
+              "json",
+              "sqlite",
+              "parquet",
+              "bigquery"
+            ],
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "license": {
+            "description": "License group.",
+            "enum": [
+              "all",
+              "cc",
+              "gpl",
+              "odb",
+              "other"
+            ],
+            "type": "string"
+          },
+          "min_usability": {
+            "description": "Minimum usability score, 0-10.",
+            "type": "number"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "Page number.",
+            "type": "integer"
+          },
+          "q": {
+            "description": "Search words.",
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "Native CSV/NDJSON record selector; it has no effect on this JSON-only product.",
+            "type": "string"
+          },
+          "size": {
+            "description": "Dataset size group.",
+            "enum": [
+              "all",
+              "small",
+              "medium",
+              "large"
+            ],
+            "type": "string"
+          },
+          "sort": {
+            "description": "Order (default hottest, or relevance with q).",
+            "enum": [
+              "hottest",
+              "votes",
+              "updated",
+              "published",
+              "downloads",
+              "notebooks",
+              "usability",
+              "relevance",
+              "active"
+            ],
+            "type": "string"
+          },
+          "tag_ids": {
+            "description": "Comma-separated tag ids (from /kaggle/v1/tags).",
+            "type": "string"
+          },
+          "user": {
+            "description": "Only datasets of this Kaggle user or organization (username).",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api retrieved 2026-12-03. Fixture examples validate the input contract only and do not establish business availability."
+  },
+  {
+    "tool": "get_dataset",
+    "input": {
+      "id": "heptapod/titanic",
+      "output": "json"
+    },
+    "contract": {
+      "api": "apish_get_kaggle_v1_dataset",
+      "api_version": "6943d5d12d88e594b217793910a4c56cbc4467ce22a12a3851877ddcf4b3d0cd",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "id": {
+            "description": "owner/slug, or a kaggle.com/datasets/... link.",
+            "type": "string"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "Native CSV/NDJSON record selector; it has no effect on this JSON-only product.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api retrieved 2026-12-03. Fixture examples validate the input contract only and do not establish business availability."
+  }
+]

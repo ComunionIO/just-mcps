@@ -1,0 +1,160 @@
+{
+  "packageName": "@openanysi/kaggle-dataset-research-mcp",
+  "instructions": "Kaggle Dataset Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_datasets",
+      "api": "apish_get_kaggle_v1_datasets",
+      "title": "Search datasets",
+      "description": "Search datasets. Inspect get_tool_info before this single read-only request. Search dataset metadata and read a known owner/slug record. Verify version, license and download access independently. No automatic download or data-quality guarantee is included.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "file_type": {
+            "description": "File type.",
+            "enum": [
+              "all",
+              "csv",
+              "json",
+              "sqlite",
+              "parquet",
+              "bigquery"
+            ],
+            "type": "string"
+          },
+          "license": {
+            "description": "License group.",
+            "enum": [
+              "all",
+              "cc",
+              "gpl",
+              "odb",
+              "other"
+            ],
+            "type": "string"
+          },
+          "min_usability": {
+            "description": "Minimum usability score, 0-10.",
+            "type": "number"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "Page number.",
+            "type": "integer"
+          },
+          "query": {
+            "description": "Search words.",
+            "type": "string"
+          },
+          "size": {
+            "description": "Dataset size group.",
+            "enum": [
+              "all",
+              "small",
+              "medium",
+              "large"
+            ],
+            "type": "string"
+          },
+          "sort": {
+            "description": "Order (default hottest, or relevance with q).",
+            "enum": [
+              "hottest",
+              "votes",
+              "updated",
+              "published",
+              "downloads",
+              "notebooks",
+              "usability",
+              "relevance",
+              "active"
+            ],
+            "type": "string"
+          },
+          "tag_ids": {
+            "description": "Comma-separated tag ids (from /kaggle/v1/tags).",
+            "type": "string"
+          },
+          "user": {
+            "description": "Only datasets of this Kaggle user or organization (username).",
+            "type": "string"
+          }
+        },
+        "required": []
+      },
+      "inputMapping": {
+        "file_type": "file_type",
+        "license": "license",
+        "min_usability": "min_usability",
+        "output": "output",
+        "page": "page",
+        "query": "q",
+        "size": "size",
+        "sort": "sort",
+        "tag_ids": "tag_ids",
+        "user": "user"
+      }
+    },
+    {
+      "name": "get_dataset",
+      "api": "apish_get_kaggle_v1_dataset",
+      "title": "Get dataset",
+      "description": "Get dataset. Inspect get_tool_info before this single read-only request. Search dataset metadata and read a known owner/slug record. Verify version, license and download access independently. No automatic download or data-quality guarantee is included.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "owner/slug, or a kaggle.com/datasets/... link.",
+            "type": "string"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "inputMapping": {
+        "id": "id",
+        "output": "output"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}

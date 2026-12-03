@@ -102,6 +102,7 @@ English | [简体中文](docs/README.zh-CN.md)
 | `@openanysi/docker-image-research-mcp` | 6 | Research Docker Hub images, tags and available repository metadata. | [EN](packages/docker-image-research-mcp/README.md) · [中文](packages/docker-image-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/news-source-research-mcp` | 5 | Research news search results and RSS sources for evidence-based briefs. | [EN](packages/news-source-research-mcp/README.md) · [中文](packages/news-source-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/web-archive-research-mcp` | 6 | Research historical web captures and available archived page content. | [EN](packages/web-archive-research-mcp/README.md) · [中文](packages/web-archive-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/kaggle-dataset-research-mcp` | 5 | Research Kaggle dataset metadata and available dataset descriptions. | [EN](packages/kaggle-dataset-research-mcp/README.md) · [中文](packages/kaggle-dataset-research-mcp/docs/README.zh-CN.md) |
 
 ## Quick Start
 
