@@ -1,0 +1,120 @@
+{
+  "packageName": "@openanysi/instagram-content-research-mcp",
+  "instructions": "Instagram Content Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "get_profile",
+      "api": "anyapi_post_v1_run_instagram_basic_profile",
+      "title": "Read an Instagram profile by user ID",
+      "description": "Read an Instagram profile by user ID. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "description": "User id."
+          },
+          "max_cost_usd": {
+            "type": "string",
+            "description": "Optional spending cap for this physical request, expressed in USD."
+          }
+        },
+        "required": [
+          "user_id"
+        ]
+      },
+      "inputMapping": {
+        "user_id": "userId",
+        "max_cost_usd": "max_cost_usd"
+      },
+      "resultHints": {
+        "foundPath": "/data/output/found"
+      }
+    },
+    {
+      "name": "list_reels",
+      "api": "scrapecreators_get_v1_instagram_user_reels",
+      "title": "List Instagram Reels for a handle",
+      "description": "List Instagram Reels for a handle. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "handle": {
+            "type": "string",
+            "description": "Handle."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Cursor."
+          }
+        },
+        "required": [
+          "handle"
+        ]
+      },
+      "inputMapping": {
+        "handle": "handle",
+        "cursor": "max_id"
+      }
+    },
+    {
+      "name": "get_post_comments",
+      "api": "tikhub_get_api_v1_instagram_v1_fetch_post_comments_v2",
+      "title": "Read Instagram post comments",
+      "description": "Read Instagram post comments. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "media_id": {
+            "type": "string",
+            "description": "Media id."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Cursor."
+          },
+          "sort_order": {
+            "type": "string",
+            "description": "Sort order."
+          }
+        },
+        "required": [
+          "media_id"
+        ]
+      },
+      "inputMapping": {
+        "media_id": "media_id",
+        "cursor": "min_id",
+        "sort_order": "sort_order"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}

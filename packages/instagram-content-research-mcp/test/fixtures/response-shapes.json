@@ -1,0 +1,9 @@
+[
+  {
+    "tool": "get_profile",
+    "hints": {
+      "foundPath": "/data/output/found"
+    },
+    "evidence": "Shape derived from the authorized 2026-12-03 response; test values are synthetic."
+  }
+]
