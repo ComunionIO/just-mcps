@@ -1,0 +1,200 @@
+{
+  "provenance": "Anonymous public OpenAny contracts read 2026-12-02. All business inputs and response records below are synthetic; not proof of live availability.",
+  "fixtures": [
+    {
+      "tool": "get_creator_stats",
+      "adapter": "bili_stats",
+      "input": {
+        "uid": "12345"
+      },
+      "expected_backup_input": {
+        "uid": "12345"
+      },
+      "contract": {
+        "api": "tikhub_get_api_v1_bilibili_web_fetch_user_relation_stat",
+        "api_id": "6395b1c5-17b8-4bb1-8e33-5e09b39802b5",
+        "api_version": "b63311b9574f12a9f2e41867a49c785b09de8d0324429cd37e08f634485501d0",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": false,
+          "properties": {
+            "uid": {
+              "description": "\u7528\u6237UID/User UID",
+              "type": "string"
+            }
+          },
+          "required": [
+            "uid"
+          ],
+          "type": "object"
+        },
+        "limitations": null,
+        "pricing": {
+          "charge_condition": {
+            "op": "eq",
+            "pointer": null,
+            "source": "http_status",
+            "value": 200
+          },
+          "currency": "USD",
+          "mode": "fixed",
+          "price_micro_usd": "1000",
+          "settlement": "gateway",
+          "status": "available",
+          "unit": "call"
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "request_id": "fixture-backup",
+        "data": {
+          "code": 200,
+          "data": {
+            "follower": 10
+          }
+        }
+      },
+      "primary_contract": {
+        "api": "justoneapi_get_api_bilibili_get_user_relation_stat_v1",
+        "api_id": "478d157a-a389-4194-8255-2a6836b3c80a",
+        "api_version": "5e85d1db6221b82e43cadf57e9a5c9588c14cddc2e653f64d0c2d24f701165ed",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": false,
+          "properties": {
+            "wmid": {
+              "description": "Bilibili User ID (WMID).",
+              "type": "string"
+            }
+          },
+          "required": [
+            "wmid"
+          ],
+          "type": "object"
+        },
+        "limitations": null,
+        "pricing": {
+          "charge_condition": {
+            "op": "eq",
+            "pointer": "/code",
+            "source": "body",
+            "value": 0
+          },
+          "currency": "USD",
+          "mode": "fixed",
+          "price_micro_usd": "15385",
+          "settlement": "gateway",
+          "status": "available",
+          "unit": "call"
+        }
+      }
+    },
+    {
+      "tool": "list_creator_videos",
+      "adapter": "bili_videos",
+      "input": {
+        "uid": "12345"
+      },
+      "expected_backup_input": {
+        "user_id": "12345"
+      },
+      "contract": {
+        "api": "tikhub_get_api_v1_bilibili_app_fetch_user_videos",
+        "api_id": "ad9d8db5-f527-46d7-8a8a-182fdad04252",
+        "api_version": "1fc3f29d1696e0f556e62d8779600dadc9e9e0c19305c77d09d496ca9fb0915c",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": false,
+          "properties": {
+            "page": {
+              "description": "\u9875\u7801/Page number",
+              "type": "integer"
+            },
+            "post_filter": {
+              "description": "\u8fc7\u6ee4\u7c7b\u578b/Filter type (archive/season/contribute)",
+              "type": "string"
+            },
+            "ps": {
+              "description": "\u6bcf\u9875\u6570\u91cf/Page size",
+              "type": "integer"
+            },
+            "user_id": {
+              "description": "\u7528\u6237ID/User ID",
+              "type": "string"
+            }
+          },
+          "required": [
+            "user_id"
+          ],
+          "type": "object"
+        },
+        "limitations": null,
+        "pricing": {
+          "charge_condition": {
+            "op": "eq",
+            "pointer": null,
+            "source": "http_status",
+            "value": 200
+          },
+          "currency": "USD",
+          "mode": "fixed",
+          "price_micro_usd": "1000",
+          "settlement": "gateway",
+          "status": "available",
+          "unit": "call"
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "request_id": "fixture-backup",
+        "data": {
+          "code": 200,
+          "data": {
+            "list": []
+          }
+        }
+      },
+      "primary_contract": {
+        "api": "justoneapi_get_api_bilibili_get_user_video_list_v2",
+        "api_version": "1692b798d1c6e52e994bd0e8efa7d80e8765e0f39cf53c6922716480908f2806",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": false,
+          "properties": {
+            "param": {
+              "description": "Pagination parameter from previous response.",
+              "type": "string"
+            },
+            "uid": {
+              "description": "Bilibili User ID (UID).",
+              "type": "string"
+            }
+          },
+          "required": [
+            "uid"
+          ],
+          "type": "object"
+        },
+        "pricing": {
+          "charge_condition": {
+            "op": "eq",
+            "pointer": "/code",
+            "source": "body",
+            "value": 0
+          },
+          "currency": "USD",
+          "mode": "fixed",
+          "price_micro_usd": "15385",
+          "settlement": "gateway",
+          "status": "available",
+          "unit": "call"
+        },
+        "limitations": null
+      },
+      "incompatible_input": {
+        "uid": "12345",
+        "param": "{\"page\":2}"
+      }
+    }
+  ]
+}

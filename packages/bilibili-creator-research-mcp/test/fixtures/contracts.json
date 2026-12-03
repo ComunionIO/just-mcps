@@ -1,0 +1,307 @@
+[
+  {
+    "tool": "get_creator_profile",
+    "input": {
+      "uid": "472747194"
+    },
+    "contract": {
+      "api": "justoneapi_get_api_bilibili_get_user_detail_v2",
+      "api_version": "eec7e64c0f119b69983f7abd3b7fbc69bed4bd56fe9599b289eea2e38041c5c1",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "uid": {
+            "description": "Bilibili User ID (UID).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "uid"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "15385",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.015385",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "description": "USD 0.015385 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "template_only"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api observed 2026-12-01; input-only offline examples include synthetic continuation strings and are not provider response evidence."
+  },
+  {
+    "tool": "get_creator_stats",
+    "input": {
+      "uid": "472747194"
+    },
+    "contract": {
+      "api": "justoneapi_get_api_bilibili_get_user_relation_stat_v1",
+      "api_version": "5e85d1db6221b82e43cadf57e9a5c9588c14cddc2e653f64d0c2d24f701165ed",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "wmid": {
+            "description": "Bilibili User ID (WMID).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "wmid"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "15385",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.015385",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "description": "USD 0.015385 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "template_only"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api observed 2026-12-01; input-only offline examples include synthetic continuation strings and are not provider response evidence."
+  },
+  {
+    "tool": "list_creator_videos",
+    "input": {
+      "uid": "472747194",
+      "param": "fixture-upload-continuation"
+    },
+    "contract": {
+      "api": "justoneapi_get_api_bilibili_get_user_video_list_v2",
+      "api_version": "1692b798d1c6e52e994bd0e8efa7d80e8765e0f39cf53c6922716480908f2806",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "param": {
+            "description": "Pagination parameter from previous response.",
+            "type": "string"
+          },
+          "uid": {
+            "description": "Bilibili User ID (UID).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "uid"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "15385",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.015385",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "description": "USD 0.015385 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api observed 2026-12-01; input-only offline examples include synthetic continuation strings and are not provider response evidence."
+  },
+  {
+    "tool": "get_video",
+    "input": {
+      "bvid": "BV1CYPCzWEi4"
+    },
+    "contract": {
+      "api": "justoneapi_get_api_bilibili_get_video_detail_v2",
+      "api_version": "2fb7a268c64915c8b542a62f2ea50a8e6f0e855cd37470ec658555e8dd6b5f1b",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "bvid": {
+            "description": "Bilibili Video ID (BVID).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "bvid"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "15385",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.015385",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "description": "USD 0.015385 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api observed 2026-12-01; input-only offline examples include synthetic continuation strings and are not provider response evidence."
+  },
+  {
+    "tool": "get_video_comments",
+    "input": {
+      "aid": "113100682434775",
+      "cursor": "fixture-comment-continuation"
+    },
+    "contract": {
+      "api": "justoneapi_get_api_bilibili_get_video_comment_v2",
+      "api_version": "7f4e78e4ec6247755ed4642d299a75dd0857e5d979aa110bced8dca621955620",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "aid": {
+            "description": "Bilibili Archive ID (AID).",
+            "type": "string"
+          },
+          "cursor": {
+            "description": "Pagination cursor.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "aid"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "15385",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.015385",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "description": "USD 0.015385 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "template_only"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api observed 2026-12-01; input-only offline examples include synthetic continuation strings and are not provider response evidence."
+  }
+]

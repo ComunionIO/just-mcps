@@ -1,0 +1,70 @@
+{
+  "name": "@openanysi/xiaohongshu-research-mcp",
+  "version": "0.3.2",
+  "description": "No-cookie Xiaohongshu (RedNote / XHS) MCP server for keyword note search, note details, and top-comment sample analysis in Claude, Cursor, and other AI agents. Includes bilingual research guides. Powered by OpenAny.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "Apache-2.0",
+  "bin": {
+    "xiaohongshu-research-mcp": "./bin/server.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "vertical.config.json",
+    "workflows",
+    "README.md",
+    "docs/README.zh-CN.md",
+    "LICENSE",
+    "skills",
+    "CONTRIBUTING.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node scripts/check.js",
+    "smoke:package": "node scripts/smoke-package.js",
+    "verify:catalog": "node scripts/verify-catalog.js",
+    "verify:mcp": "node scripts/verify-mcp.js",
+    "sync:guides": "node scripts/sync-guides.js",
+    "prepack": "node scripts/sync-guides.js",
+    "verify:fallbacks": "node scripts/verify-fallbacks.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "xiaohongshu",
+    "rednote",
+    "xhs",
+    "no-cookie",
+    "claude",
+    "cursor",
+    "小红书",
+    "xiaohongshu-mcp",
+    "rednote-mcp",
+    "xiaohongshu-api",
+    "content-research",
+    "comment-analysis",
+    "competitor-research",
+    "social-media-research",
+    "ai-agents"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/openanysi/mcp-servers.git",
+    "directory": "packages/xiaohongshu-research-mcp"
+  },
+  "dependencies": {
+    "@openanysi/openany-core": "0.1.2"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0"
+  },
+  "homepage": "https://github.com/openanysi/mcp-servers/tree/main/packages/xiaohongshu-research-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/openanysi/mcp-servers/issues"
+  }
+}

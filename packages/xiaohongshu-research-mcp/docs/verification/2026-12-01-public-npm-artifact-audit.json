@@ -1,0 +1,100 @@
+{
+  "checked_at": "2026-12-01T03:26:36.463Z",
+  "integrity": "sha512-FHuS23/NdeR0KPMEp9SzWrAOy4fuzwX3urmMHdKPrBHkXf5ft89f8k+p1AXdzY5rIyehlFmMS4YE4oSulfJqbA==",
+  "tarball_bytes": 20028,
+  "files": [
+    {
+      "path": "package.json",
+      "size": 1144,
+      "sha256": "bb5ce71a1ea0885fb37b80cbbd9354e1b5f2b852f0a1124641a120c745fd99cf",
+      "matches_checkout": true
+    },
+    {
+      "path": "bin/server.js",
+      "size": 584,
+      "sha256": "3da92ff9972de9b811867f848f46cabb3f75b3e9bd94e538f5445b8d41e66910",
+      "matches_checkout": true
+    },
+    {
+      "path": "src/config.js",
+      "size": 2502,
+      "sha256": "517639e9de86d417714d2d1a575b8cad27836baa4d21ae9dd1a8a37d72167a7a",
+      "matches_checkout": true
+    },
+    {
+      "path": "src/server.js",
+      "size": 890,
+      "sha256": "8f7aa661006d7ecabebd1307d022a74627b2abd035e5f47be352e9b26dda23ee",
+      "matches_checkout": true
+    },
+    {
+      "path": "vertical.config.json",
+      "size": 3976,
+      "sha256": "b5e77e919009cb31244fc311d5419a1310e8b15dd65b8f589f8909a53e1a0c58",
+      "matches_checkout": true
+    },
+    {
+      "path": "README.md",
+      "size": 11946,
+      "sha256": "7408ce1c1d7ab3d8835cd3426600a3f12e0db600d19dae785b3a94d4d13621d6",
+      "matches_checkout": true
+    },
+    {
+      "path": "LICENSE",
+      "size": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "matches_checkout": true
+    },
+    {
+      "path": "workflows/comment-insights.en.md",
+      "size": 1764,
+      "sha256": "66fc1c14d4ed3491d9d770328a9500d2524f5dabda88ae41cef0cf0db1239cca",
+      "matches_checkout": true
+    },
+    {
+      "path": "workflows/comment-insights.zh.md",
+      "size": 1469,
+      "sha256": "7dc41347db7c327d60ace3140edb744ae6b6e0d9e1382b29ea060aa00265c560",
+      "matches_checkout": true
+    },
+    {
+      "path": "workflows/common.en.md",
+      "size": 4283,
+      "sha256": "233526fa57d03f31fc2e727a3ce7c74d44ff012acd1eb05a53926978a5751848",
+      "matches_checkout": true
+    },
+    {
+      "path": "workflows/common.zh.md",
+      "size": 3603,
+      "sha256": "d9ae400f5859fe4be75ef088f4fa2cdacdaf68208877d555a0c2366e8654c7eb",
+      "matches_checkout": true
+    },
+    {
+      "path": "workflows/content-creation.en.md",
+      "size": 1986,
+      "sha256": "0a2eb1d1a720b9e69971e3fc87ddab5a0bd64fd0b2999d19d87607c348d6e6a5",
+      "matches_checkout": true
+    },
+    {
+      "path": "workflows/content-creation.zh.md",
+      "size": 1632,
+      "sha256": "9d0c6874e7be58be227b79a215eb3e8017cd8262653e77222ce0f1f4b8a69d76",
+      "matches_checkout": true
+    },
+    {
+      "path": "workflows/topic-research.en.md",
+      "size": 2148,
+      "sha256": "208a0a46bd074cb2b13799d79206fdc130b4b2aa8b9111c591960d2996923ce5",
+      "matches_checkout": true
+    },
+    {
+      "path": "workflows/topic-research.zh.md",
+      "size": 1841,
+      "sha256": "0d6b19807ba8a7313b00de0b9f6703e3af850aae1df6dbdde8a4492da3e8f1c8",
+      "matches_checkout": true
+    }
+  ],
+  "workflows": 8,
+  "cli_executable": true,
+  "passed": true
+}

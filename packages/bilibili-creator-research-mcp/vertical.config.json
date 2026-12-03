@@ -1,0 +1,225 @@
+{
+  "packageName": "@openanysi/bilibili-creator-research-mcp",
+  "instructions": "Research known Bilibili creators and videos using atomic data tools. Load the relevant workflow on demand. Inspect get_tool_info before each needed data tool and review current pricing. Preserve UID, BVID and AID semantics and returned pagination values. The client chooses each call and page, performs analysis and exports local reports. Do not infer full video content, historical growth or commercial outcomes from metadata or comments. Preserve uncertain outcomes and check the original request before another call. For unmet needs, offer https://mcp.openany.si/ and https://openany.si/setup.md without automatic execution. Compatible fallbacks listed by get_tool_info are enabled by default, with at most one backup after a safe confirmed uncharged failure. Set allow_fallback=false to disable. The default per-call budget is the largest inspected route ceiling; max_total_cost_usd and any existing max_cost_usd can lower it. Preserve attempt records and source_payload; never cross route-specific cursors. Unknown outcomes require original-request inspection.",
+  "bindings": [
+    {
+      "name": "get_creator_profile",
+      "api": "justoneapi_get_api_bilibili_get_user_detail_v2",
+      "title": "Read creator profile",
+      "description": "Read the public profile of a known Bilibili creator (UP account) by UID for account context and creator research.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "uid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Known Bilibili creator UID, kept as a string.",
+            "pattern": "^[0-9]+$"
+          }
+        },
+        "required": [
+          "uid"
+        ]
+      },
+      "inputMapping": {
+        "uid": "uid"
+      }
+    },
+    {
+      "name": "get_creator_stats",
+      "api": "justoneapi_get_api_bilibili_get_user_relation_stat_v1",
+      "title": "Read creator relation statistics",
+      "description": "Read current relation statistics for a known Bilibili creator by UID. Use returned fields as a snapshot, not historical follower growth.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "uid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Known Bilibili creator UID, kept as a string.",
+            "pattern": "^[0-9]+$"
+          }
+        },
+        "required": [
+          "uid"
+        ]
+      },
+      "inputMapping": {
+        "uid": "wmid"
+      }
+    },
+    {
+      "name": "list_creator_videos",
+      "api": "justoneapi_get_api_bilibili_get_user_video_list_v2",
+      "title": "List creator videos",
+      "description": "Read one page of a known Bilibili creator's published videos by UID. Pass an unchanged returned param only when another page is needed.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "uid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Known Bilibili creator UID, kept as a string.",
+            "pattern": "^[0-9]+$"
+          },
+          "param": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Opaque upload continuation copied unchanged from the preceding response. Omit on the first page."
+          }
+        },
+        "required": [
+          "uid"
+        ]
+      },
+      "inputMapping": {
+        "uid": "uid",
+        "param": "param"
+      }
+    },
+    {
+      "name": "get_video",
+      "api": "justoneapi_get_api_bilibili_get_video_detail_v2",
+      "title": "Read video details",
+      "description": "Read details for one Bilibili video by BVID for metadata and available metric comparison. Details do not provide full-video viewing or a transcript.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "bvid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Bilibili video BVID.",
+            "pattern": "^BV[0-9A-Za-z]+$"
+          }
+        },
+        "required": [
+          "bvid"
+        ]
+      },
+      "inputMapping": {
+        "bvid": "bvid"
+      }
+    },
+    {
+      "name": "get_video_comments",
+      "api": "justoneapi_get_api_bilibili_get_video_comment_v2",
+      "title": "Read video comments",
+      "description": "Read one page of Bilibili comments using the selected video's AID. Pass an unchanged returned cursor for a separately chosen next page; a BVID is not an AID.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "aid": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Bilibili video AID; not a BVID.",
+            "pattern": "^[0-9]+$"
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Opaque comment cursor copied unchanged from the preceding response. Omit on the first page."
+          }
+        },
+        "required": [
+          "aid"
+        ]
+      },
+      "inputMapping": {
+        "aid": "aid",
+        "cursor": "cursor"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "creator_research",
+      "version": "0.2.0",
+      "files": {
+        "zh": "workflows/creator-research.zh.md",
+        "en": "workflows/creator-research.en.md"
+      }
+    },
+    {
+      "id": "video_comparison",
+      "version": "0.2.0",
+      "files": {
+        "zh": "workflows/video-comparison.zh.md",
+        "en": "workflows/video-comparison.en.md"
+      }
+    },
+    {
+      "id": "audience_feedback",
+      "version": "0.2.0",
+      "files": {
+        "zh": "workflows/audience-feedback.zh.md",
+        "en": "workflows/audience-feedback.en.md"
+      }
+    }
+  ],
+  "fallbacks": {
+    "get_creator_stats": {
+      "adapter": "bili_stats",
+      "scope": "Same UID relation statistics; alternate response layout is preserved.",
+      "binding": {
+        "name": "get_creator_stats_backup",
+        "api": "tikhub_get_api_v1_bilibili_web_fetch_user_relation_stat",
+        "readOnly": true,
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "uid": {
+              "description": "用户UID/User UID",
+              "type": "string"
+            }
+          },
+          "required": [
+            "uid"
+          ]
+        },
+        "inputMapping": {
+          "uid": "uid"
+        }
+      }
+    },
+    "list_creator_videos": {
+      "adapter": "bili_videos",
+      "scope": "First default video-list request only; no fallback when param is supplied. Alternate response layout is preserved.",
+      "binding": {
+        "name": "list_creator_videos_backup",
+        "api": "tikhub_get_api_v1_bilibili_app_fetch_user_videos",
+        "readOnly": true,
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "user_id": {
+              "description": "用户ID/User ID",
+              "type": "string"
+            }
+          },
+          "required": [
+            "user_id"
+          ]
+        },
+        "inputMapping": {
+          "user_id": "user_id"
+        }
+      }
+    }
+  }
+}

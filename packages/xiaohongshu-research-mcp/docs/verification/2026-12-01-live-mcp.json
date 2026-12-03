@@ -1,0 +1,63 @@
+{
+  "checked_at": "2026-12-01T01:53:19.289Z",
+  "transport": "real local stdio MCP",
+  "upstream": "live public OpenAny catalog",
+  "real_business_execution": false,
+  "checks": [
+    {
+      "tool": "get_workflow",
+      "passed": true,
+      "source": "bundled guide"
+    },
+    {
+      "tool": "get_tool_info",
+      "data_tool": "search_notes",
+      "passed": true,
+      "source": "live catalog"
+    },
+    {
+      "tool": "search_notes",
+      "passed": true,
+      "verification": "anonymous execution blocked locally",
+      "code": "openany_core_credentials_missing",
+      "execution_state": "not_started",
+      "charge_state": "not_charged"
+    },
+    {
+      "tool": "get_tool_info",
+      "data_tool": "get_note",
+      "passed": true,
+      "source": "live catalog"
+    },
+    {
+      "tool": "get_note",
+      "passed": true,
+      "verification": "anonymous execution blocked locally",
+      "code": "openany_core_credentials_missing",
+      "execution_state": "not_started",
+      "charge_state": "not_charged"
+    },
+    {
+      "tool": "get_tool_info",
+      "data_tool": "get_comments",
+      "passed": true,
+      "source": "live catalog"
+    },
+    {
+      "tool": "get_comments",
+      "passed": true,
+      "verification": "anonymous execution blocked locally",
+      "code": "openany_core_credentials_missing",
+      "execution_state": "not_started",
+      "charge_state": "not_charged"
+    },
+    {
+      "tool": "search_openany_capabilities",
+      "passed": true,
+      "source": "live catalog",
+      "candidate_count": 3
+    }
+  ],
+  "tool_count": 6,
+  "passed": true
+}

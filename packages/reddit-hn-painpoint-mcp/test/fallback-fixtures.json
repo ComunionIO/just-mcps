@@ -1,0 +1,395 @@
+{
+  "provenance": "Anonymous public OpenAny contracts read 2026-12-02. All business inputs and response records below are synthetic; not proof of live availability.",
+  "fixtures": [
+    {
+      "tool": "search_reddit_posts",
+      "adapter": "reddit_search",
+      "input": {
+        "query": "fixture problem",
+        "sort": "comments",
+        "timeframe": "week"
+      },
+      "expected_backup_input": {
+        "query": "fixture problem",
+        "filter": "posts",
+        "sort": "comment_count",
+        "timeframe": "week"
+      },
+      "contract": {
+        "api": "scrapecreators_get_v1_reddit_search",
+        "api_id": "f6bb0020-877a-4be6-b7ce-30119a2ffe6b",
+        "api_version": "9ce5b18a83fae8f5f7fc98a7322e2da8ad501b402383f3a3dcd98777e4f2ec60",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "description": "Used to paginate to next page",
+              "type": "string"
+            },
+            "filter": {
+              "description": "Search posts or comments",
+              "enum": [
+                "posts",
+                "comments"
+              ],
+              "type": "string"
+            },
+            "query": {
+              "description": "Search query",
+              "type": "string"
+            },
+            "sort": {
+              "description": "Sort by. Comment search supports relevance, new, and top; comment_count is for post search only.",
+              "enum": [
+                "relevance",
+                "new",
+                "top",
+                "comment_count"
+              ],
+              "type": "string"
+            },
+            "timeframe": {
+              "description": "Post search timeframe",
+              "enum": [
+                "all",
+                "day",
+                "week",
+                "month",
+                "year"
+              ],
+              "type": "string"
+            },
+            "trim": {
+              "description": "Set to true for a trimmed down version of the response",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "type": "object"
+        },
+        "limitations": null,
+        "pricing": {
+          "charge_condition": {
+            "op": "eq",
+            "pointer": null,
+            "source": "http_status",
+            "value": 200
+          },
+          "currency": "USD",
+          "mode": "fixed",
+          "price_micro_usd": "1880",
+          "settlement": "gateway",
+          "status": "available",
+          "unit": "call"
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "request_id": "fixture-backup",
+        "data": {
+          "success": true,
+          "posts": [
+            {
+              "id": "abc123",
+              "title": "Fixture post",
+              "num_comments": 2
+            }
+          ]
+        }
+      },
+      "primary_contract": {
+        "api": "anyapi_post_v1_run_reddit_search",
+        "api_id": "285d2b41-672f-4d6a-aad0-0adb7f177b68",
+        "api_version": "69d8dde96b118deeb51c85c21bb9e0c928a02909053c6474e8ea77c32e0bab88",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": false,
+          "properties": {
+            "Idempotency-Key": {
+              "description": "Optional wallet idempotency key, scoped to this customer for 24 hours. When the gateway honors the key, this synchronous in-process execution can continue after the caller disconnects, bounded by its execution deadline. A completed replayable result charges normally exactly once and can be replayed without another provider run or charge. A pending duplicate returns 409 idempotency_in_progress; reuse with different request semantics returns 409 idempotency_conflict.",
+              "type": "string"
+            },
+            "allowFallbacks": {
+              "description": "Optional, default true. When false, only the sources listed in `source` may serve; the request is refused with no charge if none of them can. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+              "type": "boolean"
+            },
+            "cursor": {
+              "description": "Opaque pagination cursor from a previous response's nextCursor. Omit for the first page; pass it to fetch the next page of results. Include `nextCursor` in requireFields on the first request to make sure a source that supports pagination serves it.",
+              "type": "string"
+            },
+            "fields": {
+              "description": "Optional. Comma-separated keys (dotted paths like `author.name` descend into nested objects) to keep on each result item: each row of the API's result list, or the `data` object itself for an API that returns one record. Keys are matched relative to that item, not against the top-level response envelope, so use `jq` to reshape the whole envelope. Shrinks the response without changing cost.",
+              "type": "string"
+            },
+            "ignoreSources": {
+              "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves and the price is that of the dearest remaining source. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "jq": {
+              "description": "Optional. A jq expression applied to the result envelope; its output replaces `output` (multiple outputs collect into an array). Reshape freely, e.g. `jq=.data | {title, description, md: .markdown[:3500]}`. Runs sandboxed with a 250ms / 2MB budget; on failure the full result is returned with a `jqError`. Does not change cost.",
+              "type": "string"
+            },
+            "max_cost_usd": {
+              "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price.",
+              "type": "string"
+            },
+            "max_items": {
+              "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "preferLatencyUnderMs": {
+              "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "query": {
+              "description": "Free-text search across all of Reddit. Reddit's field operators are supported inside the string: subreddit:<name> to scope to one subreddit, author:<user>, title:<text>, selftext:<text>, self:yes|no, nsfw:yes|no, and boolean AND/OR/NOT. To restrict to a single subreddit you can use subreddit:<name> here, or use the reddit.subreddit_posts SKU for a plain subreddit listing.",
+              "type": "string"
+            },
+            "requireFields": {
+              "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `nextCursor` or `media`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. Name `nextCursor` only if you will fetch more than the first page: when you leave it out, a cheaper source that cannot paginate may serve the request, and its nextCursor is null, so there is no next page to ask for. A named field can still be absent on a post that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "sort": {
+              "description": "Result sort order.",
+              "enum": [
+                "relevance",
+                "hot",
+                "top",
+                "new",
+                "comments"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "description": "Optional. Source ids to prefer, in order, taken from this endpoint's `lanes[].source.id` in /catalog or /apis. Omit it and the cheapest source serves, with automatic failover. Listed sources are tried first in the order given, then the others, unless `allowFallbacks` is false. A single source with `allowFallbacks` false is served only by that source at its price, quoted and charged exactly, with no failover. The price is that of the dearest source that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "summary": {
+              "description": "Optional. Return only a structural outline (top-level keys, item counts, and per-field byte sizes) instead of the full data. Does not change cost.",
+              "type": "boolean"
+            },
+            "timeframe": {
+              "description": "Time window for results.",
+              "enum": [
+                "hour",
+                "day",
+                "week",
+                "month",
+                "year",
+                "all"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "type": "object"
+        },
+        "limitations": null,
+        "pricing": {
+          "charge_condition": {
+            "op": "eq",
+            "pointer": null,
+            "source": "http_status",
+            "value": 200
+          },
+          "currency": "USD",
+          "mode": "rules",
+          "policy": {
+            "parameters": [
+              {
+                "default": [
+                  "anonymous-octopus"
+                ],
+                "id": "selected_source",
+                "location": "body",
+                "pointer": "/source",
+                "required": false,
+                "type": "array"
+              },
+              {
+                "default": false,
+                "id": "allow_fallbacks",
+                "location": "body",
+                "pointer": "/allowFallbacks",
+                "required": false,
+                "type": "boolean"
+              }
+            ],
+            "policy_version": 2,
+            "sale": {
+              "addons": [],
+              "base_price_micro_usd": "351",
+              "max_cost_micro_usd": "350",
+              "quantities": [],
+              "rounding": "ceil",
+              "variants": [
+                {
+                  "id": "selected_source_only",
+                  "label": "\u6307\u5b9a\u6765\u6e90\u4e14\u5173\u95ed\u56de\u9000\u65f6\u7684\u539f\u5382\u57fa\u7840\u8d39",
+                  "price_micro_usd": "350",
+                  "when": [
+                    {
+                      "op": "eq",
+                      "parameter": "selected_source",
+                      "value": [
+                        "anonymous-octopus"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "parameter": "allow_fallbacks",
+                      "value": false
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "settlement": "gateway",
+          "status": "available"
+        }
+      },
+      "incompatible_input": {
+        "query": "fixture problem",
+        "sort": "comments",
+        "timeframe": "week",
+        "cursor": "source-cursor"
+      }
+    },
+    {
+      "tool": "get_reddit_comments",
+      "adapter": "reddit_comments",
+      "input": {
+        "url": "https://www.reddit.com/r/test/comments/abc123/fixture/"
+      },
+      "expected_backup_input": {
+        "postId": "abc123"
+      },
+      "contract": {
+        "api": "justoneapi_get_api_reddit_get_post_comments_v1",
+        "api_id": "eebdfe19-c2ad-4dc5-84a9-269ceb9ca69f",
+        "api_version": "488cf9d44eba97dcb0e21a5cb8ed9dc8044833cea175ba02ac89b3b27ef45589",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": false,
+          "properties": {
+            "cursor": {
+              "description": "Pagination token for the next page of results.",
+              "type": "string"
+            },
+            "postId": {
+              "description": "The unique identifier of the Reddit post.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "postId"
+          ],
+          "type": "object"
+        },
+        "limitations": null,
+        "pricing": {
+          "charge_condition": {
+            "op": "eq",
+            "pointer": "/code",
+            "source": "body",
+            "value": 0
+          },
+          "currency": "USD",
+          "mode": "fixed",
+          "price_micro_usd": "15385",
+          "settlement": "gateway",
+          "status": "available",
+          "unit": "call"
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "request_id": "fixture-backup",
+        "data": {
+          "code": 0,
+          "data": {
+            "postInfoById": {
+              "commentForest": {
+                "trees": [
+                  {
+                    "node": {
+                      "id": "t1_fixture",
+                      "content": {
+                        "markdown": "Fixture feedback"
+                      },
+                      "score": 1
+                    },
+                    "depth": 0
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "primary_contract": {
+        "api": "scrapecreators_get_v1_reddit_post_comments",
+        "api_id": "d88c3fb5-5458-4eb4-a460-0154ce56e32c",
+        "api_version": "0239576ccc973b839f4e66b20da55e027ec87825151d0e178db8f5f35aaf4018",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": false,
+          "properties": {
+            "cursor": {
+              "description": "One opaque cursor returned by the previous response to get more comments or replies. Do not combine multiple cursors.",
+              "type": "string"
+            },
+            "trim": {
+              "description": "Set to true for a trimmed down version of the response",
+              "type": "boolean"
+            },
+            "url": {
+              "description": "Reddit post URL",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        },
+        "limitations": null,
+        "pricing": {
+          "charge_condition": {
+            "op": "eq",
+            "pointer": null,
+            "source": "http_status",
+            "value": 200
+          },
+          "currency": "USD",
+          "mode": "fixed",
+          "price_micro_usd": "1880",
+          "settlement": "gateway",
+          "status": "available",
+          "unit": "call"
+        }
+      },
+      "incompatible_input": {
+        "url": "https://www.reddit.com/r/test/comments/abc123/fixture/",
+        "cursor": "source-cursor"
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "name": "@openanysi/reddit-hn-painpoint-mcp",
+  "version": "0.2.1",
+  "description": "MCP server for Reddit and Hacker News pain-point research, feature requests, and customer feedback, with bilingual guides for sourced product discovery. For Claude, Cursor, and other AI agents. Powered by OpenAny.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "Apache-2.0",
+  "bin": {
+    "reddit-hn-painpoint-mcp": "./bin/server.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "vertical.config.json",
+    "workflows",
+    "README.md",
+    "docs/README.zh-CN.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "skills"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check.mjs",
+    "smoke:package": "node scripts/smoke-package.mjs",
+    "sync:guides": "node scripts/sync-guides.mjs",
+    "prepack": "node scripts/sync-guides.mjs",
+    "verify:mcp": "node scripts/verify-mcp.mjs",
+    "verify:fallbacks": "node scripts/verify-fallbacks.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "reddit",
+    "reddit-mcp",
+    "hacker-news",
+    "pain-points",
+    "feature-requests",
+    "customer-feedback",
+    "product-discovery",
+    "product-research",
+    "competitor-research",
+    "indie-hackers",
+    "saas",
+    "ai-agents",
+    "claude",
+    "cursor",
+    "no-cookie",
+    "hn",
+    "hackernews",
+    "customer-discovery",
+    "用户痛点",
+    "需求挖掘"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/openanysi/mcp-servers.git",
+    "directory": "packages/reddit-hn-painpoint-mcp"
+  },
+  "dependencies": {
+    "@openanysi/openany-core": "0.1.2"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0"
+  },
+  "homepage": "https://github.com/openanysi/mcp-servers/tree/main/packages/reddit-hn-painpoint-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/openanysi/mcp-servers/issues"
+  }
+}

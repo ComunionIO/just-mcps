@@ -1,0 +1,106 @@
+{
+  "api": "apish_get_xiaohongshu_v1_note_comments",
+  "api_id": "6499628e-9e03-4697-9ea0-ae93250a7933",
+  "api_version": "224b2fb36017d73173e33e5c451a8d4c4cdab311d7ba5300f7d38eeed5670b27",
+  "title": "Xiaohongshu (RedNote) Top Note Comments API",
+  "provider": "apish",
+  "method": "GET",
+  "public_path": "/v1/agent-apis/apish/xiaohongshu/v1/note/comments",
+  "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "properties": {
+      "fields": {
+        "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+        "type": "string"
+      },
+      "fresh": {
+        "description": "1 skips the 24-hour cache and fetches live.",
+        "enum": [
+          "1"
+        ],
+        "type": "string"
+      },
+      "note_id": {
+        "description": "Note id (24 hex characters), with xsec_token, instead of url.",
+        "type": "string"
+      },
+      "output": {
+        "description": "JSON only for this OpenAny implementation. Omit output or use json; CSV and NDJSON exports are not supported.",
+        "enum": [
+          "json"
+        ],
+        "type": "string"
+      },
+      "raw": {
+        "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+        "enum": [
+          "0",
+          "1"
+        ],
+        "type": "string"
+      },
+      "records": {
+        "description": "With output=csv|ndjson: the top-level list to turn into rows (e.g. `reviews`), or `.` for the whole object as one row.",
+        "type": "string"
+      },
+      "url": {
+        "description": "A xiaohongshu.com note link with its xsec_token (explore/<id>?xsec_token=... or discovery/item/<id>?xsec_token=...).",
+        "type": "string"
+      },
+      "xsec_token": {
+        "description": "The note's xsec_token (from the link), with note_id.",
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "pricing": {
+    "charge_condition": {
+      "op": "exists",
+      "pointer": "/credits_used",
+      "source": "body",
+      "value": [
+        null
+      ]
+    },
+    "currency": "USD",
+    "mode": "rules",
+    "policy": {
+      "parameters": [],
+      "policy_version": 2,
+      "sale": {
+        "addons": [],
+        "base_price_micro_usd": "0",
+        "max_cost_micro_usd": "2000",
+        "quantities": [
+          {
+            "id": "upstream_credits",
+            "label": "Actual API.SH credits used",
+            "max_quantity": "1",
+            "measure": "value",
+            "pointer": "/credits_used",
+            "price_micro_usd": "2000",
+            "quantity_scale": 0,
+            "source": "response",
+            "unit": "credit",
+            "unit_quantity": "1",
+            "when": []
+          }
+        ],
+        "rounding": "ceil",
+        "variants": []
+      }
+    },
+    "settlement": "gateway",
+    "status": "available"
+  },
+  "price_summary": {
+    "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+    "is_quote": false,
+    "mode": "rules",
+    "settlement": "gateway",
+    "status": "available"
+  },
+  "limitations": null
+}

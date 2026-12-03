@@ -1,0 +1,4 @@
+interface:
+  display_name: "Xiaohongshu Research"
+  short_description: "Research RedNote notes and draft sourced content"
+  default_prompt: "Use $xiaohongshu-research to research Xiaohongshu notes, analyze audience comments, and draft content from real product facts."

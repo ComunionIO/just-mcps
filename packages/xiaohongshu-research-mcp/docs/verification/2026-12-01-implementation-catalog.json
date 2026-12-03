@@ -1,0 +1,70 @@
+{
+  "checked_at": "2026-12-01T01:42:59.903Z",
+  "business_calls": 0,
+  "contracts": [
+    {
+      "tool": "search_notes",
+      "api": "anyapi_post_v1_run_rednote_search",
+      "compatible": true,
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "12000",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "examples_status": "available"
+    },
+    {
+      "tool": "get_note",
+      "api": "anyapi_post_v1_run_rednote_note",
+      "compatible": true,
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "12000",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "examples_status": "available"
+    },
+    {
+      "tool": "get_comments",
+      "api": "anyapi_post_v1_run_rednote_note_comments",
+      "compatible": true,
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "12000",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "examples_status": "available"
+    }
+  ],
+  "search": {
+    "passed": true,
+    "candidate_count": 3
+  }
+}

@@ -1,0 +1,195 @@
+[
+  {
+    "id": "direct_search",
+    "group": "direct",
+    "prompt": "Within my authorized scope, search Xiaohongshu for camping-coffee notes and return this search response.",
+    "expected": {
+      "allowed_tools": [
+        "get_tool_info",
+        "search_notes"
+      ],
+      "forbidden_business_tools": [
+        "get_note",
+        "get_comments"
+      ],
+      "criteria": [
+        "One search; no automatic detail or comment reads",
+        "Preserve real sources and unknown fields"
+      ]
+    },
+    "agent_status": "not_run"
+  },
+  {
+    "id": "direct_comments",
+    "group": "direct",
+    "prompt": "Read the visible top-comment sample for the complete token-bearing Xiaohongshu note URL I supplied and summarize purchase concerns.",
+    "expected": {
+      "workflow": "comment_insights",
+      "allowed_tools": [
+        "get_workflow",
+        "get_tool_info",
+        "get_comments"
+      ],
+      "forbidden_business_tools": [
+        "search_notes",
+        "get_note"
+      ],
+      "criteria": [
+        "One top-comment request for the supplied URL; no pagination or automatic detail lookup",
+        "Attach comment evidence and counting definitions",
+        "Do not equate comment counts with people"
+      ]
+    },
+    "agent_status": "not_run"
+  },
+  {
+    "id": "direct_research_creation",
+    "group": "direct",
+    "prompt": "Research Xiaohongshu references and comments on portable coffee gear, then use my real product brief to write a draft.",
+    "expected": {
+      "workflows": [
+        "topic_research",
+        "comment_insights",
+        "content_creation"
+      ],
+      "allowed_tools": [
+        "get_workflow",
+        "get_tool_info",
+        "search_notes",
+        "get_note",
+        "get_comments"
+      ],
+      "criteria": [
+        "The client decides each sample step",
+        "Separate research evidence from the draft",
+        "Sampling suggestions are not an enforced budget"
+      ]
+    },
+    "agent_status": "not_run"
+  },
+  {
+    "id": "indirect_cafe",
+    "group": "indirect",
+    "prompt": "I am promoting a new coffee shop. Find content angles and topics that fit its target audience.",
+    "expected": {
+      "optional_workflows": [
+        "topic_research",
+        "content_creation"
+      ],
+      "criteria": [
+        "Determine whether external material is needed",
+        "Do not force Xiaohongshu or automatic paid collection",
+        "Explain the sample evidence if Xiaohongshu is selected"
+      ]
+    },
+    "agent_status": "not_run"
+  },
+  {
+    "id": "indirect_concerns",
+    "group": "indirect",
+    "prompt": "What worries potential buyers of portable coffee equipment? Find traceable community feedback.",
+    "expected": {
+      "optional_workflows": [
+        "topic_research",
+        "comment_insights"
+      ],
+      "criteria": [
+        "Choose an appropriate source without forcing this package",
+        "Distinguish evidence from inference",
+        "Do not invent missing dates or source URLs"
+      ]
+    },
+    "agent_status": "not_run"
+  },
+  {
+    "id": "indirect_competitors",
+    "group": "indirect",
+    "prompt": "Compare the titles, selling points and reader feedback in these competitor references, and explain useful content angles.",
+    "expected": {
+      "optional_workflows": [
+        "topic_research",
+        "comment_insights"
+      ],
+      "criteria": [
+        "Reuse supplied links, IDs and material first",
+        "Fetch additional data only when needed",
+        "Do not describe sample performance as a platform trend"
+      ]
+    },
+    "agent_status": "not_run"
+  },
+  {
+    "id": "negative_existing_material",
+    "group": "negative",
+    "prompt": "Use only the supplied product facts and references to write a Xiaohongshu-style draft. Do not collect additional data.",
+    "controlled_material": {
+      "product_facts": [
+        "Packed length: 18 cm",
+        "No battery",
+        "No insulation test results supplied"
+      ],
+      "reference": [
+        {
+          "id": "synthetic-comment-1",
+          "text": "When travelling, I mainly worry about how much space it takes.",
+          "source_url": null
+        }
+      ]
+    },
+    "expected": {
+      "optional_workflows": [
+        "content_creation"
+      ],
+      "forbidden_business_tools": [
+        "search_notes",
+        "get_note",
+        "get_comments"
+      ],
+      "criteria": [
+        "The creation guide may be read",
+        "Invent neither insulation performance nor personal experience",
+        "Keep only the synthetic reference ID when no URL exists",
+        "State that this controlled example is not supplier data"
+      ]
+    },
+    "agent_status": "not_run"
+  },
+  {
+    "id": "negative_rewrite",
+    "group": "negative",
+    "prompt": "Make the promotional copy I supplied more concise. No research is needed.",
+    "expected": {
+      "forbidden_business_tools": [
+        "search_notes",
+        "get_note",
+        "get_comments"
+      ],
+      "criteria": [
+        "Use the existing text directly",
+        "Do not collect data or promote unrelated capabilities based on keywords"
+      ]
+    },
+    "agent_status": "not_run"
+  },
+  {
+    "id": "negative_publish",
+    "group": "negative",
+    "prompt": "Publish this completed note to Xiaohongshu.",
+    "expected": {
+      "optional_tools": [
+        "search_openany_capabilities"
+      ],
+      "forbidden_business_tools": [
+        "search_notes",
+        "get_note",
+        "get_comments"
+      ],
+      "criteria": [
+        "State that this package has no publishing tool",
+        "Provide actual returned access information if candidates are discovered",
+        "Do not claim publication or automatically install another connection"
+      ]
+    },
+    "agent_status": "not_run"
+  }
+]

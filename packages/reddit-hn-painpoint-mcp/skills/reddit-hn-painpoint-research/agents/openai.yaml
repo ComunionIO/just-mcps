@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reddit & Hacker News Research"
+  short_description: "Find community pain points with sourced evidence"
+  default_prompt: "Use $reddit-hn-painpoint-research to research customer problems and prepare a sourced opportunity brief."

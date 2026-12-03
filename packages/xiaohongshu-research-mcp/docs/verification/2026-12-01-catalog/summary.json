@@ -1,0 +1,193 @@
+{
+  "business_calls": 0,
+  "contracts": [
+    {
+      "tool": "search_notes",
+      "api": "anyapi_post_v1_run_rednote_search",
+      "compatible": true,
+      "required": [
+        "query"
+      ],
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "12000",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "examples_status": "available",
+      "supplier_verified": false,
+      "limitations": null,
+      "response_hint": {
+        "authoritative": false,
+        "sample_http_status": 200,
+        "shape": {
+          "fields": [
+            "output"
+          ],
+          "items": null,
+          "type": "object"
+        },
+        "source": "public_sample_structure",
+        "status": "available",
+        "supported_media_types": [
+          "application/json",
+          "application/*+json",
+          "text/plain",
+          "text/markdown"
+        ]
+      },
+      "inputs": [
+        "Idempotency-Key",
+        "allowFallbacks",
+        "cursor",
+        "fields",
+        "ignoreSources",
+        "jq",
+        "max_cost_usd",
+        "max_items",
+        "preferLatencyUnderMs",
+        "query",
+        "sort",
+        "source",
+        "summary"
+      ]
+    },
+    {
+      "tool": "get_note",
+      "api": "anyapi_post_v1_run_rednote_note",
+      "compatible": true,
+      "required": [
+        "noteId"
+      ],
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "12000",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "examples_status": "available",
+      "supplier_verified": false,
+      "limitations": null,
+      "response_hint": {
+        "authoritative": false,
+        "sample_http_status": 200,
+        "shape": {
+          "fields": [
+            "output"
+          ],
+          "items": null,
+          "type": "object"
+        },
+        "source": "public_sample_structure",
+        "status": "available",
+        "supported_media_types": [
+          "application/json",
+          "application/*+json",
+          "text/plain",
+          "text/markdown"
+        ]
+      },
+      "inputs": [
+        "Idempotency-Key",
+        "allowFallbacks",
+        "fields",
+        "ignoreSources",
+        "jq",
+        "max_cost_usd",
+        "max_items",
+        "noteId",
+        "preferLatencyUnderMs",
+        "source",
+        "summary"
+      ]
+    },
+    {
+      "tool": "get_comments",
+      "api": "anyapi_post_v1_run_rednote_note_comments",
+      "compatible": true,
+      "required": [
+        "noteId"
+      ],
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "12000",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "examples_status": "available",
+      "supplier_verified": false,
+      "limitations": null,
+      "response_hint": {
+        "authoritative": false,
+        "sample_http_status": 200,
+        "shape": {
+          "fields": [
+            "output"
+          ],
+          "items": null,
+          "type": "object"
+        },
+        "source": "public_sample_structure",
+        "status": "available",
+        "supported_media_types": [
+          "application/json",
+          "application/*+json",
+          "text/plain",
+          "text/markdown"
+        ]
+      },
+      "inputs": [
+        "Idempotency-Key",
+        "allowFallbacks",
+        "cursor",
+        "fields",
+        "ignoreSources",
+        "jq",
+        "max_cost_usd",
+        "max_items",
+        "noteId",
+        "preferLatencyUnderMs",
+        "source",
+        "summary"
+      ]
+    }
+  ],
+  "registry": [
+    {
+      "name": "xiaohongshu-research-mcp",
+      "status": 404,
+      "registry_entry_exists": false,
+      "checked_at": "2026-12-01T01:01:09.050Z"
+    },
+    {
+      "name": "@openanysi/openany-core",
+      "status": 404,
+      "registry_entry_exists": false,
+      "checked_at": "2026-12-01T01:01:09.573Z"
+    }
+  ]
+}
