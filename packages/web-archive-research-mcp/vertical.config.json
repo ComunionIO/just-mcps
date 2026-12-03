@@ -94,6 +94,9 @@
         "status": "status",
         "to": "to",
         "url": "url"
+      },
+      "resultHints": {
+        "itemsPath": "/data/snapshots"
       }
     },
     {
@@ -177,6 +180,9 @@
         "output": "output",
         "timestamp": "timestamp",
         "url": "url"
+      },
+      "resultHints": {
+        "foundPath": "/data/available"
       }
     }
   ],

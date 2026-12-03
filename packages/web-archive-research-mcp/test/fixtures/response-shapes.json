@@ -1,0 +1,16 @@
+[
+  {
+    "tool": "list_snapshots",
+    "hints": {
+      "itemsPath": "/data/snapshots"
+    },
+    "evidence": "Pointer observed in authorized real response; test values are synthetic."
+  },
+  {
+    "tool": "find_nearest_snapshot",
+    "hints": {
+      "foundPath": "/data/available"
+    },
+    "evidence": "Observed boolean availability in authorized real response; test values are synthetic."
+  }
+]

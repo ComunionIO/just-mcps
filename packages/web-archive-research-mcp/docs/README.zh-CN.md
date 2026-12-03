@@ -116,9 +116,9 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `list_snapshots` | `collapse` (string, optional); values: `hour`, `day`, `month`, `year`, `content`, `url`; `cursor` (string, optional); `from` (string, optional); `limit` (integer, optional); `match` (string, optional); values: `exact`, `prefix`, `host`, `domain`; `mime` (string, optional); `order` (string, optional); values: `oldest`, `newest`; `output` (string, optional); values: `json`; `status` (string, optional); `to` (string, optional); `url` (string, required) | List snapshots | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `get_archived_page` | `format` (string, optional); values: `markdown`, `text`, `html`, `raw`; `output` (string, optional); values: `json`; `timestamp` (string, optional); `url` (string, required) | Get archived page | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `find_nearest_snapshot` | `output` (string, optional); values: `json`; `timestamp` (string, optional); `url` (string, required) | Find nearest snapshot | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `list_snapshots` | `collapse` (string, optional); values: `hour`, `day`, `month`, `year`, `content`, `url`; `cursor` (string, optional); `from` (string, optional); `limit` (integer, optional); `match` (string, optional); values: `exact`, `prefix`, `host`, `domain`; `mime` (string, optional); `order` (string, optional); values: `oldest`, `newest`; `output` (string, optional); values: `json`; `status` (string, optional); `to` (string, optional); `url` (string, required) | List snapshots | `timestamp`, `url`, `snapshot_url`, `status`, `mime`；字段及完整性由来源决定。 |
+| `get_archived_page` | `format` (string, optional); values: `markdown`, `text`, `html`, `raw`; `output` (string, optional); values: `json`; `timestamp` (string, optional); `url` (string, required) | Get archived page | `title`, `content`, `snapshot_url`, `captured_url`, `timestamp`；字段及完整性由来源决定。 |
+| `find_nearest_snapshot` | `output` (string, optional); values: `json`; `timestamp` (string, optional); `url` (string, required) | Find nearest snapshot | `available`, `snapshot_url`, `url`, `timestamp`, `status`；字段及完整性由来源决定。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 
