@@ -152,6 +152,7 @@
 | `@openanysi/football-match-research-mcp` | 5 | 足球赛程、球队与比赛资料研究 | [EN](../packages/football-match-research-mcp/README.md) · [中文](../packages/football-match-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/chess-game-research-mcp` | 6 | 棋手、对局与 PGN 样本研究 | [EN](../packages/chess-game-research-mcp/README.md) · [中文](../packages/chess-game-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/collectibles-price-research-mcp` | 6 | 游戏收藏品和卡牌价格资料比较 | [EN](../packages/collectibles-price-research-mcp/README.md) · [中文](../packages/collectibles-price-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/wechat-channels-creator-mcp` | 6 | 微信视频号视频与账号搜索、已知 finder 用户名账号资料调研 | [EN](../packages/wechat-channels-creator-mcp/README.md) · [中文](../packages/wechat-channels-creator-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 

@@ -1,0 +1,126 @@
+{
+  "packageName": "@openanysi/wechat-channels-creator-mcp",
+  "instructions": "Wechat Channels Creator provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_accounts",
+      "api": "justoneapi_post_api_weixin_channels_search_account_v3",
+      "title": "Search accounts",
+      "description": "Search accounts. Inspect get_tool_info before this atomic read-only request. Search WeChat Channels videos/accounts and inspect a known finder username. Search-account IDs are not automatically interchangeable with v2_...@finder usernames; validate linkage from actual responses. No private messages, publishing, full platform rankings or hidden identity resolution.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "description": "Query.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "inputMapping": {
+        "query": "keyword"
+      }
+    },
+    {
+      "name": "get_account",
+      "api": "tikhub_post_api_v1_wechat_channels_v2_fetch_channel_info",
+      "title": "Get account",
+      "description": "Get account. Inspect get_tool_info before this atomic read-only request. Search WeChat Channels videos/accounts and inspect a known finder username. Search-account IDs are not automatically interchangeable with v2_...@finder usernames; validate linkage from actual responses. No private messages, publishing, full platform rankings or hidden identity resolution.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "username": {
+            "description": "Username.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "username"
+        ]
+      },
+      "inputMapping": {
+        "username": "username"
+      }
+    },
+    {
+      "name": "search_videos",
+      "api": "tikhub_post_api_v1_wechat_search_v2_fetch_search_videos",
+      "title": "Search videos",
+      "description": "Search videos. Inspect get_tool_info before this atomic read-only request. Search WeChat Channels videos/accounts and inspect a known finder username. Search-account IDs are not automatically interchangeable with v2_...@finder usernames; validate linkage from actual responses. No private messages, publishing, full platform rankings or hidden identity resolution.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "description": "Cursor.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "duration": {
+            "description": "Duration.",
+            "type": "string"
+          },
+          "query": {
+            "description": "Query.",
+            "type": "string"
+          },
+          "offset": {
+            "description": "Offset.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "publish_time": {
+            "description": "Publish time.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Sort.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "inputMapping": {
+        "cursor": "cursor",
+        "duration": "duration",
+        "query": "keyword",
+        "offset": "offset",
+        "publish_time": "publish_time",
+        "sort": "sort"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}
