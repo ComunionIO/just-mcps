@@ -1,0 +1,342 @@
+{
+  "packageName": "@openanysi/ev-charging-location-mcp",
+  "instructions": "Ev Charging Location provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_nearby_stations",
+      "api": "apish_get_plugshare_v1_nearby",
+      "title": "Search nearby stations",
+      "description": "Search nearby stations. Inspect get_tool_info before this single read-only request. Search nearby or by text, then read a known charging location. Preserve coordinates, connector and power details; a reported status is not a guarantee that a charger will be available on arrival.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "amenities": {
+            "type": "string",
+            "description": "Amenity ids, comma-separated (1 Lodging, 2 Dining, 3 Restrooms, 4 EV Parking, 5 Valet Parking, 6 Park, 7 WiFi, 8 Shopping, 9 Grocery, 10 Hiking, 11 Camping)."
+          },
+          "available_now": {
+            "type": "boolean",
+            "description": "Only locations with a station reported available now."
+          },
+          "coming_soon": {
+            "enum": [
+              "include",
+              "only",
+              "exclude"
+            ],
+            "type": "string",
+            "description": "include (default), only, or exclude locations that are not open yet."
+          },
+          "connectors": {
+            "type": "string",
+            "description": "Connector type ids, comma-separated (from /plugshare/v1/filters, e.g. 13 = CCS1, 26 = NACS (Tesla), 2 = J-1772, 3 = CHAdeMO)."
+          },
+          "exclude_dealerships": {
+            "type": "boolean",
+            "description": "Leave out car dealerships."
+          },
+          "exclude_networks": {
+            "type": "string",
+            "description": "Leave out these network ids, comma-separated."
+          },
+          "exclude_places": {
+            "type": "string",
+            "description": "Leave out these place types, comma-separated."
+          },
+          "exclude_rivian_only": {
+            "type": "boolean",
+            "description": "Leave out locations only Rivian drivers can use."
+          },
+          "exclude_tesla_only": {
+            "type": "boolean",
+            "description": "Leave out locations only Tesla drivers can use."
+          },
+          "free_only": {
+            "type": "boolean",
+            "description": "Only locations that are free to use."
+          },
+          "include_restricted": {
+            "type": "boolean",
+            "description": "false: public locations only (default true: also locations restricted to customers, guests, residents...)."
+          },
+          "latitude": {
+            "type": "number",
+            "description": "Latitude of the point."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Locations to return (1-100, default 20)."
+          },
+          "longitude": {
+            "type": "number",
+            "description": "Longitude of the point."
+          },
+          "max_power": {
+            "type": "integer",
+            "description": "Maximum charging power in kW."
+          },
+          "min_plugscore": {
+            "type": "integer",
+            "description": "Minimum PlugScore (1-10)."
+          },
+          "min_power": {
+            "type": "integer",
+            "description": "Minimum charging power in kW."
+          },
+          "min_stations": {
+            "type": "integer",
+            "description": "At least this many stations at the location."
+          },
+          "networks": {
+            "type": "string",
+            "description": "Only these network ids, comma-separated (from /plugshare/v1/networks)."
+          },
+          "output": {
+            "enum": [
+              "json"
+            ],
+            "type": "string",
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported."
+          },
+          "parking": {
+            "type": "string",
+            "description": "Parking attribute ids, comma-separated (e.g. COVERED, GARAGE, PULL_IN, PULL_THROUGH; see /plugshare/v1/filters)."
+          },
+          "places": {
+            "type": "string",
+            "description": "Only these place types, comma-separated (e.g. HOTEL, AIRPORT, GROCERY_STORE; see /plugshare/v1/filters)."
+          },
+          "radius_m": {
+            "type": "integer",
+            "description": "Only locations within this many metres."
+          }
+        },
+        "required": [
+          "latitude",
+          "longitude"
+        ]
+      },
+      "inputMapping": {
+        "amenities": "amenities",
+        "available_now": "available_now",
+        "coming_soon": "coming_soon",
+        "connectors": "connectors",
+        "exclude_dealerships": "exclude_dealerships",
+        "exclude_networks": "exclude_networks",
+        "exclude_places": "exclude_places",
+        "exclude_rivian_only": "exclude_rivian_only",
+        "exclude_tesla_only": "exclude_tesla_only",
+        "free_only": "free_only",
+        "include_restricted": "include_restricted",
+        "latitude": "latitude",
+        "limit": "limit",
+        "longitude": "longitude",
+        "max_power": "max_power",
+        "min_plugscore": "min_plugscore",
+        "min_power": "min_power",
+        "min_stations": "min_stations",
+        "networks": "networks",
+        "output": "output",
+        "parking": "parking",
+        "places": "places",
+        "radius_m": "radius_m"
+      }
+    },
+    {
+      "name": "get_station",
+      "api": "apish_get_plugshare_v1_location",
+      "title": "Get station",
+      "description": "Get station. Inspect get_tool_info before this single read-only request. Search nearby or by text, then read a known charging location. Preserve coordinates, connector and power details; a reported status is not a guarantee that a charger will be available on arrival.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "PlugShare location id or a plugshare.com/location/<id> link."
+          },
+          "output": {
+            "enum": [
+              "json"
+            ],
+            "type": "string",
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "inputMapping": {
+        "id": "id",
+        "output": "output"
+      }
+    },
+    {
+      "name": "search_stations",
+      "api": "apish_get_plugshare_v1_search",
+      "title": "Search stations",
+      "description": "Search stations. Inspect get_tool_info before this single read-only request. Search nearby or by text, then read a known charging location. Preserve coordinates, connector and power details; a reported status is not a guarantee that a charger will be available on arrival.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "amenities": {
+            "type": "string",
+            "description": "Amenity ids, comma-separated (1 Lodging, 2 Dining, 3 Restrooms, 4 EV Parking, 5 Valet Parking, 6 Park, 7 WiFi, 8 Shopping, 9 Grocery, 10 Hiking, 11 Camping)."
+          },
+          "available_now": {
+            "type": "boolean",
+            "description": "Only locations with a station reported available now."
+          },
+          "coming_soon": {
+            "enum": [
+              "include",
+              "only",
+              "exclude"
+            ],
+            "type": "string",
+            "description": "include (default), only, or exclude locations that are not open yet."
+          },
+          "connectors": {
+            "type": "string",
+            "description": "Connector type ids, comma-separated (from /plugshare/v1/filters, e.g. 13 = CCS1, 26 = NACS (Tesla), 2 = J-1772, 3 = CHAdeMO)."
+          },
+          "exclude_dealerships": {
+            "type": "boolean",
+            "description": "Leave out car dealerships."
+          },
+          "exclude_networks": {
+            "type": "string",
+            "description": "Leave out these network ids, comma-separated."
+          },
+          "exclude_places": {
+            "type": "string",
+            "description": "Leave out these place types, comma-separated."
+          },
+          "exclude_rivian_only": {
+            "type": "boolean",
+            "description": "Leave out locations only Rivian drivers can use."
+          },
+          "exclude_tesla_only": {
+            "type": "boolean",
+            "description": "Leave out locations only Tesla drivers can use."
+          },
+          "free_only": {
+            "type": "boolean",
+            "description": "Only locations that are free to use."
+          },
+          "include_restricted": {
+            "type": "boolean",
+            "description": "false: public locations only (default true: also locations restricted to customers, guests, residents...)."
+          },
+          "latitude": {
+            "type": "number",
+            "description": "Latitude to rank results from."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Locations to return (1-50, default 20)."
+          },
+          "longitude": {
+            "type": "number",
+            "description": "Longitude to rank results from."
+          },
+          "max_power": {
+            "type": "integer",
+            "description": "Maximum charging power in kW."
+          },
+          "min_plugscore": {
+            "type": "integer",
+            "description": "Minimum PlugScore (1-10)."
+          },
+          "min_power": {
+            "type": "integer",
+            "description": "Minimum charging power in kW."
+          },
+          "min_stations": {
+            "type": "integer",
+            "description": "At least this many stations at the location."
+          },
+          "networks": {
+            "type": "string",
+            "description": "Only these network ids, comma-separated (from /plugshare/v1/networks)."
+          },
+          "output": {
+            "enum": [
+              "json"
+            ],
+            "type": "string",
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported."
+          },
+          "parking": {
+            "type": "string",
+            "description": "Parking attribute ids, comma-separated (e.g. COVERED, GARAGE, PULL_IN, PULL_THROUGH; see /plugshare/v1/filters)."
+          },
+          "places": {
+            "type": "string",
+            "description": "Only these place types, comma-separated (e.g. HOTEL, AIRPORT, GROCERY_STORE; see /plugshare/v1/filters)."
+          },
+          "query": {
+            "type": "string",
+            "description": "Keywords, e.g. a business or network name."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "inputMapping": {
+        "amenities": "amenities",
+        "available_now": "available_now",
+        "coming_soon": "coming_soon",
+        "connectors": "connectors",
+        "exclude_dealerships": "exclude_dealerships",
+        "exclude_networks": "exclude_networks",
+        "exclude_places": "exclude_places",
+        "exclude_rivian_only": "exclude_rivian_only",
+        "exclude_tesla_only": "exclude_tesla_only",
+        "free_only": "free_only",
+        "include_restricted": "include_restricted",
+        "latitude": "latitude",
+        "limit": "limit",
+        "longitude": "longitude",
+        "max_power": "max_power",
+        "min_plugscore": "min_plugscore",
+        "min_power": "min_power",
+        "min_stations": "min_stations",
+        "networks": "networks",
+        "output": "output",
+        "parking": "parking",
+        "places": "places",
+        "query": "query"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}

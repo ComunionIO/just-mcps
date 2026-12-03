@@ -97,6 +97,7 @@
 | `@openanysi/zillow-property-research-mcp` | 5 | 美国住宅挂牌与房源资料研究 | [EN](../packages/zillow-property-research-mcp/README.md) · [中文](../packages/zillow-property-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/flight-fare-research-mcp` | 4 | 指定航线与日期的 Google Flights 行程和报价调研 | [EN](../packages/flight-fare-research-mcp/README.md) · [中文](../packages/flight-fare-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/airport-flight-status-research-mcp` | 5 | 航空公司在飞航班与机场航班板信息调研 | [EN](../packages/airport-flight-status-research-mcp/README.md) · [中文](../packages/airport-flight-status-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/ev-charging-location-mcp` | 6 | 充电站发现与站点资料比较 | [EN](../packages/ev-charging-location-mcp/README.md) · [中文](../packages/ev-charging-location-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 

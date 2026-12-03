@@ -1,0 +1,508 @@
+[
+  {
+    "tool": "search_nearby_stations",
+    "input": {
+      "latitude": 47.6062,
+      "longitude": -122.3321,
+      "limit": 1,
+      "output": "json"
+    },
+    "contract": {
+      "api": "apish_get_plugshare_v1_nearby",
+      "api_version": "b6075496a5e0a4659e81b6e3d129e64f18d41347fd036c7e6d4a19ab1c1f54b5",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "amenities": {
+            "description": "Amenity ids, comma-separated (1 Lodging, 2 Dining, 3 Restrooms, 4 EV Parking, 5 Valet Parking, 6 Park, 7 WiFi, 8 Shopping, 9 Grocery, 10 Hiking, 11 Camping).",
+            "type": "string"
+          },
+          "available_now": {
+            "description": "Only locations with a station reported available now.",
+            "type": "boolean"
+          },
+          "coming_soon": {
+            "description": "include (default), only, or exclude locations that are not open yet.",
+            "enum": [
+              "include",
+              "only",
+              "exclude"
+            ],
+            "type": "string"
+          },
+          "connectors": {
+            "description": "Connector type ids, comma-separated (from /plugshare/v1/filters, e.g. 13 = CCS1, 26 = NACS (Tesla), 2 = J-1772, 3 = CHAdeMO).",
+            "type": "string"
+          },
+          "exclude_dealerships": {
+            "description": "Leave out car dealerships.",
+            "type": "boolean"
+          },
+          "exclude_networks": {
+            "description": "Leave out these network ids, comma-separated.",
+            "type": "string"
+          },
+          "exclude_places": {
+            "description": "Leave out these place types, comma-separated.",
+            "type": "string"
+          },
+          "exclude_rivian_only": {
+            "description": "Leave out locations only Rivian drivers can use.",
+            "type": "boolean"
+          },
+          "exclude_tesla_only": {
+            "description": "Leave out locations only Tesla drivers can use.",
+            "type": "boolean"
+          },
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "free_only": {
+            "description": "Only locations that are free to use.",
+            "type": "boolean"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "include_restricted": {
+            "description": "false: public locations only (default true: also locations restricted to customers, guests, residents...).",
+            "type": "boolean"
+          },
+          "latitude": {
+            "description": "Latitude of the point.",
+            "type": "number"
+          },
+          "limit": {
+            "description": "Locations to return (1-100, default 20).",
+            "type": "integer"
+          },
+          "longitude": {
+            "description": "Longitude of the point.",
+            "type": "number"
+          },
+          "max_power": {
+            "description": "Maximum charging power in kW.",
+            "type": "integer"
+          },
+          "min_plugscore": {
+            "description": "Minimum PlugScore (1-10).",
+            "type": "integer"
+          },
+          "min_power": {
+            "description": "Minimum charging power in kW.",
+            "type": "integer"
+          },
+          "min_stations": {
+            "description": "At least this many stations at the location.",
+            "type": "integer"
+          },
+          "networks": {
+            "description": "Only these network ids, comma-separated (from /plugshare/v1/networks).",
+            "type": "string"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "parking": {
+            "description": "Parking attribute ids, comma-separated (e.g. COVERED, GARAGE, PULL_IN, PULL_THROUGH; see /plugshare/v1/filters).",
+            "type": "string"
+          },
+          "places": {
+            "description": "Only these place types, comma-separated (e.g. HOTEL, AIRPORT, GROCERY_STORE; see /plugshare/v1/filters).",
+            "type": "string"
+          },
+          "radius_m": {
+            "description": "Only locations within this many metres.",
+            "type": "integer"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "With output=csv|ndjson: the top-level list to turn into rows (e.g. `reviews`), or `.` for the whole object as one row.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "latitude",
+          "longitude"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api retrieved 2026-12-03. Fixture examples validate the input contract only and do not establish business availability."
+  },
+  {
+    "tool": "get_station",
+    "input": {
+      "id": "123456",
+      "output": "json"
+    },
+    "contract": {
+      "api": "apish_get_plugshare_v1_location",
+      "api_version": "c4366fbf47bb20ade3b125f8e03107b39d5f5e9228bdef6f83b95285bea4726b",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "id": {
+            "description": "PlugShare location id or a plugshare.com/location/<id> link.",
+            "type": "string"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "With output=csv|ndjson: the top-level list to turn into rows (e.g. `reviews`), or `.` for the whole object as one row.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api retrieved 2026-12-03. Fixture examples validate the input contract only and do not establish business availability."
+  },
+  {
+    "tool": "search_stations",
+    "input": {
+      "query": "Seattle",
+      "limit": 1,
+      "output": "json"
+    },
+    "contract": {
+      "api": "apish_get_plugshare_v1_search",
+      "api_version": "a12e9ee944bf30921e42a9ca3a20f2d3f9f62358560fba9294e05d87e677512e",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "amenities": {
+            "description": "Amenity ids, comma-separated (1 Lodging, 2 Dining, 3 Restrooms, 4 EV Parking, 5 Valet Parking, 6 Park, 7 WiFi, 8 Shopping, 9 Grocery, 10 Hiking, 11 Camping).",
+            "type": "string"
+          },
+          "available_now": {
+            "description": "Only locations with a station reported available now.",
+            "type": "boolean"
+          },
+          "coming_soon": {
+            "description": "include (default), only, or exclude locations that are not open yet.",
+            "enum": [
+              "include",
+              "only",
+              "exclude"
+            ],
+            "type": "string"
+          },
+          "connectors": {
+            "description": "Connector type ids, comma-separated (from /plugshare/v1/filters, e.g. 13 = CCS1, 26 = NACS (Tesla), 2 = J-1772, 3 = CHAdeMO).",
+            "type": "string"
+          },
+          "exclude_dealerships": {
+            "description": "Leave out car dealerships.",
+            "type": "boolean"
+          },
+          "exclude_networks": {
+            "description": "Leave out these network ids, comma-separated.",
+            "type": "string"
+          },
+          "exclude_places": {
+            "description": "Leave out these place types, comma-separated.",
+            "type": "string"
+          },
+          "exclude_rivian_only": {
+            "description": "Leave out locations only Rivian drivers can use.",
+            "type": "boolean"
+          },
+          "exclude_tesla_only": {
+            "description": "Leave out locations only Tesla drivers can use.",
+            "type": "boolean"
+          },
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "free_only": {
+            "description": "Only locations that are free to use.",
+            "type": "boolean"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "include_restricted": {
+            "description": "false: public locations only (default true: also locations restricted to customers, guests, residents...).",
+            "type": "boolean"
+          },
+          "latitude": {
+            "description": "Latitude to rank results from.",
+            "type": "number"
+          },
+          "limit": {
+            "description": "Locations to return (1-50, default 20).",
+            "type": "integer"
+          },
+          "longitude": {
+            "description": "Longitude to rank results from.",
+            "type": "number"
+          },
+          "max_power": {
+            "description": "Maximum charging power in kW.",
+            "type": "integer"
+          },
+          "min_plugscore": {
+            "description": "Minimum PlugScore (1-10).",
+            "type": "integer"
+          },
+          "min_power": {
+            "description": "Minimum charging power in kW.",
+            "type": "integer"
+          },
+          "min_stations": {
+            "description": "At least this many stations at the location.",
+            "type": "integer"
+          },
+          "networks": {
+            "description": "Only these network ids, comma-separated (from /plugshare/v1/networks).",
+            "type": "string"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "parking": {
+            "description": "Parking attribute ids, comma-separated (e.g. COVERED, GARAGE, PULL_IN, PULL_THROUGH; see /plugshare/v1/filters).",
+            "type": "string"
+          },
+          "places": {
+            "description": "Only these place types, comma-separated (e.g. HOTEL, AIRPORT, GROCERY_STORE; see /plugshare/v1/filters).",
+            "type": "string"
+          },
+          "query": {
+            "description": "Keywords, e.g. a business or network name.",
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "With output=csv|ndjson: the top-level list to turn into rows (e.g. `reviews`), or `.` for the whole object as one row.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api retrieved 2026-12-03. Fixture examples validate the input contract only and do not establish business availability."
+  }
+]
