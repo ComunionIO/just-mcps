@@ -115,9 +115,9 @@ The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `search_videos` | `query` (string, required); `page` (integer, optional) | Search videos | Original API response; business fields and completeness are provider-dependent. |
-| `get_video` | `video_id` (string, required) | Get video | Original API response; business fields and completeness are provider-dependent. |
-| `get_video_comments` | `pcursor` (string, optional); `video_id` (string, required) | Get video comments | Original API response; business fields and completeness are provider-dependent. |
+| `search_videos` | `query` (string, required); `page` (integer, optional); `allow_fallback` (optional boolean, default `true`); `max_total_cost_usd` (optional positive USD string) | Search videos | Source-dependent; backup records may include `caption`, `share_info`, `like_count`, `comment_count`. |
+| `get_video` | `video_id` (string, required); `allow_fallback` (optional boolean, default `true`); `max_total_cost_usd` (optional positive USD string) | Get video | Source-dependent; backup records may include `caption`, `share_info`, `photoId`, `userName`, `viewCount`. |
+| `get_video_comments` | `pcursor` (string, optional); `video_id` (string, required); `allow_fallback` (optional boolean, default `true`); `max_total_cost_usd` (optional positive USD string) | Get video comments | Source-dependent; backup records may include `comment_id`, `content`, `author_name`, `likedCount`. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 
@@ -138,9 +138,9 @@ A compatible backup is enabled by default for `search_videos`, `get_video`, `get
 
 | Tool | Supported backup scope |
 | --- | --- |
-| `search_videos` | First-page keyword search only; use the canonical photoId inside share_info, never an unsafe numeric ID or a media-asset ID. |
-| `get_video` | Canonical share video IDs; returns available public video details. |
-| `get_video_comments` | First-page top-level comments for a canonical share video ID; app and web cursors are never exchanged. |
+| `search_videos` | Source-dependent; backup records may include `caption`, `share_info`, `like_count`, `comment_count`. |
+| `get_video` | Source-dependent; backup records may include `caption`, `share_info`, `photoId`, `userName`, `viewCount`. |
+| `get_video_comments` | Source-dependent; backup records may include `comment_id`, `content`, `author_name`, `likedCount`. |
 
 For these tools only, `allow_fallback` is an optional boolean (default `true`); `max_total_cost_usd` is an optional positive decimal USD string with at most six decimal places. The default total ceiling is the larger inspected route quote. An existing `max_cost_usd` remains a stricter cap. Set `allow_fallback: false` to use only the primary route.
 
@@ -191,7 +191,7 @@ Your client agent writes the report. `get_workflow` supplies instructions and a 
 
 ### Does it paginate or retry automatically?
 
-No. The client selects each subsequent page, and uncertain requests are not replayed automatically. Keep cursors within their original operation and query context.
+The client chooses subsequent pages. Eligible tools can use one compatible backup after a confirmed safe, uncharged failure; uncertain requests are never replayed. Keep cursors within their original route and query context.
 
 ### What if I need another capability?
 

@@ -117,9 +117,9 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `search_videos` | `query` (string, required); `page` (integer, optional) | Search videos | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `get_video` | `video_id` (string, required) | Get video | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `get_video_comments` | `pcursor` (string, optional); `video_id` (string, required) | Get video comments | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `search_videos` | `query` (string, required); `page` (integer, optional)；`allow_fallback`（可选布尔值，默认 true）；`max_total_cost_usd`（可选正十进制 USD 字符串） | Search videos | 字段随路径变化；备用记录可能包含 `caption`, `share_info`, `like_count`, `comment_count`。 |
+| `get_video` | `video_id` (string, required)；`allow_fallback`（可选布尔值，默认 true）；`max_total_cost_usd`（可选正十进制 USD 字符串） | Get video | 字段随路径变化；备用记录可能包含 `caption`, `share_info`, `photoId`, `userName`, `viewCount`。 |
+| `get_video_comments` | `pcursor` (string, optional); `video_id` (string, required)；`allow_fallback`（可选布尔值，默认 true）；`max_total_cost_usd`（可选正十进制 USD 字符串） | Get video comments | 字段随路径变化；备用记录可能包含 `comment_id`, `content`, `author_name`, `likedCount`。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 
@@ -140,9 +140,9 @@
 
 | 工具 | 备用支持范围 |
 | --- | --- |
-| `search_videos` | 仅关键词首屏；使用 share_info 中的规范 photoId，不使用不安全数值 ID 或素材标识。 |
-| `get_video` | 规范分享视频 ID；返回可用公开视频详情。 |
-| `get_video_comments` | 规范分享视频 ID 的首屏顶层评论；App 与 Web 游标不互换。 |
+| `search_videos` | 字段随路径变化；备用记录可能包含 `caption`, `share_info`, `like_count`, `comment_count`。 |
+| `get_video` | 字段随路径变化；备用记录可能包含 `caption`, `share_info`, `photoId`, `userName`, `viewCount`。 |
+| `get_video_comments` | 字段随路径变化；备用记录可能包含 `comment_id`, `content`, `author_name`, `likedCount`。 |
 
 仅上述工具提供 `allow_fallback`（可选布尔值，默认 `true`）与 `max_total_cost_usd`（可选正十进制 USD 字符串，最多六位小数）。默认总额上限取已检查的主备报价较大值；已有 `max_cost_usd` 仍作为更严格限制。设置 `allow_fallback: false` 仅使用主路径。
 
@@ -191,7 +191,7 @@ Apache-2.0 软件包免费，3 个辅助工具免费免 Key；3 个数据工具�
 
 ### 会自动分页或重试吗？
 
-不会。客户端选择每一页，执行不明的请求不会自动重放。游标必须与原工具和查询条件匹配。
+客户端选择后续页面。符合条件的工具可在明确安全、未收费的失败后使用一次兼容备用；执行不明的请求不重放。游标只用于原路径及原查询条件。
 
 ### 缺少能力怎么办？
 
