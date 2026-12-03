@@ -229,31 +229,31 @@
   {
     "tool": "get_post_comments",
     "input": {
-      "media_id": "12345678901234567",
-      "sort_order": "popular"
+      "url": "https://www.instagram.com/p/EXAMPLE/",
+      "sort_by": "popular"
     },
     "contract": {
-      "api": "tikhub_get_api_v1_instagram_v1_fetch_post_comments_v2",
-      "api_version": "01da295af0c0d6baf7f3f27ecd382b4da68043aa7864b93acbf7dd3fbea17463",
+      "api": "tikhub_get_api_v1_instagram_v2_fetch_post_comments",
+      "api_version": "3308ce181d164fa8e9accf719c9baebfe2d431334d2bab9467e3f6faa4bdbf36",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
         "properties": {
-          "media_id": {
-            "description": "帖子ID（媒体ID）/Post ID (Media ID)",
+          "code_or_url": {
+            "description": "帖子Shortcode或URL/Post shortcode or URL",
             "type": "string"
           },
-          "min_id": {
-            "description": "分页游标，从上一次响应的next_min_id获取/Pagination cursor from previous response's next_min_id",
+          "pagination_token": {
+            "description": "分页token/Pagination token",
             "type": "string"
           },
-          "sort_order": {
-            "description": "排序方式：popular(热门)/recent(最新)/Sorting: popular/recent",
+          "sort_by": {
+            "description": "排序方式: recent(最新) 或 popular(热门)/Sort by: recent or popular",
             "type": "string"
           }
         },
         "required": [
-          "media_id"
+          "code_or_url"
         ],
         "type": "object"
       },
@@ -266,20 +266,20 @@
         },
         "currency": "USD",
         "mode": "fixed",
-        "price_micro_usd": "1000",
+        "price_micro_usd": "2000",
         "settlement": "gateway",
         "status": "available",
         "unit": "call"
       },
       "price_summary": {
-        "amount_usd": "0.001",
+        "amount_usd": "0.002",
         "charge_condition": {
           "op": "eq",
           "pointer": null,
           "source": "http_status",
           "value": 200
         },
-        "description": "USD 0.001 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "description": "USD 0.002 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
         "is_quote": false,
         "mode": "fixed",
         "settlement": "gateway",
@@ -288,7 +288,7 @@
       },
       "limitations": null,
       "examples": {
-        "status": "available"
+        "status": "template_only"
       }
     },
     "evidence_kind": "catalog_snapshot",

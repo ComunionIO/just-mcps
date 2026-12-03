@@ -20,4 +20,4 @@ Stop on missing required input, an unaffordable quote, an uncertain execution or
 
 Research public Instagram profiles, posts and Reels for content comparisons.
 
-Profiles require a user ID; Reels use a supplied handle; comments require a media ID. No keyword-wide account discovery, private content or audience demographic inference is included.
+Profiles require a user ID; Reels use a supplied handle; comments accept a public post/Reel URL or exact shortcode. Keep long identifiers as strings; do not reconstruct them from rounded numbers. No keyword-wide account discovery, private content or audience demographic inference is included.

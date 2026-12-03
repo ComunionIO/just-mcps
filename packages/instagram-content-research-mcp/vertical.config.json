@@ -63,7 +63,7 @@
     },
     {
       "name": "get_post_comments",
-      "api": "tikhub_get_api_v1_instagram_v1_fetch_post_comments_v2",
+      "api": "tikhub_get_api_v1_instagram_v2_fetch_post_comments",
       "title": "Read Instagram post comments",
       "description": "Read Instagram post comments. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
       "readOnly": true,
@@ -71,27 +71,34 @@
         "type": "object",
         "additionalProperties": false,
         "properties": {
-          "media_id": {
+          "url": {
             "type": "string",
-            "description": "Media id."
+            "description": "Public Instagram post or Reel URL, or exact shortcode."
           },
           "cursor": {
             "type": "string",
-            "description": "Cursor."
+            "description": "Pagination token returned by this operation."
           },
-          "sort_order": {
+          "sort_by": {
             "type": "string",
-            "description": "Sort order."
+            "description": "Comment order.",
+            "enum": [
+              "recent",
+              "popular"
+            ]
           }
         },
         "required": [
-          "media_id"
+          "url"
         ]
       },
       "inputMapping": {
-        "media_id": "media_id",
-        "cursor": "min_id",
-        "sort_order": "sort_order"
+        "url": "code_or_url",
+        "cursor": "pagination_token",
+        "sort_by": "sort_by"
+      },
+      "resultHints": {
+        "itemsPath": "/data/data/data/items"
       }
     }
   ],

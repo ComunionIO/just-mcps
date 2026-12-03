@@ -116,11 +116,11 @@ The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each 
 | --- | --- | --- | --- |
 | `get_profile` | `user_id` (string, required); `max_cost_usd` (string, optional) | Read an Instagram profile by user ID | `handle`, `userId`; provider-dependent. |
 | `list_reels` | `handle` (string, required); `cursor` (string, optional) | List Instagram Reels for a handle | `comment_count`, `created_at`, `id`, `like_count`, `url`; provider-dependent. |
-| `get_post_comments` | `media_id` (string, required); `cursor` (string, optional); `sort_order` (string, optional) | Read Instagram post comments | Original API response; business fields and completeness are provider-dependent. |
+| `get_post_comments` | `url` (string, required; public post/Reel URL or shortcode); `cursor` (string, optional); `sort_by` (string, optional; recent, popular) | Read Instagram post comments | `created_at`, `id`, `text`, `user`, `user_id`; provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 
-Profiles require a user ID; Reels use a supplied handle; comments require a media ID. No keyword-wide account discovery, private content or audience demographic inference is included.
+Profiles require a user ID; Reels use a supplied handle; comments accept a public post/Reel URL or exact shortcode. Keep long identifiers as strings; do not reconstruct them from rounded numbers. No keyword-wide account discovery, private content or audience demographic inference is included.
 
 ### Utility Tools (Free, No API Key Required)
 
@@ -196,7 +196,7 @@ Keep the request ID and check the original outcome before another call. A missin
 ## Scope, Data & Billing Notes
 
 - **Execution & Billing:** Each call is inspected and executed separately. Empty results may incur a charge when the selected rule applies.
-- **Sampling & Data Boundaries:** Profiles require a user ID; Reels use a supplied handle; comments require a media ID. No keyword-wide account discovery, private content or audience demographic inference is included.
+- **Sampling & Data Boundaries:** Profiles require a user ID; Reels use a supplied handle; comments accept a public post/Reel URL or exact shortcode. Keep long identifiers as strings; do not reconstruct them from rounded numbers. No keyword-wide account discovery, private content or audience demographic inference is included.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
 

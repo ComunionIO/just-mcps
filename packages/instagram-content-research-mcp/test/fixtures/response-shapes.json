@@ -5,5 +5,12 @@
       "foundPath": "/data/output/found"
     },
     "evidence": "Shape derived from the authorized 2026-12-03 response; test values are synthetic."
+  },
+  {
+    "tool": "get_post_comments",
+    "hints": {
+      "itemsPath": "/data/data/data/items"
+    },
+    "evidence": "Shape derived from the authorized 2026-12-03 response; test values are synthetic."
   }
 ]

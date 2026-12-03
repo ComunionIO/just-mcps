@@ -118,11 +118,11 @@
 | --- | --- | --- | --- |
 | `get_profile` | `user_id` (string, required); `max_cost_usd` (string, optional) | Read an Instagram profile by user ID | `handle`, `userId`; provider-dependent. |
 | `list_reels` | `handle` (string, required); `cursor` (string, optional) | List Instagram Reels for a handle | `comment_count`, `created_at`, `id`, `like_count`, `url`; provider-dependent. |
-| `get_post_comments` | `media_id` (string, required); `cursor` (string, optional); `sort_order` (string, optional) | Read Instagram post comments | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `get_post_comments` | `url` (string, required; public post/Reel URL or shortcode); `cursor` (string, optional); `sort_by` (string, optional; recent, popular) | Read Instagram post comments | `created_at`, `id`, `text`, `user`, `user_id`; provider-dependent. |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 
-公开覆盖和分页待验；不推导受众画像
+主页查询需要用户 ID，Reels 使用账号 handle，评论使用公开帖子/Reel URL 或准确短码。长标识应保留字符串，不从已舍入的数字重建。不推导受众画像。
 
 ### 免费辅助工具
 
@@ -196,7 +196,7 @@ Apache-2.0 软件包免费，3 个辅助工具免费免 Key；3 个数据工具�
 ## 范围、数据与计费
 
 - **执行和计费：**逐次检查并执行；空结果也可能按所选规则收费。
-- **采样边界：**公开覆盖和分页待验；不推导受众画像
+- **采样边界：**主页查询需要用户 ID，Reels 使用账号 handle，评论使用公开帖子/Reel URL 或准确短码。长标识应保留字符串，不从已舍入的数字重建。不推导受众画像。
 - **报告规范：**区分原始数据、观察、假设与草稿；缺失事实标未知。
 - **网络和隐私：**服务在本地运行，目录查询和业务输入会发送到 OpenAny。
 
