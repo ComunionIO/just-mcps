@@ -126,6 +126,9 @@
         "cursor": "cursor",
         "limit": "limit",
         "max_cost_usd": "max_cost_usd"
+      },
+      "resultHints": {
+        "foundPath": "/data/output/found"
       }
     },
     {

@@ -1,5 +1,12 @@
 [
   {
+    "tool": "get_app_store_reviews",
+    "hints": {
+      "foundPath": "/data/output/found"
+    },
+    "evidence": "Shape derived from the authorized 2026-12-03 response; test values are synthetic."
+  },
+  {
     "tool": "get_google_play_reviews",
     "hints": {
       "itemsPath": "/data/output/data/items"
