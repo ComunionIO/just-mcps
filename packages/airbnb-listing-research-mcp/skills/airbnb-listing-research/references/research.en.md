@@ -21,3 +21,15 @@ Stop on missing required input, an unaffordable quote, an uncertain execution or
 Research available Airbnb search results for supplied travel criteria.
 
 This package searches stays only. Provide a destination or explicit map bounds; dates, guests, fees and currency affect comparisons. It does not retrieve complete reviews or forecast occupancy or income.
+
+## Fallback decision
+
+A compatible backup is enabled by default for `search_stays`. `get_tool_info` inspects both current contracts and prices. A request makes at most two physical attempts, and switches only after a confirmed safe, uncharged failure. Unknown execution or billing, timeouts, input/authentication errors, and successful empty or partial responses do not switch routes.
+
+| Tool | Supported backup scope |
+| --- | --- |
+| `search_stays` | Destination-based first-page stays with compatible guest/date/currency fields; map bounds, amenities and unsupported filters prevent fallback. |
+
+For these tools only, `allow_fallback` is an optional boolean (default `true`); `max_total_cost_usd` is an optional positive decimal USD string with at most six decimal places. The default total ceiling is the larger inspected route quote. An existing `max_cost_usd` remains a stricter cap. Set `allow_fallback: false` to use only the primary route.
+
+Backup payload layouts and sampling may differ. The response preserves the original source payload and labels the backup sample. Use the presented sample and its stated scope; do not move cursors between routes or treat a different page as equivalent coverage.

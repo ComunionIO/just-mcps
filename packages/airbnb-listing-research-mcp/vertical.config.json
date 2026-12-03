@@ -1,6 +1,6 @@
 {
   "packageName": "@openanysi/airbnb-listing-research-mcp",
-  "instructions": "Airbnb Listing Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "instructions": "Airbnb Listing Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically. Compatible fallbacks are enabled by default where listed in get_tool_info. Inspect both quotes. Unknown execution or billing, parameter errors and successful empty/partial results never trigger another route. Preserve sample scope and source identities.",
   "bindings": [
     {
       "name": "search_stays",
@@ -314,7 +314,7 @@
   "workflows": [
     {
       "id": "research",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": {
         "zh": "workflows/research.zh.md",
         "en": "workflows/research.en.md"
@@ -322,11 +322,234 @@
     },
     {
       "id": "evidence_brief",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": {
         "zh": "workflows/evidence-brief.zh.md",
         "en": "workflows/evidence-brief.en.md"
       }
     }
-  ]
+  ],
+  "fallbacks": {
+    "search_stays": {
+      "adapter": "airbnb_search",
+      "rows": "/data/output/data/items",
+      "fields": [
+        "id",
+        "title"
+      ],
+      "identity": null,
+      "scope": "Destination-based first-page stays with compatible guest/date/currency fields; map bounds, amenities and unsupported filters prevent fallback.",
+      "codes": null,
+      "binding": {
+        "name": "search_stays_backup",
+        "api": "anyapi_post_v1_run_airbnb_search",
+        "title": "Compatible read-only backup",
+        "description": "Internal alternative for the same research task.",
+        "readOnly": true,
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "Idempotency-Key": {
+              "description": "Optional wallet idempotency key, scoped to this customer for 24 hours. When the gateway honors the key, this synchronous in-process execution can continue after the caller disconnects, bounded by its execution deadline. A completed replayable result charges normally exactly once and can be replayed without another provider run or charge. A pending duplicate returns 409 idempotency_in_progress; reuse with different request semantics returns 409 idempotency_conflict.",
+              "type": "string"
+            },
+            "adults": {
+              "description": "Number of adult guests (e.g. 2).",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "allowFallbacks": {
+              "description": "Optional, default true. When false, only the sources listed in `source` may serve; the request is refused with no charge if none of them can. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+              "type": "boolean"
+            },
+            "checkIn": {
+              "description": "Check-in date in YYYY-MM-DD format (e.g. 2026-07-01).",
+              "type": "string"
+            },
+            "checkOut": {
+              "description": "Check-out date in YYYY-MM-DD format (e.g. 2026-07-05).",
+              "type": "string"
+            },
+            "children": {
+              "description": "Number of child guests (e.g. 1).",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "currency": {
+              "description": "Currency code for prices (e.g. EUR).",
+              "enum": [
+                "USD",
+                "CZK",
+                "AUD",
+                "BRL",
+                "BGN",
+                "CAD",
+                "CLP",
+                "CNY",
+                "COP",
+                "CRC",
+                "HRK",
+                "DKK",
+                "EGP",
+                "AED",
+                "EUR",
+                "GHS",
+                "HKD",
+                "HUF",
+                "INR",
+                "IDR",
+                "ILS",
+                "JPY",
+                "KZT",
+                "KES",
+                "MYR",
+                "MXN",
+                "MAD",
+                "TWD",
+                "NZD",
+                "NOK",
+                "PEN",
+                "PHP",
+                "PLN",
+                "GBP",
+                "QAR",
+                "RON",
+                "SAR",
+                "SGD",
+                "ZAR",
+                "KRW",
+                "SEK",
+                "CHF",
+                "THB",
+                "TRY",
+                "UGX",
+                "UAH",
+                "UYU",
+                "VND"
+              ],
+              "type": "string"
+            },
+            "fields": {
+              "description": "Optional. Comma-separated keys (dotted paths like `author.name` descend into nested objects) to keep on each result item: each row of the API's result list, or the `data` object itself for an API that returns one record. Keys are matched relative to that item, not against the top-level response envelope, so use `jq` to reshape the whole envelope. Shrinks the response without changing cost.",
+              "type": "string"
+            },
+            "ignoreSources": {
+              "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves and the price is that of the dearest remaining source. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "infants": {
+              "description": "Number of infant guests (e.g. 1).",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "jq": {
+              "description": "Optional. A jq expression applied to the result envelope; its output replaces `output` (multiple outputs collect into an array). Reshape freely, e.g. `jq=.data | {title, description, md: .markdown[:3500]}`. Runs sandboxed with a 250ms / 2MB budget; on failure the full result is returned with a `jqError`. Does not change cost.",
+              "type": "string"
+            },
+            "limit": {
+              "description": "Maximum number of results to return (1-20, default 20). You are billed per result returned, so a lower limit costs less.",
+              "maximum": 20,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "location": {
+              "description": "Location to search listings in (e.g. London).",
+              "type": "string"
+            },
+            "max_cost_usd": {
+              "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price.",
+              "type": "string"
+            },
+            "max_items": {
+              "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "minBathrooms": {
+              "description": "Minimum number of bathrooms (e.g. 2).",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "minBedrooms": {
+              "description": "Minimum number of bedrooms (e.g. 2).",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "minBeds": {
+              "description": "Minimum number of beds (e.g. 2).",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "pets": {
+              "description": "Number of pets; only pet-friendly listings are returned when set (e.g. 1).",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "preferLatencyUnderMs": {
+              "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "priceMax": {
+              "description": "Maximum search price in the selected currency (e.g. 300).",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "priceMin": {
+              "description": "Minimum search price in the selected currency (e.g. 50).",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "source": {
+              "description": "Optional. Source ids to prefer, in order, taken from this endpoint's `lanes[].source.id` in /catalog or /apis. Omit it and the cheapest source serves, with automatic failover. Listed sources are tried first in the order given, then the others, unless `allowFallbacks` is false. A single source with `allowFallbacks` false is served only by that source at its price, quoted and charged exactly, with no failover. The price is that of the dearest source that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "summary": {
+              "description": "Optional. Return only a structural outline (top-level keys, item counts, and per-field byte sizes) instead of the full data. Does not change cost.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "location"
+          ],
+          "type": "object"
+        },
+        "inputMapping": {
+          "Idempotency-Key": "Idempotency-Key",
+          "adults": "adults",
+          "allowFallbacks": "allowFallbacks",
+          "checkIn": "checkIn",
+          "checkOut": "checkOut",
+          "children": "children",
+          "currency": "currency",
+          "fields": "fields",
+          "ignoreSources": "ignoreSources",
+          "infants": "infants",
+          "jq": "jq",
+          "limit": "limit",
+          "location": "location",
+          "max_cost_usd": "max_cost_usd",
+          "max_items": "max_items",
+          "minBathrooms": "minBathrooms",
+          "minBedrooms": "minBedrooms",
+          "minBeds": "minBeds",
+          "pets": "pets",
+          "preferLatencyUnderMs": "preferLatencyUnderMs",
+          "priceMax": "priceMax",
+          "priceMin": "priceMin",
+          "source": "source",
+          "summary": "summary"
+        },
+        "resultHints": {
+          "itemsPath": "/data/output/data/items"
+        }
+      }
+    }
+  }
 }
