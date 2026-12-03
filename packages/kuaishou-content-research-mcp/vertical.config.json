@@ -13,12 +13,12 @@
         "additionalProperties": false,
         "properties": {
           "query": {
-            "type": "string",
-            "description": "The search keyword to find videos."
+            "description": "The search keyword to find videos.",
+            "type": "string"
           },
           "page": {
-            "type": "integer",
-            "description": "Page number for results, starting from 1."
+            "description": "Page number for results, starting from 1.",
+            "type": "integer"
           }
         },
         "required": [
@@ -41,8 +41,8 @@
         "additionalProperties": false,
         "properties": {
           "video_id": {
-            "type": "string",
-            "description": "The unique video identifier returned by Kuaishou."
+            "description": "The unique video identifier returned by Kuaishou.",
+            "type": "string"
           }
         },
         "required": [
