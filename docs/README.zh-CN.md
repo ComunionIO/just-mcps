@@ -149,6 +149,7 @@
 | `@openanysi/movie-streaming-research-mcp` | 6 | 影视资料与地区播放平台研究 | [EN](../packages/movie-streaming-research-mcp/README.md) · [中文](../packages/movie-streaming-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/music-credit-research-mcp` | 5 | 录音、唱片版本与音乐署名研究 | [EN](../packages/music-credit-research-mcp/README.md) · [中文](../packages/music-credit-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/recipe-search-mcp` | 5 | 食谱发现、食材和烹饪资料研究 | [EN](../packages/recipe-search-mcp/README.md) · [中文](../packages/recipe-search-mcp/docs/README.zh-CN.md) |
+| `@openanysi/football-match-research-mcp` | 5 | 足球赛程、球队与比赛资料研究 | [EN](../packages/football-match-research-mcp/README.md) · [中文](../packages/football-match-research-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 
