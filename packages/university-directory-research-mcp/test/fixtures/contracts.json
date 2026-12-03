@@ -1,0 +1,287 @@
+[
+  {
+    "tool": "search_universities",
+    "input": {
+      "output": "json",
+      "query": "harvard"
+    },
+    "contract": {
+      "api": "apish_get_universities_v1_search",
+      "api_version": "8c2efac7efb4715b2eeb620cbbb2504a4920a31fb53af4dd9915f6a84d4379f4",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "country": {
+            "description": "Country (ISO code or name).",
+            "type": "string"
+          },
+          "domain": {
+            "description": "Web or email domain, e.g. `mit.edu` (subdomains match).",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "limit": {
+            "description": "Per page (default 50, max 500).",
+            "type": "integer"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. CSV and NDJSON exports are not supported; omit output or send json.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "Page (default 1).",
+            "type": "integer"
+          },
+          "q": {
+            "description": "Name contains.",
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "With output=csv|ndjson: the top-level list to turn into rows (e.g. `reviews`), or `.` for the whole object as one row.",
+            "type": "string"
+          },
+          "state": {
+            "description": "State or province.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits used",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  },
+  {
+    "tool": "get_rankings",
+    "input": {
+      "output": "json",
+      "per_page": 1,
+      "ranking": "world-university-rankings/2026"
+    },
+    "contract": {
+      "api": "apish_get_qs_v1_rankings",
+      "api_version": "70b0d9b2ac023e6d37cb57747adf2c9f70a86d465e4c5ed6cb84f9f1f1545783",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "city": {
+            "description": "City, e.g. `London`.",
+            "type": "string"
+          },
+          "country": {
+            "description": "Two-letter country code, lower case, e.g. `gb` (several: comma-separated).",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "order": {
+            "description": "`asc` or `desc`.",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "type": "string"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. CSV and NDJSON exports are not supported; omit output or send json.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "Page number, default 1.",
+            "type": "integer"
+          },
+          "per_page": {
+            "description": "Rows per page (1-100), default 50.",
+            "type": "integer"
+          },
+          "q": {
+            "description": "Search the table by university name, e.g. `tokyo`.",
+            "type": "string"
+          },
+          "ranking": {
+            "description": "Ranking link or path, e.g. `world-university-rankings/2026`, `university-subject-rankings/computer-science-information-systems`, `sustainability-rankings`, or its id from `/qs/v1/ranking-list`. Default: the latest World University Rankings.",
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "With output=csv|ndjson: the top-level list to turn into rows (e.g. `reviews`), or `.` for the whole object as one row.",
+            "type": "string"
+          },
+          "region": {
+            "description": "Region, e.g. `Europe` or `Asia`.",
+            "type": "string"
+          },
+          "sort_by": {
+            "description": "`rank`, `university`, `overallscore` or an indicator (`indicator_76`, ids in the rows and in `/qs/v1/ranking-filters`).",
+            "type": "string"
+          },
+          "study_level": {
+            "description": "Only universities offering a study level: 2 Bachelors, 3 Masters, 4 MBA, 5 PhD.",
+            "enum": [
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "type": "string"
+          },
+          "subject": {
+            "description": "Only universities offering a subject (subject id from `/qs/v1/ranking-filters`).",
+            "type": "string"
+          },
+          "year": {
+            "description": "Edition year, e.g. `2025` (picks that year's table of the same ranking).",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits used",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  }
+]

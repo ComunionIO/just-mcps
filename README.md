@@ -131,6 +131,7 @@ English | [简体中文](docs/README.zh-CN.md)
 | `@openanysi/web-content-extraction-mcp` | 6 | Extract available web-page content for client-side research and comparison. | [EN](packages/web-content-extraction-mcp/README.md) · [中文](packages/web-content-extraction-mcp/docs/README.zh-CN.md) |
 | `@openanysi/wikipedia-source-research-mcp` | 6 | Research Wikipedia articles and available reference links for background briefs. | [EN](packages/wikipedia-source-research-mcp/README.md) · [中文](packages/wikipedia-source-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/biodiversity-observation-research-mcp` | 6 | Research biodiversity records and available species observations. | [EN](packages/biodiversity-observation-research-mcp/README.md) · [中文](packages/biodiversity-observation-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/university-directory-research-mcp` | 5 | Research university directory records and available ranking information. | [EN](packages/university-directory-research-mcp/README.md) · [中文](packages/university-directory-research-mcp/docs/README.zh-CN.md) |
 
 ## Quick Start
 

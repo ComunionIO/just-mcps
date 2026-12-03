@@ -1,0 +1,176 @@
+{
+  "packageName": "@openanysi/university-directory-research-mcp",
+  "instructions": "University Directory Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_universities",
+      "api": "apish_get_universities_v1_search",
+      "title": "Search universities",
+      "description": "Search universities. Inspect get_tool_info before this atomic read-only request. University directory records and ranking tables are separate data sets. Preserve ranking edition, subject, location and methodology context; a ranking is not accreditation, admission probability or a universal quality measure.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "country": {
+            "description": "Country.",
+            "type": "string"
+          },
+          "domain": {
+            "description": "Domain.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Limit.",
+            "type": "integer"
+          },
+          "output": {
+            "description": "Output.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "Page.",
+            "type": "integer"
+          },
+          "query": {
+            "description": "Query.",
+            "type": "string"
+          },
+          "state": {
+            "description": "State.",
+            "type": "string"
+          }
+        },
+        "required": []
+      },
+      "inputMapping": {
+        "country": "country",
+        "domain": "domain",
+        "limit": "limit",
+        "output": "output",
+        "page": "page",
+        "query": "q",
+        "state": "state"
+      }
+    },
+    {
+      "name": "get_rankings",
+      "api": "apish_get_qs_v1_rankings",
+      "title": "Get rankings",
+      "description": "Get rankings. Inspect get_tool_info before this atomic read-only request. University directory records and ranking tables are separate data sets. Preserve ranking edition, subject, location and methodology context; a ranking is not accreditation, admission probability or a universal quality measure.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "city": {
+            "description": "City.",
+            "type": "string"
+          },
+          "country": {
+            "description": "Country.",
+            "type": "string"
+          },
+          "order": {
+            "description": "Order.",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "type": "string"
+          },
+          "output": {
+            "description": "Output.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "Page.",
+            "type": "integer"
+          },
+          "per_page": {
+            "description": "Per page.",
+            "type": "integer"
+          },
+          "query": {
+            "description": "Query.",
+            "type": "string"
+          },
+          "ranking": {
+            "description": "Ranking.",
+            "type": "string"
+          },
+          "region": {
+            "description": "Region.",
+            "type": "string"
+          },
+          "sort_by": {
+            "description": "Sort by.",
+            "type": "string"
+          },
+          "study_level": {
+            "description": "Study level.",
+            "enum": [
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "type": "string"
+          },
+          "subject": {
+            "description": "Subject.",
+            "type": "string"
+          },
+          "year": {
+            "description": "Year.",
+            "type": "string"
+          }
+        },
+        "required": []
+      },
+      "inputMapping": {
+        "city": "city",
+        "country": "country",
+        "order": "order",
+        "output": "output",
+        "page": "page",
+        "per_page": "per_page",
+        "query": "q",
+        "ranking": "ranking",
+        "region": "region",
+        "sort_by": "sort_by",
+        "study_level": "study_level",
+        "subject": "subject",
+        "year": "year"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}
