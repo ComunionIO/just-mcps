@@ -1,6 +1,6 @@
 {
   "packageName": "@openanysi/vc-startup-funding-research-mcp",
-  "instructions": "Vc Startup Funding Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "instructions": "Vc Startup Funding Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically. Compatible fallbacks are enabled by default where listed in get_tool_info. Inspect both quotes. Unknown execution or billing, parameter errors and successful empty/partial results never trigger another route. Preserve sample scope and source identities.",
   "bindings": [
     {
       "name": "get_company_funding",
@@ -416,7 +416,7 @@
   "workflows": [
     {
       "id": "research",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": {
         "zh": "workflows/research.zh.md",
         "en": "workflows/research.en.md"
@@ -424,11 +424,72 @@
     },
     {
       "id": "evidence_brief",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": {
         "zh": "workflows/evidence-brief.zh.md",
         "en": "workflows/evidence-brief.en.md"
       }
     }
-  ]
+  ],
+  "fallbacks": {
+    "get_company_funding": {
+      "adapter": "funding_domain",
+      "rows": "/data/data",
+      "fields": [
+        "id",
+        "attributes/financing_type"
+      ],
+      "identity": "funding_domain",
+      "scope": "First-page domain-based funding history only, without a company UUID or social-profile identifier; returned company relationships are checked.",
+      "codes": null,
+      "binding": {
+        "name": "get_company_funding_backup",
+        "api": "treg_get_call_predictleads_companies_financing_events",
+        "title": "Compatible read-only backup",
+        "description": "Internal alternative for the same research task.",
+        "readOnly": true,
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "company_id_or_domain": {
+              "description": "company domain or PredictLeads company UUID",
+              "type": "string"
+            },
+            "first_seen_at_from": {
+              "description": "ISO 8601 date — filters on when PredictLeads first recorded the round, not when the round happened",
+              "type": "string"
+            },
+            "first_seen_at_until": {
+              "description": "ISO 8601 date — filters on first-recorded time, not the round date",
+              "type": "string"
+            },
+            "limit": {
+              "description": "default 100, max 1000 — raising it costs nothing extra",
+              "maximum": 1000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "page": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "company_id_or_domain"
+          ],
+          "type": "object"
+        },
+        "inputMapping": {
+          "company_id_or_domain": "company_id_or_domain",
+          "first_seen_at_from": "first_seen_at_from",
+          "first_seen_at_until": "first_seen_at_until",
+          "limit": "limit",
+          "page": "page"
+        },
+        "resultHints": {
+          "itemsPath": "/data/data"
+        }
+      }
+    }
+  }
 }

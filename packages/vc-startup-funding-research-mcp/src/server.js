@@ -1,10 +1,11 @@
-import { createClient } from '@openanysi/openany-core';
+import { createFallbackClient } from './fallback-client.js';
+import { createRoutes } from './fallback-routes.js';
 import { createMcpServer, startStdioServer } from '@openanysi/openany-core/mcp';
 import { loadDefinition } from './config.js';
 
 export async function createServer({ clientOptions = {}, stdio = false } = {}) {
-  const { bindings, serverInfo, instructions, workflows, commonRules } = await loadDefinition();
-  const client = createClient({ ...clientOptions, bindings });
+  const { bindings, fallbacks, serverInfo, instructions, workflows, commonRules } = await loadDefinition();
+  const client = createFallbackClient({ ...clientOptions, bindings, routes: createRoutes(fallbacks) });
   let server;
   try {
     const options = { ...serverInfo, instructions, workflows, commonRules };

@@ -15,3 +15,15 @@ If drafting content, use confirmed product facts and write original material; sa
 ## Domain limits
 
 Funding-round discovery, known-company funding history and known-round investors are distinct operations. Company UUIDs and deal UUIDs are not interchangeable; coverage may lag and request prices must be checked.
+
+## Fallback decision
+
+A compatible backup is enabled by default for `get_company_funding`. `get_tool_info` inspects both current contracts and prices. A request makes at most two physical attempts, and switches only after a confirmed safe, uncharged failure. Unknown execution or billing, timeouts, input/authentication errors, and successful empty or partial responses do not switch routes.
+
+| Tool | Supported backup scope |
+| --- | --- |
+| `get_company_funding` | First-page domain-based funding history only, without a company UUID or social-profile identifier; returned company relationships are checked. |
+
+For these tools only, `allow_fallback` is an optional boolean (default `true`); `max_total_cost_usd` is an optional positive decimal USD string with at most six decimal places. The default total ceiling is the larger inspected route quote. An existing `max_cost_usd` remains a stricter cap. Set `allow_fallback: false` to use only the primary route.
+
+Backup payload layouts and sampling may differ. The response preserves the original source payload and labels the backup sample. Use the presented sample and its stated scope; do not move cursors between routes or treat a different page as equivalent coverage.

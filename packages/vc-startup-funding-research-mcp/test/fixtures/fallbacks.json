@@ -1,0 +1,354 @@
+[
+  {
+    "tool": "get_company_funding",
+    "input": {
+      "domain": "example.com",
+      "page_size": 1
+    },
+    "backup_input": {
+      "company_id_or_domain": "example.com",
+      "page": 1,
+      "limit": 1
+    },
+    "response": {
+      "http_status": 200,
+      "request_id": "synthetic-backup",
+      "data": {
+        "openany_cost": 0,
+        "data": [
+          {
+            "id": "synthetic-event",
+            "attributes": {
+              "financing_type": "Synthetic record"
+            },
+            "relationships": {
+              "company": {
+                "data": {
+                  "id": "synthetic-company"
+                }
+              }
+            }
+          }
+        ],
+        "included": [
+          {
+            "id": "synthetic-company",
+            "attributes": {
+              "domain": "example.com"
+            }
+          }
+        ]
+      }
+    },
+    "contract": {
+      "api": "treg_get_call_predictleads_companies_financing_events",
+      "api_id": "dcaa9137-68ae-4780-af4f-3d8b93d85d4b",
+      "api_version": "5e7b58df356279ce45dd357e5179c2255ad6d34c505b61f099e527029e589c7f",
+      "benefits": {
+        "applicability": "OpenAny account benefits are subject to eligibility and are separate from API and model prices.",
+        "checkAccount": {
+          "tool": "get_account",
+          "url": "https://openany.si/dashboard/?page=api-keys"
+        },
+        "publicPolicy": {
+          "version": 1,
+          "policyRevision": "5b6d032b07585f5e229468dda4e94017fe3103db1a3c4fa49601aee7a7499789",
+          "status": "available",
+          "asOf": "2026-12-03T13:21:17.208Z",
+          "lang": "en",
+          "summary": "Eligible Agent newcomers automatically receive trial credit after registration. Referral rewards use each invited user's cumulative qualifying top-ups and marginal tiers, and are automatically credited to the inviter's OpenAny balance. See the current rules.",
+          "links": {
+            "account": "https://openany.si/dashboard/?page=api-keys",
+            "register": "https://openany.si/dashboard/?page=api-keys",
+            "topUp": "https://openany.si/dashboard/?page=credits",
+            "setup": "https://openany.si/setup.md",
+            "referralRules": "https://openany.si/dashboard/?page=rewards&rewardsTab=referral",
+            "publicPolicy": "https://openany.si/api/v1/agent-onboarding"
+          },
+          "signupCredit": {
+            "automatic": true,
+            "status": "enabled",
+            "amountMicroUsd": "100000",
+            "currency": "USD",
+            "eligibleChannels": [
+              "agent_wallet",
+              "cli_email"
+            ],
+            "rulesUrl": "https://openany.si/api/v1/agent-onboarding"
+          },
+          "referralReward": {
+            "automatic": true,
+            "recipient": "inviter",
+            "rulesUrl": "https://openany.si/dashboard/?page=rewards&rewardsTab=referral",
+            "tiers": [
+              {
+                "fromMicroUsd": "10000000",
+                "toMicroUsd": "499000000",
+                "displayFromMicroUsd": "10000000",
+                "displayToMicroUsd": "499000000",
+                "rateBps": 500
+              },
+              {
+                "fromMicroUsd": "500000000",
+                "toMicroUsd": "1000000000",
+                "displayFromMicroUsd": "500000000",
+                "displayToMicroUsd": "999000000",
+                "rateBps": 450
+              },
+              {
+                "fromMicroUsd": "1000000000",
+                "toMicroUsd": "5000000000",
+                "displayFromMicroUsd": "1000000000",
+                "displayToMicroUsd": "4999000000",
+                "rateBps": 400
+              },
+              {
+                "fromMicroUsd": "5000000000",
+                "toMicroUsd": "10000000000",
+                "displayFromMicroUsd": "5000000000",
+                "displayToMicroUsd": "10000000000",
+                "rateBps": 350
+              }
+            ],
+            "minimumTopupMicroUsd": "10000000",
+            "minimumIsExclusive": true,
+            "capMicroUsd": "10000000000",
+            "capAppliesTo": "cumulative_topups_per_invited_user",
+            "calculation": "marginal_tiers"
+          }
+        },
+        "rulesUrl": "https://openany.si/api/v1/agent-onboarding"
+      },
+      "capability": {
+        "id": "",
+        "key": "",
+        "name": ""
+      },
+      "categories": [
+        "lead-generation",
+        "enrichment"
+      ],
+      "data_platform": "predictleads",
+      "data_product": "company-signals",
+      "description": "Get Predictleads company's funding rounds data via REST or OpenAny MCP—with pay-per-use pricing and no subscription. Powered by Treg, pass parameters such as company_id_or_domain, limit, and retrieve structured data including identifier, returned attributes field, returned relationships field, returned type field, and response message for company research and record matching, and integration reference.\nUses the caller's OpenAny gateway credentials. Charges and authorization are determined by the gateway.",
+      "examples": {
+        "items": [
+          {
+            "input": {
+              "company_id_or_domain": "stripe.com",
+              "limit": 1
+            },
+            "kind": "example",
+            "name": "Third-party reference · Testnet verified: business + billing"
+          }
+        ],
+        "status": "available",
+        "supplier_verified": false,
+        "validation": "mcp_schema_and_http_encoding"
+      },
+      "input_guidance": "Read input_schema for conditional and cross-field constraints. Examples preserve public business parameters and pass the current MCP schema and HTTP encoder; upstream acceptance is not verified. Templates require replacement of placeholder_paths. An empty_request accepts input {} locally. supported_media_types describes service capabilities, not this API's guaranteed response format.",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "company_id_or_domain": {
+            "description": "company domain or PredictLeads company UUID",
+            "type": "string"
+          },
+          "first_seen_at_from": {
+            "description": "ISO 8601 date — filters on when PredictLeads first recorded the round, not when the round happened",
+            "type": "string"
+          },
+          "first_seen_at_until": {
+            "description": "ISO 8601 date — filters on first-recorded time, not the round date",
+            "type": "string"
+          },
+          "limit": {
+            "description": "default 100, max 1000 — raising it costs nothing extra",
+            "maximum": 1000,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "page": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "company_id_or_domain"
+        ],
+        "type": "object"
+      },
+      "kind": "api",
+      "limitations": null,
+      "metadata_available": true,
+      "method": "GET",
+      "price_summary": {
+        "amount_usd": "0.04",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.04 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "40000",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "provider": "treg",
+      "public_path": "/v1/agent-apis/treg/call/predictleads.companies.financing_events",
+      "required_inputs": [
+        {
+          "description": "company domain or PredictLeads company UUID",
+          "path": "/company_id_or_domain",
+          "scope": "request",
+          "type": "string"
+        }
+      ],
+      "response_hint": {
+        "authoritative": false,
+        "sample_http_status": 200,
+        "shape": {
+          "fields": [
+            "data",
+            "included",
+            "meta"
+          ],
+          "items": null,
+          "type": "object"
+        },
+        "source": "public_sample_structure",
+        "status": "available",
+        "supported_media_types": [
+          "application/json",
+          "application/*+json",
+          "text/plain",
+          "text/markdown"
+        ]
+      },
+      "title": "Predictleads A company's funding rounds by domain API"
+    },
+    "primary_contract": {
+      "api": "fundable_get_api_v1_company_deals",
+      "api_version": "f5702fdba902f155443b1ba3cbd925bee7c8430e7d668e3e3edebf47b653f476",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "crunchbase": {
+            "description": "Crunchbase organization URL",
+            "type": "string"
+          },
+          "domain": {
+            "description": "Company domain or full URL (e.g., \"stripe.com\" or \"https://stripe.com\") — URLs are automatically parsed to extract the domain",
+            "type": "string"
+          },
+          "id": {
+            "description": "Company UUID",
+            "type": "string"
+          },
+          "linkedin": {
+            "description": "LinkedIn company URL",
+            "type": "string"
+          },
+          "page": {
+            "description": "Page number (0-based)",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "page_size": {
+            "description": "Number of results per page (1-500)",
+            "maximum": 500,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/success",
+          "source": "body",
+          "value": true
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [
+            {
+              "default": 10,
+              "id": "page_size",
+              "location": "query",
+              "name": "page_size",
+              "required": false,
+              "type": "integer"
+            }
+          ],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "30000000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual Fundable credits used",
+                "max_quantity": "500",
+                "measure": "value",
+                "pointer": "/meta/credits_used",
+                "price_micro_usd": "60000",
+                "quantity_scale": 1,
+                "reservation": {
+                  "measure": "value",
+                  "parameter": "page_size"
+                },
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "incompatible_input": {
+      "page_size": 1,
+      "id": "550e8400-e29b-41d4-a716-446655440000"
+    },
+    "provenance": "Public catalog contracts; synthetic business content for offline protocol tests. No real credentials or collected business content."
+  }
+]
