@@ -1,0 +1,281 @@
+[
+  {
+    "tool": "search_products",
+    "input": {
+      "query": "咖啡杯",
+      "page_size": 1
+    },
+    "contract": {
+      "api": "justoneapi_get_api_1688_search_item_list_v2",
+      "api_version": "dd6cbb02b503f0c0b43ba56b38093b864de5e61f99eabb1d4444540bd827fa66",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "freeShipping": {
+            "description": "Filter for free shipping.",
+            "type": "boolean"
+          },
+          "isSuperFactory": {
+            "description": "Optional super-factory filter.",
+            "type": "boolean"
+          },
+          "keyword": {
+            "description": "Search keyword.",
+            "type": "string"
+          },
+          "moq": {
+            "description": "Minimum order quantity filter.",
+            "maximum": 2147483647,
+            "minimum": -2147483648,
+            "type": "integer"
+          },
+          "newArrival": {
+            "description": "Filter for new products.",
+            "type": "boolean"
+          },
+          "page": {
+            "description": "Page number, starting at 1.",
+            "maximum": 2147483647,
+            "minimum": -2147483648,
+            "type": "integer"
+          },
+          "pageSize": {
+            "description": "Number of items requested per page. The returned count may differ.",
+            "maximum": 2147483647,
+            "minimum": -2147483648,
+            "type": "integer"
+          },
+          "priceEnd": {
+            "description": "Maximum price filter in CNY.",
+            "type": "string"
+          },
+          "priceStart": {
+            "description": "Minimum price filter in CNY.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Product sort order.\n\nAvailable Values:\n- `default`: Default order\n- `sales`: Sales order\n- `price_up`: Price ascending\n- `price_down`: Price descending",
+            "enum": [
+              "default",
+              "sales",
+              "price_up",
+              "price_down"
+            ],
+            "type": "string"
+          },
+          "supportDropshipping": {
+            "description": "Filter for support for dropshipping.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "keyword"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "15385",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.015385",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "description": "USD 0.015385 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  },
+  {
+    "tool": "search_factories",
+    "input": {
+      "query": "咖啡杯",
+      "page_size": 1
+    },
+    "contract": {
+      "api": "justoneapi_get_api_1688_search_factory_v1",
+      "api_version": "30a57b56b846705c1df34db6f151a0574e0c493483ae90e457ba94cc56abc96f",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "keyword": {
+            "description": "Factory search keyword.",
+            "type": "string"
+          },
+          "page": {
+            "description": "Page number, starting at 1.",
+            "maximum": 2147483647,
+            "minimum": -2147483648,
+            "type": "integer"
+          },
+          "pageSize": {
+            "description": "Number of items requested per page. The returned count may differ.",
+            "maximum": 2147483647,
+            "minimum": -2147483648,
+            "type": "integer"
+          },
+          "sort": {
+            "description": "Factory sort order.\n\nAvailable Values:\n- `default`: Default order\n- `repurchase_rate`: Repurchase-rate order",
+            "enum": [
+              "default",
+              "repurchase_rate"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "keyword"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "15385",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.015385",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "description": "USD 0.015385 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  },
+  {
+    "tool": "get_product",
+    "input": {
+      "item_id": "123456789012",
+      "language": "en"
+    },
+    "contract": {
+      "api": "justoneapi_get_api_1688_get_item_detail_v2",
+      "api_version": "c76493ee2ffe3030768d49f621946c8b9feac9bfc9ee4dda6b32b4fdec2fb45b",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "itemId": {
+            "description": "1688 product ID.",
+            "type": "string"
+          },
+          "language": {
+            "description": "Output language.\n\nAvailable Values:\n- `en`: English\n- `zh`: Chinese\n- `ru`: Russian\n- `th`: Thai\n- `pt`: Portuguese\n- `es`: Spanish\n- `tr`: Turkish\n- `vi`: Vietnamese\n- `ja`: Japanese\n- `ko`: Korean",
+            "enum": [
+              "en",
+              "zh",
+              "ru",
+              "th",
+              "pt",
+              "es",
+              "tr",
+              "vi",
+              "ja",
+              "ko"
+            ],
+            "type": "string"
+          },
+          "optimizeTitle": {
+            "description": "Optimize Chinese titles by removing non-core words.",
+            "type": "boolean"
+          },
+          "scene": {
+            "description": "Optional dropshipping pricing scene.\n\nAvailable Values:\n- `drop_shipping`: Dropshipping",
+            "enum": [
+              "drop_shipping"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "itemId"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "15385",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.015385",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "description": "USD 0.015385 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  }
+]

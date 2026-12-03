@@ -1,0 +1,16 @@
+[
+  {
+    "tool": "search_products",
+    "hints": {
+      "itemsPath": "/data/data/items"
+    },
+    "evidence": "Shape derived from the authorized 2026-12-03 response; test values are synthetic."
+  },
+  {
+    "tool": "search_factories",
+    "hints": {
+      "itemsPath": "/data/data/items"
+    },
+    "evidence": "Shape derived from the authorized 2026-12-03 response; test values are synthetic."
+  }
+]
