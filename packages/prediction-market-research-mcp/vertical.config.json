@@ -224,6 +224,9 @@
         "uma_resolution_status": "uma_resolution_status",
         "volume_num_max": "volume_num_max",
         "volume_num_min": "volume_num_min"
+      },
+      "resultHints": {
+        "itemsPath": "/data/markets"
       }
     },
     {
@@ -267,6 +270,9 @@
       },
       "inputMapping": {
         "request": "body"
+      },
+      "resultHints": {
+        "itemsPath": "/data"
       }
     }
   ],
