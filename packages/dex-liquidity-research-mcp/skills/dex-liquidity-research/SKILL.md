@@ -26,3 +26,7 @@ Inspect `get_tool_info` before each chosen call and follow its actual input sche
 ## Boundaries
 
 Keep source links, dates, sample counts and missing values. Separate observations, hypotheses and drafts. Do not infer sales, demand, demographics, safety or financial outcomes from unrelated fields. Stop after uncertain execution or billing and preserve the request ID. Use `search_openany_capabilities` or https://mcp.openany.si/ for capabilities outside this package.
+
+## Domain checks
+
+Exact chain/pair lookups, new-pool samples and pair search are separate operations. Preserve chain, pool address, quote token, currency, observation time and liquidity units. No swaps, trading recommendations or safety guarantees.

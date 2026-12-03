@@ -116,9 +116,9 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `get_pairs` | `chain_id` (string, required); `pair_id` (string, required) | Get pairs | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `list_new_pools` | `include` (string, optional); `include_gt_community_data` (boolean, optional); `page` (integer, optional) | List new pools | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `search_pairs` | `query` (string, required) | Search pairs | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `get_pairs` | `chain_id` (string, required); `pair_id` (string, required) | Get pairs | `chainId`, `pairAddress`, `baseToken`, `quoteToken`；字段与完整性取决于实际来源。 |
+| `list_new_pools` | `include` (string, optional); `include_gt_community_data` (boolean, optional); `page` (integer, optional) | List new pools | `id`, `type`, `attributes`, `relationships`；字段与完整性取决于实际来源。 |
+| `search_pairs` | `query` (string, required) | Search pairs | `chainId`, `pairAddress`, `baseToken`, `quoteToken`, `priceUsd`；字段与完整性取决于实际来源。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 

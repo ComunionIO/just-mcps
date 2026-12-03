@@ -29,6 +29,9 @@
       "inputMapping": {
         "chain_id": "chainId",
         "pair_id": "pairId"
+      },
+      "resultHints": {
+        "itemsPath": "/data/pairs"
       }
     },
     {
@@ -61,6 +64,9 @@
         "include": "include",
         "include_gt_community_data": "include_gt_community_data",
         "page": "page"
+      },
+      "resultHints": {
+        "itemsPath": "/data/data"
       }
     },
     {
@@ -84,6 +90,9 @@
       },
       "inputMapping": {
         "query": "q"
+      },
+      "resultHints": {
+        "itemsPath": "/data/pairs"
       }
     }
   ],
