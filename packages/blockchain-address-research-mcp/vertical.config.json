@@ -122,6 +122,9 @@
         "order": "order",
         "sort": "sort",
         "value": "value"
+      },
+      "resultHints": {
+        "itemsPath": "/data/items"
       }
     },
     {

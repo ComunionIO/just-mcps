@@ -116,8 +116,8 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `get_address` | `address` (string, required); `chain_id` (string, required) | Get address | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `list_transactions` | `address` (string, required); `block_number` (integer, optional); `chain_id` (string, required); `fee` (string, optional); `filter` (string, optional; to, from); `hash` (string, optional); `index` (integer, optional); `inserted_at` (string, optional); `items_count` (integer, optional); `order` (string, optional; asc, desc); `sort` (string, optional; block_number, value, fee); `value` (string, optional) | List transactions | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `get_address` | `address` (string, required); `chain_id` (string, required) | Get address | `hash`, `coin_balance`；字段与完整性取决于实际来源。 |
+| `list_transactions` | `address` (string, required); `block_number` (integer, optional); `chain_id` (string, required); `fee` (string, optional); `filter` (string, optional; to, from); `hash` (string, optional); `index` (integer, optional); `inserted_at` (string, optional); `items_count` (integer, optional); `order` (string, optional; asc, desc); `sort` (string, optional; block_number, value, fee); `value` (string, optional) | List transactions | `hash`, `from`, `to`；字段与完整性取决于实际来源。 |
 | `get_token_balances` | `address` (string, required); `chain_id` (string, required) | Get token balances | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。

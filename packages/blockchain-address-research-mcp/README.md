@@ -114,8 +114,8 @@ The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `get_address` | `address` (string, required); `chain_id` (string, required) | Get address | Original API response; business fields and completeness are provider-dependent. |
-| `list_transactions` | `address` (string, required); `block_number` (integer, optional); `chain_id` (string, required); `fee` (string, optional); `filter` (string, optional; to, from); `hash` (string, optional); `index` (integer, optional); `inserted_at` (string, optional); `items_count` (integer, optional); `order` (string, optional; asc, desc); `sort` (string, optional; block_number, value, fee); `value` (string, optional) | List transactions | Original API response; business fields and completeness are provider-dependent. |
+| `get_address` | `address` (string, required); `chain_id` (string, required) | Get address | `hash`, `coin_balance`; fields and completeness are provider-dependent. |
+| `list_transactions` | `address` (string, required); `block_number` (integer, optional); `chain_id` (string, required); `fee` (string, optional); `filter` (string, optional; to, from); `hash` (string, optional); `index` (integer, optional); `inserted_at` (string, optional); `items_count` (integer, optional); `order` (string, optional; asc, desc); `sort` (string, optional; block_number, value, fee); `value` (string, optional) | List transactions | `hash`, `from`, `to`; fields and completeness are provider-dependent. |
 | `get_token_balances` | `address` (string, required); `chain_id` (string, required) | Get token balances | Original API response; business fields and completeness are provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
