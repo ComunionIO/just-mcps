@@ -14,4 +14,4 @@ If drafting content, use confirmed product facts and write original material; sa
 
 ## Domain limits
 
-Pin search, a known Pin URL and a known board URL are distinct inputs. A Pin URL is not a board URL. Images are references, not redistribution licenses or trend indices.
+Pin search, a known Pin URL and a known board URL are distinct inputs. A Pin URL is not a board URL. Do not assume promoted or opaque search identifiers are interchangeable with ordinary numeric Pin IDs. Images are references, not redistribution licenses or trend indices.

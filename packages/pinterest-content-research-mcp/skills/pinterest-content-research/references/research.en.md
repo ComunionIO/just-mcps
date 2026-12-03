@@ -20,4 +20,4 @@ Stop on missing required input, an unaffordable quote, an uncertain execution or
 
 Research Pinterest pins and boards for sourced visual content planning.
 
-Pin search, a known Pin URL and a known board URL are distinct inputs. A Pin URL is not a board URL. Images are references, not redistribution licenses or trend indices.
+Pin search, a known Pin URL and a known board URL are distinct inputs. A Pin URL is not a board URL. Do not assume promoted or opaque search identifiers are interchangeable with ordinary numeric Pin IDs. Images are references, not redistribution licenses or trend indices.

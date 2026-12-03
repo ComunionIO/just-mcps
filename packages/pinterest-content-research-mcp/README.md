@@ -114,13 +114,13 @@ The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `search_pins` | `cursor` (string, optional); `limit` (integer, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `query` (string, required); `type` (string, optional); values: `all-pins`, `videos`, `boards`, `profiles` | Search pins | Original API response; business fields and completeness are provider-dependent. |
+| `search_pins` | `cursor` (string, optional); `limit` (integer, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `query` (string, required); `type` (string, optional); values: `all-pins`, `videos`, `boards`, `profiles` | Search pins | `id`, `title`, `url`, `image`, `authorName`; provider-dependent. |
 | `get_pin` | `trim` (boolean, optional); `url` (string, required) | Get pin | Original API response; business fields and completeness are provider-dependent. |
 | `get_board` | `cursor` (string, optional); `trim` (boolean, optional); `url` (string, required) | Get board | Original API response; business fields and completeness are provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 
-Pin search, a known Pin URL and a known board URL are distinct inputs. A Pin URL is not a board URL. Images are references, not redistribution licenses or trend indices.
+Pin search, a known Pin URL and a known board URL are distinct inputs. A Pin URL is not a board URL. Do not assume promoted or opaque search identifiers are interchangeable with ordinary numeric Pin IDs. Images are references, not redistribution licenses or trend indices.
 
 ### Utility Tools (Free, No API Key Required)
 
@@ -196,7 +196,7 @@ Keep the request ID and check the original outcome before another call. A missin
 ## Scope, Data & Billing Notes
 
 - **Execution & Billing:** Each call is inspected and executed separately. Empty results may incur a charge when the selected rule applies.
-- **Sampling & Data Boundaries:** Pin search, a known Pin URL and a known board URL are distinct inputs. A Pin URL is not a board URL. Images are references, not redistribution licenses or trend indices.
+- **Sampling & Data Boundaries:** Pin search, a known Pin URL and a known board URL are distinct inputs. A Pin URL is not a board URL. Do not assume promoted or opaque search identifiers are interchangeable with ordinary numeric Pin IDs. Images are references, not redistribution licenses or trend indices.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
 

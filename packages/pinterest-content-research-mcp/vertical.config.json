@@ -6,44 +6,44 @@
       "name": "search_pins",
       "api": "anyapi_post_v1_run_pinterest_search",
       "title": "Search pins",
-      "description": "Search pins. Inspect get_tool_info before this single read-only request. Pin search, a known Pin URL and a known board URL are distinct inputs. A Pin URL is not a board URL. Images are references, not redistribution licenses or trend indices.",
+      "description": "Search pins. Inspect get_tool_info before this single read-only request. Pin search, a known Pin URL and a known board URL are distinct inputs. A Pin URL is not a board URL. Do not assume promoted or opaque search identifiers are interchangeable with ordinary numeric Pin IDs. Images are references, not redistribution licenses or trend indices.",
       "readOnly": true,
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
           "cursor": {
-            "type": "string",
-            "description": "Opaque pagination cursor from a previous response's nextCursor. Omit for the first page."
+            "description": "Opaque pagination cursor from a previous response's nextCursor. Omit for the first page.",
+            "type": "string"
           },
           "limit": {
+            "description": "Page size to ask for (1-20). Some sources return their whole page of about 20 pins whatever limit says: a page is never trimmed after the call, so nextCursor continues exactly where this response ended.",
             "maximum": 20,
             "minimum": 1,
-            "type": "integer",
-            "description": "Page size to ask for (1-20). Some sources return their whole page of about 20 pins whatever limit says: a page is never trimmed after the call, so nextCursor continues exactly where this response ended."
+            "type": "integer"
           },
           "max_cost_usd": {
-            "type": "string",
-            "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price."
+            "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price.",
+            "type": "string"
           },
           "max_items": {
+            "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost.",
             "minimum": 0,
-            "type": "integer",
-            "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost."
+            "type": "integer"
           },
           "query": {
-            "type": "string",
-            "description": "Keyword, topic, brand, or theme to search Pinterest for (e.g. mid-century living room)."
+            "description": "Keyword, topic, brand, or theme to search Pinterest for (e.g. mid-century living room).",
+            "type": "string"
           },
           "type": {
+            "description": "Kind of results to return: all pins, only video pins, boards, or profiles (e.g. videos).",
             "enum": [
               "all-pins",
               "videos",
               "boards",
               "profiles"
             ],
-            "type": "string",
-            "description": "Kind of results to return: all pins, only video pins, boards, or profiles (e.g. videos)."
+            "type": "string"
           }
         },
         "required": [
@@ -57,25 +57,28 @@
         "max_items": "max_items",
         "query": "query",
         "type": "type"
+      },
+      "resultHints": {
+        "itemsPath": "/data/output/data/items"
       }
     },
     {
       "name": "get_pin",
       "api": "scrapecreators_get_v1_pinterest_pin",
       "title": "Get pin",
-      "description": "Get pin. Inspect get_tool_info before this single read-only request. Pin search, a known Pin URL and a known board URL are distinct inputs. A Pin URL is not a board URL. Images are references, not redistribution licenses or trend indices.",
+      "description": "Get pin. Inspect get_tool_info before this single read-only request. Pin search, a known Pin URL and a known board URL are distinct inputs. A Pin URL is not a board URL. Do not assume promoted or opaque search identifiers are interchangeable with ordinary numeric Pin IDs. Images are references, not redistribution licenses or trend indices.",
       "readOnly": true,
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
           "trim": {
-            "type": "boolean",
-            "description": "Set to true for a trimmed down version of the response"
+            "description": "Set to true for a trimmed down version of the response",
+            "type": "boolean"
           },
           "url": {
-            "type": "string",
-            "description": "Pinterest pin URL"
+            "description": "Pinterest pin URL",
+            "type": "string"
           }
         },
         "required": [
@@ -91,23 +94,23 @@
       "name": "get_board",
       "api": "scrapecreators_get_v1_pinterest_board",
       "title": "Get board",
-      "description": "Get board. Inspect get_tool_info before this single read-only request. Pin search, a known Pin URL and a known board URL are distinct inputs. A Pin URL is not a board URL. Images are references, not redistribution licenses or trend indices.",
+      "description": "Get board. Inspect get_tool_info before this single read-only request. Pin search, a known Pin URL and a known board URL are distinct inputs. A Pin URL is not a board URL. Do not assume promoted or opaque search identifiers are interchangeable with ordinary numeric Pin IDs. Images are references, not redistribution licenses or trend indices.",
       "readOnly": true,
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
           "cursor": {
-            "type": "string",
-            "description": "The cursor to get the next page of results"
+            "description": "The cursor to get the next page of results",
+            "type": "string"
           },
           "trim": {
-            "type": "boolean",
-            "description": "Set to true for a trimmed down version of the response"
+            "description": "Set to true for a trimmed down version of the response",
+            "type": "boolean"
           },
           "url": {
-            "type": "string",
-            "description": "The URL of the board to get"
+            "description": "The URL of the board to get",
+            "type": "string"
           }
         },
         "required": [

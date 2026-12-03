@@ -116,7 +116,7 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `search_pins` | `cursor` (string, optional); `limit` (integer, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `query` (string, required); `type` (string, optional); values: `all-pins`, `videos`, `boards`, `profiles` | Search pins | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `search_pins` | `cursor` (string, optional); `limit` (integer, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `query` (string, required); `type` (string, optional); values: `all-pins`, `videos`, `boards`, `profiles` | Search pins | `id`, `title`, `url`, `image`, `authorName`；字段及完整性由来源决定。 |
 | `get_pin` | `trim` (boolean, optional); `url` (string, required) | Get pin | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
 | `get_board` | `cursor` (string, optional); `trim` (boolean, optional); `url` (string, required) | Get board | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
 
