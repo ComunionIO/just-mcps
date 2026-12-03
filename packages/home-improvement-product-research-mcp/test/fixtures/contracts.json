@@ -1,0 +1,227 @@
+[
+  {
+    "tool": "search_home_depot",
+    "input": {
+      "request": {
+        "query": "drill"
+      }
+    },
+    "contract": {
+      "api": "litescrape_post_api_homedepot_search",
+      "api_version": "1d07a7ac59f7e75cebb0449fb34ada7c511205f86a758bc8d0322bc5fb3b7245",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "additionalProperties": false,
+            "description": "Search Home Depot products with prices and availability.",
+            "examples": [
+              {
+                "query": "drill"
+              }
+            ],
+            "properties": {
+              "page": {
+                "default": 1,
+                "description": "Only the first result page is currently supported.",
+                "maximum": 1,
+                "minimum": 1,
+                "title": "Page",
+                "type": "integer",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "summary": "Only the first result page is currently supported."
+                }
+              },
+              "query": {
+                "description": "Product keywords to search for.",
+                "maxLength": 500,
+                "minLength": 1,
+                "title": "Query",
+                "type": "string",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "summary": "Product keywords to search for."
+                },
+                "x-retail-text": true
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "title": "Request",
+            "type": "object"
+          },
+          "timeout": {
+            "description": "Total request execution budget in seconds, greater than 0 and at most 90. Supply in the query string for GET or POST. page_timeout cannot extend this budget.",
+            "maximum": 90,
+            "type": "number"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "150",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.00015",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.00015 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  },
+  {
+    "tool": "get_ikea_product",
+    "input": {
+      "request": {
+        "store_id": "170",
+        "url": "https://www.ikea.com/us/en/p/billy-bookcase-white-20522046/"
+      }
+    },
+    "contract": {
+      "api": "litescrape_post_api_ikea_product",
+      "api_version": "84852a96c4d721a8348318e777d9a0867f0668920f06c8e403e1a33de016e786",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "additionalProperties": false,
+            "description": "Get an IKEA product's details, price and availability.",
+            "examples": [
+              {
+                "store_id": "170",
+                "url": "https://www.ikea.com/us/en/p/billy-bookcase-white-20522046/"
+              }
+            ],
+            "properties": {
+              "store_id": {
+                "anyOf": [
+                  {
+                    "maxLength": 8,
+                    "minLength": 1,
+                    "pattern": "^[0-9]{1,8}$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Retailer's store ID. Selects the store catalog, pricing or availability where the retailer exposes it.",
+                "title": "Store Id",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Store ID",
+                  "summary": "Retailer's store ID. Selects the store catalog, pricing or availability where the retailer exposes it."
+                },
+                "x-retail-store": true
+              },
+              "url": {
+                "description": "Public HTTPS product URL on this retailer's site.",
+                "maxLength": 4096,
+                "minLength": 1,
+                "title": "Url",
+                "type": "string",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "summary": "Public HTTPS product URL on this retailer's site."
+                },
+                "x-retail-product": {
+                  "hosts": [
+                    "www.ikea.com"
+                  ],
+                  "pathPattern": "/us/en/p/[^/]+-([sS]?\\d{8})/?"
+                }
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "title": "Request",
+            "type": "object"
+          },
+          "timeout": {
+            "description": "Total request execution budget in seconds, greater than 0 and at most 90. Supply in the query string for GET or POST. page_timeout cannot extend this budget.",
+            "maximum": 90,
+            "type": "number"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "150",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.00015",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.00015 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  }
+]

@@ -117,6 +117,7 @@ English | [简体中文](docs/README.zh-CN.md)
 | `@openanysi/bluesky-community-research-mcp` | 6 | Research known Bluesky profiles and their public posts for community analysis. | [EN](packages/bluesky-community-research-mcp/README.md) · [中文](packages/bluesky-community-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/shopify-store-research-mcp` | 4 | Read a known Shopify store's public products for catalogue and positioning research. | [EN](packages/shopify-store-research-mcp/README.md) · [中文](packages/shopify-store-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/google-shopping-research-mcp` | 4 | Research Google Shopping product offers for sourced shopping comparisons. | [EN](packages/google-shopping-research-mcp/README.md) · [中文](packages/google-shopping-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/home-improvement-product-research-mcp` | 5 | Research home-improvement and furniture product listings for specification comparisons. | [EN](packages/home-improvement-product-research-mcp/README.md) · [中文](packages/home-improvement-product-research-mcp/docs/README.zh-CN.md) |
 
 ## Quick Start
 

@@ -1,0 +1,118 @@
+{
+  "packageName": "@openanysi/home-improvement-product-research-mcp",
+  "instructions": "Home Improvement Product Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_home_depot",
+      "api": "litescrape_post_api_homedepot_search",
+      "title": "Search home depot",
+      "description": "Search home depot. Inspect get_tool_info before this atomic read-only request. Home Depot discovery and a supplied IKEA product URL are separate operations. Match store, market, variant and units. No purchase, inventory guarantee or inferred installation compatibility.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request": {
+            "additionalProperties": false,
+            "description": "Request fields are declared in this schema; retain exact identifiers, units and context.",
+            "properties": {
+              "page": {
+                "description": "Only the first result page is currently supported.",
+                "maximum": 1,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "query": {
+                "description": "Product keywords to search for.",
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "request"
+        ]
+      },
+      "inputMapping": {
+        "request": "body"
+      }
+    },
+    {
+      "name": "get_ikea_product",
+      "api": "litescrape_post_api_ikea_product",
+      "title": "Get ikea product",
+      "description": "Get ikea product. Inspect get_tool_info before this atomic read-only request. Home Depot discovery and a supplied IKEA product URL are separate operations. Match store, market, variant and units. No purchase, inventory guarantee or inferred installation compatibility.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request": {
+            "additionalProperties": false,
+            "description": "Request fields are declared in this schema; retain exact identifiers, units and context.",
+            "properties": {
+              "store_id": {
+                "anyOf": [
+                  {
+                    "maxLength": 8,
+                    "minLength": 1,
+                    "pattern": "^[0-9]{1,8}$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Retailer's store ID. Selects the store catalog, pricing or availability where the retailer exposes it."
+              },
+              "url": {
+                "description": "Public HTTPS product URL on this retailer's site.",
+                "maxLength": 4096,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "request"
+        ]
+      },
+      "inputMapping": {
+        "request": "body"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}
