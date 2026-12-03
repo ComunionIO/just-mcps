@@ -118,7 +118,7 @@
 | --- | --- | --- | --- |
 | `search_accounts` | `query` (string, required) | Search accounts | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
 | `get_account` | `username` (string, required) | Get account | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `search_videos` | `cursor` (string/null, optional); `duration` (string, optional); `query` (string, required); `offset` (integer, optional); `publish_time` (string, optional); `sort` (string, optional) | Search videos | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `search_videos` | `cursor` (string/null, optional); `duration` (string, optional); `query` (string, required); `offset` (integer, optional); `publish_time` (string, optional); `sort` (string, optional) | Search videos | `docID`, `title`, `exportId`, `source`；字段与完整性取决于实际来源。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 

@@ -116,7 +116,7 @@ The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each 
 | --- | --- | --- | --- |
 | `search_accounts` | `query` (string, required) | Search accounts | Original API response; business fields and completeness are provider-dependent. |
 | `get_account` | `username` (string, required) | Get account | Original API response; business fields and completeness are provider-dependent. |
-| `search_videos` | `cursor` (string/null, optional); `duration` (string, optional); `query` (string, required); `offset` (integer, optional); `publish_time` (string, optional); `sort` (string, optional) | Search videos | Original API response; business fields and completeness are provider-dependent. |
+| `search_videos` | `cursor` (string/null, optional); `duration` (string, optional); `query` (string, required); `offset` (integer, optional); `publish_time` (string, optional); `sort` (string, optional) | Search videos | `docID`, `title`, `exportId`, `source`; fields and completeness are provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 

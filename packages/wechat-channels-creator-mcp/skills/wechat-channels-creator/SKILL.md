@@ -26,3 +26,7 @@ Inspect `get_tool_info` before each chosen call and follow its actual input sche
 ## Boundaries
 
 Keep source links, dates, sample counts and missing values. Separate observations, hypotheses and drafts. Do not infer sales, demand, demographics, safety or financial outcomes from unrelated fields. Stop after uncertain execution or billing and preserve the request ID. Use `search_openany_capabilities` or https://mcp.openany.si/ for capabilities outside this package.
+
+## Domain checks
+
+Search WeChat Channels videos/accounts and inspect a known finder username. Search-account IDs are not automatically interchangeable with v2_...@finder usernames; validate linkage from actual responses. No private messages, publishing, full platform rankings or hidden identity resolution.

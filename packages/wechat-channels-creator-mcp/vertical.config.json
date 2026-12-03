@@ -98,6 +98,9 @@
         "offset": "offset",
         "publish_time": "publish_time",
         "sort": "sort"
+      },
+      "resultHints": {
+        "itemsPath": "/data/data/results/data/0/subBoxes/0/items"
       }
     }
   ],
