@@ -1,0 +1,157 @@
+{
+  "packageName": "@openanysi/weibo-topic-research-mcp",
+  "instructions": "Weibo Topic Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_posts",
+      "api": "justoneapi_get_api_weibo_search_all_v2",
+      "title": "Search Weibo posts within an explicit time window",
+      "description": "Search Weibo posts within an explicit time window. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Query."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date."
+          },
+          "start_hour": {
+            "type": "integer",
+            "description": "Start hour.",
+            "minimum": 0,
+            "maximum": 23
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date."
+          },
+          "end_hour": {
+            "type": "integer",
+            "description": "End hour.",
+            "minimum": 0,
+            "maximum": 23
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page."
+          },
+          "hot_sort": {
+            "type": "boolean",
+            "description": "Hot sort."
+          },
+          "contains": {
+            "enum": [
+              "ALL",
+              "PICTURE",
+              "VIDEO",
+              "MUSIC",
+              "LINK"
+            ],
+            "type": "string",
+            "description": "Contains."
+          }
+        },
+        "required": [
+          "query",
+          "start_date",
+          "start_hour",
+          "end_date",
+          "end_hour"
+        ]
+      },
+      "inputMapping": {
+        "query": "q",
+        "start_date": "startDay",
+        "start_hour": "startHour",
+        "end_date": "endDay",
+        "end_hour": "endHour",
+        "page": "page",
+        "hot_sort": "hotSort",
+        "contains": "contains"
+      }
+    },
+    {
+      "name": "get_post",
+      "api": "justoneapi_get_api_weibo_get_weibo_detail_v1",
+      "title": "Read a Weibo post",
+      "description": "Read a Weibo post. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Id."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "inputMapping": {
+        "id": "id"
+      }
+    },
+    {
+      "name": "get_post_comments",
+      "api": "tikhub_get_api_v1_weibo_web_v2_fetch_post_comments",
+      "title": "Read Weibo post comment samples",
+      "description": "Read Weibo post comment samples. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Id."
+          },
+          "count": {
+            "type": "integer",
+            "description": "Count."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Cursor."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "inputMapping": {
+        "id": "id",
+        "count": "count",
+        "cursor": "max_id"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}

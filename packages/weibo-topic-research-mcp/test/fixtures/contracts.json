@@ -1,0 +1,232 @@
+[
+  {
+    "tool": "search_posts",
+    "input": {
+      "query": "咖啡",
+      "start_date": "2026-12-01",
+      "start_hour": 0,
+      "end_date": "2026-12-03",
+      "end_hour": 23,
+      "page": 1
+    },
+    "contract": {
+      "api": "justoneapi_get_api_weibo_search_all_v2",
+      "api_version": "fbc9a812d3111d945f512ba52e1db3ee7c747bc3782e913fa186f52d3f95cbcc",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "contains": {
+            "description": "Contains filter for the result set.\n\nAvailable Values:\n- `ALL`: All\n- `PICTURE`: Has Picture\n- `VIDEO`: Has Video\n- `MUSIC`: Has Music\n- `LINK`: Has Link",
+            "enum": [
+              "ALL",
+              "PICTURE",
+              "VIDEO",
+              "MUSIC",
+              "LINK"
+            ],
+            "type": "string"
+          },
+          "endDay": {
+            "description": "End Day (yyyy-MM-dd).",
+            "type": "string"
+          },
+          "endHour": {
+            "description": "End Hour (0-23).",
+            "type": "integer"
+          },
+          "hotSort": {
+            "description": "Hot sort, true for hot sort, false for time sort. Default is false.",
+            "type": "boolean"
+          },
+          "page": {
+            "description": "Page number, starting with 1.",
+            "type": "integer"
+          },
+          "q": {
+            "description": "Search Keywords.",
+            "type": "string"
+          },
+          "startDay": {
+            "description": "Start Day (yyyy-MM-dd).",
+            "type": "string"
+          },
+          "startHour": {
+            "description": "Start Hour (0-23).",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "q",
+          "startDay",
+          "startHour",
+          "endDay",
+          "endHour"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "15385",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.015385",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "description": "USD 0.015385 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "no_safe_valid_sample"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  },
+  {
+    "tool": "get_post",
+    "input": {
+      "id": "5000000000000000"
+    },
+    "contract": {
+      "api": "justoneapi_get_api_weibo_get_weibo_detail_v1",
+      "api_version": "7107662aefbcc0312441a4dccd9657b8f2233d911eb95f52caa9f84fa5558820",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "Weibo post ID.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "15385",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.015385",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "description": "USD 0.015385 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "template_only"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  },
+  {
+    "tool": "get_post_comments",
+    "input": {
+      "id": "5000000000000000",
+      "count": 1
+    },
+    "contract": {
+      "api": "tikhub_get_api_v1_weibo_web_v2_fetch_post_comments",
+      "api_version": "1336ce9a93a348efe5b51a1908bd222f8811f8033013a03598baa5de72bb9f41",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "description": "评论数量/Number of comments",
+            "type": "integer"
+          },
+          "id": {
+            "description": "微博ID/Weibo ID",
+            "type": "string"
+          },
+          "max_id": {
+            "description": "页码/Page number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "1000",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.001",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.001 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  }
+]
