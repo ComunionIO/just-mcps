@@ -1,6 +1,6 @@
 {
   "packageName": "@openanysi/github-repository-research-mcp",
-  "instructions": "Github Repository Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "instructions": "Github Repository Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically. Compatible backups listed by get_tool_info are enabled by default, with at most one backup after a confirmed safe uncharged failure. Unknown execution/billing, timeouts and successful empty or partial results never switch routes.",
   "bindings": [
     {
       "name": "get_repository",
@@ -76,6 +76,9 @@
         "max_cost_usd": "max_cost_usd",
         "max_items": "max_items",
         "since": "since"
+      },
+      "resultHints": {
+        "itemsPath": "/data/output/data/repos"
       }
     },
     {
@@ -145,6 +148,9 @@
         "max_items": "max_items",
         "sort": "sort",
         "type": "type"
+      },
+      "resultHints": {
+        "itemsPath": "/data/output/data/repos"
       }
     }
   ],
@@ -155,7 +161,7 @@
   "workflows": [
     {
       "id": "research",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": {
         "zh": "workflows/research.zh.md",
         "en": "workflows/research.en.md"
@@ -163,11 +169,167 @@
     },
     {
       "id": "evidence_brief",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": {
         "zh": "workflows/evidence-brief.zh.md",
         "en": "workflows/evidence-brief.en.md"
       }
     }
-  ]
+  ],
+  "fallbacks": {
+    "get_repository": {
+      "adapter": "github_get_repository",
+      "scope": "Canonical repository URL, trending language/range, or first-page user repositories with matching filters. Explicit result caps and cross-route cursors are not supported.",
+      "rows": "/data/repository",
+      "fields": [
+        "full_name",
+        "name",
+        "owner",
+        "stars_count",
+        "url"
+      ],
+      "identity": "github_repo",
+      "binding": {
+        "name": "get_repository_backup",
+        "api": "scrapecreators_get_v1_github_repository",
+        "title": "Compatible backup",
+        "description": "Internal same-task read-only backup.",
+        "readOnly": true,
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "url": {
+              "description": "GitHub repository URL",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        },
+        "inputMapping": {
+          "url": "url"
+        }
+      }
+    },
+    "list_trending_repositories": {
+      "adapter": "github_list_trending_repositories",
+      "scope": "Canonical repository URL, trending language/range, or first-page user repositories with matching filters. Explicit result caps and cross-route cursors are not supported.",
+      "rows": "/data/repositories",
+      "fields": [
+        "full_name",
+        "owner",
+        "url",
+        "rank"
+      ],
+      "identity": null,
+      "binding": {
+        "name": "list_trending_repositories_backup",
+        "api": "scrapecreators_get_v1_github_trending_repositories",
+        "title": "Compatible backup",
+        "description": "Internal same-task read-only backup.",
+        "readOnly": true,
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "language": {
+              "description": "Optional coding language, e.g. javascript, python, or go.",
+              "type": "string"
+            },
+            "since": {
+              "description": "Trending range: daily, weekly, or monthly. Defaults to daily.",
+              "enum": [
+                "daily",
+                "weekly",
+                "monthly"
+              ],
+              "type": "string"
+            },
+            "spoken_language_code": {
+              "description": "Optional spoken language code filter, e.g. en.",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "inputMapping": {
+          "language": "language",
+          "since": "since",
+          "spoken_language_code": "spoken_language_code"
+        }
+      }
+    },
+    "list_user_repositories": {
+      "adapter": "github_list_user_repositories",
+      "scope": "Canonical repository URL, trending language/range, or first-page user repositories with matching filters. Explicit result caps and cross-route cursors are not supported.",
+      "rows": "/data/repositories",
+      "fields": [
+        "full_name",
+        "owner",
+        "url"
+      ],
+      "identity": "github_owner",
+      "binding": {
+        "name": "list_user_repositories_backup",
+        "api": "scrapecreators_get_v1_github_user_repositories",
+        "title": "Compatible backup",
+        "description": "Internal same-task read-only backup.",
+        "readOnly": true,
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "cursor": {
+              "description": "Cursor from the previous response. Defaults to 1.",
+              "type": "number"
+            },
+            "direction": {
+              "description": "Sort direction: ascending or descending.",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            },
+            "handle": {
+              "description": "GitHub username/handle of the user you want the repositories for",
+              "type": "string"
+            },
+            "sort": {
+              "description": "Sort by created, updated, pushed, or full_name. Defaults to updated.",
+              "enum": [
+                "created",
+                "updated",
+                "pushed",
+                "full_name"
+              ],
+              "type": "string"
+            },
+            "type": {
+              "description": "Repository type. Defaults to owner. GitHub also supports all and member.",
+              "enum": [
+                "owner",
+                "all",
+                "member"
+              ],
+              "type": "string"
+            },
+            "url": {
+              "description": "GitHub user URL, e.g. https://github.com/kentcdodds.",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "inputMapping": {
+          "cursor": "cursor",
+          "direction": "direction",
+          "handle": "handle",
+          "sort": "sort",
+          "type": "type",
+          "url": "url"
+        }
+      }
+    }
+  }
 }
