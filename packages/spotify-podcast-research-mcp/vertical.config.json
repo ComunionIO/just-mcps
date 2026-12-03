@@ -6,7 +6,7 @@
       "name": "get_podcast",
       "api": "anyapi_post_v1_run_spotify_podcast",
       "title": "Get podcast",
-      "description": "Get podcast. Inspect get_tool_info before this single read-only request. Search results may mix Spotify content types; use a verified show ID or show URL for podcast and episode metadata. No audio, transcripts, listening counts or playback/redistribution rights are included.",
+      "description": "Get podcast. Inspect get_tool_info before this single read-only request. Search results contain separate album, artist, podcast and track groups; max_items does not guarantee a per-group limit. Results may mix Spotify content types; use a verified show ID or show URL for podcast and episode metadata. No audio, transcripts, listening counts or playback/redistribution rights are included.",
       "readOnly": true,
       "inputSchema": {
         "type": "object",
@@ -67,7 +67,7 @@
       "name": "list_podcast_episodes",
       "api": "anyapi_post_v1_run_spotify_podcast_episodes",
       "title": "List podcast episodes",
-      "description": "List podcast episodes. Inspect get_tool_info before this single read-only request. Search results may mix Spotify content types; use a verified show ID or show URL for podcast and episode metadata. No audio, transcripts, listening counts or playback/redistribution rights are included.",
+      "description": "List podcast episodes. Inspect get_tool_info before this single read-only request. Search results contain separate album, artist, podcast and track groups; max_items does not guarantee a per-group limit. Results may mix Spotify content types; use a verified show ID or show URL for podcast and episode metadata. No audio, transcripts, listening counts or playback/redistribution rights are included.",
       "readOnly": true,
       "inputSchema": {
         "type": "object",
@@ -133,7 +133,7 @@
       "name": "search_spotify",
       "api": "anyapi_post_v1_run_spotify_search",
       "title": "Search spotify",
-      "description": "Search spotify. Inspect get_tool_info before this single read-only request. Search results may mix Spotify content types; use a verified show ID or show URL for podcast and episode metadata. No audio, transcripts, listening counts or playback/redistribution rights are included.",
+      "description": "Search spotify. Inspect get_tool_info before this single read-only request. Search results contain separate album, artist, podcast and track groups; max_items does not guarantee a per-group limit. Results may mix Spotify content types; use a verified show ID or show URL for podcast and episode metadata. No audio, transcripts, listening counts or playback/redistribution rights are included.",
       "readOnly": true,
       "inputSchema": {
         "type": "object",
@@ -161,6 +161,9 @@
         "max_cost_usd": "max_cost_usd",
         "max_items": "max_items",
         "query": "query"
+      },
+      "resultHints": {
+        "itemsPath": "/data/output/data/podcasts"
       }
     }
   ],

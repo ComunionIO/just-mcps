@@ -116,13 +116,13 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `get_podcast` | `id` (string, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `url` (string, optional) | Get podcast | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `get_podcast` | `id` (string, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `url` (string, optional) | Get podcast | `id`, `name`, `uri`, `url`, `publisher`, `description`；字段及完整性由来源决定。 |
 | `list_podcast_episodes` | `cursor` (string, optional); `id` (string, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `url` (string, optional) | List podcast episodes | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `search_spotify` | `max_cost_usd` (string, optional); `max_items` (integer, optional); `query` (string, required) | Search spotify | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `search_spotify` | `max_cost_usd` (string, optional); `max_items` (integer, optional); `query` (string, required) | Search spotify | `id`, `name`, `uri`, `publisher`；字段及完整性由来源决定。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 
-播客详情与单集需提供节目 URL 或 ID；客户端须补充至少一项输入校验；不含音频、转录、播放量或音乐版权信息。
+播客详情与单集需提供节目 URL 或 ID；客户端须补充至少一项输入校验；不含音频、转录、播放量或音乐版权信息。 搜索结果按专辑、艺人、播客和曲目分组，max_items 不保证每组条数。
 
 ### 免费辅助工具
 
@@ -131,6 +131,8 @@
 | `get_tool_info` | 必填 `tool_name`，取数据工具名 | 查看参数、价格与限制 |
 | `get_workflow` | 必填 `workflow`；可选 `language`，zh/en，默认 zh | 读取指南；英文传 `language: "en"` |
 | `search_openany_capabilities` | 必填 `query`，1–256 字符；可选 `limit`，1–10，默认 5 | 查找候选能力，不执行 |
+
+两个播客查询工具都要求至少提供一个非空 `id` 或 `url`；搜索记录中的 `spotify:show:` URI 可用于核对节目身份。
 
 ## 内置工作流指南
 
@@ -196,7 +198,7 @@ Apache-2.0 软件包免费，3 个辅助工具免费免 Key；3 个数据工具�
 ## 范围、数据与计费
 
 - **执行和计费：**逐次检查并执行；空结果也可能按所选规则收费。
-- **采样边界：**播客详情与单集需提供节目 URL 或 ID；客户端须补充至少一项输入校验；不含音频、转录、播放量或音乐版权信息。
+- **采样边界：**播客详情与单集需提供节目 URL 或 ID；客户端须补充至少一项输入校验；不含音频、转录、播放量或音乐版权信息。 搜索结果按专辑、艺人、播客和曲目分组，max_items 不保证每组条数。
 - **报告规范：**区分原始数据、观察、假设与草稿；缺失事实标未知。
 - **网络和隐私：**服务在本地运行，目录查询和业务输入会发送到 OpenAny。
 

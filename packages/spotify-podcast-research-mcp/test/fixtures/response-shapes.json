@@ -1,0 +1,9 @@
+[
+  {
+    "tool": "search_spotify",
+    "hints": {
+      "itemsPath": "/data/output/data/podcasts"
+    },
+    "evidence": "Pointer observed in authorized real response; test values are synthetic."
+  }
+]

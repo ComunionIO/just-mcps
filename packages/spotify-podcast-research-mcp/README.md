@@ -114,13 +114,15 @@ The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `get_podcast` | `id` (string, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `url` (string, optional) | Get podcast | Original API response; business fields and completeness are provider-dependent. |
+| `get_podcast` | `id` (string, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `url` (string, optional) | Get podcast | `id`, `name`, `uri`, `url`, `publisher`, `description`; provider-dependent. |
 | `list_podcast_episodes` | `cursor` (string, optional); `id` (string, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `url` (string, optional) | List podcast episodes | Original API response; business fields and completeness are provider-dependent. |
-| `search_spotify` | `max_cost_usd` (string, optional); `max_items` (integer, optional); `query` (string, required) | Search spotify | Original API response; business fields and completeness are provider-dependent. |
+| `search_spotify` | `max_cost_usd` (string, optional); `max_items` (integer, optional); `query` (string, required) | Search spotify | `id`, `name`, `uri`, `publisher`; provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 
-Search results may mix Spotify content types; use a verified show ID or show URL for podcast and episode metadata. No audio, transcripts, listening counts or playback/redistribution rights are included.
+Search results contain separate album, artist, podcast and track groups; max_items does not guarantee a per-group limit. Results may mix Spotify content types; use a verified show ID or show URL for podcast and episode metadata. No audio, transcripts, listening counts or playback/redistribution rights are included.
+
+Both podcast lookup tools require at least one non-empty `id` or `url`; a search record with a `spotify:show:` URI supplies the show identity.
 
 ### Utility Tools (Free, No API Key Required)
 
@@ -196,7 +198,7 @@ Keep the request ID and check the original outcome before another call. A missin
 ## Scope, Data & Billing Notes
 
 - **Execution & Billing:** Each call is inspected and executed separately. Empty results may incur a charge when the selected rule applies.
-- **Sampling & Data Boundaries:** Search results may mix Spotify content types; use a verified show ID or show URL for podcast and episode metadata. No audio, transcripts, listening counts or playback/redistribution rights are included.
+- **Sampling & Data Boundaries:** Search results contain separate album, artist, podcast and track groups; max_items does not guarantee a per-group limit. Results may mix Spotify content types; use a verified show ID or show URL for podcast and episode metadata. No audio, transcripts, listening counts or playback/redistribution rights are included.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
 
