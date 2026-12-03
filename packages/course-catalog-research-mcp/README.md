@@ -114,9 +114,9 @@ The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `search_courses` | `cost` (string, optional); `duration` (string, optional); `language` (string, optional); `level` (string, optional); `output` (string, optional; json); `page` (integer, optional); `partner` (string, optional); `query` (string, required); `skills` (string, optional); `sort` (string, optional; BEST_MATCH, NEW); `subtitle_language` (string, optional); `topic` (string, optional); `type` (string, optional) | Search courses | Original API response; business fields and completeness are provider-dependent. |
-| `get_coursera_course` | `output` (string, optional; json); `slug` (string, optional); `url` (string, optional) | Get coursera course | Original API response; business fields and completeness are provider-dependent. |
-| `get_udemy_course` | `id` (string, required); `output` (string, optional; json) | Get udemy course | Original API response; business fields and completeness are provider-dependent. |
+| `search_courses` | `cost` (string, optional); `duration` (string, optional); `language` (string, optional); `level` (string, optional); `output` (string, optional; json); `page` (integer, optional); `partner` (string, optional); `query` (string, required); `skills` (string, optional); `sort` (string, optional; BEST_MATCH, NEW); `subtitle_language` (string, optional); `topic` (string, optional); `type` (string, optional) | Search courses | `id`, `name`, `url`, `languages`; fields and completeness are provider-dependent. |
+| `get_coursera_course` | `output` (string, optional; json); `slug` (string, optional); `url` (string, optional) | Get coursera course | `id`, `name`, `url`, `modules`, `instructors`; fields and completeness are provider-dependent. |
+| `get_udemy_course` | `id` (string, required); `output` (string, optional; json) | Get udemy course | `id`, `title`, `url`, `currency`; fields and completeness are provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 

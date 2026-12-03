@@ -116,9 +116,9 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `search_courses` | `cost` (string, optional); `duration` (string, optional); `language` (string, optional); `level` (string, optional); `output` (string, optional; json); `page` (integer, optional); `partner` (string, optional); `query` (string, required); `skills` (string, optional); `sort` (string, optional; BEST_MATCH, NEW); `subtitle_language` (string, optional); `topic` (string, optional); `type` (string, optional) | Search courses | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `get_coursera_course` | `output` (string, optional; json); `slug` (string, optional); `url` (string, optional) | Get coursera course | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `get_udemy_course` | `id` (string, required); `output` (string, optional; json) | Get udemy course | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `search_courses` | `cost` (string, optional); `duration` (string, optional); `language` (string, optional); `level` (string, optional); `output` (string, optional; json); `page` (integer, optional); `partner` (string, optional); `query` (string, required); `skills` (string, optional); `sort` (string, optional; BEST_MATCH, NEW); `subtitle_language` (string, optional); `topic` (string, optional); `type` (string, optional) | Search courses | `id`, `name`, `url`, `languages`；字段与完整性取决于实际来源。 |
+| `get_coursera_course` | `output` (string, optional; json); `slug` (string, optional); `url` (string, optional) | Get coursera course | `id`, `name`, `url`, `modules`, `instructors`；字段与完整性取决于实际来源。 |
+| `get_udemy_course` | `id` (string, required); `output` (string, optional; json) | Get udemy course | `id`, `title`, `url`, `currency`；字段与完整性取决于实际来源。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 

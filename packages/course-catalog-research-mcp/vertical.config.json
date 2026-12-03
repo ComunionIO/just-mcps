@@ -90,6 +90,9 @@
         "subtitle_language": "subtitle_language",
         "topic": "topic",
         "type": "type"
+      },
+      "resultHints": {
+        "itemsPath": "/data/results"
       }
     },
     {
