@@ -1,0 +1,55 @@
+{
+  "name": "@openanysi/wikipedia-source-research-mcp",
+  "version": "0.1.0",
+  "description": "Research Wikipedia articles and available reference links for background briefs. Powered by OpenAny.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "Apache-2.0",
+  "bin": {
+    "wikipedia-source-research-mcp": "./bin/server.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "vertical.config.json",
+    "workflows",
+    "README.md",
+    "docs/README.zh-CN.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "skills"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check.mjs && node scripts/sync-skill.mjs --check",
+    "smoke:package": "node scripts/smoke-package.mjs",
+    "sync:skill": "node scripts/sync-skill.mjs"
+  },
+  "keywords": [
+    "wikipedia",
+    "encyclopedia",
+    "background-research",
+    "source-research",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/siopenany/just-mcps.git",
+    "directory": "packages/wikipedia-source-research-mcp"
+  },
+  "homepage": "https://github.com/siopenany/just-mcps/tree/main/packages/wikipedia-source-research-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/siopenany/just-mcps/issues"
+  },
+  "dependencies": {
+    "@openanysi/openany-core": "0.1.2"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0"
+  }
+}

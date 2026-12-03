@@ -1,0 +1,167 @@
+{
+  "packageName": "@openanysi/wikipedia-source-research-mcp",
+  "instructions": "Wikipedia Source Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_articles",
+      "api": "wikimedia_get_search",
+      "title": "Search articles",
+      "description": "Search articles. Inspect get_tool_info before this atomic read-only request. Search English Wikipedia pages, read a title and list external links. Page IDs, titles and external-link continuations are distinct. An external link is not necessarily a citation supporting a claim; preserve page context and source dates.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "description": "Limit.",
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "query": {
+            "description": "Query.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "inputMapping": {
+        "limit": "limit",
+        "query": "q"
+      }
+    },
+    {
+      "name": "get_article",
+      "api": "wikimedia_get_page_title",
+      "title": "Get article",
+      "description": "Get article. Inspect get_tool_info before this atomic read-only request. Search English Wikipedia pages, read a title and list external links. Page IDs, titles and external-link continuations are distinct. An external link is not necessarily a citation supporting a claim; preserve page context and source dates.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "description": "Title.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      },
+      "inputMapping": {
+        "title": "title"
+      }
+    },
+    {
+      "name": "get_external_links",
+      "api": "wikimedia_get_external_links",
+      "title": "Get external links",
+      "description": "Get external links. Inspect get_tool_info before this atomic read-only request. Search English Wikipedia pages, read a title and list external links. Page IDs, titles and external-link continuations are distinct. An external link is not necessarily a citation supporting a claim; preserve page context and source dates.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "description": "Action.",
+            "enum": [
+              "query"
+            ],
+            "type": "string"
+          },
+          "continue": {
+            "description": "Continue.",
+            "type": "string"
+          },
+          "elcontinue": {
+            "description": "Elcontinue.",
+            "type": "string"
+          },
+          "ellimit": {
+            "description": "Ellimit.",
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "format": {
+            "description": "Format.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "formatversion": {
+            "description": "Formatversion.",
+            "enum": [
+              "2"
+            ],
+            "type": "string"
+          },
+          "prop": {
+            "description": "Prop.",
+            "enum": [
+              "extlinks"
+            ],
+            "type": "string"
+          },
+          "redirects": {
+            "description": "Redirects.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "titles": {
+            "description": "Titles.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "format",
+          "formatversion",
+          "redirects",
+          "prop",
+          "titles",
+          "ellimit"
+        ]
+      },
+      "inputMapping": {
+        "action": "action",
+        "continue": "continue",
+        "elcontinue": "elcontinue",
+        "ellimit": "ellimit",
+        "format": "format",
+        "formatversion": "formatversion",
+        "prop": "prop",
+        "redirects": "redirects",
+        "titles": "titles"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}

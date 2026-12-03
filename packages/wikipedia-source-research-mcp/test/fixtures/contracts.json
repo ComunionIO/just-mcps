@@ -1,0 +1,247 @@
+[
+  {
+    "tool": "search_articles",
+    "input": {
+      "limit": 1,
+      "query": "Earth"
+    },
+    "contract": {
+      "api": "wikimedia_get_search",
+      "api_version": "c1c2e75fa2ba644f0110b1422358010b49ae54bffa9693229431ec1aeda2a9e8",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "description": "Maximum number of results to return. OpenAny accepts 1 to 20. Omit this parameter to use the upstream default.",
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "q": {
+            "description": "Search keywords, such as Earth.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "q"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "0",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  },
+  {
+    "tool": "get_article",
+    "input": {
+      "title": "Earth"
+    },
+    "contract": {
+      "api": "wikimedia_get_page_title",
+      "api_version": "22e33399c0379cf6299ba61d8dff08220f56ef5399ed4424c05aaf2111cfba66",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "description": "Article title or page key. Prefer the key returned by article search and encode it as a single URL path segment.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "0",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  },
+  {
+    "tool": "get_external_links",
+    "input": {
+      "action": "query",
+      "ellimit": 3,
+      "format": "json",
+      "formatversion": "2",
+      "prop": "extlinks",
+      "redirects": "1",
+      "titles": "Earth"
+    },
+    "contract": {
+      "api": "wikimedia_get_external_links",
+      "api_version": "c57cca02a5e1b21a1ce6a63d851d37caa03133f22e4618bd9efa5ddcd2a02e5b",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "description": "Select the read-only query action.",
+            "enum": [
+              "query"
+            ],
+            "type": "string"
+          },
+          "continue": {
+            "description": "When paginating, pass the continue value from the previous response if present.",
+            "type": "string"
+          },
+          "elcontinue": {
+            "description": "When paginating, pass the elcontinue value from the previous response if present.",
+            "type": "string"
+          },
+          "ellimit": {
+            "description": "Maximum number of results to return.",
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "format": {
+            "description": "Return JSON.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "formatversion": {
+            "description": "Use JSON format version 2.",
+            "enum": [
+              "2"
+            ],
+            "type": "string"
+          },
+          "prop": {
+            "description": "Request the extlinks page property.",
+            "enum": [
+              "extlinks"
+            ],
+            "type": "string"
+          },
+          "redirects": {
+            "description": "Resolve redirects to the canonical article.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "titles": {
+            "description": "English Wikipedia article title, such as Earth.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "format",
+          "formatversion",
+          "redirects",
+          "prop",
+          "titles",
+          "ellimit"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "0",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  }
+]

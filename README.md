@@ -129,6 +129,7 @@ English | [简体中文](docs/README.zh-CN.md)
 | `@openanysi/huggingface-model-research-mcp` | 6 | Research Hugging Face model and dataset metadata for model selection briefs. | [EN](packages/huggingface-model-research-mcp/README.md) · [中文](packages/huggingface-model-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/stackoverflow-question-research-mcp` | 4 | Search Stack Overflow questions by tag for sourced technical problem research. | [EN](packages/stackoverflow-question-research-mcp/README.md) · [中文](packages/stackoverflow-question-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/web-content-extraction-mcp` | 6 | Extract available web-page content for client-side research and comparison. | [EN](packages/web-content-extraction-mcp/README.md) · [中文](packages/web-content-extraction-mcp/docs/README.zh-CN.md) |
+| `@openanysi/wikipedia-source-research-mcp` | 6 | Research Wikipedia articles and available reference links for background briefs. | [EN](packages/wikipedia-source-research-mcp/README.md) · [中文](packages/wikipedia-source-research-mcp/docs/README.zh-CN.md) |
 
 ## Quick Start
 
