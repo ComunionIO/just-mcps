@@ -1,0 +1,25 @@
+{
+  "name": "@openanysi/mcp-servers",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Monorepo of domain-specific stdio Model Context Protocol (MCP) servers powered by OpenAny.",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/openanysi/mcp-servers.git"
+  },
+  "homepage": "https://github.com/openanysi/mcp-servers#readme",
+  "bugs": {
+    "url": "https://github.com/openanysi/mcp-servers/issues"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "check": "npm run check --workspaces",
+    "test": "npm test --workspaces"
+  }
+}
