@@ -1,0 +1,9 @@
+[
+  {
+    "tool": "search_stays",
+    "hints": {
+      "itemsPath": "/data/organic_results"
+    },
+    "evidence": "Pointer observed in authorized real response; test values are synthetic."
+  }
+]

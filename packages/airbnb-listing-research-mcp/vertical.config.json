@@ -14,6 +14,7 @@
         "properties": {
           "request": {
             "additionalProperties": false,
+            "description": "Request object fields are listed in this schema; preserve exact identifiers and context.",
             "properties": {
               "accessibility_features": {
                 "anyOf": [
@@ -23,7 +24,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "description": "Comma-separated accessibility features."
               },
               "adults": {
                 "anyOf": [
@@ -34,9 +36,11 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "description": "Number of guests aged 13 or above."
               },
               "airbnb_domain": {
+                "description": "Airbnb localization domain.",
                 "type": "string"
               },
               "amenities": {
@@ -47,7 +51,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "description": "Comma-separated required amenities."
               },
               "bathrooms": {
                 "anyOf": [
@@ -58,7 +63,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "description": "Minimum bathrooms."
               },
               "bedrooms": {
                 "anyOf": [
@@ -69,7 +75,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "description": "Minimum bedrooms."
               },
               "beds": {
                 "anyOf": [
@@ -80,7 +87,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "description": "Minimum beds."
               },
               "check_in_date": {
                 "anyOf": [
@@ -91,7 +99,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "description": "Check-in date in YYYY-MM-DD format."
               },
               "check_out_date": {
                 "anyOf": [
@@ -102,7 +111,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "description": "Check-out date, later than check-in."
               },
               "children": {
                 "anyOf": [
@@ -113,7 +123,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "description": "Number of guests aged 2 to 12."
               },
               "currency": {
                 "anyOf": [
@@ -123,9 +134,11 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "description": "Currency code for returned prices."
               },
               "guest_favorite": {
+                "description": "Only Guest favorites.",
                 "type": "boolean"
               },
               "host_languages": {
@@ -136,7 +149,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "description": "Comma-separated host language codes."
               },
               "infants": {
                 "anyOf": [
@@ -147,12 +161,15 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "description": "Number of guests under 2."
               },
               "instant_book": {
+                "description": "Require instant booking.",
                 "type": "boolean"
               },
               "luxe": {
+                "description": "Only Airbnb Luxe places.",
                 "type": "boolean"
               },
               "map_bounds": {
@@ -163,7 +180,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "description": "North,east,south,west map coordinates."
               },
               "max_price": {
                 "anyOf": [
@@ -174,7 +192,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "description": "Maximum total trip price including fees."
               },
               "min_price": {
                 "anyOf": [
@@ -185,9 +204,11 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "description": "Minimum total trip price including fees."
               },
               "page": {
+                "description": "Results page, from 1 to 15.",
                 "maximum": 15,
                 "minimum": 1,
                 "type": "integer"
@@ -201,7 +222,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "description": "Number of pets."
               },
               "property_types": {
                 "anyOf": [
@@ -211,7 +233,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "description": "Comma-separated property types."
               },
               "q": {
                 "anyOf": [
@@ -222,7 +245,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "description": "Destination, address, or landmark."
               },
               "room_type": {
                 "anyOf": [
@@ -236,14 +260,15 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "description": "Type of place."
               },
               "self_check_in": {
+                "description": "Require self check-in.",
                 "type": "boolean"
               }
             },
             "type": "object",
-            "description": "Request object fields are listed in this schema; preserve exact identifiers and context.",
             "anyOf": [
               {
                 "required": [
@@ -276,6 +301,9 @@
       },
       "inputMapping": {
         "request": "body"
+      },
+      "resultHints": {
+        "itemsPath": "/data/organic_results"
       }
     }
   ],
