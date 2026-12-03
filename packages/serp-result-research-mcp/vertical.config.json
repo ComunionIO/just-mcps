@@ -1,0 +1,247 @@
+{
+  "packageName": "@openanysi/serp-result-research-mcp",
+  "instructions": "Serp Result Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_video_results",
+      "api": "anyapi_post_v1_run_google_videos",
+      "title": "Search video results",
+      "description": "Search video results. Inspect get_tool_info before this atomic read-only request. Google video results, Google organic results and Brave web results are distinct search surfaces and tools; they are not interchangeable fallbacks. Search snippets and answer boxes are not full page text or guaranteed citations.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "autocorrect": {
+            "description": "Autocorrect.",
+            "type": "boolean"
+          },
+          "gl": {
+            "description": "Gl.",
+            "type": "string"
+          },
+          "hl": {
+            "description": "Hl.",
+            "type": "string"
+          },
+          "location": {
+            "description": "Location.",
+            "type": "string"
+          },
+          "max_cost_usd": {
+            "description": "Max cost usd.",
+            "type": "string"
+          },
+          "max_items": {
+            "description": "Max items.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "query": {
+            "description": "Query.",
+            "type": "string"
+          },
+          "timeframe": {
+            "description": "Timeframe.",
+            "enum": [
+              "1h",
+              "1d",
+              "7d",
+              "1y",
+              "all"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "inputMapping": {
+        "autocorrect": "autocorrect",
+        "gl": "gl",
+        "hl": "hl",
+        "location": "location",
+        "max_cost_usd": "max_cost_usd",
+        "max_items": "max_items",
+        "query": "query",
+        "timeframe": "timeframe"
+      }
+    },
+    {
+      "name": "search_organic_results",
+      "api": "dataforseo_post_v3_serp_google_organic_live_advanced",
+      "title": "Search organic results",
+      "description": "Search organic results. Inspect get_tool_info before this atomic read-only request. Google video results, Google organic results and Brave web results are distinct search surfaces and tools; they are not interchangeable fallbacks. Search snippets and answer boxes are not full page text or guaranteed citations.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request": {
+            "description": "Request fields are declared in this schema; retain exact identifiers, units and context.",
+            "items": {
+              "properties": {
+                "depth": {
+                  "description": "parsing depth optional field number of results in SERP default value: 10 max value: 200 Your account will be billed per each SERP containing up to 10 results; Setting depth above 10 may result in additional charges if the search engine returns more than 10 results; The cost can be calculated on the Pricing page.",
+                  "maximum": 200,
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "keyword": {
+                  "description": "keyword required field you can specify up to 700 characters in the keyword field all %## will be decoded (plus character ‘+’ will be decoded to a space character) if you need to use the “%” character for your keyword, please specify it as “%25”; if you need to use the “+” character for your keyword, please specify it as “%2B”; if this field contains such parameters as ‘allinanchor:’, ‘allintext:’, ‘allintitle:’, ‘allinurl:’, ‘cache:’, ‘define:’, ‘definition:’, ‘filetype:’, ‘id:’, ‘inanchor:’, ‘info:’, ‘intext:’, ‘intitle:’, ‘inurl:’, ‘link:’, ‘site:’, the charge per task will be multiplied by 5 learn more about rules and limitations of keyword and keywords fields in DataForSEO APIs in this Help Center article",
+                  "type": "string"
+                },
+                "language_code": {
+                  "description": "search engine language code optional field if you specify language_name if you use this field, you don't need to specify language_name you can receive the list of available languages of the search engine with their language_code by making a separate request to the https://api.dataforseo.com/v3/serp/google/languages example: en",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "location_code": {
+                  "description": "search engine location code required field if you don't specify location_name or location_coordinate if you use this field, you don't need to specify location_name or location_coordinate you can receive the list of available locations of the search engines with their location_code by making a separate request to the https://api.dataforseo.com/v3/serp/google/locations example: 2840",
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "location_name": {
+                  "description": "full name of search engine location required field if you don't specify location_code or location_coordinate if you use this field, you don't need to specify location_code or location_coordinate you can receive the list of available locations of the search engine with their location_name by making a separate request to the https://api.dataforseo.com/v3/serp/google/locations example: London,England,United Kingdom",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "keyword",
+                "language_code",
+                "location_name"
+              ],
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "request"
+        ]
+      },
+      "inputMapping": {
+        "request": "body"
+      }
+    },
+    {
+      "name": "search_brave_results",
+      "api": "litescrape_post_api_brave_search",
+      "title": "Search brave results",
+      "description": "Search brave results. Inspect get_tool_info before this atomic read-only request. Google video results, Google organic results and Brave web results are distinct search surfaces and tools; they are not interchangeable fallbacks. Search snippets and answer boxes are not full page text or guaranteed citations.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request": {
+            "additionalProperties": false,
+            "description": "Request fields are declared in this schema; retain exact identifiers, units and context.",
+            "properties": {
+              "country": {
+                "description": "Two-letter country preference, or all for all regions. Brave determines regional availability.",
+                "pattern": "^(?:[a-z]{2}|all)$",
+                "type": "string"
+              },
+              "offset": {
+                "description": "Zero-based page number, not a result offset. Follow litescrape_pagination.next when present.\n\nResults per page depend on Brave. Organic positions start at 1 within each page.",
+                "maximum": 9,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "q": {
+                "description": "Search text. Brave query operators are supported; Brave may relax them when there are few matches.",
+                "maxLength": 2048,
+                "minLength": 1,
+                "type": "string"
+              },
+              "safesearch": {
+                "description": "Adult-content filtering preference.",
+                "enum": [
+                  "off",
+                  "moderate",
+                  "strict"
+                ],
+                "type": "string"
+              },
+              "spellcheck": {
+                "description": "Allow Brave to correct the query spelling.",
+                "type": "boolean"
+              },
+              "tf": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "pd",
+                      "pw",
+                      "pm",
+                      "py"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Optional date window: pd for past day, pw for past week, pm for past month, py for past year."
+              },
+              "ui_lang": {
+                "description": "Interface language preference such as en-us or de-de. This does not restrict result languages.",
+                "pattern": "^[a-z]{2}(?:-[a-z]{2})?$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "q"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "request"
+        ]
+      },
+      "inputMapping": {
+        "request": "body"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}

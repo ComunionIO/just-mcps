@@ -1,0 +1,783 @@
+[
+  {
+    "tool": "search_video_results",
+    "input": {
+      "gl": "us",
+      "hl": "en",
+      "query": "lofi hip hop"
+    },
+    "contract": {
+      "api": "anyapi_post_v1_run_google_videos",
+      "api_version": "f8f3a8b961516a4816c6af92ead586a432cb213ff5ce63bc1a0876349bcb3fbc",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "Idempotency-Key": {
+            "description": "Optional wallet idempotency key, scoped to this customer for 24 hours. When the gateway honors the key, this synchronous in-process execution can continue after the caller disconnects, bounded by its execution deadline. A completed replayable result charges normally exactly once and can be replayed without another provider run or charge. A pending duplicate returns 409 idempotency_in_progress; reuse with different request semantics returns 409 idempotency_conflict.",
+            "type": "string"
+          },
+          "allowFallbacks": {
+            "description": "Optional, default true. When false, only the sources listed in `source` may serve; the request is refused with no charge if none of them can. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+            "type": "boolean"
+          },
+          "autocorrect": {
+            "description": "Toggle Google spelling autocorrect (default true). Set false to search the exact query without correction.",
+            "type": "boolean"
+          },
+          "fields": {
+            "description": "Optional. Comma-separated keys (dotted paths like `author.name` descend into nested objects) to keep on each result item: each row of the API's result list, or the `data` object itself for an API that returns one record. Keys are matched relative to that item, not against the top-level response envelope, so use `jq` to reshape the whole envelope. Shrinks the response without changing cost.",
+            "type": "string"
+          },
+          "gl": {
+            "description": "Two-letter country code for result localization (e.g. us, gb, de).",
+            "type": "string"
+          },
+          "hl": {
+            "description": "Two-letter interface and results language code (e.g. en, es, de).",
+            "type": "string"
+          },
+          "ignoreSources": {
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves and the price is that of the dearest remaining source. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "jq": {
+            "description": "Optional. A jq expression applied to the result envelope; its output replaces `output` (multiple outputs collect into an array). Reshape freely, e.g. `jq=.data | {title, description, md: .markdown[:3500]}`. Runs sandboxed with a 250ms / 2MB budget; on failure the full result is returned with a `jqError`. Does not change cost.",
+            "type": "string"
+          },
+          "location": {
+            "description": "Fine-grained location for result localization, given as a canonical Google location string (e.g. 'New York, United States', 'London, United Kingdom'). More specific than the country-level gl.",
+            "type": "string"
+          },
+          "max_cost_usd": {
+            "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price.",
+            "type": "string"
+          },
+          "max_items": {
+            "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "preferLatencyUnderMs": {
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "query": {
+            "description": "The video search query.",
+            "type": "string"
+          },
+          "requireFields": {
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `source`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a record that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "source": {
+            "description": "Optional. Source ids to prefer, in order, taken from this endpoint's `lanes[].source.id` in /catalog or /apis. Omit it and the cheapest source serves, with automatic failover. Listed sources are tried first in the order given, then the others, unless `allowFallbacks` is false. A single source with `allowFallbacks` false is served only by that source at its price, quoted and charged exactly, with no failover. The price is that of the dearest source that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "summary": {
+            "description": "Optional. Return only a structural outline (top-level keys, item counts, and per-field byte sizes) instead of the full data. Does not change cost.",
+            "type": "boolean"
+          },
+          "timeframe": {
+            "description": "Restrict results to a recent time window: 1h, 1d, 7d, 1y, or all. Default all (no time restriction).",
+            "enum": [
+              "1h",
+              "1d",
+              "7d",
+              "1y",
+              "all"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [
+            {
+              "default": [
+                "anonymous-chameleon-ee237f60"
+              ],
+              "id": "selected_source",
+              "location": "body",
+              "pointer": "/source",
+              "required": false,
+              "type": "array"
+            },
+            {
+              "default": false,
+              "id": "allow_fallbacks",
+              "location": "body",
+              "pointer": "/allowFallbacks",
+              "required": false,
+              "type": "boolean"
+            }
+          ],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "851",
+            "max_cost_micro_usd": "850",
+            "quantities": [],
+            "rounding": "ceil",
+            "variants": [
+              {
+                "id": "selected_source_only",
+                "label": "指定来源且关闭回退时的原厂基础费",
+                "price_micro_usd": "850",
+                "when": [
+                  {
+                    "op": "eq",
+                    "parameter": "selected_source",
+                    "value": [
+                      "anonymous-chameleon-ee237f60"
+                    ]
+                  },
+                  {
+                    "op": "eq",
+                    "parameter": "allow_fallbacks",
+                    "value": false
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  },
+  {
+    "tool": "search_organic_results",
+    "input": {
+      "request": [
+        {
+          "keyword": "camping coffee",
+          "language_code": "en",
+          "location_name": "United States",
+          "depth": 10
+        }
+      ]
+    },
+    "contract": {
+      "api": "dataforseo_post_v3_serp_google_organic_live_advanced",
+      "api_version": "af41e476b15e0f9913aa1c51e049b86e6f4cfcff1abad4728d2cea51f174baff",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "description": "Live SERP provides real-time data on top search engine results for the specified keyword, search engine, and location. This endpoint will supply a complete overview of featured snippets and other extra elements of SERPs. for more info please visit 'https://docs.dataforseo.com/v3/serp/google/organic/live/advanced/?bash'",
+            "example": [
+              {
+                "calculate_rectangles": true,
+                "keyword": "albert einstein",
+                "language_code": "en",
+                "location_code": 2840
+              }
+            ],
+            "items": {
+              "example": [
+                {
+                  "calculate_rectangles": true,
+                  "keyword": "albert einstein",
+                  "language_code": "en",
+                  "location_code": 2840
+                }
+              ],
+              "properties": {
+                "browser_screen_height": {
+                  "description": "browser screen height optional field you can set a custom browser screen height to calculate pixel rankings for a particular device; can be specified within the following range: 240-9999; by default, the parameter is set to: 1080 for desktop; 640 for mobile on android; 812 for mobile on iOS; Note: to use this parameter, set calculate_rectangles to true",
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "browser screen heightoptional fieldyou can set a custom browser screen height to calculate pixel rankings for a particular device;can be specified within the following range: 240-9999;by default, the parameter is set to:1080 for desktop;640 for mobile on android;812 for mobile on iOS;Note: to use this parameter, set calculate_rectangles to true",
+                  "x-required-status": "optional"
+                },
+                "browser_screen_resolution_ratio": {
+                  "description": "browser screen resolution ratio optional field you can set a custom browser screen resolution ratio to calculate pixel rankings for a particular device; can be specified within the following range: 0.5-3; by default, the parameter is set to: 1 for desktop; 3 for mobile on android; 3 for mobile on iOS; Note: to use this parameter, set calculate_rectangles to true",
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "browser screen resolution ratiooptional fieldyou can set a custom browser screen resolution ratio to calculate pixel rankings for a particular device;can be specified within the following range: 0.5-3;by default, the parameter is set to:1 for desktop;3 for mobile on android;3 for mobile on iOS;Note: to use this parameter, set calculate_rectangles to true",
+                  "x-required-status": "optional"
+                },
+                "browser_screen_width": {
+                  "description": "browser screen width optional field you can set a custom browser screen width to calculate pixel rankings for a particular device; can be specified within the following range: 240-9999; by default, the parameter is set to: 1920 for desktop; 360 for mobile on android; 375 for mobile on iOS; Note: to use this parameter, set calculate_rectangles to true",
+                  "format": "int64",
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "browser screen widthoptional fieldyou can set a custom browser screen width to calculate pixel rankings for a particular device;can be specified within the following range: 240-9999;by default, the parameter is set to:1920 for desktop;360 for mobile on android;375 for mobile on iOS;Note: to use this parameter, set calculate_rectangles to true",
+                  "x-required-status": "optional"
+                },
+                "calculate_rectangles": {
+                  "description": "calcualte pixel rankings for SERP elements in advanced results optional field pixel ranking refers to the distance between the result snippet and top left corner of the screen; Visit Help Center to learn more>> by default, the parameter is set to false; Note: you will be charged extra $0.002 for using this parameter",
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "calcualte pixel rankings for SERP elements in advanced resultsoptional fieldpixel ranking refers to the distance between the result snippet and top left corner of the screen;Visit Help Center to learn more>>by default, the parameter is set to false;Note: you will be charged extra $0.002 for using this parameter",
+                  "x-required-status": "optional"
+                },
+                "depth": {
+                  "default": 10,
+                  "description": "parsing depth optional field number of results in SERP default value: 10 max value: 200 Your account will be billed per each SERP containing up to 10 results; Setting depth above 10 may result in additional charges if the search engine returns more than 10 results; The cost can be calculated on the Pricing page.",
+                  "maximum": 200,
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "x-constraints-from-official-description": [
+                    "default",
+                    "maximum"
+                  ],
+                  "x-original-openapi-description": "parsing depthoptional fieldnumber of results in SERPdefault value: 10max value: 200Your account will be billed per each SERP containing up to 10 results;Setting depth above 10 may result in additional charges if the search engine returns more than 10 results;The cost can be calculated on the Pricing page.",
+                  "x-required-status": "optional"
+                },
+                "device": {
+                  "description": "device type optional field return results for a specific device type can take the values: desktop, mobile default value: desktop",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "device typeoptional fieldreturn results for a specific device typecan take the values:desktop, mobiledefault value: desktop",
+                  "x-required-status": "optional"
+                },
+                "find_targets_in": {
+                  "description": "SERP element types to check for targets optional field to enable this parameter, stop_crawl_on_match must also be enabled specifies which SERP element types should be checked for target matches if not specified, all first-level elements with url and domain fields are checked for targets possible values: organic, paid, local_pack, featured_snippet, events, google_flights, images, jobs, knowledge_graph, local_service, map, scholarly_articles, third_party_reviews, twitter Note: cannot contain the same element types as ignore_targets_in example: \"find_targets_in\": [\"organic\", \"featured_snippet\"] learn more about this parameter on our Help Center",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "SERP element types to check for targetsoptional fieldto enable this parameter, stop_crawl_on_match must also be enabledspecifies which SERP element types should be checked for target matchesif not specified, all first-level elements with url and domain fields are checked for targetspossible values: organic, paid, local_pack, featured_snippet, events, google_flights, images, jobs, knowledge_graph, local_service, map, scholarly_articles, third_party_reviews, twitterNote: cannot contain the same element types as ignore_targets_inexample:\"find_targets_in\": [\"organic\", \"featured_snippet\"]learn more about this parameter on our Help Center",
+                  "x-required-status": "optional"
+                },
+                "group_organic_results": {
+                  "default": true,
+                  "description": "display related results optional field if set to true, the related_result element in the response will be provided as a snippet of its parent organic result; if set to false, the related_result element will be provided as a separate organic result; default value: true",
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "x-constraints-from-official-description": [
+                    "default"
+                  ],
+                  "x-original-openapi-description": "display related resultsoptional fieldif set to true, the related_result element in the response will be provided as a snippet of its parent organic result;if set to false, the related_result element will be provided as a separate organic result;default value: true",
+                  "x-required-status": "optional"
+                },
+                "ignore_targets_in": {
+                  "description": "SERP element types to exclude from target search optional field to enable this parameter, stop_crawl_on_match must also be enabled specifies which SERP element types should be excluded when searching for target matches possible values: organic, paid, local_pack, featured_snippet, events, google_flights, images, jobs, knowledge_graph, local_service, map, scholarly_articles, third_party_reviews, twitter Note: cannot contain the same element types as find_targets_in example: \"ignore_targets_in\": [\"paid\", \"images\"] learn more about this parameter on our Help Center",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "SERP element types to exclude from target searchoptional fieldto enable this parameter, stop_crawl_on_match must also be enabledspecifies which SERP element types should be excluded when searching for target matchespossible values: organic, paid, local_pack, featured_snippet, events, google_flights, images, jobs, knowledge_graph, local_service, map, scholarly_articles, third_party_reviews, twitterNote: cannot contain the same element types as find_targets_inexample:\"ignore_targets_in\": [\"paid\", \"images\"]learn more about this parameter on our Help Center",
+                  "x-required-status": "optional"
+                },
+                "keyword": {
+                  "description": "keyword required field you can specify up to 700 characters in the keyword field all %## will be decoded (plus character ‘+’ will be decoded to a space character) if you need to use the “%” character for your keyword, please specify it as “%25”; if you need to use the “+” character for your keyword, please specify it as “%2B”; if this field contains such parameters as ‘allinanchor:’, ‘allintext:’, ‘allintitle:’, ‘allinurl:’, ‘cache:’, ‘define:’, ‘definition:’, ‘filetype:’, ‘id:’, ‘inanchor:’, ‘info:’, ‘intext:’, ‘intitle:’, ‘inurl:’, ‘link:’, ‘site:’, the charge per task will be multiplied by 5 learn more about rules and limitations of keyword and keywords fields in DataForSEO APIs in this Help Center article",
+                  "type": "string",
+                  "x-original-openapi-description": "keywordrequired fieldyou can specify up to 700 characters in the keyword fieldall %## will be decoded (plus character ‘+’ will be decoded to a space character)if you need to use the “%” character for your keyword, please specify it as “%25”;if you need to use the “+” character for your keyword, please specify it as “%2B”;if this field contains such parameters as ‘allinanchor:’, ‘allintext:’, ‘allintitle:’, ‘allinurl:’, ‘cache:’, ‘define:’, ‘definition:’, ‘filetype:’, ‘id:’, ‘inanchor:’, ‘info:’, ‘intext:’, ‘intitle:’, ‘inurl:’, ‘link:’, ‘site:’, the charge per task will be multiplied by 5learn more about rules and limitations of keyword and keywords fields in DataForSEO APIs in this Help Center article",
+                  "x-required-status": "required"
+                },
+                "language_code": {
+                  "description": "search engine language code optional field if you specify language_name if you use this field, you don't need to specify language_name you can receive the list of available languages of the search engine with their language_code by making a separate request to the https://api.dataforseo.com/v3/serp/google/languages example: en",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "search engine language codeoptional field if you specify language_nameif you use this field, you don't need to specify language_nameyou can receive the list of available languages of the search engine with their language_code by making a separate request to the https://api.dataforseo.com/v3/serp/google/languagesexample:en",
+                  "x-required-status": "optional"
+                },
+                "language_name": {
+                  "description": "full name of search engine language optional field if you specify language_code if you use this field, you don't need to specify language_code you can receive the list of available languages of the search engine with their language_name by making a separate request to the https://api.dataforseo.com/v3/serp/google/languages example: English",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "full name of search engine languageoptional field if you specify language_codeif you use this field, you don't need to specify language_codeyou can receive the list of available languages of the search engine with their language_name by making a separate request to the https://api.dataforseo.com/v3/serp/google/languagesexample:English",
+                  "x-required-status": "optional"
+                },
+                "load_async_ai_overview": {
+                  "default": false,
+                  "description": "load asynchronous ai overview optional field set to true to obtain ai_overview items is SERPs even if they are loaded asynchronously; if set to false, you will only obtain ai_overview items from cache; default value: false Note: you will be charged extra $0.002 for using this parameter; if the element is absent or contains \"asynchronous_ai_overview\": false, all extra charges will be returned to your account balance",
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "x-constraints-from-official-description": [
+                    "default"
+                  ],
+                  "x-original-openapi-description": "load asynchronous ai overviewoptional fieldset to true to obtain ai_overview items is SERPs even if they are loaded asynchronously;if set to false, you will only obtain ai_overview items from cache;default value: falseNote: you will be charged extra $0.002 for using this parameter;if the element is absent or contains \"asynchronous_ai_overview\": false, all extra charges will be returned to your account balance",
+                  "x-required-status": "optional"
+                },
+                "location_code": {
+                  "description": "search engine location code required field if you don't specify location_name or location_coordinate if you use this field, you don't need to specify location_name or location_coordinate you can receive the list of available locations of the search engines with their location_code by making a separate request to the https://api.dataforseo.com/v3/serp/google/locations example: 2840",
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "search engine location coderequired field if you don't specify location_name or location_coordinateif you use this field, you don't need to specify location_name or location_coordinateyou can receive the list of available locations of the search engines with their location_code by making a separate request to the https://api.dataforseo.com/v3/serp/google/locationsexample:2840",
+                  "x-required-status": "conditional"
+                },
+                "location_coordinate": {
+                  "description": "GPS coordinates of a location optional field if you specify location_name or location_code if you use this field, you don't need to specify location_name or location_code location_coordinate parameter should be specified in the \"latitude,longitude,radius\" format the maximum number of decimal digits for \"latitude\" and \"longitude\": 7 the minimum value for \"radius\": 199 (mm) the maximum value for \"radius\": 199999 (mm) example: 53.476225,-2.243572,200",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "GPS coordinates of a locationoptional field if you specify location_name or location_codeif you use this field, you don't need to specify location_name or location_codelocation_coordinate parameter should be specified in the \"latitude,longitude,radius\" formatthe maximum number of decimal digits for \"latitude\" and \"longitude\": 7the minimum value for \"radius\": 199 (mm)the maximum value for \"radius\": 199999 (mm)example:53.476225,-2.243572,200",
+                  "x-required-status": "optional"
+                },
+                "location_name": {
+                  "description": "full name of search engine location required field if you don't specify location_code or location_coordinate if you use this field, you don't need to specify location_code or location_coordinate you can receive the list of available locations of the search engine with their location_name by making a separate request to the https://api.dataforseo.com/v3/serp/google/locations example: London,England,United Kingdom",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "full name of search engine locationrequired field if you don't specify location_code or location_coordinateif you use this field, you don't need to specify location_code or location_coordinateyou can receive the list of available locations of the search engine with their location_name by making a separate request to the https://api.dataforseo.com/v3/serp/google/locationsexample:London,England,United Kingdom",
+                  "x-required-status": "conditional"
+                },
+                "match_type": {
+                  "description": "target match type required field if stop_crawl_on_match is specified type of match for the match_value possible values: domain – specific domain or subdomain with_subdomains – main domain and subdomains wildcard – wildcard pattern",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "target match typerequired field if stop_crawl_on_match is specifiedtype of match for the match_valuepossible values:domain – specific domain or subdomainwith_subdomains – main domain and subdomainswildcard – wildcard pattern",
+                  "x-required-status": "conditional"
+                },
+                "match_value": {
+                  "description": "target domain, subdomain, or wildcard value required field if stop_crawl_on_match is specified specify a target domain, subdomain, or wildcard value; Note: domain or subdomain must be specified without a request protocol; example: \"match_value\": \"dataforseo.com\", \"match_value\": \"/blog/post-*\"",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "target domain, subdomain, or wildcard valuerequired field if stop_crawl_on_match is specifiedspecify a target domain, subdomain, or wildcard value;Note: domain or subdomain must be specified without a request protocol;example: \"match_value\": \"dataforseo.com\",\"match_value\": \"/blog/post-*\"",
+                  "x-required-status": "conditional"
+                },
+                "max_crawl_pages": {
+                  "description": "page crawl limit optional field number of search results pages to crawl max value: 100 Note: you will be charged for each page crawled (10 organic results per page); learn more about pricing on our Pricing page; Note#2: the max_crawl_pages and depth parameters complement each other; learn more at our help center",
+                  "maximum": 100,
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "x-constraints-from-official-description": [
+                    "maximum"
+                  ],
+                  "x-original-openapi-description": "page crawl limitoptional fieldnumber of search results pages to crawlmax value: 100Note: you will be charged for each page crawled (10 organic results per page);learn more about pricing on our Pricing page;Note#2: the max_crawl_pages and depth parameters complement each other;learn more at our help center",
+                  "x-required-status": "optional"
+                },
+                "os": {
+                  "description": "device operating system optional field if you specify desktop in the device field, choose from the following values: windows, macos default value: windows if you specify mobile in the device field, choose from the following values: android, ios default value: android",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "device operating systemoptional fieldif you specify desktop in the device field, choose from the following values: windows, macosdefault value: windowsif you specify mobile in the device field, choose from the following values: android, iosdefault value: android",
+                  "x-required-status": "optional"
+                },
+                "people_also_ask_click_depth": {
+                  "description": "clicks on the corresponding element optional field specify the click depth on the people_also_ask element to get additional people_also_ask_element items; Note your account will be billed $0.00015 extra for each click; if the element is absent or we perform fewer clicks than you specified, all extra charges will be returned to your account balance possible values: from 1 to 4",
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "clicks on the corresponding elementoptional fieldspecify the click depth on the people_also_ask element to get additional people_also_ask_element items;Note your account will be billed $0.00015 extra for each click;if the element is absent or we perform fewer clicks than you specified, all extra charges will be returned to your account balancepossible values: from 1 to 4",
+                  "x-required-status": "optional"
+                },
+                "remove_from_url": {
+                  "description": "remove specific parameters from URLs optional field using this field, you can specify up to 10 parameters to remove from URLs in the result example: \"remove_from_url\": [\"srsltid\"] Note: if the target field is specified, the specified URL parameters will be removed before the search",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "remove specific parameters from URLsoptional fieldusing this field, you can specify up to 10 parameters to remove from URLs in the resultexample:\"remove_from_url\": [\"srsltid\"]Note: if the target field is specified, the specified URL parameters will be removed before the search",
+                  "x-required-status": "optional"
+                },
+                "se_domain": {
+                  "description": "search engine domain optional field we choose the relevant search engine domain automatically according to the location and language you specify however, you can set a custom search engine domain in this field example: google.co.uk, google.com.au, google.de, etc.",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "search engine domainoptional fieldwe choose the relevant search engine domain automatically according to the location and language you specifyhowever, you can set a custom search engine domain in this fieldexample:google.co.uk, google.com.au, google.de, etc.",
+                  "x-required-status": "optional"
+                },
+                "search_param": {
+                  "description": "additional parameters of the search query optional field get the list of available parameters and additional details here Note: the following search engine parameters are not supported and will be automatically unset if specified: lr, cr, as_qdr, as_sitesearch, as_occt, as_filetype.",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "additional parameters of the search queryoptional fieldget the list of available parameters and additional details hereNote: the following search engine parameters are not supported and will be automatically unset if specified: lr, cr, as_qdr, as_sitesearch, as_occt, as_filetype.",
+                  "x-required-status": "optional"
+                },
+                "stop_crawl_on_match": {
+                  "description": "array of targets to stop crawling optional field specified as an array of target objects each target object consists of one match_type field and one match_value field you can specify up to 10 target objects in this array if specified, the response will contain SERP results up to and including the specified match_value; example: \"stop_crawl_on_match\":[{\"match_value\":\"dataforseo.com\",\"match_type\":\"with_subdomains\"}] learn more about this parameter on our Help Center Your account will be billed per each SERP crawled through the specified targets",
+                  "items": {
+                    "properties": {
+                      "match_type": {
+                        "description": "target match type\nrequired field if stop_crawl_on_match is specified;\ntype of match for the match_value\npossible values: domain, with_subdomains, wildcard",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "match_value": {
+                        "description": "arget domain or wildcard value\nrequired field if stop_crawl_on_match is specified;\nspecify a target domain or wildcard value;\nNote: domain name must be specified without a request protocol;\nexample: dataforseo.com",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "array of targets to stop crawling optional field if specified, the response will contain SERP results up to and including the specified match_value; you can specify up to 10 target values in this array example: \"stop_crawl_on_match\":[{\"match_value\":\"dataforseo.com\",\"match_type\":\"with_subdomains\"}] learn more about this parameter on our Help Center - https://dataforseo.com/help-center/using-the-stop_crawl_on_match-parameter-in-serp-api Your account will be billed per each SERP crawled through the specified targets",
+                  "x-required-status": "optional"
+                },
+                "tag": {
+                  "description": "user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the task and match it with the result you will find the specified tag value in the data object of the response",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "user-defined task identifieroptional fieldthe character limit is 255you can use this parameter to identify the task and match it with the resultyou will find the specified tag value in the data object of the response",
+                  "x-required-status": "optional"
+                },
+                "target": {
+                  "description": "target domain, subdomain, or webpage to get results for optional field a domain or a subdomain should be specified without https:// and www. note that the results of target-specific tasks will only include SERP elements that contain a url string; you can also use a wildcard (‘*’) character to specify the search pattern in SERP and narrow down the results; examples: example.com - returns results for the website's home page with URLs, such as https://example.com, or https://www.example.com/, or https://example.com/; example.com* - returns results for the domain, including all its pages; *example.com* - returns results for the entire domain, including all its pages and subdomains; *example.com - returns results for the home page regardless of the subdomain, such as https://en.example.com; example.com/example-page - returns results for the exact URL; example.com/example-page* - returns results for all domain's URLs that start with the specified string",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "target domain, subdomain, or webpage to get results foroptional fielda domain or a subdomain should be specified without https:// and www.note that the results of target-specific tasks will only include SERP elements that contain a url string;you can also use a wildcard (‘*’) character to specify the search pattern in SERP and narrow down the results;examples:example.com - returns results for the website's home page with URLs, such as https://example.com, or https://www.example.com/, or https://example.com/;example.com* - returns results for the domain, including all its pages;*example.com* - returns results for the entire domain, including all its pages and subdomains;*example.com - returns results for the home page regardless of the subdomain, such as https://en.example.com;example.com/example-page - returns results for the exact URL;example.com/example-page* - returns results for all domain's URLs that start with the specified string",
+                  "x-required-status": "optional"
+                },
+                "target_search_mode": {
+                  "description": "target matching mode optional field to enable this parameter, stop_crawl_on_match must also be enabled defines how the crawl should stop when multiple targets are specified in stop_crawl_on_match possible values: all, any all – the crawl stops only when all specified targets are found any – the crawl stops when any single target is found default value: any learn more about this parameter on our Help Center",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "target matching modeoptional fieldto enable this parameter, stop_crawl_on_match must also be enableddefines how the crawl should stop when multiple targets are specified in stop_crawl_on_matchpossible values: all, anyall – the crawl stops only when all specified targets are foundany – the crawl stops when any single target is founddefault value: anylearn more about this parameter on our Help Center",
+                  "x-required-status": "optional"
+                },
+                "url": {
+                  "description": "direct URL of the search query optional field you can specify a direct URL and we will sort it out to the necessary fields. Note that this method is the most difficult for our API to process and also requires you to specify the exact language and location in the URL. In most cases, we wouldn’t recommend using this method. example: https://www.google.co.uk/search?q=%20rank%20tracker%20api&hl=en&gl=GB&uule=w+CAIQIFISCXXeIa8LoNhHEZkq1d1aOpZS Note: the following search engine parameters are not supported and will be automatically unset if specified in the URL: lr, cr, as_qdr, as_sitesearch, as_occt, as_filetype.",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "direct URL of the search queryoptional fieldyou can specify a direct URL and we will sort it out to the necessary fields. Note that this method is the most difficult for our API to process and also requires you to specify the exact language and location in the URL. In most cases, we wouldn’t recommend using this method.example:https://www.google.co.uk/search?q=%20rank%20tracker%20api&hl=en&gl=GB&uule=w+CAIQIFISCXXeIa8LoNhHEZkq1d1aOpZSNote: the following search engine parameters are not supported and will be automatically unset if specified in the URL: lr, cr, as_qdr, as_sitesearch, as_occt, as_filetype.",
+                  "x-required-status": "optional"
+                }
+              },
+              "required": [
+                "keyword"
+              ],
+              "type": [
+                "object",
+                "null"
+              ],
+              "x-required-origin": "official_required_array_plus_explicit_unconditional_required_field_prose"
+            },
+            "maxItems": 1,
+            "minItems": 1,
+            "type": "array",
+            "x-openany-retail-scope": "single_native_task_per_sale_execution",
+            "x-openapi-version": "3.0.1",
+            "x-schema-origin": "official_openapi_with_local_refs_rebased"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/status_code",
+          "source": "body",
+          "value": 20000
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "2000",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "task_errors",
+                "label": "任务错误数必须为零",
+                "max_quantity": "0",
+                "measure": "value",
+                "pointer": "/tasks_error",
+                "price_micro_usd": "0",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "task_error",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  },
+  {
+    "tool": "search_brave_results",
+    "input": {
+      "request": {
+        "q": "python programming"
+      }
+    },
+    "contract": {
+      "api": "litescrape_post_api_brave_search",
+      "api_version": "1f4d8be442249cd5a5c1c9c0ea8ac6fa6559de4845ff5bdf7338a863777d47b3",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "additionalProperties": false,
+            "description": "Get Brave web search results.",
+            "examples": [
+              {
+                "q": "python programming"
+              }
+            ],
+            "properties": {
+              "country": {
+                "default": "us",
+                "description": "Two-letter country preference, or all for all regions. Brave determines regional availability.",
+                "pattern": "^(?:[a-z]{2}|all)$",
+                "title": "Country",
+                "type": "string",
+                "x-litescrape": {
+                  "group": 1,
+                  "summary": "Two-letter country preference, or all for all regions. Brave determines regional availability."
+                }
+              },
+              "offset": {
+                "default": 0,
+                "description": "Zero-based page number, not a result offset. Follow litescrape_pagination.next when present.\n\nResults per page depend on Brave. Organic positions start at 1 within each page.",
+                "maximum": 9,
+                "minimum": 0,
+                "title": "Offset",
+                "type": "integer",
+                "x-litescrape": {
+                  "group": 0,
+                  "notes": [
+                    "Results per page depend on Brave. Organic positions start at 1 within each page."
+                  ],
+                  "summary": "Zero-based page number, not a result offset. Follow litescrape_pagination.next when present."
+                }
+              },
+              "q": {
+                "description": "Search text. Brave query operators are supported; Brave may relax them when there are few matches.",
+                "maxLength": 2048,
+                "minLength": 1,
+                "title": "Q",
+                "type": "string",
+                "x-litescrape": {
+                  "group": 0,
+                  "summary": "Search text. Brave query operators are supported; Brave may relax them when there are few matches."
+                }
+              },
+              "safesearch": {
+                "default": "moderate",
+                "description": "Adult-content filtering preference.",
+                "enum": [
+                  "off",
+                  "moderate",
+                  "strict"
+                ],
+                "title": "Safesearch",
+                "type": "string",
+                "x-litescrape": {
+                  "group": 1,
+                  "summary": "Adult-content filtering preference."
+                }
+              },
+              "spellcheck": {
+                "default": true,
+                "description": "Allow Brave to correct the query spelling.",
+                "title": "Spellcheck",
+                "type": "boolean",
+                "x-litescrape": {
+                  "group": 0,
+                  "summary": "Allow Brave to correct the query spelling."
+                }
+              },
+              "tf": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "pd",
+                      "pw",
+                      "pm",
+                      "py"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional date window: pd for past day, pw for past week, pm for past month, py for past year.",
+                "title": "Tf",
+                "x-litescrape": {
+                  "group": 1,
+                  "summary": "Optional date window: pd for past day, pw for past week, pm for past month, py for past year."
+                }
+              },
+              "ui_lang": {
+                "default": "en-us",
+                "description": "Interface language preference such as en-us or de-de. This does not restrict result languages.",
+                "pattern": "^[a-z]{2}(?:-[a-z]{2})?$",
+                "title": "Ui Lang",
+                "type": "string",
+                "x-litescrape": {
+                  "group": 1,
+                  "summary": "Interface language preference such as en-us or de-de. This does not restrict result languages."
+                }
+              }
+            },
+            "required": [
+              "q"
+            ],
+            "title": "Request",
+            "type": "object"
+          },
+          "timeout": {
+            "description": "Total request execution budget in seconds, greater than 0 and at most 90. Supply in the query string for GET or POST. page_timeout cannot extend this budget.",
+            "maximum": 90,
+            "type": "number"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "150",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.00015",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.00015 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  }
+]

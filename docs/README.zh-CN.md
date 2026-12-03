@@ -124,6 +124,7 @@
 | `@openanysi/weather-location-research-mcp` | 5 | 指定地点天气与气象资料研究 | [EN](../packages/weather-location-research-mcp/README.md) · [中文](../packages/weather-location-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/crowdfunding-project-research-mcp` | 5 | 众筹项目、品类与项目进展研究 | [EN](../packages/crowdfunding-project-research-mcp/README.md) · [中文](../packages/crowdfunding-project-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/startup-acquisition-research-mcp` | 5 | 待售网站与企业挂牌研究 | [EN](../packages/startup-acquisition-research-mcp/README.md) · [中文](../packages/startup-acquisition-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/serp-result-research-mcp` | 6 | 搜索结果、页面与问答展示样本研究 | [EN](../packages/serp-result-research-mcp/README.md) · [中文](../packages/serp-result-research-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 
