@@ -9,11 +9,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/openanysi/mcp-servers.git"
+    "url": "git+https://github.com/siopenany/just-mcps.git"
   },
-  "homepage": "https://github.com/openanysi/mcp-servers#readme",
+  "homepage": "https://github.com/siopenany/just-mcps#readme",
   "bugs": {
-    "url": "https://github.com/openanysi/mcp-servers/issues"
+    "url": "https://github.com/siopenany/just-mcps/issues"
   },
   "workspaces": [
     "packages/*"

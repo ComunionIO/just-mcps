@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/reddit-hn-painpoint-mcp",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "MCP server for Reddit and Hacker News pain-point research, feature requests, and customer feedback, with bilingual guides for sourced product discovery. For Claude, Cursor, and other AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
@@ -58,7 +58,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/openanysi/mcp-servers.git",
+    "url": "git+https://github.com/siopenany/just-mcps.git",
     "directory": "packages/reddit-hn-painpoint-mcp"
   },
   "dependencies": {
@@ -67,8 +67,8 @@
   "devDependencies": {
     "@modelcontextprotocol/client": "2.4.0"
   },
-  "homepage": "https://github.com/openanysi/mcp-servers/tree/main/packages/reddit-hn-painpoint-mcp#readme",
+  "homepage": "https://github.com/siopenany/just-mcps/tree/main/packages/reddit-hn-painpoint-mcp#readme",
   "bugs": {
-    "url": "https://github.com/openanysi/mcp-servers/issues"
+    "url": "https://github.com/siopenany/just-mcps/issues"
   }
 }

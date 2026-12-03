@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/tiktok-shop-research-mcp",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "MCP server for TikTok Shop product search, details, buyer reviews, public creator showcases, and bilingual research & video script guides. For Claude, Cursor, and other AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
@@ -55,7 +55,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/openanysi/mcp-servers.git",
+    "url": "git+https://github.com/siopenany/just-mcps.git",
     "directory": "packages/tiktok-shop-research-mcp"
   },
   "dependencies": {
@@ -64,8 +64,8 @@
   "devDependencies": {
     "@modelcontextprotocol/client": "2.4.0"
   },
-  "homepage": "https://github.com/openanysi/mcp-servers/tree/main/packages/tiktok-shop-research-mcp#readme",
+  "homepage": "https://github.com/siopenany/just-mcps/tree/main/packages/tiktok-shop-research-mcp#readme",
   "bugs": {
-    "url": "https://github.com/openanysi/mcp-servers/issues"
+    "url": "https://github.com/siopenany/just-mcps/issues"
   }
 }

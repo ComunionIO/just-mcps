@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/bilibili-creator-research-mcp",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "MCP server for Bilibili creator (UP) profiles, account stats, published videos, and audience comment feedback, with bilingual workflow guides. For Claude, Cursor, and other AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
@@ -51,7 +51,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/openanysi/mcp-servers.git",
+    "url": "git+https://github.com/siopenany/just-mcps.git",
     "directory": "packages/bilibili-creator-research-mcp"
   },
   "dependencies": {
@@ -60,9 +60,9 @@
   "devDependencies": {
     "@modelcontextprotocol/client": "2.4.0"
   },
-  "homepage": "https://github.com/openanysi/mcp-servers/tree/main/packages/bilibili-creator-research-mcp#readme",
+  "homepage": "https://github.com/siopenany/just-mcps/tree/main/packages/bilibili-creator-research-mcp#readme",
   "bugs": {
-    "url": "https://github.com/openanysi/mcp-servers/issues"
+    "url": "https://github.com/siopenany/just-mcps/issues"
   },
   "publishConfig": {
     "access": "public",

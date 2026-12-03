@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/xiaohongshu-research-mcp",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "No-cookie Xiaohongshu (RedNote / XHS) MCP server for keyword note search, note details, and top-comment sample analysis in Claude, Cursor, and other AI agents. Includes bilingual research guides. Powered by OpenAny.",
   "type": "module",
   "engines": {
@@ -54,7 +54,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/openanysi/mcp-servers.git",
+    "url": "git+https://github.com/siopenany/just-mcps.git",
     "directory": "packages/xiaohongshu-research-mcp"
   },
   "dependencies": {
@@ -63,8 +63,8 @@
   "devDependencies": {
     "@modelcontextprotocol/client": "2.4.0"
   },
-  "homepage": "https://github.com/openanysi/mcp-servers/tree/main/packages/xiaohongshu-research-mcp#readme",
+  "homepage": "https://github.com/siopenany/just-mcps/tree/main/packages/xiaohongshu-research-mcp#readme",
   "bugs": {
-    "url": "https://github.com/openanysi/mcp-servers/issues"
+    "url": "https://github.com/siopenany/just-mcps/issues"
   }
 }
