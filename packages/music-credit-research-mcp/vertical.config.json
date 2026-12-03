@@ -141,6 +141,9 @@
         "page": "page",
         "released": "released",
         "sort": "sort"
+      },
+      "resultHints": {
+        "itemsPath": "/data/versions"
       }
     }
   ],
