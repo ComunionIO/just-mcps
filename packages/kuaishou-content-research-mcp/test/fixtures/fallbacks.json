@@ -1,0 +1,850 @@
+[
+  {
+    "tool": "search_videos",
+    "input": {
+      "query": "fixture research",
+      "page": 1
+    },
+    "backup_input": {
+      "keyword": "fixture research"
+    },
+    "response": {
+      "http_status": 200,
+      "request_id": "synthetic-backup",
+      "data": {
+        "openany_cost": 0,
+        "code": 200,
+        "data": {
+          "mixFeeds": [
+            {
+              "feed": {
+                "share_info": "userId=synthetic&photoId=3xsynthetic12345",
+                "caption": "Synthetic record"
+              }
+            }
+          ],
+          "result": 1
+        }
+      }
+    },
+    "contract": {
+      "api": "tikhub_get_api_v1_kuaishou_app_search_video_v2",
+      "api_id": "c34471c4-28e3-44f1-9cea-82f9da64138b",
+      "api_version": "1320ce45aed57ff9f8a8291fd3a74758eaf0b9bfa74465857512842e86f40c29",
+      "benefits": {
+        "applicability": "OpenAny account benefits are subject to eligibility and are separate from API and model prices.",
+        "checkAccount": {
+          "tool": "get_account",
+          "url": "https://openany.si/dashboard/?page=api-keys"
+        },
+        "publicPolicy": {
+          "version": 1,
+          "policyRevision": "5b6d032b07585f5e229468dda4e94017fe3103db1a3c4fa49601aee7a7499789",
+          "status": "available",
+          "asOf": "2026-12-03T13:21:17.208Z",
+          "lang": "en",
+          "summary": "Eligible Agent newcomers automatically receive trial credit after registration. Referral rewards use each invited user's cumulative qualifying top-ups and marginal tiers, and are automatically credited to the inviter's OpenAny balance. See the current rules.",
+          "links": {
+            "account": "https://openany.si/dashboard/?page=api-keys",
+            "register": "https://openany.si/dashboard/?page=api-keys",
+            "topUp": "https://openany.si/dashboard/?page=credits",
+            "setup": "https://openany.si/setup.md",
+            "referralRules": "https://openany.si/dashboard/?page=rewards&rewardsTab=referral",
+            "publicPolicy": "https://openany.si/api/v1/agent-onboarding"
+          },
+          "signupCredit": {
+            "automatic": true,
+            "status": "enabled",
+            "amountMicroUsd": "100000",
+            "currency": "USD",
+            "eligibleChannels": [
+              "agent_wallet",
+              "cli_email"
+            ],
+            "rulesUrl": "https://openany.si/api/v1/agent-onboarding"
+          },
+          "referralReward": {
+            "automatic": true,
+            "recipient": "inviter",
+            "rulesUrl": "https://openany.si/dashboard/?page=rewards&rewardsTab=referral",
+            "tiers": [
+              {
+                "fromMicroUsd": "10000000",
+                "toMicroUsd": "499000000",
+                "displayFromMicroUsd": "10000000",
+                "displayToMicroUsd": "499000000",
+                "rateBps": 500
+              },
+              {
+                "fromMicroUsd": "500000000",
+                "toMicroUsd": "1000000000",
+                "displayFromMicroUsd": "500000000",
+                "displayToMicroUsd": "999000000",
+                "rateBps": 450
+              },
+              {
+                "fromMicroUsd": "1000000000",
+                "toMicroUsd": "5000000000",
+                "displayFromMicroUsd": "1000000000",
+                "displayToMicroUsd": "4999000000",
+                "rateBps": 400
+              },
+              {
+                "fromMicroUsd": "5000000000",
+                "toMicroUsd": "10000000000",
+                "displayFromMicroUsd": "5000000000",
+                "displayToMicroUsd": "10000000000",
+                "rateBps": 350
+              }
+            ],
+            "minimumTopupMicroUsd": "10000000",
+            "minimumIsExclusive": true,
+            "capMicroUsd": "10000000000",
+            "capAppliesTo": "cumulative_topups_per_invited_user",
+            "calculation": "marginal_tiers"
+          }
+        },
+        "rulesUrl": "https://openany.si/api/v1/agent-onboarding"
+      },
+      "capability": {
+        "id": "61fdaca5-a374-4907-8bef-cc3e53d93dfd",
+        "key": "kuaishou.operation.tikhub.4c542cff8f8b972d88e4",
+        "name": "Kuaishou Search video V2 API",
+        "description": "Get Kuaishou Search video V2 data via REST or OpenAny MCP—with pay-per-use pricing, no subscription, and no cookies required. Powered by TikHub, pass parameters such as keyword, pcursor, and retrieve structured data including business status code, business payload, response message, returned params "
+      },
+      "categories": [
+        "social-media",
+        "scrapers"
+      ],
+      "data_platform": "kuaishou",
+      "data_product": "general",
+      "description": "Get Kuaishou Search video V2 data via REST or OpenAny MCP—with pay-per-use pricing, no subscription, and no cookies required. Powered by TikHub, pass parameters such as keyword, pcursor, and retrieve structured data including business status code, business payload, response message, returned params field, and request identifier for content research and account lookup, and integration reference.\nUses the caller's OpenAny gateway credentials. Charges and authorization are determined by the gateway.",
+      "examples": {
+        "items": [
+          {
+            "input": {
+              "keyword": "人工智能",
+              "pcursor": ""
+            },
+            "kind": "example",
+            "name": "Schema template (HTTP assumed)"
+          }
+        ],
+        "status": "available",
+        "supplier_verified": false,
+        "validation": "mcp_schema_and_http_encoding"
+      },
+      "input_guidance": "Read input_schema for conditional and cross-field constraints. Examples preserve public business parameters and pass the current MCP schema and HTTP encoder; upstream acceptance is not verified. Templates require replacement of placeholder_paths. An empty_request accepts input {} locally. supported_media_types describes service capabilities, not this API's guaranteed response format.",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "keyword": {
+            "type": "string"
+          },
+          "pcursor": {
+            "description": "首次留空，翻页传上一页响应的 pcursor / Empty for first page, pass pcursor from previous response",
+            "type": "string"
+          }
+        },
+        "required": [
+          "keyword"
+        ],
+        "type": "object"
+      },
+      "kind": "api",
+      "limitations": null,
+      "metadata_available": true,
+      "method": "GET",
+      "price_summary": {
+        "amount_usd": "0.01",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.01 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "10000",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "provider": "tikhub",
+      "public_path": "/v1/agent-apis/tikhub/api/v1/kuaishou/app/search_video_v2",
+      "required_inputs": [
+        {
+          "description": "",
+          "path": "/keyword",
+          "scope": "request",
+          "type": "string"
+        }
+      ],
+      "response_hint": {
+        "authoritative": false,
+        "sample_http_status": 200,
+        "shape": {
+          "fields": [
+            "cache_message",
+            "cache_message_zh",
+            "cache_url",
+            "code",
+            "data",
+            "docs",
+            "message",
+            "message_zh",
+            "params",
+            "request_id",
+            "router",
+            "support"
+          ],
+          "items": null,
+          "type": "object"
+        },
+        "source": "public_sample_structure",
+        "status": "available",
+        "supported_media_types": [
+          "application/json",
+          "application/*+json",
+          "text/plain",
+          "text/markdown"
+        ]
+      },
+      "title": "Search video V2"
+    },
+    "primary_contract": {
+      "api": "justoneapi_get_api_kuaishou_search_video_v2",
+      "api_version": "41bda1bbe9130efafde2e47ee7fbb66fc9a94851fb0b087b9cd52f2e0c977d1e",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "keyword": {
+            "description": "The search keyword to find videos.",
+            "type": "string"
+          },
+          "page": {
+            "description": "Page number for results, starting from 1.",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "keyword"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "15385",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.015385",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "description": "USD 0.015385 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "template_only"
+      }
+    },
+    "incompatible_input": {
+      "query": "fixture research",
+      "page": 2
+    },
+    "provenance": "Public catalog contracts; synthetic business content for offline protocol tests. No real credentials or collected business content."
+  },
+  {
+    "tool": "get_video",
+    "input": {
+      "video_id": "3xsynthetic12345"
+    },
+    "backup_input": {
+      "photo_id": "3xsynthetic12345"
+    },
+    "response": {
+      "http_status": 200,
+      "request_id": "synthetic-backup",
+      "data": {
+        "openany_cost": 0,
+        "code": 200,
+        "data": {
+          "photo": {
+            "caption": "Synthetic record",
+            "share_info": "userId=synthetic&photoId=3xsynthetic12345"
+          },
+          "result": 1
+        }
+      }
+    },
+    "contract": {
+      "api": "tikhub_get_api_v1_kuaishou_web_fetch_one_video_v2",
+      "api_id": "9a14184d-e04e-4df7-9733-aa45b877fa72",
+      "api_version": "f82b87cc06fb46a7d30f46e602d547fa5470a98872dadb2a51b210b9ec394f66",
+      "benefits": {
+        "applicability": "OpenAny account benefits are subject to eligibility and are separate from API and model prices.",
+        "checkAccount": {
+          "tool": "get_account",
+          "url": "https://openany.si/dashboard/?page=api-keys"
+        },
+        "publicPolicy": {
+          "version": 1,
+          "policyRevision": "5b6d032b07585f5e229468dda4e94017fe3103db1a3c4fa49601aee7a7499789",
+          "status": "available",
+          "asOf": "2026-12-03T13:36:17.206Z",
+          "lang": "en",
+          "summary": "Eligible Agent newcomers automatically receive trial credit after registration. Referral rewards use each invited user's cumulative qualifying top-ups and marginal tiers, and are automatically credited to the inviter's OpenAny balance. See the current rules.",
+          "links": {
+            "account": "https://openany.si/dashboard/?page=api-keys",
+            "register": "https://openany.si/dashboard/?page=api-keys",
+            "topUp": "https://openany.si/dashboard/?page=credits",
+            "setup": "https://openany.si/setup.md",
+            "referralRules": "https://openany.si/dashboard/?page=rewards&rewardsTab=referral",
+            "publicPolicy": "https://openany.si/api/v1/agent-onboarding"
+          },
+          "signupCredit": {
+            "automatic": true,
+            "status": "enabled",
+            "amountMicroUsd": "100000",
+            "currency": "USD",
+            "eligibleChannels": [
+              "agent_wallet",
+              "cli_email"
+            ],
+            "rulesUrl": "https://openany.si/api/v1/agent-onboarding"
+          },
+          "referralReward": {
+            "automatic": true,
+            "recipient": "inviter",
+            "rulesUrl": "https://openany.si/dashboard/?page=rewards&rewardsTab=referral",
+            "tiers": [
+              {
+                "fromMicroUsd": "10000000",
+                "toMicroUsd": "499000000",
+                "displayFromMicroUsd": "10000000",
+                "displayToMicroUsd": "499000000",
+                "rateBps": 500
+              },
+              {
+                "fromMicroUsd": "500000000",
+                "toMicroUsd": "1000000000",
+                "displayFromMicroUsd": "500000000",
+                "displayToMicroUsd": "999000000",
+                "rateBps": 450
+              },
+              {
+                "fromMicroUsd": "1000000000",
+                "toMicroUsd": "5000000000",
+                "displayFromMicroUsd": "1000000000",
+                "displayToMicroUsd": "4999000000",
+                "rateBps": 400
+              },
+              {
+                "fromMicroUsd": "5000000000",
+                "toMicroUsd": "10000000000",
+                "displayFromMicroUsd": "5000000000",
+                "displayToMicroUsd": "10000000000",
+                "rateBps": 350
+              }
+            ],
+            "minimumTopupMicroUsd": "10000000",
+            "minimumIsExclusive": true,
+            "capMicroUsd": "10000000000",
+            "capAppliesTo": "cumulative_topups_per_invited_user",
+            "calculation": "marginal_tiers"
+          }
+        },
+        "rulesUrl": "https://openany.si/api/v1/agent-onboarding"
+      },
+      "capability": {
+        "id": "7fd6cd8a-df8f-4d7b-9997-81c0f8889b74",
+        "key": "kuaishou.operation.tikhub.61e52875268be44b1b04",
+        "name": "Kuaishou Get single video data V2 API",
+        "description": "Get Kuaishou Get single video data V2 data via REST or OpenAny MCP—with pay-per-use pricing, no subscription, and no cookies required. Powered by TikHub, pass parameters such as photo_id, and retrieve structured data including business status code, business payload, response message, returned params"
+      },
+      "categories": [
+        "social-media",
+        "scrapers"
+      ],
+      "data_platform": "kuaishou",
+      "data_product": "general",
+      "description": "Get Kuaishou Get single video data V2 data via REST or OpenAny MCP—with pay-per-use pricing, no subscription, and no cookies required. Powered by TikHub, pass parameters such as photo_id, and retrieve structured data including business status code, business payload, response message, returned params field, and request identifier for content research and account lookup, and integration reference.\nUses the caller's OpenAny gateway credentials. Charges and authorization are determined by the gateway.",
+      "examples": {
+        "items": [
+          {
+            "input": {
+              "photo_id": "3xtdqvdnqd3psuc"
+            },
+            "kind": "example",
+            "name": "Schema template (HTTP assumed)"
+          }
+        ],
+        "status": "available",
+        "supplier_verified": false,
+        "validation": "mcp_schema_and_http_encoding"
+      },
+      "input_guidance": "Read input_schema for conditional and cross-field constraints. Examples preserve public business parameters and pass the current MCP schema and HTTP encoder; upstream acceptance is not verified. Templates require replacement of placeholder_paths. An empty_request accepts input {} locally. supported_media_types describes service capabilities, not this API's guaranteed response format.",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "photo_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "photo_id"
+        ],
+        "type": "object"
+      },
+      "kind": "api",
+      "limitations": null,
+      "metadata_available": true,
+      "method": "GET",
+      "price_summary": {
+        "amount_usd": "0.002",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.002 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "2000",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "provider": "tikhub",
+      "public_path": "/v1/agent-apis/tikhub/api/v1/kuaishou/web/fetch_one_video_v2",
+      "required_inputs": [
+        {
+          "description": "",
+          "path": "/photo_id",
+          "scope": "request",
+          "type": "string"
+        }
+      ],
+      "response_hint": {
+        "authoritative": false,
+        "sample_http_status": 200,
+        "shape": {
+          "fields": [
+            "cache_message",
+            "cache_message_zh",
+            "cache_url",
+            "code",
+            "data",
+            "docs",
+            "message",
+            "message_zh",
+            "params",
+            "request_id",
+            "router",
+            "support"
+          ],
+          "items": null,
+          "type": "object"
+        },
+        "source": "public_sample_structure",
+        "status": "available",
+        "supported_media_types": [
+          "application/json",
+          "application/*+json",
+          "text/plain",
+          "text/markdown"
+        ]
+      },
+      "title": "Get single video data V2"
+    },
+    "primary_contract": {
+      "api": "justoneapi_get_api_kuaishou_get_video_detail_v2",
+      "api_version": "b033a9ebafb4a2e62de94d57bbe5549a7969d4d64c01a0915b40748b965d93f0",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "videoId": {
+            "description": "The unique video identifier returned by Kuaishou.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "videoId"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "15385",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.015385",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "description": "USD 0.015385 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "template_only"
+      }
+    },
+    "incompatible_input": {
+      "video_id": "1234567890123"
+    },
+    "provenance": "Public catalog contracts; synthetic business content for offline protocol tests. No real credentials or collected business content."
+  },
+  {
+    "tool": "get_video_comments",
+    "input": {
+      "video_id": "3xsynthetic12345"
+    },
+    "backup_input": {
+      "photo_id": "3xsynthetic12345"
+    },
+    "response": {
+      "http_status": 200,
+      "request_id": "synthetic-backup",
+      "data": {
+        "openany_cost": 0,
+        "code": 200,
+        "data": {
+          "rootComments": [
+            {
+              "comment_id": "synthetic-record",
+              "content": "Synthetic record"
+            }
+          ],
+          "result": 1
+        },
+        "params": {
+          "photo_id": "3xsynthetic12345"
+        }
+      }
+    },
+    "contract": {
+      "api": "tikhub_get_api_v1_kuaishou_web_fetch_one_video_comment",
+      "api_id": "fc649e91-6da6-4b70-bf34-ef64e681a7fc",
+      "api_version": "6ebbc6e4ed828f317053ad84afcaff2a8539c42181139f2b89268207fe53e7c8",
+      "benefits": {
+        "applicability": "OpenAny account benefits are subject to eligibility and are separate from API and model prices.",
+        "checkAccount": {
+          "tool": "get_account",
+          "url": "https://openany.si/dashboard/?page=api-keys"
+        },
+        "publicPolicy": {
+          "version": 1,
+          "policyRevision": "5b6d032b07585f5e229468dda4e94017fe3103db1a3c4fa49601aee7a7499789",
+          "status": "available",
+          "asOf": "2026-12-03T13:21:17.208Z",
+          "lang": "en",
+          "summary": "Eligible Agent newcomers automatically receive trial credit after registration. Referral rewards use each invited user's cumulative qualifying top-ups and marginal tiers, and are automatically credited to the inviter's OpenAny balance. See the current rules.",
+          "links": {
+            "account": "https://openany.si/dashboard/?page=api-keys",
+            "register": "https://openany.si/dashboard/?page=api-keys",
+            "topUp": "https://openany.si/dashboard/?page=credits",
+            "setup": "https://openany.si/setup.md",
+            "referralRules": "https://openany.si/dashboard/?page=rewards&rewardsTab=referral",
+            "publicPolicy": "https://openany.si/api/v1/agent-onboarding"
+          },
+          "signupCredit": {
+            "automatic": true,
+            "status": "enabled",
+            "amountMicroUsd": "100000",
+            "currency": "USD",
+            "eligibleChannels": [
+              "agent_wallet",
+              "cli_email"
+            ],
+            "rulesUrl": "https://openany.si/api/v1/agent-onboarding"
+          },
+          "referralReward": {
+            "automatic": true,
+            "recipient": "inviter",
+            "rulesUrl": "https://openany.si/dashboard/?page=rewards&rewardsTab=referral",
+            "tiers": [
+              {
+                "fromMicroUsd": "10000000",
+                "toMicroUsd": "499000000",
+                "displayFromMicroUsd": "10000000",
+                "displayToMicroUsd": "499000000",
+                "rateBps": 500
+              },
+              {
+                "fromMicroUsd": "500000000",
+                "toMicroUsd": "1000000000",
+                "displayFromMicroUsd": "500000000",
+                "displayToMicroUsd": "999000000",
+                "rateBps": 450
+              },
+              {
+                "fromMicroUsd": "1000000000",
+                "toMicroUsd": "5000000000",
+                "displayFromMicroUsd": "1000000000",
+                "displayToMicroUsd": "4999000000",
+                "rateBps": 400
+              },
+              {
+                "fromMicroUsd": "5000000000",
+                "toMicroUsd": "10000000000",
+                "displayFromMicroUsd": "5000000000",
+                "displayToMicroUsd": "10000000000",
+                "rateBps": 350
+              }
+            ],
+            "minimumTopupMicroUsd": "10000000",
+            "minimumIsExclusive": true,
+            "capMicroUsd": "10000000000",
+            "capAppliesTo": "cumulative_topups_per_invited_user",
+            "calculation": "marginal_tiers"
+          }
+        },
+        "rulesUrl": "https://openany.si/api/v1/agent-onboarding"
+      },
+      "capability": {
+        "id": "c73613d6-dade-4ab6-baba-4180d466a678",
+        "key": "kuaishou.operation.tikhub.972a4e4f4c4735dc5b86",
+        "name": "Kuaishou Fetch video comments API",
+        "description": "Get Kuaishou Fetch video comments data via REST or OpenAny MCP—with pay-per-use pricing, no subscription, and no cookies required. Powered by TikHub, pass parameters such as photo_id, and retrieve structured data including business status code, business payload, response message, returned params fie"
+      },
+      "categories": [
+        "social-media",
+        "scrapers"
+      ],
+      "data_platform": "kuaishou",
+      "data_product": "general",
+      "description": "Get Kuaishou Fetch video comments data via REST or OpenAny MCP—with pay-per-use pricing, no subscription, and no cookies required. Powered by TikHub, pass parameters such as photo_id, and retrieve structured data including business status code, business payload, response message, returned params field, and request identifier for content research and account lookup, and integration reference.\nUses the caller's OpenAny gateway credentials. Charges and authorization are determined by the gateway.",
+      "examples": {
+        "items": [
+          {
+            "input": {
+              "photo_id": "3x7gxp2zhgjv832"
+            },
+            "kind": "example",
+            "name": "Schema template (HTTP assumed)"
+          }
+        ],
+        "status": "available",
+        "supplier_verified": false,
+        "validation": "mcp_schema_and_http_encoding"
+      },
+      "input_guidance": "Read input_schema for conditional and cross-field constraints. Examples preserve public business parameters and pass the current MCP schema and HTTP encoder; upstream acceptance is not verified. Templates require replacement of placeholder_paths. An empty_request accepts input {} locally. supported_media_types describes service capabilities, not this API's guaranteed response format.",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "pcursor": {
+            "type": "string"
+          },
+          "photo_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "photo_id"
+        ],
+        "type": "object"
+      },
+      "kind": "api",
+      "limitations": null,
+      "metadata_available": true,
+      "method": "GET",
+      "price_summary": {
+        "amount_usd": "0.002",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.002 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "2000",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "provider": "tikhub",
+      "public_path": "/v1/agent-apis/tikhub/api/v1/kuaishou/web/fetch_one_video_comment",
+      "required_inputs": [
+        {
+          "description": "",
+          "path": "/photo_id",
+          "scope": "request",
+          "type": "string"
+        }
+      ],
+      "response_hint": {
+        "authoritative": false,
+        "sample_http_status": 200,
+        "shape": {
+          "fields": [
+            "cache_message",
+            "cache_message_zh",
+            "cache_url",
+            "code",
+            "data",
+            "docs",
+            "message",
+            "message_zh",
+            "params",
+            "request_id",
+            "router",
+            "support"
+          ],
+          "items": null,
+          "type": "object"
+        },
+        "source": "public_sample_structure",
+        "status": "available",
+        "supported_media_types": [
+          "application/json",
+          "application/*+json",
+          "text/plain",
+          "text/markdown"
+        ]
+      },
+      "title": "Fetch video comments"
+    },
+    "primary_contract": {
+      "api": "tikhub_get_api_v1_kuaishou_app_fetch_video_comment",
+      "api_version": "45feb51af5f74f6c88916fc9b3a4567269daef91b892422d568dc085b8144682",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "pcursor": {
+            "type": "string"
+          },
+          "photo_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "photo_id"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "1000",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.001",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.001 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "incompatible_input": {
+      "video_id": "3xsynthetic12345",
+      "pcursor": "primary-cursor"
+    },
+    "provenance": "Public catalog contracts; synthetic business content for offline protocol tests. No real credentials or collected business content."
+  }
+]
