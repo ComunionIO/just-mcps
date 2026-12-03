@@ -13,6 +13,7 @@
         "additionalProperties": false,
         "properties": {
           "days_on_zillow": {
+            "description": "Only include listings on Zillow at most this long (e.g. 1_week).",
             "enum": [
               "1_day",
               "1_week",
@@ -24,98 +25,98 @@
               "24_months",
               "36_months"
             ],
-            "type": "string",
-            "description": "Only include listings on Zillow at most this long (e.g. 1_week)."
+            "type": "string"
           },
           "home_types": {
+            "description": "Filter by property type; omit for any. Rentals support only singleFamily, multiFamily, townhome, and condo (e.g. [\"singleFamily\", \"condo\"]).",
             "items": {
               "type": "string"
             },
-            "type": "array",
-            "description": "Filter by property type; omit for any. Rentals support only singleFamily, multiFamily, townhome, and condo (e.g. [\"singleFamily\", \"condo\"])."
+            "type": "array"
           },
           "include_accepting_backup_offers": {
-            "type": "boolean",
-            "description": "Include listings accepting backup offers, which Zillow excludes by default (e.g. true)."
+            "description": "Include listings accepting backup offers, which Zillow excludes by default (e.g. true).",
+            "type": "boolean"
           },
           "include_pending_and_under_contract": {
-            "type": "boolean",
-            "description": "Include pending and under-contract listings, which Zillow excludes by default (e.g. true)."
+            "description": "Include pending and under-contract listings, which Zillow excludes by default (e.g. true).",
+            "type": "boolean"
           },
           "include_room_for_rent": {
-            "type": "boolean",
-            "description": "Include room-for-rent listings in rent searches; when omitted or false only entire places are returned (e.g. true)."
+            "description": "Include room-for-rent listings in rent searches; when omitted or false only entire places are returned (e.g. true).",
+            "type": "boolean"
           },
           "limit": {
+            "description": "Maximum number of results to return (1-25, default 25).",
             "maximum": 25,
             "minimum": 1,
-            "type": "integer",
-            "description": "Maximum number of results to return (1-25, default 25)."
+            "type": "integer"
           },
           "listing_types": {
+            "description": "Listing types to include for buy searches; omit for all standard types. fsba = agent listed, fsbo = for sale by owner. Ignored for rent and sold (e.g. [\"newConstruction\"]).",
             "items": {
               "type": "string"
             },
-            "type": "array",
-            "description": "Listing types to include for buy searches; omit for all standard types. fsba = agent listed, fsbo = for sale by owner. Ignored for rent and sold (e.g. [\"newConstruction\"])."
+            "type": "array"
           },
           "location": {
-            "type": "string",
-            "description": "Region-level location to search: ZIP code, city and state, county, or neighborhood (e.g. 'Austin, TX' or '78701'). Street addresses are not supported; use the property's ZIP code instead."
+            "description": "Region-level location to search: ZIP code, city and state, county, or neighborhood (e.g. 'Austin, TX' or '78701'). Street addresses are not supported; use the property's ZIP code instead.",
+            "type": "string"
           },
           "max_bedrooms": {
+            "description": "Maximum number of bedrooms (e.g. 5).",
             "minimum": 0,
-            "type": "integer",
-            "description": "Maximum number of bedrooms (e.g. 5)."
+            "type": "integer"
           },
           "max_living_area_sqft": {
+            "description": "Maximum living area in square feet (e.g. 3000).",
             "minimum": 0,
-            "type": "integer",
-            "description": "Maximum living area in square feet (e.g. 3000)."
+            "type": "integer"
           },
           "max_price": {
+            "description": "Maximum price in USD: monthly rent for rentals, total price for buy/sold (e.g. 750000).",
             "minimum": 0,
-            "type": "integer",
-            "description": "Maximum price in USD: monthly rent for rentals, total price for buy/sold (e.g. 750000)."
+            "type": "integer"
           },
           "max_cost_usd": {
-            "type": "string",
-            "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price."
+            "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price.",
+            "type": "string"
           },
           "max_items": {
+            "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost.",
             "minimum": 0,
-            "type": "integer",
-            "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost."
+            "type": "integer"
           },
           "min_bedrooms": {
+            "description": "Minimum number of bedrooms (e.g. 3).",
             "minimum": 0,
-            "type": "integer",
-            "description": "Minimum number of bedrooms (e.g. 3)."
+            "type": "integer"
           },
           "min_living_area_sqft": {
+            "description": "Minimum living area in square feet (e.g. 1500).",
             "minimum": 0,
-            "type": "integer",
-            "description": "Minimum living area in square feet (e.g. 1500)."
+            "type": "integer"
           },
           "min_price": {
+            "description": "Minimum price in USD: monthly rent for rentals, total price for buy/sold (e.g. 250000).",
             "minimum": 0,
-            "type": "integer",
-            "description": "Minimum price in USD: monthly rent for rentals, total price for buy/sold (e.g. 250000)."
+            "type": "integer"
           },
           "operation": {
+            "description": "Listing type: buy (for sale), rent, or sold.",
             "enum": [
               "buy",
               "rent",
               "sold"
             ],
-            "type": "string",
-            "description": "Listing type: buy (for sale), rent, or sold."
+            "type": "string"
           },
           "show_only_price_reductions": {
-            "type": "boolean",
-            "description": "Only show listings with a price reduction. Buy searches only; ignored for rentals (e.g. true)."
+            "description": "Only show listings with a price reduction. Buy searches only; ignored for rentals (e.g. true).",
+            "type": "boolean"
           },
           "sort_by": {
+            "description": "Sort order for results; omit for Zillow's default relevance. rentalPriorityScore applies to rent searches only (e.g. newest).",
             "enum": [
               "newest",
               "recentlyChanged",
@@ -125,8 +126,7 @@
               "bathrooms",
               "rentalPriorityScore"
             ],
-            "type": "string",
-            "description": "Sort order for results; omit for Zillow's default relevance. rentalPriorityScore applies to rent searches only (e.g. newest)."
+            "type": "string"
           }
         },
         "required": [
@@ -153,6 +153,9 @@
         "operation": "operation",
         "show_only_price_reductions": "showOnlyPriceReductions",
         "sort_by": "sortBy"
+      },
+      "resultHints": {
+        "itemsPath": "/data/output/data/items"
       }
     },
     {
@@ -166,17 +169,17 @@
         "additionalProperties": false,
         "properties": {
           "max_cost_usd": {
-            "type": "string",
-            "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price."
+            "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price.",
+            "type": "string"
           },
           "max_items": {
+            "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost.",
             "minimum": 0,
-            "type": "integer",
-            "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost."
+            "type": "integer"
           },
           "url": {
-            "type": "string",
-            "description": "Zillow property details URL (e.g. https://www.zillow.com/homedetails/123-Main-St-Anytown-CA-90210/12345678_zpid/)."
+            "description": "Zillow property details URL (e.g. https://www.zillow.com/homedetails/123-Main-St-Anytown-CA-90210/12345678_zpid/).",
+            "type": "string"
           }
         },
         "required": [
@@ -187,6 +190,9 @@
         "max_cost_usd": "max_cost_usd",
         "max_items": "max_items",
         "url": "url"
+      },
+      "resultHints": {
+        "itemsPath": "/data/output/data/items"
       }
     }
   ],
