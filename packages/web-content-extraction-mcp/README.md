@@ -114,9 +114,9 @@ The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `fetch_page` | `client_title` (string, required); `live` (boolean, optional); `max_chars` (integer, optional); `prompt` (string, optional); `url` (string, required) | Fetch page | Original API response; business fields and completeness are provider-dependent. |
+| `fetch_page` | `client_title` (string, required); `live` (boolean, optional); `max_chars` (integer, optional); `prompt` (string, optional); `url` (string, required) | Fetch page | `title`, `url`, `content`; fields and completeness are provider-dependent. |
 | `extract_structured_content` | `prompt` (string, optional); `response_format` (object, optional); `url` (string, required) | Extract structured content | Original API response; business fields and completeness are provider-dependent. |
-| `scrape_page` | `block_ads` (boolean, optional); `exclude_tags` (array, optional); `formats` (array, optional); `include_tags` (array, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `mobile` (boolean, optional); `only_main_content` (boolean, optional); `url` (string, required); `wait_for` (integer, optional) | Scrape page | Original API response; business fields and completeness are provider-dependent. |
+| `scrape_page` | `block_ads` (boolean, optional); `exclude_tags` (array, optional); `formats` (array, optional); `include_tags` (array, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `mobile` (boolean, optional); `only_main_content` (boolean, optional); `url` (string, required); `wait_for` (integer, optional) | Scrape page | `title`, `url`, `markdown`; fields and completeness are provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 

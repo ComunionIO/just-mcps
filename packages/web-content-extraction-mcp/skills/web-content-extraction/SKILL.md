@@ -26,3 +26,7 @@ Inspect `get_tool_info` before each chosen call and follow its actual input sche
 ## Boundaries
 
 Keep source links, dates, sample counts and missing values. Separate observations, hypotheses and drafts. Do not infer sales, demand, demographics, safety or financial outcomes from unrelated fields. Stop after uncertain execution or billing and preserve the request ID. Use `search_openany_capabilities` or https://mcp.openany.si/ for capabilities outside this package.
+
+## Domain checks
+
+Read a public URL as page content, requested structured extraction or a scrape representation. Each operation is separate. User-supplied extraction instructions and public client-title input do not grant private/login access; no browser session, recursive crawl or hidden model workflow is included.

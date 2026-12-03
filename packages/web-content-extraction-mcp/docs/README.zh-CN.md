@@ -116,9 +116,9 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `fetch_page` | `client_title` (string, required); `live` (boolean, optional); `max_chars` (integer, optional); `prompt` (string, optional); `url` (string, required) | Fetch page | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `fetch_page` | `client_title` (string, required); `live` (boolean, optional); `max_chars` (integer, optional); `prompt` (string, optional); `url` (string, required) | Fetch page | `title`, `url`, `content`；字段与完整性取决于实际来源。 |
 | `extract_structured_content` | `prompt` (string, optional); `response_format` (object, optional); `url` (string, required) | Extract structured content | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `scrape_page` | `block_ads` (boolean, optional); `exclude_tags` (array, optional); `formats` (array, optional); `include_tags` (array, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `mobile` (boolean, optional); `only_main_content` (boolean, optional); `url` (string, required); `wait_for` (integer, optional) | Scrape page | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `scrape_page` | `block_ads` (boolean, optional); `exclude_tags` (array, optional); `formats` (array, optional); `include_tags` (array, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `mobile` (boolean, optional); `only_main_content` (boolean, optional); `url` (string, required); `wait_for` (integer, optional) | Scrape page | `title`, `url`, `markdown`；字段与完整性取决于实际来源。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 
