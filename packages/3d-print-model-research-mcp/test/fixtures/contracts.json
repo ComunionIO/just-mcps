@@ -1,0 +1,360 @@
+[
+  {
+    "tool": "search_print_makes",
+    "input": {
+      "output": "json",
+      "per_page": 1,
+      "query": "benchy"
+    },
+    "contract": {
+      "api": "apish_get_thingiverse_v1_makes_search",
+      "api_version": "a925eb6eef794decb560faca082d69cc2e9457a800287a104fa859f6a2c753b4",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "min_likes": {
+            "description": "Minimum likes.",
+            "type": "integer"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "Page number (default 1).",
+            "type": "integer"
+          },
+          "per_page": {
+            "description": "Makes per page (1-30, default 20).",
+            "type": "integer"
+          },
+          "period": {
+            "description": "all (default), day, week, month or year.",
+            "enum": [
+              "all",
+              "day",
+              "week",
+              "month",
+              "year"
+            ],
+            "type": "string"
+          },
+          "query": {
+            "description": "Keywords.",
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "With output=csv|ndjson: the top-level list to turn into rows (e.g. `reviews`), or `.` for the whole object as one row.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "relevant, popular or newest.",
+            "enum": [
+              "relevant",
+              "popular",
+              "newest"
+            ],
+            "type": "string"
+          },
+          "username": {
+            "description": "Only this maker's makes.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  },
+  {
+    "tool": "get_makerworld_model",
+    "input": {
+      "id": "40146",
+      "output": "json"
+    },
+    "contract": {
+      "api": "apish_get_makerworld_v1_model",
+      "api_version": "a0e80c7515746fbbc759c689d62dfedc9731edaeb76362f64c37cb81bdd2c630",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "id": {
+            "description": "A model id (40146) or makerworld.com/en/models/<id>-<slug> link.",
+            "type": "string"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "With output=csv|ndjson: the top-level list to turn into rows (e.g. `reviews`), or `.` for the whole object as one row.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  },
+  {
+    "tool": "get_thingiverse_model",
+    "input": {
+      "id": "763622",
+      "output": "json"
+    },
+    "contract": {
+      "api": "apish_get_thingiverse_v1_thing",
+      "api_version": "610f8a73059c5bea0c9f3c4598eb237e2cc8065bda5606fe8d0061cd14f25ea0",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "id": {
+            "description": "Thing id or a thingiverse.com/thing:<id> link.",
+            "type": "string"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "With output=csv|ndjson: the top-level list to turn into rows (e.g. `reviews`), or `.` for the whole object as one row.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  }
+]

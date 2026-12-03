@@ -1,0 +1,161 @@
+{
+  "packageName": "@openanysi/3d-print-model-research-mcp",
+  "instructions": "3D Print Model Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_print_makes",
+      "api": "apish_get_thingiverse_v1_makes_search",
+      "title": "Search print makes",
+      "description": "Search print makes. Inspect get_tool_info before this atomic read-only request. Thingiverse makes are user-shared printed examples, not a model catalogue. Known Thingiverse and MakerWorld model IDs are separate namespaces. Preserve authors, licenses, model links and print context; no file download, slicing or license assumption.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "min_likes": {
+            "description": "Min likes.",
+            "type": "integer"
+          },
+          "output": {
+            "description": "Output.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "Page.",
+            "type": "integer"
+          },
+          "per_page": {
+            "description": "Per page.",
+            "type": "integer"
+          },
+          "period": {
+            "description": "Period.",
+            "enum": [
+              "all",
+              "day",
+              "week",
+              "month",
+              "year"
+            ],
+            "type": "string"
+          },
+          "query": {
+            "description": "Query.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Sort.",
+            "enum": [
+              "relevant",
+              "popular",
+              "newest"
+            ],
+            "type": "string"
+          },
+          "username": {
+            "description": "Username.",
+            "type": "string"
+          }
+        },
+        "required": []
+      },
+      "inputMapping": {
+        "min_likes": "min_likes",
+        "output": "output",
+        "page": "page",
+        "per_page": "per_page",
+        "period": "period",
+        "query": "query",
+        "sort": "sort",
+        "username": "username"
+      }
+    },
+    {
+      "name": "get_makerworld_model",
+      "api": "apish_get_makerworld_v1_model",
+      "title": "Get makerworld model",
+      "description": "Get makerworld model. Inspect get_tool_info before this atomic read-only request. Thingiverse makes are user-shared printed examples, not a model catalogue. Known Thingiverse and MakerWorld model IDs are separate namespaces. Preserve authors, licenses, model links and print context; no file download, slicing or license assumption.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "Id.",
+            "type": "string"
+          },
+          "output": {
+            "description": "Output.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "inputMapping": {
+        "id": "id",
+        "output": "output"
+      }
+    },
+    {
+      "name": "get_thingiverse_model",
+      "api": "apish_get_thingiverse_v1_thing",
+      "title": "Get thingiverse model",
+      "description": "Get thingiverse model. Inspect get_tool_info before this atomic read-only request. Thingiverse makes are user-shared printed examples, not a model catalogue. Known Thingiverse and MakerWorld model IDs are separate namespaces. Preserve authors, licenses, model links and print context; no file download, slicing or license assumption.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "Id.",
+            "type": "string"
+          },
+          "output": {
+            "description": "Output.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "inputMapping": {
+        "id": "id",
+        "output": "output"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}

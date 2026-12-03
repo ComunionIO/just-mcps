@@ -144,6 +144,7 @@
 | `@openanysi/vehicle-research-mcp` | 8 | 二手车挂牌比较、VIN 识别与配件目录查询 | [EN](../packages/vehicle-research-mcp/README.md) · [中文](../packages/vehicle-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/consumer-electronics-research-mcp` | 5 | 手机规格、型号与配置比较 | [EN](../packages/consumer-electronics-research-mcp/README.md) · [中文](../packages/consumer-electronics-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/pc-component-research-mcp` | 5 | 电脑配件规格与公开组合比较 | [EN](../packages/pc-component-research-mcp/README.md) · [中文](../packages/pc-component-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/3d-print-model-research-mcp` | 6 | 3D 打印实物案例与已知模型元数据调研 | [EN](../packages/3d-print-model-research-mcp/README.md) · [中文](../packages/3d-print-model-research-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 
