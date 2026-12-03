@@ -76,6 +76,7 @@ English | [简体中文](docs/README.zh-CN.md)
 | `@openanysi/shopee-product-research-mcp` | 6 | Research Shopee listings and available reviews within an explicit marketplace. | [EN](packages/shopee-product-research-mcp/README.md) · [中文](packages/shopee-product-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/app-review-research-mcp` | 6 | Research App Store and Google Play app details and review samples. | [EN](packages/app-review-research-mcp/README.md) · [中文](packages/app-review-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/google-maps-business-research-mcp` | 6 | Research Google Maps business listings and available place details for local-market briefs. | [EN](packages/google-maps-business-research-mcp/README.md) · [中文](packages/google-maps-business-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/import-supply-chain-research-mcp` | 5 | Research ImportYeti company and shipment-related data for sourcing briefs. | [EN](packages/import-supply-chain-research-mcp/README.md) · [中文](packages/import-supply-chain-research-mcp/docs/README.zh-CN.md) |
 
 ## Quick Start
 

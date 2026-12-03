@@ -1,0 +1,100 @@
+{
+  "packageName": "@openanysi/import-supply-chain-research-mcp",
+  "instructions": "Import Supply Chain Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_trade_entities",
+      "api": "apish_get_importyeti_v1_search",
+      "title": "Search import companies or suppliers",
+      "description": "Search import companies or suppliers. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Query."
+          },
+          "type": {
+            "enum": [
+              "company",
+              "supplier"
+            ],
+            "type": "string",
+            "description": "Type."
+          },
+          "by": {
+            "enum": [
+              "name",
+              "address"
+            ],
+            "type": "string",
+            "description": "By."
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "inputMapping": {
+        "query": "q",
+        "type": "type",
+        "by": "by",
+        "page": "page"
+      },
+      "resultHints": {
+        "itemsPath": "/data/results"
+      }
+    },
+    {
+      "name": "get_supplier",
+      "api": "apish_get_importyeti_v1_supplier",
+      "title": "Read a known supplier profile",
+      "description": "Read a known supplier profile. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "supplier_slug": {
+            "type": "string",
+            "description": "Supplier slug."
+          }
+        },
+        "required": [
+          "supplier_slug"
+        ]
+      },
+      "inputMapping": {
+        "supplier_slug": "slug"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}
