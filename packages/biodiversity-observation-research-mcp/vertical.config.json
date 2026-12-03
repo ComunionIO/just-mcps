@@ -194,6 +194,9 @@
         "state_province": "state_province",
         "taxon_key": "taxon_key",
         "year": "year"
+      },
+      "resultHints": {
+        "itemsPath": "/data/items"
       }
     },
     {
@@ -235,6 +238,9 @@
         "limit": "limit",
         "offset": "offset",
         "output": "output"
+      },
+      "resultHints": {
+        "itemsPath": "/data/items"
       }
     },
     {
