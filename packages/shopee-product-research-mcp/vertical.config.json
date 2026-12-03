@@ -1,6 +1,6 @@
 {
   "packageName": "@openanysi/shopee-product-research-mcp",
-  "instructions": "Shopee Product Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "instructions": "Shopee Product Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically. A business-level collection failure must remain an error with its original request information. It is not an empty product sample.",
   "bindings": [
     {
       "name": "search_products",
