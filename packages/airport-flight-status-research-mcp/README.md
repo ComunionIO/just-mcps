@@ -116,7 +116,7 @@ The server exposes **5 tools**: 2 data tools and 3 free keyless utilities. Each 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
 | `list_airline_airborne_flights` | `code` (string, required); `offset` (integer, optional); `order` (string, optional); values: `asc`, `desc`; `output` (string, optional); values: `json`; `sort` (string, optional); values: `ident`, `type`, `origin`, `destination`, `departure`, `arrival` | List airline airborne flights | `flight_id`, `ident`, `origin`, `destination`, `departure`; provider-dependent. |
-| `get_airport_board` | `code` (string, required); `date` (string, optional); `limit` (integer, optional); `mode` (string, optional); values: `arrivals`, `departures`, `ground`; `output` (string, optional); values: `json`; `page` (integer, optional) | Get airport board | `id`, `flight_number`, `callsign`, `origin`, `destination`; provider-dependent. |
+| `get_airport_board` | `code` (string, required); `date` (string, optional); `limit` (integer, optional); `mode` (string, optional); values: `arrivals`, `departures`, `ground`; `output` (string, optional); values: `json`; `page` (integer, optional); `allow_fallback` (optional boolean, default `true`); `max_total_cost_usd` (optional positive USD string) | Get airport board | Source-dependent; backup records may include `ident`, `origin`, `destination`, `arrival`, `departure`. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 
@@ -137,7 +137,7 @@ A compatible backup is enabled by default for `get_airport_board`. `get_tool_inf
 
 | Tool | Supported backup scope |
 | --- | --- |
-| `get_airport_board` | Current first-page arrivals or departures for the same airport, without a supplied date; selected board is sampled locally and full source groups are preserved. |
+| `get_airport_board` | Source-dependent; backup records may include `ident`, `origin`, `destination`, `arrival`, `departure`. |
 
 For these tools only, `allow_fallback` is an optional boolean (default `true`); `max_total_cost_usd` is an optional positive decimal USD string with at most six decimal places. The default total ceiling is the larger inspected route quote. An existing `max_cost_usd` remains a stricter cap. Set `allow_fallback: false` to use only the primary route.
 
@@ -188,7 +188,7 @@ Your client agent writes the report. `get_workflow` supplies instructions and a 
 
 ### Does it paginate or retry automatically?
 
-No. The client selects each subsequent page, and uncertain requests are not replayed automatically. Keep cursors within their original operation and query context.
+The client chooses subsequent pages. Eligible tools can use one compatible backup after a confirmed safe, uncharged failure; uncertain requests are never replayed. Keep cursors within their original route and query context.
 
 ### What if I need another capability?
 
