@@ -79,6 +79,7 @@
 | `@openanysi/import-supply-chain-research-mcp` | 5 | 进口商、供应商及公开提单线索研究 | [EN](../packages/import-supply-chain-research-mcp/README.md) · [中文](../packages/import-supply-chain-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/dependency-risk-research-mcp` | 8 | 软件包元数据、版本与已知漏洞记录调研 | [EN](../packages/dependency-risk-research-mcp/README.md) · [中文](../packages/dependency-risk-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/academic-paper-research-mcp` | 12 | 论文发现、引用关系、公开审稿及研究数据与 DOI 元数据调研 | [EN](../packages/academic-paper-research-mcp/README.md) · [中文](../packages/academic-paper-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/stock-fundamentals-research-mcp` | 9 | 股票公司基本面、财务报表与机构披露持仓调研 | [EN](../packages/stock-fundamentals-research-mcp/README.md) · [中文](../packages/stock-fundamentals-research-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 

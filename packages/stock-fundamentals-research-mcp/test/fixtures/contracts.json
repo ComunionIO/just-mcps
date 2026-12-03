@@ -1,0 +1,632 @@
+[
+  {
+    "tool": "get_company_facts",
+    "input": {
+      "ticker": "AAPL"
+    },
+    "contract": {
+      "api": "financialdatasets_get_company_facts",
+      "api_version": "698f16823840294201658780a16d672b9d6815a5ff0337d0f4e37dad3d2a2580",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "cik": {
+            "description": "The CIK of the company.",
+            "type": "string"
+          },
+          "ticker": {
+            "description": "The ticker symbol.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "20000",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.02",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.02 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  },
+  {
+    "tool": "get_income_statements",
+    "input": {
+      "ticker": "AAPL",
+      "period": "annual",
+      "limit": 1
+    },
+    "contract": {
+      "api": "financialdatasets_get_financials_income_statements",
+      "api_version": "2e11c85131e3d32a9f1f60ef0df2ce0f3c61a4b7f834975958745355277d5f07",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "cik": {
+            "description": "The Central Index Key (CIK) of the company.",
+            "type": "string"
+          },
+          "cursor": {
+            "description": "Opaque pagination cursor from a previous response's next_page_url. When provided, all other query parameters are ignored: the cursor carries the original request's filters. Treat it as opaque; do not construct or modify it.",
+            "type": "string"
+          },
+          "exchange": {
+            "description": "Deprecated alias of `market`: `LSE` means `market=UK`. Existing requests keep working.",
+            "type": "string"
+          },
+          "filing_date": {
+            "description": "Filter by exact SEC filing date in YYYY-MM-DD format. Rows without a known filing date are excluded.",
+            "type": "string"
+          },
+          "filing_date_gt": {
+            "description": "Filter by SEC filing date greater than date in YYYY-MM-DD format. Rows without a known filing date are excluded.",
+            "type": "string"
+          },
+          "filing_date_gte": {
+            "description": "Filter by SEC filing date greater than or equal to date in YYYY-MM-DD format. Rows without a known filing date are excluded.",
+            "type": "string"
+          },
+          "filing_date_lt": {
+            "description": "Filter by SEC filing date less than date in YYYY-MM-DD format. Rows without a known filing date are excluded.",
+            "type": "string"
+          },
+          "filing_date_lte": {
+            "description": "Filter by SEC filing date less than or equal to date in YYYY-MM-DD format. Useful for point-in-time queries: returns only data that was publicly filed by the given date. Rows without a known filing date are excluded.",
+            "type": "string"
+          },
+          "isin": {
+            "description": "The ISIN (International Securities Identification Number) of a non-US listing. An alternative to `ticker` and `market`.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "The maximum number of income statements to return. This is the total across all pages, not a page size: each page holds up to 10 records, linked by `next_page_url`.",
+            "type": "integer"
+          },
+          "market": {
+            "description": "The market the company is listed in: `US` (the default) or `UK`. Any ticker of the company, including a second share class, returns the company's statements.",
+            "enum": [
+              "US",
+              "UK",
+              "FR"
+            ],
+            "type": "string"
+          },
+          "period": {
+            "description": "The time period of the income statements.",
+            "enum": [
+              "annual",
+              "quarterly",
+              "ttm"
+            ],
+            "type": "string"
+          },
+          "report_period": {
+            "description": "Filter by exact report period date in YYYY-MM-DD format.",
+            "type": "string"
+          },
+          "report_period_gt": {
+            "description": "Filter by report period greater than date in YYYY-MM-DD format.",
+            "type": "string"
+          },
+          "report_period_gte": {
+            "description": "Filter by report period greater than or equal to date in YYYY-MM-DD format.",
+            "type": "string"
+          },
+          "report_period_lt": {
+            "description": "Filter by report period less than date in YYYY-MM-DD format.",
+            "type": "string"
+          },
+          "report_period_lte": {
+            "description": "Filter by report period less than or equal to date in YYYY-MM-DD format.",
+            "type": "string"
+          },
+          "ticker": {
+            "description": "The ticker symbol. Required if cik or isin is not provided.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "period"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "20000",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.02",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.02 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "missing"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  },
+  {
+    "tool": "get_balance_sheets",
+    "input": {
+      "ticker": "AAPL",
+      "period": "annual",
+      "limit": 1
+    },
+    "contract": {
+      "api": "financialdatasets_get_financials_balance_sheets",
+      "api_version": "d89a2c077b751be44e52ef6339fbc6236f8108ae5f839aa0497385dcd1c68033",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "cik": {
+            "description": "The Central Index Key (CIK) of the company.",
+            "type": "string"
+          },
+          "cursor": {
+            "description": "Opaque pagination cursor from a previous response's next_page_url. When provided, all other query parameters are ignored: the cursor carries the original request's filters. Treat it as opaque; do not construct or modify it.",
+            "type": "string"
+          },
+          "exchange": {
+            "description": "Deprecated alias of `market`: `LSE` means `market=UK`. Existing requests keep working.",
+            "type": "string"
+          },
+          "filing_date": {
+            "description": "Filter by exact SEC filing date in YYYY-MM-DD format. Rows without a known filing date are excluded.",
+            "type": "string"
+          },
+          "filing_date_gt": {
+            "description": "Filter by SEC filing date greater than date in YYYY-MM-DD format. Rows without a known filing date are excluded.",
+            "type": "string"
+          },
+          "filing_date_gte": {
+            "description": "Filter by SEC filing date greater than or equal to date in YYYY-MM-DD format. Rows without a known filing date are excluded.",
+            "type": "string"
+          },
+          "filing_date_lt": {
+            "description": "Filter by SEC filing date less than date in YYYY-MM-DD format. Rows without a known filing date are excluded.",
+            "type": "string"
+          },
+          "filing_date_lte": {
+            "description": "Filter by SEC filing date less than or equal to date in YYYY-MM-DD format. Useful for point-in-time queries: returns only data that was publicly filed by the given date. Rows without a known filing date are excluded.",
+            "type": "string"
+          },
+          "isin": {
+            "description": "The ISIN (International Securities Identification Number) of a non-US listing. An alternative to `ticker` and `market`.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "The maximum number of balance sheets to return This is the total across all pages, not a page size: each page holds up to 10 records, linked by `next_page_url`.",
+            "type": "integer"
+          },
+          "market": {
+            "description": "The market the company is listed in: `US` (the default) or `UK`. Any ticker of the company, including a second share class, returns the company's statements.",
+            "enum": [
+              "US",
+              "UK",
+              "FR"
+            ],
+            "type": "string"
+          },
+          "period": {
+            "description": "The time period of the balance sheets.",
+            "enum": [
+              "annual",
+              "quarterly",
+              "ttm"
+            ],
+            "type": "string"
+          },
+          "report_period": {
+            "description": "Filter by exact report period date in YYYY-MM-DD format.",
+            "type": "string"
+          },
+          "report_period_gt": {
+            "description": "Filter by report period greater than date in YYYY-MM-DD format.",
+            "type": "string"
+          },
+          "report_period_gte": {
+            "description": "Filter by report period greater than or equal to date in YYYY-MM-DD format.",
+            "type": "string"
+          },
+          "report_period_lt": {
+            "description": "Filter by report period less than date in YYYY-MM-DD format.",
+            "type": "string"
+          },
+          "report_period_lte": {
+            "description": "Filter by report period less than or equal to date in YYYY-MM-DD format.",
+            "type": "string"
+          },
+          "ticker": {
+            "description": "The ticker symbol. Required if cik or isin is not provided.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "period"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "20000",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.02",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.02 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "missing"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  },
+  {
+    "tool": "get_institutional_holdings",
+    "input": {
+      "ticker": "AAPL",
+      "limit": 1
+    },
+    "contract": {
+      "api": "financialdatasets_get_institutional_holdings",
+      "api_version": "4d6e3eb4a6d84258f43b07e9dc7de1eb8667e720e8409b9b92ac1e62723aeac8",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "description": "Opaque pagination cursor from a previous response's next_page_url. When provided, all other query parameters are ignored: the cursor carries the original request's filters. Treat it as opaque; do not construct or modify it.",
+            "type": "string"
+          },
+          "filer_cik": {
+            "description": "The 10-digit zero-padded SEC CIK of the institutional filer. Mutually exclusive with `ticker`.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "The total number of rows to return (default: 10; no maximum). This is the total across all pages, not a page size: each page holds up to 10 records, linked by `next_page_url`.",
+            "type": "integer"
+          },
+          "report_period": {
+            "description": "Filter by exact report period date in YYYY-MM-DD format.",
+            "type": "string"
+          },
+          "report_period_gt": {
+            "description": "Filter by report period greater than date in YYYY-MM-DD format.",
+            "type": "string"
+          },
+          "report_period_gte": {
+            "description": "Filter by report period greater than or equal to date in YYYY-MM-DD format.",
+            "type": "string"
+          },
+          "report_period_lt": {
+            "description": "Filter by report period less than date in YYYY-MM-DD format.",
+            "type": "string"
+          },
+          "report_period_lte": {
+            "description": "Filter by report period less than or equal to date in YYYY-MM-DD format.",
+            "type": "string"
+          },
+          "ticker": {
+            "description": "The held security's ticker symbol. Mutually exclusive with `filer_cik`. Without a `report_period` filter, returns one position per institutional filer whose most recent 13F currently includes this ticker.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "20000",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.02",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.02 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  },
+  {
+    "tool": "get_beneficial_ownership",
+    "input": {
+      "ticker": "AAPL",
+      "limit": 1
+    },
+    "contract": {
+      "api": "financialdatasets_get_beneficial_ownership",
+      "api_version": "efcd13c72b3cb421d95d796ab5f75bf82bc728702988567b1cfb5cc5c5e590fc",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "description": "Opaque pagination cursor from a previous response's next_page_url. When provided, all other query parameters are ignored: the cursor carries the original request's filters. Treat it as opaque; do not construct or modify it.",
+            "type": "string"
+          },
+          "filer_cik": {
+            "description": "The SEC CIK of the filer (the beneficial owner). Provide ticker or filer_cik, not both. Use the /beneficial-ownership/filers endpoint to look up CIKs by owner name.",
+            "type": "string"
+          },
+          "filing_date": {
+            "description": "Filter by exact filing date in YYYY-MM-DD format.",
+            "type": "string"
+          },
+          "filing_date_gt": {
+            "description": "Filter by filing date greater than this date (YYYY-MM-DD).",
+            "type": "string"
+          },
+          "filing_date_gte": {
+            "description": "Filter by filing date greater than or equal to this date (YYYY-MM-DD).",
+            "type": "string"
+          },
+          "filing_date_lt": {
+            "description": "Filter by filing date less than this date (YYYY-MM-DD).",
+            "type": "string"
+          },
+          "filing_date_lte": {
+            "description": "Filter by filing date less than or equal to this date (YYYY-MM-DD).",
+            "type": "string"
+          },
+          "history": {
+            "description": "When true, returns the full amendment history of each stake instead of only its current state.",
+            "type": "boolean"
+          },
+          "limit": {
+            "description": "The total number of rows to return (default: 10; no maximum). This is the total across all pages, not a page size: each page holds up to 10 records, linked by `next_page_url`.",
+            "type": "integer"
+          },
+          "ticker": {
+            "description": "The ticker symbol of the subject company. Provide ticker or filer_cik, not both.",
+            "type": "string"
+          },
+          "type": {
+            "description": "Filter by stake type: activist (Schedule 13D) or passive (Schedule 13G).",
+            "enum": [
+              "activist",
+              "passive"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "20000",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.02",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.02 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  },
+  {
+    "tool": "get_insider_ownership",
+    "input": {
+      "ticker": "AAPL",
+      "limit": 1
+    },
+    "contract": {
+      "api": "financialdatasets_get_insider_ownership",
+      "api_version": "03b8507e745cbfddb152ae48579fc0ef035773e14b197ad6cb7020e0a4f5b0bc",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "description": "Opaque pagination cursor from a previous response's next_page_url. When provided, all other query parameters are ignored: the cursor carries the original request's filters. Treat it as opaque; do not construct or modify it.",
+            "type": "string"
+          },
+          "filing_date": {
+            "description": "Filter by exact filing date in YYYY-MM-DD format.",
+            "type": "string"
+          },
+          "filing_date_gt": {
+            "description": "Filter by filing date greater than this date (YYYY-MM-DD).",
+            "type": "string"
+          },
+          "filing_date_gte": {
+            "description": "Filter by filing date greater than or equal to this date (YYYY-MM-DD).",
+            "type": "string"
+          },
+          "filing_date_lt": {
+            "description": "Filter by filing date less than this date (YYYY-MM-DD).",
+            "type": "string"
+          },
+          "filing_date_lte": {
+            "description": "Filter by filing date less than or equal to this date (YYYY-MM-DD).",
+            "type": "string"
+          },
+          "form_type": {
+            "description": "Filter by SEC form type: 3 for initial ownership statements, 5 for annual statements (or their amendments 3/A, 5/A).",
+            "enum": [
+              "3",
+              "3/A",
+              "5",
+              "5/A"
+            ],
+            "type": "string"
+          },
+          "limit": {
+            "description": "The total number of rows to return (default: 10; no maximum). This is the total across all pages, not a page size: each page holds up to 10 records, linked by `next_page_url`.",
+            "type": "integer"
+          },
+          "name": {
+            "description": "Filter by insider name (case-insensitive contains). Use the /insider-ownership/names endpoint to get available names for a ticker.",
+            "type": "string"
+          },
+          "ticker": {
+            "description": "The ticker symbol of the company.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticker"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "20000",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.02",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.02 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "missing"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  }
+]

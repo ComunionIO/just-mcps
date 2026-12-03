@@ -1,0 +1,294 @@
+{
+  "packageName": "@openanysi/stock-fundamentals-research-mcp",
+  "instructions": "Stock Fundamentals Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "get_company_facts",
+      "api": "financialdatasets_get_company_facts",
+      "title": "Read company facts for a ticker",
+      "description": "Read company facts for a ticker. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "description": "Ticker."
+          }
+        },
+        "required": [
+          "ticker"
+        ]
+      },
+      "inputMapping": {
+        "ticker": "ticker"
+      }
+    },
+    {
+      "name": "get_income_statements",
+      "api": "financialdatasets_get_financials_income_statements",
+      "title": "Read income statements for a ticker and period",
+      "description": "Read income statements for a ticker and period. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "description": "Ticker."
+          },
+          "period": {
+            "enum": [
+              "annual",
+              "quarterly",
+              "ttm"
+            ],
+            "type": "string",
+            "description": "Period."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Limit."
+          },
+          "market": {
+            "enum": [
+              "US",
+              "UK",
+              "FR"
+            ],
+            "type": "string",
+            "description": "Market."
+          },
+          "report_period": {
+            "type": "string",
+            "description": "Report period."
+          }
+        },
+        "required": [
+          "ticker",
+          "period"
+        ]
+      },
+      "inputMapping": {
+        "ticker": "ticker",
+        "period": "period",
+        "limit": "limit",
+        "market": "market",
+        "report_period": "report_period"
+      },
+      "resultHints": {
+        "itemsPath": "/data/income_statements"
+      }
+    },
+    {
+      "name": "get_balance_sheets",
+      "api": "financialdatasets_get_financials_balance_sheets",
+      "title": "Read balance sheets for a ticker and period",
+      "description": "Read balance sheets for a ticker and period. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "description": "Ticker."
+          },
+          "period": {
+            "enum": [
+              "annual",
+              "quarterly",
+              "ttm"
+            ],
+            "type": "string",
+            "description": "Period."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Limit."
+          },
+          "market": {
+            "enum": [
+              "US",
+              "UK",
+              "FR"
+            ],
+            "type": "string",
+            "description": "Market."
+          },
+          "report_period": {
+            "type": "string",
+            "description": "Report period."
+          }
+        },
+        "required": [
+          "ticker",
+          "period"
+        ]
+      },
+      "inputMapping": {
+        "ticker": "ticker",
+        "period": "period",
+        "limit": "limit",
+        "market": "market",
+        "report_period": "report_period"
+      },
+      "resultHints": {
+        "itemsPath": "/data/balance_sheets"
+      }
+    },
+    {
+      "name": "get_institutional_holdings",
+      "api": "financialdatasets_get_institutional_holdings",
+      "title": "Read disclosed institutional holdings for a ticker",
+      "description": "Read disclosed institutional holdings for a ticker. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "description": "Ticker."
+          },
+          "report_period": {
+            "type": "string",
+            "description": "Report period."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Limit."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Cursor."
+          }
+        },
+        "required": [
+          "ticker"
+        ]
+      },
+      "inputMapping": {
+        "ticker": "ticker",
+        "report_period": "report_period",
+        "limit": "limit",
+        "cursor": "cursor"
+      }
+    },
+    {
+      "name": "get_beneficial_ownership",
+      "api": "financialdatasets_get_beneficial_ownership",
+      "title": "Read disclosed beneficial ownership for a ticker",
+      "description": "Read disclosed beneficial ownership for a ticker. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "description": "Ticker."
+          },
+          "type": {
+            "enum": [
+              "activist",
+              "passive"
+            ],
+            "type": "string",
+            "description": "Type."
+          },
+          "history": {
+            "type": "boolean",
+            "description": "History."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Limit."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Cursor."
+          }
+        },
+        "required": [
+          "ticker"
+        ]
+      },
+      "inputMapping": {
+        "ticker": "ticker",
+        "type": "type",
+        "history": "history",
+        "limit": "limit",
+        "cursor": "cursor"
+      }
+    },
+    {
+      "name": "get_insider_ownership",
+      "api": "financialdatasets_get_insider_ownership",
+      "title": "Read disclosed insider ownership for a ticker",
+      "description": "Read disclosed insider ownership for a ticker. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "description": "Ticker."
+          },
+          "form_type": {
+            "enum": [
+              "3",
+              "3/A",
+              "5",
+              "5/A"
+            ],
+            "type": "string",
+            "description": "Form type."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Limit."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Cursor."
+          }
+        },
+        "required": [
+          "ticker"
+        ]
+      },
+      "inputMapping": {
+        "ticker": "ticker",
+        "form_type": "form_type",
+        "limit": "limit",
+        "cursor": "cursor"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}

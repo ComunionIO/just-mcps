@@ -1,0 +1,16 @@
+[
+  {
+    "tool": "get_income_statements",
+    "hints": {
+      "itemsPath": "/data/income_statements"
+    },
+    "evidence": "Shape derived from the authorized 2026-12-03 response; test values are synthetic."
+  },
+  {
+    "tool": "get_balance_sheets",
+    "hints": {
+      "itemsPath": "/data/balance_sheets"
+    },
+    "evidence": "Shape derived from the authorized 2026-12-03 response; test values are synthetic."
+  }
+]
