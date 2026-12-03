@@ -1,0 +1,23 @@
+[
+  {
+    "tool": "search_posts",
+    "hints": {
+      "itemsPath": "/data/output/data/items"
+    },
+    "evidence": "Shape derived from the authorized 2026-12-03 response; test values are synthetic."
+  },
+  {
+    "tool": "get_profile",
+    "hints": {
+      "foundPath": "/data/output/found"
+    },
+    "evidence": "Shape derived from the authorized 2026-12-03 response; test values are synthetic."
+  },
+  {
+    "tool": "get_thread",
+    "hints": {
+      "foundPath": "/data/output/found"
+    },
+    "evidence": "Shape derived from the authorized 2026-12-03 response; test values are synthetic."
+  }
+]

@@ -67,6 +67,7 @@ English | [简体中文](docs/README.zh-CN.md)
 | `@openanysi/youtube-content-research-mcp` | 6 | Research YouTube videos, channel uploads and available comments for sourced content briefs. | [EN](packages/youtube-content-research-mcp/README.md) · [中文](packages/youtube-content-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/douyin-content-research-mcp` | 6 | Research Douyin video search results, details and available audience feedback. | [EN](packages/douyin-content-research-mcp/README.md) · [中文](packages/douyin-content-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/instagram-content-research-mcp` | 6 | Research public Instagram profiles, posts and Reels for content comparisons. | [EN](packages/instagram-content-research-mcp/README.md) · [中文](packages/instagram-content-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/x-social-research-mcp` | 6 | Research X posts and public profiles for sourced conversation analysis. | [EN](packages/x-social-research-mcp/README.md) · [中文](packages/x-social-research-mcp/docs/README.zh-CN.md) |
 
 ## Quick Start
 

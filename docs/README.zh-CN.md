@@ -67,6 +67,7 @@
 | `@openanysi/youtube-content-research-mcp` | 6 | 选题、频道与视频评论研究 | [EN](../packages/youtube-content-research-mcp/README.md) · [中文](../packages/youtube-content-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/douyin-content-research-mcp` | 6 | 抖音视频、选题及受众反馈研究 | [EN](../packages/douyin-content-research-mcp/README.md) · [中文](../packages/douyin-content-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/instagram-content-research-mcp` | 6 | Instagram 账号、帖子与 Reels 研究 | [EN](../packages/instagram-content-research-mcp/README.md) · [中文](../packages/instagram-content-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/x-social-research-mcp` | 6 | X 话题、帖子与公开账号研究 | [EN](../packages/x-social-research-mcp/README.md) · [中文](../packages/x-social-research-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 
