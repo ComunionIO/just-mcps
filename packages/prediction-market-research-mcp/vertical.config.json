@@ -1,0 +1,295 @@
+{
+  "packageName": "@openanysi/prediction-market-research-mcp",
+  "instructions": "Prediction Market Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "get_market",
+      "api": "polymarket_get_query_market_discovery_get_market_by_id_8bc925ee",
+      "title": "Get market",
+      "description": "Get market. Inspect get_tool_info before this atomic read-only request. Market discovery, a known market ID and public order-book token IDs are distinct. Preserve outcomes, market state, bid/ask direction and timestamps; market prices are not calibrated probabilities or investment advice. No orders or bets.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "Id.",
+            "type": "integer"
+          },
+          "include_tag": {
+            "description": "Include tag.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "inputMapping": {
+        "id": "id",
+        "include_tag": "include_tag"
+      }
+    },
+    {
+      "name": "list_markets",
+      "api": "polymarket_get_query_market_discovery_list_markets_keyset_pagina",
+      "title": "List markets",
+      "description": "List markets. Inspect get_tool_info before this atomic read-only request. Market discovery, a known market ID and public order-book token IDs are distinct. Preserve outcomes, market state, bid/ask direction and timestamps; market prices are not calibrated probabilities or investment advice. No orders or bets.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "after_cursor": {
+            "description": "After cursor.",
+            "type": "string"
+          },
+          "ascending": {
+            "description": "Ascending.",
+            "type": "boolean"
+          },
+          "clob_token_ids": {
+            "description": "Clob token ids.",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "closed": {
+            "description": "Closed.",
+            "type": "boolean"
+          },
+          "condition_ids": {
+            "description": "Condition ids.",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "cyom": {
+            "description": "Cyom.",
+            "type": "boolean"
+          },
+          "decimalized": {
+            "description": "Decimalized.",
+            "type": "boolean"
+          },
+          "end_date_max": {
+            "description": "End date max.",
+            "type": "string"
+          },
+          "end_date_min": {
+            "description": "End date min.",
+            "type": "string"
+          },
+          "game_id": {
+            "description": "Game id.",
+            "type": "string"
+          },
+          "id": {
+            "description": "Id.",
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "include_tag": {
+            "description": "Include tag.",
+            "type": "boolean"
+          },
+          "limit": {
+            "description": "Limit.",
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "liquidity_num_max": {
+            "description": "Liquidity num max.",
+            "type": "number"
+          },
+          "liquidity_num_min": {
+            "description": "Liquidity num min.",
+            "type": "number"
+          },
+          "locale": {
+            "description": "Locale.",
+            "type": "string"
+          },
+          "offset": {
+            "description": "Offset.",
+            "type": "integer"
+          },
+          "order": {
+            "description": "Order.",
+            "type": "string"
+          },
+          "question_ids": {
+            "description": "Question ids.",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "related_tags": {
+            "description": "Related tags.",
+            "type": "boolean"
+          },
+          "rfq_enabled": {
+            "description": "Rfq enabled.",
+            "type": "boolean"
+          },
+          "slug": {
+            "description": "Slug.",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "sports_market_types": {
+            "description": "Sports market types.",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "start_date_max": {
+            "description": "Start date max.",
+            "type": "string"
+          },
+          "start_date_min": {
+            "description": "Start date min.",
+            "type": "string"
+          },
+          "tag_id": {
+            "description": "Tag id.",
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "tag_match": {
+            "description": "Tag match.",
+            "type": "string"
+          },
+          "uma_resolution_status": {
+            "description": "Uma resolution status.",
+            "type": "string"
+          },
+          "volume_num_max": {
+            "description": "Volume num max.",
+            "type": "number"
+          },
+          "volume_num_min": {
+            "description": "Volume num min.",
+            "type": "number"
+          }
+        },
+        "required": []
+      },
+      "inputMapping": {
+        "after_cursor": "after_cursor",
+        "ascending": "ascending",
+        "clob_token_ids": "clob_token_ids",
+        "closed": "closed",
+        "condition_ids": "condition_ids",
+        "cyom": "cyom",
+        "decimalized": "decimalized",
+        "end_date_max": "end_date_max",
+        "end_date_min": "end_date_min",
+        "game_id": "game_id",
+        "id": "id",
+        "include_tag": "include_tag",
+        "limit": "limit",
+        "liquidity_num_max": "liquidity_num_max",
+        "liquidity_num_min": "liquidity_num_min",
+        "locale": "locale",
+        "offset": "offset",
+        "order": "order",
+        "question_ids": "question_ids",
+        "related_tags": "related_tags",
+        "rfq_enabled": "rfq_enabled",
+        "slug": "slug",
+        "sports_market_types": "sports_market_types",
+        "start_date_max": "start_date_max",
+        "start_date_min": "start_date_min",
+        "tag_id": "tag_id",
+        "tag_match": "tag_match",
+        "uma_resolution_status": "uma_resolution_status",
+        "volume_num_max": "volume_num_max",
+        "volume_num_min": "volume_num_min"
+      }
+    },
+    {
+      "name": "get_order_books",
+      "api": "polymarket_post_books",
+      "title": "Get order books",
+      "description": "Get order books. Inspect get_tool_info before this atomic read-only request. Market discovery, a known market ID and public order-book token IDs are distinct. Preserve outcomes, market state, bid/ask direction and timestamps; market prices are not calibrated probabilities or investment advice. No orders or bets.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request": {
+            "description": "Request fields are declared in this schema; retain exact identifiers, units and context.",
+            "items": {
+              "properties": {
+                "side": {
+                  "description": "Order side (optional, not used for midpoint calculation)",
+                  "enum": [
+                    "BUY",
+                    "SELL"
+                  ],
+                  "type": "string"
+                },
+                "token_id": {
+                  "description": "Token ID (asset ID)",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "token_id"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "request"
+        ]
+      },
+      "inputMapping": {
+        "request": "body"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}

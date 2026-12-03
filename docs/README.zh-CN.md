@@ -137,6 +137,7 @@
 | `@openanysi/dex-liquidity-research-mcp` | 6 | DEX 交易对、池子与流动性比较 | [EN](../packages/dex-liquidity-research-mcp/README.md) · [中文](../packages/dex-liquidity-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/solana-token-risk-research-mcp` | 5 | Solana 代币公开风险指标与报告核查 | [EN](../packages/solana-token-risk-research-mcp/README.md) · [中文](../packages/solana-token-risk-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/blockchain-address-research-mcp` | 6 | 地址、交易与合约公开数据研究 | [EN](../packages/blockchain-address-research-mcp/README.md) · [中文](../packages/blockchain-address-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/prediction-market-research-mcp` | 6 | 预测市场事件、报价与公开订单簿研究 | [EN](../packages/prediction-market-research-mcp/README.md) · [中文](../packages/prediction-market-research-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 
