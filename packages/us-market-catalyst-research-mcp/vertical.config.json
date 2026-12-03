@@ -64,6 +64,9 @@
         "page_size": "page_size",
         "tickers": "tickers",
         "updated_since": "updated_since"
+      },
+      "resultHints": {
+        "itemsPath": "/data/items"
       }
     },
     {
@@ -128,6 +131,9 @@
         "page_size": "page_size",
         "tickers": "tickers",
         "updated_since": "updated_since"
+      },
+      "resultHints": {
+        "itemsPath": "/data/items"
       }
     },
     {
@@ -192,6 +198,9 @@
         "page_size": "page_size",
         "tickers": "tickers",
         "updated_since": "updated_since"
+      },
+      "resultHints": {
+        "itemsPath": "/data/items"
       }
     },
     {
@@ -280,6 +289,9 @@
         "page_size": "page_size",
         "tickers": "tickers",
         "updated_since": "updated_since"
+      },
+      "resultHints": {
+        "itemsPath": "/data/items"
       }
     }
   ],

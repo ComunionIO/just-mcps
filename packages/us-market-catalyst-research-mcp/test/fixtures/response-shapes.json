@@ -1,0 +1,30 @@
+[
+  {
+    "tool": "list_fda_events",
+    "hints": {
+      "itemsPath": "/data/items"
+    },
+    "evidence": "Pointer observed in authorized real response; test values are synthetic."
+  },
+  {
+    "tool": "list_merger_events",
+    "hints": {
+      "itemsPath": "/data/items"
+    },
+    "evidence": "Pointer observed in authorized real response; test values are synthetic."
+  },
+  {
+    "tool": "list_options_activity",
+    "hints": {
+      "itemsPath": "/data/items"
+    },
+    "evidence": "Pointer observed in authorized real response; test values are synthetic."
+  },
+  {
+    "tool": "list_rating_changes",
+    "hints": {
+      "itemsPath": "/data/items"
+    },
+    "evidence": "Pointer observed in authorized real response; test values are synthetic."
+  }
+]
