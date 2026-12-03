@@ -115,9 +115,9 @@ The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `get_channel` | `handle` (string, required) | Get channel | `handle`, `name`, `url`, `description`, `subscriber_count`; provider-dependent. |
-| `list_channel_posts` | `cursor` (string, optional); `handle` (string, required) | List channel posts | `id`, `channel_handle`, `text`, `published_at`, `url`, `view_count`; provider-dependent. |
-| `get_post` | `url` (string, required) | Get post | `id`, `channel_handle`, `text`, `published_at`, `url`, `view_count`; provider-dependent. |
+| `get_channel` | `handle` (string, required); `allow_fallback` (optional boolean, default `true`); `max_total_cost_usd` (optional positive USD string) | Get channel | Source-dependent; backup records may include `username`, `title`, `subscribers`, `description`. |
+| `list_channel_posts` | `cursor` (string, optional); `handle` (string, required); `allow_fallback` (optional boolean, default `true`); `max_total_cost_usd` (optional positive USD string) | List channel posts | Source-dependent; backup records may include `id`, `text`, `date`, `url`, `views`. |
+| `get_post` | `url` (string, required); `allow_fallback` (optional boolean, default `true`); `max_total_cost_usd` (optional positive USD string) | Get post | Source-dependent; backup records may include `id`, `text`, `date`, `url`, `views`. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 
@@ -138,9 +138,9 @@ A compatible backup is enabled by default for `get_channel`, `list_channel_posts
 
 | Tool | Supported backup scope |
 | --- | --- |
-| `get_channel` | The same supplied public handle or public channel URL; private invite links are not supported. |
-| `list_channel_posts` | First-page public channel posts only; a source cursor is never converted into before/after IDs. |
-| `get_post` | The exact public channel and safe integer post ID from the supplied post URL. |
+| `get_channel` | Source-dependent; backup records may include `username`, `title`, `subscribers`, `description`. |
+| `list_channel_posts` | Source-dependent; backup records may include `id`, `text`, `date`, `url`, `views`. |
+| `get_post` | Source-dependent; backup records may include `id`, `text`, `date`, `url`, `views`. |
 
 For these tools only, `allow_fallback` is an optional boolean (default `true`); `max_total_cost_usd` is an optional positive decimal USD string with at most six decimal places. The default total ceiling is the larger inspected route quote. An existing `max_cost_usd` remains a stricter cap. Set `allow_fallback: false` to use only the primary route.
 
@@ -191,7 +191,7 @@ Your client agent writes the report. `get_workflow` supplies instructions and a 
 
 ### Does it paginate or retry automatically?
 
-No. The client selects each subsequent page, and uncertain requests are not replayed automatically. Keep cursors within their original operation and query context.
+The client chooses subsequent pages. Eligible tools can use one compatible backup after a confirmed safe, uncharged failure; uncertain requests are never replayed. Keep cursors within their original route and query context.
 
 ### What if I need another capability?
 
