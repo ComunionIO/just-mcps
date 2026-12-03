@@ -1,0 +1,186 @@
+{
+  "packageName": "@openanysi/game-critic-research-mcp",
+  "instructions": "Game Critic Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "get_steam_app",
+      "api": "treg_post_call_crawl4ai_steam_app_detail",
+      "title": "Get steam app",
+      "description": "Get steam app. Inspect get_tool_info before this atomic read-only request. Steam application details, OpenCritic scores and professional reviews use separate platform IDs. Match title, release, platform and critic date before comparisons. Critic reviews are not player comments, full review text or permission to reproduce copyrighted content.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request": {
+            "additionalProperties": false,
+            "description": "Request fields are declared in this schema; retain exact identifiers, units and context.",
+            "properties": {
+              "app": {
+                "description": "",
+                "type": "string"
+              },
+              "country": {
+                "description": "default us",
+                "type": "string"
+              }
+            },
+            "required": [
+              "app"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "request"
+        ]
+      },
+      "inputMapping": {
+        "request": "body"
+      }
+    },
+    {
+      "name": "get_critic_scores",
+      "api": "apish_get_opencritic_v1_game",
+      "title": "Get critic scores",
+      "description": "Get critic scores. Inspect get_tool_info before this atomic read-only request. Steam application details, OpenCritic scores and professional reviews use separate platform IDs. Match title, release, platform and critic date before comparisons. Critic reviews are not player comments, full review text or permission to reproduce copyrighted content.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "Id.",
+            "type": "string"
+          },
+          "output": {
+            "description": "Output.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "url": {
+            "description": "Url.",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "anyOf": [
+          {
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "description": "Id.",
+                "type": "string"
+              }
+            }
+          },
+          {
+            "required": [
+              "url"
+            ],
+            "properties": {
+              "url": {
+                "description": "Url.",
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "inputMapping": {
+        "id": "id",
+        "output": "output",
+        "url": "url"
+      }
+    },
+    {
+      "name": "get_professional_reviews",
+      "api": "apish_get_opencritic_v1_reviews",
+      "title": "Get professional reviews",
+      "description": "Get professional reviews. Inspect get_tool_info before this atomic read-only request. Steam application details, OpenCritic scores and professional reviews use separate platform IDs. Match title, release, platform and critic date before comparisons. Critic reviews are not player comments, full review text or permission to reproduce copyrighted content.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "Id.",
+            "type": "string"
+          },
+          "output": {
+            "description": "Output.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "Page.",
+            "type": "integer"
+          },
+          "url": {
+            "description": "Url.",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "anyOf": [
+          {
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "description": "Id.",
+                "type": "string"
+              }
+            }
+          },
+          {
+            "required": [
+              "url"
+            ],
+            "properties": {
+              "url": {
+                "description": "Url.",
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "inputMapping": {
+        "id": "id",
+        "output": "output",
+        "page": "page",
+        "url": "url"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}
