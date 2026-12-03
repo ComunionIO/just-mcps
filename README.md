@@ -122,6 +122,7 @@ English | [简体中文](docs/README.zh-CN.md)
 | `@openanysi/eurostar-fare-research-mcp` | 4 | Research Eurostar journeys and available fare quotes for supplied travel criteria. | [EN](packages/eurostar-fare-research-mcp/README.md) · [中文](packages/eurostar-fare-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/vessel-tracking-research-mcp` | 6 | Research vessel profiles, positions and available port information. | [EN](packages/vessel-tracking-research-mcp/README.md) · [中文](packages/vessel-tracking-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/weather-location-research-mcp` | 5 | Retrieve location-based weather forecasts and available public weather data. | [EN](packages/weather-location-research-mcp/README.md) · [中文](packages/weather-location-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/crowdfunding-project-research-mcp` | 5 | Research crowdfunding projects and available campaign information. | [EN](packages/crowdfunding-project-research-mcp/README.md) · [中文](packages/crowdfunding-project-research-mcp/docs/README.zh-CN.md) |
 
 ## Quick Start
 

@@ -122,6 +122,7 @@
 | `@openanysi/eurostar-fare-research-mcp` | 4 | Eurostar 指定行程的列车与可用票价调研 | [EN](../packages/eurostar-fare-research-mcp/README.md) · [中文](../packages/eurostar-fare-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/vessel-tracking-research-mcp` | 6 | 船舶、港口与航迹样本研究 | [EN](../packages/vessel-tracking-research-mcp/README.md) · [中文](../packages/vessel-tracking-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/weather-location-research-mcp` | 5 | 指定地点天气与气象资料研究 | [EN](../packages/weather-location-research-mcp/README.md) · [中文](../packages/weather-location-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/crowdfunding-project-research-mcp` | 5 | 众筹项目、品类与项目进展研究 | [EN](../packages/crowdfunding-project-research-mcp/README.md) · [中文](../packages/crowdfunding-project-research-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 

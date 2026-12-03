@@ -1,0 +1,156 @@
+{
+  "packageName": "@openanysi/crowdfunding-project-research-mcp",
+  "instructions": "Crowdfunding Project Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_projects",
+      "api": "apish_get_kickstarter_v1_search",
+      "title": "Search projects",
+      "description": "Search projects. Inspect get_tool_info before this atomic read-only request. Research crowdfunding discovery and public project updates. Project slug, funding target, pledged amount, campaign state and update date remain distinct; sample pledges do not establish future delivery or investment returns.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "category_id": {
+            "description": "Category id.",
+            "type": "integer"
+          },
+          "goal": {
+            "description": "Goal.",
+            "type": "integer"
+          },
+          "location_id": {
+            "description": "Location id.",
+            "type": "integer"
+          },
+          "output": {
+            "description": "Output.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "Page.",
+            "type": "integer"
+          },
+          "pledged": {
+            "description": "Pledged.",
+            "type": "integer"
+          },
+          "query": {
+            "description": "Query.",
+            "type": "string"
+          },
+          "raised": {
+            "description": "Raised.",
+            "type": "integer"
+          },
+          "seed": {
+            "description": "Seed.",
+            "type": "integer"
+          },
+          "sort": {
+            "description": "Sort.",
+            "enum": [
+              "magic",
+              "popularity",
+              "newest",
+              "end_date",
+              "most_funded",
+              "most_backed"
+            ],
+            "type": "string"
+          },
+          "staff_picks": {
+            "description": "Staff picks.",
+            "type": "boolean"
+          },
+          "state": {
+            "description": "State.",
+            "type": "string"
+          }
+        },
+        "required": []
+      },
+      "inputMapping": {
+        "category_id": "category_id",
+        "goal": "goal",
+        "location_id": "location_id",
+        "output": "output",
+        "page": "page",
+        "pledged": "pledged",
+        "query": "q",
+        "raised": "raised",
+        "seed": "seed",
+        "sort": "sort",
+        "staff_picks": "staff_picks",
+        "state": "state"
+      }
+    },
+    {
+      "name": "list_project_updates",
+      "api": "apish_get_kickstarter_v1_updates",
+      "title": "List project updates",
+      "description": "List project updates. Inspect get_tool_info before this atomic read-only request. Research crowdfunding discovery and public project updates. Project slug, funding target, pledged amount, campaign state and update date remain distinct; sample pledges do not establish future delivery or investment returns.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "description": "Cursor.",
+            "type": "string"
+          },
+          "id": {
+            "description": "Id.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Limit.",
+            "type": "integer"
+          },
+          "output": {
+            "description": "Output.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "inputMapping": {
+        "cursor": "cursor",
+        "id": "id",
+        "limit": "limit",
+        "output": "output"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}

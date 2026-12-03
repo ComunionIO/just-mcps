@@ -1,0 +1,272 @@
+[
+  {
+    "tool": "search_projects",
+    "input": {
+      "output": "json",
+      "query": "board game"
+    },
+    "contract": {
+      "api": "apish_get_kickstarter_v1_search",
+      "api_version": "92b79add0b0f786f36497d5b3b5240e9d01be19e061bd6bde29e9910a1ba49cd",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "category_id": {
+            "description": "Category id from /kickstarter/v1/categories, e.g. 34 (Tabletop Games).",
+            "type": "integer"
+          },
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "goal": {
+            "description": "Goal bracket: 0 under $1,000; 1 $1,000-10,000; 2 $10,000-100,000; 3 $100,000-1,000,000; 4 over $1,000,000.",
+            "type": "integer"
+          },
+          "location_id": {
+            "description": "Location id (the site's `woe_id`), e.g. 2459115 for New York.",
+            "type": "integer"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "Page number (default 1). Pass `next_page` back; null on the last page.",
+            "type": "integer"
+          },
+          "pledged": {
+            "description": "Amount pledged bracket, same steps as `goal` (0 to 4).",
+            "type": "integer"
+          },
+          "q": {
+            "description": "Search words (optional; leave out to browse).",
+            "type": "string"
+          },
+          "raised": {
+            "description": "Percent raised: 0 under 75%, 1 75-100%, 2 over 100%.",
+            "type": "integer"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "With output=csv|ndjson: the top-level list to turn into rows (e.g. `reviews`), or `.` for the whole object as one row.",
+            "type": "string"
+          },
+          "seed": {
+            "description": "The `seed` of the first page, so later pages of `sort=magic` keep the same order.",
+            "type": "integer"
+          },
+          "sort": {
+            "description": "Order (default `magic`, the site's own mix).",
+            "enum": [
+              "magic",
+              "popularity",
+              "newest",
+              "end_date",
+              "most_funded",
+              "most_backed"
+            ],
+            "type": "string"
+          },
+          "staff_picks": {
+            "description": "`true`: projects Kickstarter loves only.",
+            "type": "boolean"
+          },
+          "state": {
+            "description": "Comma-separated: `live`, `successful`, `upcoming`, `late_pledge`, `failed`, `canceled`, `submitted`.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  },
+  {
+    "tool": "list_project_updates",
+    "input": {
+      "id": "elanlee/exploding-kittens",
+      "limit": 1,
+      "output": "json"
+    },
+    "contract": {
+      "api": "apish_get_kickstarter_v1_updates",
+      "api_version": "5f6a86c45f3e598b4158ee83757596e4759bf129d84dc33ff26c675a66462eef",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "description": "Pass `next_cursor` from the previous answer to get the next page; null on the last page.",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "id": {
+            "description": "A kickstarter.com/projects/... link, its `creator/project` slug, or the numeric project id.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Updates per page (default 10, max 25).",
+            "type": "integer"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "With output=csv|ndjson: the top-level list to turn into rows (e.g. `reviews`), or `.` for the whole object as one row.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  }
+]
