@@ -1,0 +1,296 @@
+[
+  {
+    "tool": "list_page_posts",
+    "input": {
+      "request": {
+        "handle": "ExamplePage"
+      }
+    },
+    "backup_input": {
+      "url": "https://www.facebook.com/ExamplePage"
+    },
+    "response": {
+      "http_status": 200,
+      "request_id": "synthetic-backup",
+      "data": {
+        "openany_cost": 0,
+        "posts": [
+          {
+            "id": "synthetic-record",
+            "text": "Synthetic record"
+          }
+        ]
+      }
+    },
+    "contract": {
+      "api": "scrapecreators_get_v1_facebook_profile_posts",
+      "api_id": "5a37ac8b-b3dd-4ae3-9e29-d2a195671d43",
+      "api_version": "b7881e1039d91d94c80325c1703b8bfad060e8fd776c07533668eedc712d205f",
+      "benefits": {
+        "applicability": "OpenAny account benefits are subject to eligibility and are separate from API and model prices.",
+        "checkAccount": {
+          "tool": "get_account",
+          "url": "https://openany.si/dashboard/?page=api-keys"
+        },
+        "publicPolicy": {
+          "version": 1,
+          "policyRevision": "5b6d032b07585f5e229468dda4e94017fe3103db1a3c4fa49601aee7a7499789",
+          "status": "available",
+          "asOf": "2026-12-03T13:21:17.208Z",
+          "lang": "en",
+          "summary": "Eligible Agent newcomers automatically receive trial credit after registration. Referral rewards use each invited user's cumulative qualifying top-ups and marginal tiers, and are automatically credited to the inviter's OpenAny balance. See the current rules.",
+          "links": {
+            "account": "https://openany.si/dashboard/?page=api-keys",
+            "register": "https://openany.si/dashboard/?page=api-keys",
+            "topUp": "https://openany.si/dashboard/?page=credits",
+            "setup": "https://openany.si/setup.md",
+            "referralRules": "https://openany.si/dashboard/?page=rewards&rewardsTab=referral",
+            "publicPolicy": "https://openany.si/api/v1/agent-onboarding"
+          },
+          "signupCredit": {
+            "automatic": true,
+            "status": "enabled",
+            "amountMicroUsd": "100000",
+            "currency": "USD",
+            "eligibleChannels": [
+              "agent_wallet",
+              "cli_email"
+            ],
+            "rulesUrl": "https://openany.si/api/v1/agent-onboarding"
+          },
+          "referralReward": {
+            "automatic": true,
+            "recipient": "inviter",
+            "rulesUrl": "https://openany.si/dashboard/?page=rewards&rewardsTab=referral",
+            "tiers": [
+              {
+                "fromMicroUsd": "10000000",
+                "toMicroUsd": "499000000",
+                "displayFromMicroUsd": "10000000",
+                "displayToMicroUsd": "499000000",
+                "rateBps": 500
+              },
+              {
+                "fromMicroUsd": "500000000",
+                "toMicroUsd": "1000000000",
+                "displayFromMicroUsd": "500000000",
+                "displayToMicroUsd": "999000000",
+                "rateBps": 450
+              },
+              {
+                "fromMicroUsd": "1000000000",
+                "toMicroUsd": "5000000000",
+                "displayFromMicroUsd": "1000000000",
+                "displayToMicroUsd": "4999000000",
+                "rateBps": 400
+              },
+              {
+                "fromMicroUsd": "5000000000",
+                "toMicroUsd": "10000000000",
+                "displayFromMicroUsd": "5000000000",
+                "displayToMicroUsd": "10000000000",
+                "rateBps": 350
+              }
+            ],
+            "minimumTopupMicroUsd": "10000000",
+            "minimumIsExclusive": true,
+            "capMicroUsd": "10000000000",
+            "capAppliesTo": "cumulative_topups_per_invited_user",
+            "calculation": "marginal_tiers"
+          }
+        },
+        "rulesUrl": "https://openany.si/api/v1/agent-onboarding"
+      },
+      "capability": {
+        "id": "06d18259-42d3-4d13-a139-4f89f207b0fc",
+        "key": "facebook.page.posts",
+        "name": "Facebook page posts API",
+        "description": "Get Facebook page posts data via REST or OpenAny MCP—with pay-per-use pricing, no subscription, and no cookies required. Compare 2 implementations (LiteScrape and ScrapeCreators), pass parameters such as handle, and retrieve structured data including returned coverage field, returned incomplete fiel"
+      },
+      "categories": [
+        "scrapers",
+        "data",
+        "social-media"
+      ],
+      "data_platform": "facebook",
+      "data_product": "content",
+      "description": "Get Facebook page posts data via REST or OpenAny MCP—with pay-per-use pricing, no subscription, and no cookies required. Powered by ScrapeCreators, pass parameters such as url, and retrieve structured data including pagination cursor, returned credits charged field, returned credits remaining field, identifier, and text for content research and account lookup, and integration reference.\nUses the caller's OpenAny gateway credentials. Charges and authorization are determined by the gateway.",
+      "examples": {
+        "items": [
+          {
+            "input": {
+              "url": "https://www.facebook.com/pacemorby"
+            },
+            "kind": "example",
+            "name": "Official example"
+          }
+        ],
+        "status": "available",
+        "supplier_verified": false,
+        "validation": "mcp_schema_and_http_encoding"
+      },
+      "input_guidance": "Read input_schema for conditional and cross-field constraints. Examples preserve public business parameters and pass the current MCP schema and HTTP encoder; upstream acceptance is not verified. Templates require replacement of placeholder_paths. An empty_request accepts input {} locally. supported_media_types describes service capabilities, not this API's guaranteed response format.",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "description": "To paginate through the posts",
+            "type": "string"
+          },
+          "pageId": {
+            "description": "Facebook profile page id",
+            "type": "string"
+          },
+          "url": {
+            "description": "Facebook profile URL",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "kind": "api",
+      "limitations": null,
+      "metadata_available": true,
+      "method": "GET",
+      "price_summary": {
+        "amount_usd": "0.00188",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.00188 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "1880",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "provider": "scrapecreators",
+      "public_path": "/v1/agent-apis/scrapecreators/v1/facebook/profile/posts",
+      "required_inputs": [],
+      "response_hint": {
+        "authoritative": false,
+        "sample_http_status": 200,
+        "shape": {
+          "fields": [
+            "credits_charged",
+            "credits_remaining",
+            "cursor",
+            "posts",
+            "success"
+          ],
+          "items": null,
+          "type": "object"
+        },
+        "source": "public_sample_structure",
+        "status": "available",
+        "supported_media_types": [
+          "application/json",
+          "application/*+json",
+          "text/plain",
+          "text/markdown"
+        ]
+      },
+      "title": "Facebook — Profile Posts"
+    },
+    "primary_contract": {
+      "api": "litescrape_post_api_facebook_page_posts",
+      "api_version": "bd5328abee311b4faf5b8c73c49202b28ac1aa222ff2de9149aa76126a7328d7",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "additionalProperties": false,
+            "description": "Get recent public posts from a Facebook Page.",
+            "examples": [
+              {
+                "handle": "NASA"
+              }
+            ],
+            "properties": {
+              "handle": {
+                "description": "Public page handle without a URL, such as NASA.",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$",
+                "title": "Handle",
+                "type": "string",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Page handle",
+                  "summary": "Public page handle without a URL, such as NASA."
+                }
+              }
+            },
+            "required": [
+              "handle"
+            ],
+            "title": "Request",
+            "type": "object"
+          },
+          "timeout": {
+            "description": "Total request execution budget in seconds, greater than 0 and at most 90. Supply in the query string for GET or POST. page_timeout cannot extend this budget.",
+            "maximum": 90,
+            "type": "number"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "150",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.00015",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.00015 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "incompatible_input": null,
+    "provenance": "Public catalog contracts; synthetic business content for offline protocol tests. No real credentials or collected business content."
+  }
+]

@@ -1,6 +1,6 @@
 {
   "packageName": "@openanysi/facebook-page-research-mcp",
-  "instructions": "Facebook Page Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "instructions": "Facebook Page Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically. Compatible fallbacks are enabled by default where listed in get_tool_info. Inspect both quotes. Unknown execution or billing, parameter errors and successful empty/partial results never trigger another route. Preserve sample scope and source identities.",
   "bindings": [
     {
       "name": "search_pages",
@@ -130,7 +130,7 @@
   "workflows": [
     {
       "id": "research",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": {
         "zh": "workflows/research.zh.md",
         "en": "workflows/research.en.md"
@@ -138,11 +138,57 @@
     },
     {
       "id": "evidence_brief",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": {
         "zh": "workflows/evidence-brief.zh.md",
         "en": "workflows/evidence-brief.en.md"
       }
     }
-  ]
+  ],
+  "fallbacks": {
+    "list_page_posts": {
+      "adapter": "fb_posts",
+      "rows": "/data/posts",
+      "fields": [
+        "id",
+        "text"
+      ],
+      "identity": null,
+      "scope": "First-page public posts for a supplied page handle; preserve returned author and post identities.",
+      "codes": null,
+      "binding": {
+        "name": "list_page_posts_backup",
+        "api": "scrapecreators_get_v1_facebook_profile_posts",
+        "title": "Compatible read-only backup",
+        "description": "Internal alternative for the same research task.",
+        "readOnly": true,
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "cursor": {
+              "description": "To paginate through the posts",
+              "type": "string"
+            },
+            "pageId": {
+              "description": "Facebook profile page id",
+              "type": "string"
+            },
+            "url": {
+              "description": "Facebook profile URL",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "inputMapping": {
+          "cursor": "cursor",
+          "pageId": "pageId",
+          "url": "url"
+        },
+        "resultHints": {
+          "itemsPath": "/data/posts"
+        }
+      }
+    }
+  }
 }
