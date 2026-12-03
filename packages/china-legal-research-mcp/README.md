@@ -138,8 +138,8 @@ A compatible backup is enabled by default for `search_similar_cases`, `search_ca
 
 | Tool | Supported backup scope |
 | --- | --- |
-| `search_similar_cases` | Source-dependent; backup records may include `title`, `ah`, `content`, `url`, `jaDate`. |
-| `search_case_keywords` | Source-dependent; backup records may include `id`, `title`, `content`, `url`, `cprq`. |
+| `search_similar_cases` | Unfiltered natural-language Chinese case search with a bounded requested size; preserve case jurisdiction and dates. |
+| `search_case_keywords` | First-page plain full-text keyword search over ordinary cases; advanced filters, OR operators and cursors cannot be silently discarded. |
 
 For these tools only, `allow_fallback` is an optional boolean (default `true`); `max_total_cost_usd` is an optional positive decimal USD string with at most six decimal places. The default total ceiling is the larger inspected route quote. An existing `max_cost_usd` remains a stricter cap. Set `allow_fallback: false` to use only the primary route.
 

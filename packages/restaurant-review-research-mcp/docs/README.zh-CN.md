@@ -140,7 +140,7 @@
 
 | 工具 | 备用支持范围 |
 | --- | --- |
-| `search_restaurants` | 字段随路径变化；备用记录可能包含 `place_id`, `title`, `link`, `rating`, `address`。 |
+| `search_restaurants` | Yelp 关键词与地点首屏；limit 在本地限制样本，不把商户 slug 当编码 business ID。 |
 
 仅上述工具提供 `allow_fallback`（可选布尔值，默认 `true`）与 `max_total_cost_usd`（可选正十进制 USD 字符串，最多六位小数）。默认总额上限取已检查的主备报价较大值；已有 `max_cost_usd` 仍作为更严格限制。设置 `allow_fallback: false` 仅使用主路径。
 

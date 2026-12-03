@@ -140,8 +140,8 @@
 
 | 工具 | 备用支持范围 |
 | --- | --- |
-| `search_similar_cases` | 字段随路径变化；备用记录可能包含 `title`, `ah`, `content`, `url`, `jaDate`。 |
-| `search_case_keywords` | 字段随路径变化；备用记录可能包含 `id`, `title`, `content`, `url`, `cprq`。 |
+| `search_similar_cases` | 无额外筛选的中文自然语言案例检索，限制请求样本量；保留司法辖区与日期。 |
+| `search_case_keywords` | 普通案例的首屏纯全文关键词检索；不静默丢弃高级筛选、OR 操作符或游标。 |
 
 仅上述工具提供 `allow_fallback`（可选布尔值，默认 `true`）与 `max_total_cost_usd`（可选正十进制 USD 字符串，最多六位小数）。默认总额上限取已检查的主备报价较大值；已有 `max_cost_usd` 仍作为更严格限制。设置 `allow_fallback: false` 仅使用主路径。
 

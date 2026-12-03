@@ -140,7 +140,7 @@
 
 | 工具 | 备用支持范围 |
 | --- | --- |
-| `search_pins` | 字段随路径变化；备用记录可能包含 `id`, `title`, `description`, `url`, `pinner`。 |
+| `search_pins` | 仅关键词 all-pins 首屏；不支持备用路径下的看板、账号、仅视频筛选或跨来源游标。 |
 
 仅上述工具提供 `allow_fallback`（可选布尔值，默认 `true`）与 `max_total_cost_usd`（可选正十进制 USD 字符串，最多六位小数）。默认总额上限取已检查的主备报价较大值；已有 `max_cost_usd` 仍作为更严格限制。设置 `allow_fallback: false` 仅使用主路径。
 

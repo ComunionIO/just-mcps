@@ -137,7 +137,7 @@ A compatible backup is enabled by default for `search_news`. `get_tool_info` ins
 
 | Tool | Supported backup scope |
 | --- | --- |
-| `search_news` | Source-dependent; backup records may include `title`, `url`, `source`, `snippet`, `createdUtc`. |
+| `search_news` | One English-US news task using location_name=United States, without location_code; results are a source-dependent news sample. |
 
 For these tools only, `allow_fallback` is an optional boolean (default `true`); `max_total_cost_usd` is an optional positive decimal USD string with at most six decimal places. The default total ceiling is the larger inspected route quote. An existing `max_cost_usd` remains a stricter cap. Set `allow_fallback: false` to use only the primary route.
 

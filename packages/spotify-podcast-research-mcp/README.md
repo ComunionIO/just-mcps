@@ -140,9 +140,9 @@ A compatible backup is enabled by default for `search_spotify`, `get_podcast`, `
 
 | Tool | Supported backup scope |
 | --- | --- |
-| `search_spotify` | Source-dependent; backup records may include `id`, `name`, `uri`, `publisher`. |
-| `get_podcast` | Source-dependent; backup records may include `id`, `name`, `uri`, `description`, `publisher`. |
-| `list_podcast_episodes` | Source-dependent; backup records may include `id`, `name`, `uri`, `duration`, `releaseDate`. |
+| `search_spotify` | The same Spotify search query; raw grouped media metadata and coverage may differ. |
+| `get_podcast` | The exact Spotify show ID or matching show URL; episode, album and artist IDs are not interchangeable. |
+| `list_podcast_episodes` | First-page episodes for the exact show; opaque string and numeric cursors are never exchanged. |
 
 For these tools only, `allow_fallback` is an optional boolean (default `true`); `max_total_cost_usd` is an optional positive decimal USD string with at most six decimal places. The default total ceiling is the larger inspected route quote. An existing `max_cost_usd` remains a stricter cap. Set `allow_fallback: false` to use only the primary route.
 

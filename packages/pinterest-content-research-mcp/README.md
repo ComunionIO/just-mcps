@@ -138,7 +138,7 @@ A compatible backup is enabled by default for `search_pins`. `get_tool_info` ins
 
 | Tool | Supported backup scope |
 | --- | --- |
-| `search_pins` | Source-dependent; backup records may include `id`, `title`, `description`, `url`, `pinner`. |
+| `search_pins` | First-page all-pins keyword search only; no board/profile/video-only filter or source cursor. |
 
 For these tools only, `allow_fallback` is an optional boolean (default `true`); `max_total_cost_usd` is an optional positive decimal USD string with at most six decimal places. The default total ceiling is the larger inspected route quote. An existing `max_cost_usd` remains a stricter cap. Set `allow_fallback: false` to use only the primary route.
 

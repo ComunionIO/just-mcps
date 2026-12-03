@@ -138,8 +138,8 @@ A compatible backup is enabled by default for `search_products`, `get_product`. 
 
 | Tool | Supported backup scope |
 | --- | --- |
-| `search_products` | Source-dependent; backup records may include `wareId`, `wname`, `jdPrice`, `imageurl`. |
-| `get_product` | Source-dependent; backup records may include `num_iid`, `title`, `price`, `brand`, `skus`. |
+| `search_products` | First-page keyword product search, retaining exact string SKU IDs; response layouts and sample coverage may differ. |
+| `get_product` | The exact supplied product ID, with returned item identity verified. |
 
 For these tools only, `allow_fallback` is an optional boolean (default `true`); `max_total_cost_usd` is an optional positive decimal USD string with at most six decimal places. The default total ceiling is the larger inspected route quote. An existing `max_cost_usd` remains a stricter cap. Set `allow_fallback: false` to use only the primary route.
 

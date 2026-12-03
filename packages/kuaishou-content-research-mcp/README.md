@@ -138,9 +138,9 @@ A compatible backup is enabled by default for `search_videos`, `get_video`, `get
 
 | Tool | Supported backup scope |
 | --- | --- |
-| `search_videos` | Source-dependent; backup records may include `caption`, `share_info`, `like_count`, `comment_count`. |
-| `get_video` | Source-dependent; backup records may include `caption`, `share_info`, `photoId`, `userName`, `viewCount`. |
-| `get_video_comments` | Source-dependent; backup records may include `comment_id`, `content`, `author_name`, `likedCount`. |
+| `search_videos` | First-page keyword search only; use the canonical photoId inside share_info, never an unsafe numeric ID or a media-asset ID. |
+| `get_video` | Canonical share video IDs; returns available public video details. |
+| `get_video_comments` | First-page top-level comments for a canonical share video ID; app and web cursors are never exchanged. |
 
 For these tools only, `allow_fallback` is an optional boolean (default `true`); `max_total_cost_usd` is an optional positive decimal USD string with at most six decimal places. The default total ceiling is the larger inspected route quote. An existing `max_cost_usd` remains a stricter cap. Set `allow_fallback: false` to use only the primary route.
 

@@ -140,7 +140,7 @@ A compatible backup is enabled by default for `get_company_funding`. `get_tool_i
 
 | Tool | Supported backup scope |
 | --- | --- |
-| `get_company_funding` | Source-dependent; backup records may include `amount`, `financing_type`, `effective_date`, `source_urls`. |
+| `get_company_funding` | First-page domain-based funding history only, without a company UUID or social-profile identifier; returned company relationships are checked. |
 
 For these tools only, `allow_fallback` is an optional boolean (default `true`); `max_total_cost_usd` is an optional positive decimal USD string with at most six decimal places. The default total ceiling is the larger inspected route quote. An existing `max_cost_usd` remains a stricter cap. Set `allow_fallback: false` to use only the primary route.
 

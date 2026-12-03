@@ -140,9 +140,9 @@
 
 | 工具 | 备用支持范围 |
 | --- | --- |
-| `get_channel` | 字段随路径变化；备用记录可能包含 `username`, `title`, `subscribers`, `description`。 |
-| `list_channel_posts` | 字段随路径变化；备用记录可能包含 `id`, `text`, `date`, `url`, `views`。 |
-| `get_post` | 字段随路径变化；备用记录可能包含 `id`, `text`, `date`, `url`, `views`。 |
+| `get_channel` | 同一公开 handle 或公开频道 URL；不支持私密邀请链接。 |
+| `list_channel_posts` | 仅公开频道首屏；不把来源游标转换为 before/after 标识。 |
+| `get_post` | 从指定帖子 URL 提取同一公开频道及安全整数帖子 ID。 |
 
 仅上述工具提供 `allow_fallback`（可选布尔值，默认 `true`）与 `max_total_cost_usd`（可选正十进制 USD 字符串，最多六位小数）。默认总额上限取已检查的主备报价较大值；已有 `max_cost_usd` 仍作为更严格限制。设置 `allow_fallback: false` 仅使用主路径。
 

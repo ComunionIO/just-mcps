@@ -138,8 +138,8 @@ A compatible backup is enabled by default for `search_places`, `get_place_review
 
 | Tool | Supported backup scope |
 | --- | --- |
-| `search_places` | Source-dependent; backup records may include `place_id`, `title`, `link`, `rating`, `location`. |
-| `get_place_reviews` | Source-dependent; backup records may include `id`, `text`, `rating`, `published_date`, `user`. |
+| `search_places` | First-page place search; only a single explicit place category or all categories, without currency-specific fields. |
+| `get_place_reviews` | First review sample for the same place URL; date/rating/language filters and cross-route cursors are not dropped. |
 
 For these tools only, `allow_fallback` is an optional boolean (default `true`); `max_total_cost_usd` is an optional positive decimal USD string with at most six decimal places. The default total ceiling is the larger inspected route quote. An existing `max_cost_usd` remains a stricter cap. Set `allow_fallback: false` to use only the primary route.
 

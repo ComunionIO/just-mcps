@@ -140,8 +140,8 @@
 
 | 工具 | 备用支持范围 |
 | --- | --- |
-| `search_places` | 字段随路径变化；备用记录可能包含 `place_id`, `title`, `link`, `rating`, `location`。 |
-| `get_place_reviews` | 字段随路径变化；备用记录可能包含 `id`, `text`, `rating`, `published_date`, `user`。 |
+| `search_places` | 地点搜索首屏；支持单一类别或全类别，不承诺备用路径的币种字段。 |
+| `get_place_reviews` | 相同地点 URL 的首屏评价；存在日期、评分、语言筛选或跨路径游标时不切换。 |
 
 仅上述工具提供 `allow_fallback`（可选布尔值，默认 `true`）与 `max_total_cost_usd`（可选正十进制 USD 字符串，最多六位小数）。默认总额上限取已检查的主备报价较大值；已有 `max_cost_usd` 仍作为更严格限制。设置 `allow_fallback: false` 仅使用主路径。
 

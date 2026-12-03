@@ -139,7 +139,7 @@
 
 | 工具 | 备用支持范围 |
 | --- | --- |
-| `get_airport_board` | 字段随路径变化；备用记录可能包含 `ident`, `origin`, `destination`, `arrival`, `departure`。 |
+| `get_airport_board` | 同机场未指定日期的当前首屏到达或出发；本地筛选目标航班板并保留完整来源分组。 |
 
 仅上述工具提供 `allow_fallback`（可选布尔值，默认 `true`）与 `max_total_cost_usd`（可选正十进制 USD 字符串，最多六位小数）。默认总额上限取已检查的主备报价较大值；已有 `max_cost_usd` 仍作为更严格限制。设置 `allow_fallback: false` 仅使用主路径。
 

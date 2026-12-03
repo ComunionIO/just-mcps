@@ -137,7 +137,7 @@ A compatible backup is enabled by default for `get_product`. `get_tool_info` ins
 
 | Tool | Supported backup scope |
 | --- | --- |
-| `get_product` | Source-dependent; backup records may include `itemId`, `title`, `priceText`, `availability`, `sellerName`. |
+| `get_product` | The same Walmart product URL; product identifier is verified and original fields remain route-dependent. |
 
 For these tools only, `allow_fallback` is an optional boolean (default `true`); `max_total_cost_usd` is an optional positive decimal USD string with at most six decimal places. The default total ceiling is the larger inspected route quote. An existing `max_cost_usd` remains a stricter cap. Set `allow_fallback: false` to use only the primary route.
 

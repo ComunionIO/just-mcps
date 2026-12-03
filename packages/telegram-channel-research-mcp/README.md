@@ -138,9 +138,9 @@ A compatible backup is enabled by default for `get_channel`, `list_channel_posts
 
 | Tool | Supported backup scope |
 | --- | --- |
-| `get_channel` | Source-dependent; backup records may include `username`, `title`, `subscribers`, `description`. |
-| `list_channel_posts` | Source-dependent; backup records may include `id`, `text`, `date`, `url`, `views`. |
-| `get_post` | Source-dependent; backup records may include `id`, `text`, `date`, `url`, `views`. |
+| `get_channel` | The same supplied public handle or public channel URL; private invite links are not supported. |
+| `list_channel_posts` | First-page public channel posts only; a source cursor is never converted into before/after IDs. |
+| `get_post` | The exact public channel and safe integer post ID from the supplied post URL. |
 
 For these tools only, `allow_fallback` is an optional boolean (default `true`); `max_total_cost_usd` is an optional positive decimal USD string with at most six decimal places. The default total ceiling is the larger inspected route quote. An existing `max_cost_usd` remains a stricter cap. Set `allow_fallback: false` to use only the primary route.
 

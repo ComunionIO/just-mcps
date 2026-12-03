@@ -138,7 +138,7 @@ A compatible backup is enabled by default for `list_page_posts`. `get_tool_info`
 
 | Tool | Supported backup scope |
 | --- | --- |
-| `list_page_posts` | Source-dependent; backup records may include `id`, `text`, `author`, `url`, `reactionCount`. |
+| `list_page_posts` | First-page public posts for a supplied page handle; preserve returned author and post identities. |
 
 For these tools only, `allow_fallback` is an optional boolean (default `true`); `max_total_cost_usd` is an optional positive decimal USD string with at most six decimal places. The default total ceiling is the larger inspected route quote. An existing `max_cost_usd` remains a stricter cap. Set `allow_fallback: false` to use only the primary route.
 

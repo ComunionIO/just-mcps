@@ -137,7 +137,7 @@ A compatible backup is enabled by default for `get_airport_board`. `get_tool_inf
 
 | Tool | Supported backup scope |
 | --- | --- |
-| `get_airport_board` | Source-dependent; backup records may include `ident`, `origin`, `destination`, `arrival`, `departure`. |
+| `get_airport_board` | Current first-page arrivals or departures for the same airport, without a supplied date; selected board is sampled locally and full source groups are preserved. |
 
 For these tools only, `allow_fallback` is an optional boolean (default `true`); `max_total_cost_usd` is an optional positive decimal USD string with at most six decimal places. The default total ceiling is the larger inspected route quote. An existing `max_cost_usd` remains a stricter cap. Set `allow_fallback: false` to use only the primary route.
 
