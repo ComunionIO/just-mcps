@@ -1,0 +1,173 @@
+{
+  "packageName": "@openanysi/github-repository-research-mcp",
+  "instructions": "Github Repository Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "get_repository",
+      "api": "anyapi_post_v1_run_github_repository",
+      "title": "Get repository",
+      "description": "Get repository. Inspect get_tool_info before this atomic read-only request. Read a known public repository, a dated trending sample or a user's repository page. Repository URLs, owners and pagination remain distinct. Stars and trending rank are not downloads, quality, security or adoption proof.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "max_cost_usd": {
+            "description": "Max cost usd.",
+            "type": "string"
+          },
+          "max_items": {
+            "description": "Max items.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "url": {
+            "description": "Url.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "inputMapping": {
+        "max_cost_usd": "max_cost_usd",
+        "max_items": "max_items",
+        "url": "url"
+      }
+    },
+    {
+      "name": "list_trending_repositories",
+      "api": "anyapi_post_v1_run_github_trending_repositories",
+      "title": "List trending repositories",
+      "description": "List trending repositories. Inspect get_tool_info before this atomic read-only request. Read a known public repository, a dated trending sample or a user's repository page. Repository URLs, owners and pagination remain distinct. Stars and trending rank are not downloads, quality, security or adoption proof.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "language": {
+            "description": "Language.",
+            "type": "string"
+          },
+          "max_cost_usd": {
+            "description": "Max cost usd.",
+            "type": "string"
+          },
+          "max_items": {
+            "description": "Max items.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "since": {
+            "description": "Since.",
+            "enum": [
+              "daily",
+              "weekly",
+              "monthly"
+            ],
+            "type": "string"
+          }
+        },
+        "required": []
+      },
+      "inputMapping": {
+        "language": "language",
+        "max_cost_usd": "max_cost_usd",
+        "max_items": "max_items",
+        "since": "since"
+      }
+    },
+    {
+      "name": "list_user_repositories",
+      "api": "anyapi_post_v1_run_github_user_repositories",
+      "title": "List user repositories",
+      "description": "List user repositories. Inspect get_tool_info before this atomic read-only request. Read a known public repository, a dated trending sample or a user's repository page. Repository URLs, owners and pagination remain distinct. Stars and trending rank are not downloads, quality, security or adoption proof.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "description": "Cursor.",
+            "type": "string"
+          },
+          "direction": {
+            "description": "Direction.",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "type": "string"
+          },
+          "handle": {
+            "description": "Handle.",
+            "type": "string"
+          },
+          "max_cost_usd": {
+            "description": "Max cost usd.",
+            "type": "string"
+          },
+          "max_items": {
+            "description": "Max items.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "sort": {
+            "description": "Sort.",
+            "enum": [
+              "created",
+              "updated",
+              "pushed",
+              "full_name"
+            ],
+            "type": "string"
+          },
+          "type": {
+            "description": "Type.",
+            "enum": [
+              "owner",
+              "all",
+              "member"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "handle"
+        ]
+      },
+      "inputMapping": {
+        "cursor": "cursor",
+        "direction": "direction",
+        "handle": "handle",
+        "max_cost_usd": "max_cost_usd",
+        "max_items": "max_items",
+        "sort": "sort",
+        "type": "type"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}

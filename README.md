@@ -125,6 +125,7 @@ English | [简体中文](docs/README.zh-CN.md)
 | `@openanysi/crowdfunding-project-research-mcp` | 5 | Research crowdfunding projects and available campaign information. | [EN](packages/crowdfunding-project-research-mcp/README.md) · [中文](packages/crowdfunding-project-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/startup-acquisition-research-mcp` | 5 | Research business-for-sale listings and available marketplace details. | [EN](packages/startup-acquisition-research-mcp/README.md) · [中文](packages/startup-acquisition-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/serp-result-research-mcp` | 6 | Research search-result pages and available result features for supplied queries. | [EN](packages/serp-result-research-mcp/README.md) · [中文](packages/serp-result-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/github-repository-research-mcp` | 6 | Research public GitHub repositories, trending lists and known-user repositories. | [EN](packages/github-repository-research-mcp/README.md) · [中文](packages/github-repository-research-mcp/docs/README.zh-CN.md) |
 
 ## Quick Start
 
