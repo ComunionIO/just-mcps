@@ -114,8 +114,8 @@ The server exposes **5 tools**: 2 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `search_recipes` | `calories` (string, optional); `cuisine` (string, optional); `diet` (string, optional); `difficulty` (string, optional); `limit` (integer, optional); `max_time` (integer, optional); `meal_type` (string, optional); `output` (string, optional; json); `page` (integer, optional); `query` (string, required); `rating` (string, optional); `rating_min` (integer, optional); `servings` (string, optional); `site` (string, optional); `sort` (string, optional; relevant, published, rating, quickest); `total_time` (string, optional) | Search recipes | Original API response; business fields and completeness are provider-dependent. |
-| `get_recipe` | `id` (string, required); `output` (string, optional; json) | Get recipe | Original API response; business fields and completeness are provider-dependent. |
+| `search_recipes` | `calories` (string, optional); `cuisine` (string, optional); `diet` (string, optional); `difficulty` (string, optional); `limit` (integer, optional); `max_time` (integer, optional); `meal_type` (string, optional); `output` (string, optional; json); `page` (integer, optional); `query` (string, required); `rating` (string, optional); `rating_min` (integer, optional); `servings` (string, optional); `site` (string, optional); `sort` (string, optional; relevant, published, rating, quickest); `total_time` (string, optional) | Search recipes | `id`, `title`, `url`, `author`; fields and completeness are provider-dependent. |
+| `get_recipe` | `id` (string, required); `output` (string, optional; json) | Get recipe | `id`, `name`, `slug`, `ingredient_sections`, `instructions`, `url`; fields and completeness are provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 

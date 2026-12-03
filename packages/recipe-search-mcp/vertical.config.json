@@ -107,6 +107,9 @@
         "site": "site",
         "sort": "sort",
         "total_time": "total_time"
+      },
+      "resultHints": {
+        "itemsPath": "/data/items"
       }
     },
     {

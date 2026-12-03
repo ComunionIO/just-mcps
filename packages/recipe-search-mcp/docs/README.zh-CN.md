@@ -116,8 +116,8 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `search_recipes` | `calories` (string, optional); `cuisine` (string, optional); `diet` (string, optional); `difficulty` (string, optional); `limit` (integer, optional); `max_time` (integer, optional); `meal_type` (string, optional); `output` (string, optional; json); `page` (integer, optional); `query` (string, required); `rating` (string, optional); `rating_min` (integer, optional); `servings` (string, optional); `site` (string, optional); `sort` (string, optional; relevant, published, rating, quickest); `total_time` (string, optional) | Search recipes | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `get_recipe` | `id` (string, required); `output` (string, optional; json) | Get recipe | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `search_recipes` | `calories` (string, optional); `cuisine` (string, optional); `diet` (string, optional); `difficulty` (string, optional); `limit` (integer, optional); `max_time` (integer, optional); `meal_type` (string, optional); `output` (string, optional; json); `page` (integer, optional); `query` (string, required); `rating` (string, optional); `rating_min` (integer, optional); `servings` (string, optional); `site` (string, optional); `sort` (string, optional; relevant, published, rating, quickest); `total_time` (string, optional) | Search recipes | `id`, `title`, `url`, `author`；字段与完整性取决于实际来源。 |
+| `get_recipe` | `id` (string, required); `output` (string, optional; json) | Get recipe | `id`, `name`, `slug`, `ingredient_sections`, `instructions`, `url`；字段与完整性取决于实际来源。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 
