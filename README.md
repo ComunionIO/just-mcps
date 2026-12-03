@@ -128,6 +128,7 @@ English | [简体中文](docs/README.zh-CN.md)
 | `@openanysi/github-repository-research-mcp` | 6 | Research public GitHub repositories, trending lists and known-user repositories. | [EN](packages/github-repository-research-mcp/README.md) · [中文](packages/github-repository-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/huggingface-model-research-mcp` | 6 | Research Hugging Face model and dataset metadata for model selection briefs. | [EN](packages/huggingface-model-research-mcp/README.md) · [中文](packages/huggingface-model-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/stackoverflow-question-research-mcp` | 4 | Search Stack Overflow questions by tag for sourced technical problem research. | [EN](packages/stackoverflow-question-research-mcp/README.md) · [中文](packages/stackoverflow-question-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/web-content-extraction-mcp` | 6 | Extract available web-page content for client-side research and comparison. | [EN](packages/web-content-extraction-mcp/README.md) · [中文](packages/web-content-extraction-mcp/docs/README.zh-CN.md) |
 
 ## Quick Start
 
