@@ -1,0 +1,281 @@
+[
+  {
+    "tool": "search_recipes",
+    "input": {
+      "limit": 1,
+      "output": "json",
+      "query": "lasagne"
+    },
+    "contract": {
+      "api": "apish_get_recipes_v1_search",
+      "api_version": "972482d04930870f27cb4c99b3098e02ca7d07219e340bc17dd0f4d444c72096",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "calories": {
+            "description": "`lt-250`, `lt-500`, `lt-750`, `lt-1000`...",
+            "type": "string"
+          },
+          "cuisine": {
+            "description": "e.g. `italian`, `indian`, `mexican` (values in `facets`).",
+            "type": "string"
+          },
+          "diet": {
+            "description": "e.g. `vegetarian`, `vegan`, `gluten-free`, `healthy`, `low-calorie`, `high-protein`.",
+            "type": "string"
+          },
+          "difficulty": {
+            "description": "`easy`, `more-effort` or `a-challenge`.",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "limit": {
+            "description": "Per page (default 24, max 60).",
+            "type": "integer"
+          },
+          "max_time": {
+            "description": "Total time at most this many minutes (1-1440), instead of `total_time`.",
+            "type": "integer"
+          },
+          "meal_type": {
+            "description": "e.g. `dinner`, `lunch`, `breakfast`, `dessert`, `snack`.",
+            "type": "string"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. CSV and NDJSON exports are not supported; omit output or send json.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "Page (default 1).",
+            "type": "integer"
+          },
+          "q": {
+            "description": "Dish, ingredient or keywords.",
+            "type": "string"
+          },
+          "rating": {
+            "description": "`gte-1` ... `gte-5` stars.",
+            "type": "string"
+          },
+          "rating_min": {
+            "description": "Minimum star rating 1-5, instead of `rating`.",
+            "type": "integer"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "With output=csv|ndjson: the top-level list to turn into rows (e.g. `reviews`), or `.` for the whole object as one row.",
+            "type": "string"
+          },
+          "servings": {
+            "description": "`gte-1` ... `gte-8`.",
+            "type": "string"
+          },
+          "site": {
+            "description": "bbcgoodfood (default) or allrecipes.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "`relevant` (default), `published`, `rating`, `quickest`.",
+            "enum": [
+              "relevant",
+              "published",
+              "rating",
+              "quickest"
+            ],
+            "type": "string"
+          },
+          "total_time": {
+            "description": "`lt-900` (15 min), `lt-1800`, `lt-2700`, `lt-3600`, `gte-3600`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "q"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits used",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  },
+  {
+    "tool": "get_recipe",
+    "input": {
+      "id": "one-pot-garlic-parmesan-pasta",
+      "output": "json"
+    },
+    "contract": {
+      "api": "apish_get_tasty_v1_recipe",
+      "api_version": "7c1aaca5797d5ef6588ec8358f9869d08784d98e2ec4bf9ad438edee86d81239",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "id": {
+            "description": "Recipe slug from its URL (e.g. one-pot-garlic-parmesan-pasta) or the recipe URL.",
+            "type": "string"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. CSV and NDJSON exports are not supported; omit output or send json.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "With output=csv|ndjson: the top-level list to turn into rows (e.g. `reviews`), or `.` for the whole object as one row.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits used",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  }
+]
