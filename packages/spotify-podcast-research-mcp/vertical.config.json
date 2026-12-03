@@ -1,0 +1,189 @@
+{
+  "packageName": "@openanysi/spotify-podcast-research-mcp",
+  "instructions": "Spotify Podcast Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "get_podcast",
+      "api": "anyapi_post_v1_run_spotify_podcast",
+      "title": "Get podcast",
+      "description": "Get podcast. Inspect get_tool_info before this single read-only request. Search results may mix Spotify content types; use a verified show ID or show URL for podcast and episode metadata. No audio, transcripts, listening counts or playback/redistribution rights are included.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "Spotify podcast show ID (alternative to url).",
+            "type": "string"
+          },
+          "max_cost_usd": {
+            "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price.",
+            "type": "string"
+          },
+          "max_items": {
+            "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "url": {
+            "description": "Spotify podcast show URL (e.g. https://open.spotify.com/show/3mliji9352UAk3XnWElnDV).",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "anyOf": [
+          {
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          {
+            "required": [
+              "url"
+            ],
+            "properties": {
+              "url": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        ]
+      },
+      "inputMapping": {
+        "id": "id",
+        "max_cost_usd": "max_cost_usd",
+        "max_items": "max_items",
+        "url": "url"
+      }
+    },
+    {
+      "name": "list_podcast_episodes",
+      "api": "anyapi_post_v1_run_spotify_podcast_episodes",
+      "title": "List podcast episodes",
+      "description": "List podcast episodes. Inspect get_tool_info before this single read-only request. Search results may mix Spotify content types; use a verified show ID or show URL for podcast and episode metadata. No audio, transcripts, listening counts or playback/redistribution rights are included.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "description": "Pagination cursor from a previous response for subsequent pages.",
+            "type": "string"
+          },
+          "id": {
+            "description": "Spotify podcast show ID (alternative to url).",
+            "type": "string"
+          },
+          "max_cost_usd": {
+            "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price.",
+            "type": "string"
+          },
+          "max_items": {
+            "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "url": {
+            "description": "Spotify podcast show URL (e.g. https://open.spotify.com/show/4rOoJ6Egrf8K2IrywzwOMk).",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "anyOf": [
+          {
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          {
+            "required": [
+              "url"
+            ],
+            "properties": {
+              "url": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        ]
+      },
+      "inputMapping": {
+        "cursor": "cursor",
+        "id": "id",
+        "max_cost_usd": "max_cost_usd",
+        "max_items": "max_items",
+        "url": "url"
+      }
+    },
+    {
+      "name": "search_spotify",
+      "api": "anyapi_post_v1_run_spotify_search",
+      "title": "Search spotify",
+      "description": "Search spotify. Inspect get_tool_info before this single read-only request. Search results may mix Spotify content types; use a verified show ID or show URL for podcast and episode metadata. No audio, transcripts, listening counts or playback/redistribution rights are included.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "max_cost_usd": {
+            "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price.",
+            "type": "string"
+          },
+          "max_items": {
+            "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "query": {
+            "description": "Search term (e.g. \"my first million\").",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "inputMapping": {
+        "max_cost_usd": "max_cost_usd",
+        "max_items": "max_items",
+        "query": "query"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}

@@ -110,6 +110,7 @@
 | `@openanysi/china-tender-bid-mcp` | 5 | 中国企业招投标参与主体与已知企业招采、中标记录调研 | [EN](../packages/china-tender-bid-mcp/README.md) · [中文](../packages/china-tender-bid-mcp/docs/README.zh-CN.md) |
 | `@openanysi/vc-startup-funding-research-mcp` | 6 | 初创公司融资轮次搜索、已知公司融资历史及轮次投资人调研 | [EN](../packages/vc-startup-funding-research-mcp/README.md) · [中文](../packages/vc-startup-funding-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/telegram-channel-research-mcp` | 6 | 已知 Telegram 公开频道资料、帖子列表和指定帖子调研 | [EN](../packages/telegram-channel-research-mcp/README.md) · [中文](../packages/telegram-channel-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/spotify-podcast-research-mcp` | 6 | Spotify 搜索结果、已知播客节目与单集元数据调研 | [EN](../packages/spotify-podcast-research-mcp/README.md) · [中文](../packages/spotify-podcast-research-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 

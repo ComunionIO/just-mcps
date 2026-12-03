@@ -110,6 +110,7 @@ English | [简体中文](docs/README.zh-CN.md)
 | `@openanysi/china-tender-bid-mcp` | 5 | Research Chinese tender participants and company tender or award records for procurement research. | [EN](packages/china-tender-bid-mcp/README.md) · [中文](packages/china-tender-bid-mcp/docs/README.zh-CN.md) |
 | `@openanysi/vc-startup-funding-research-mcp` | 6 | Search startup funding rounds and research company funding histories and round investors. | [EN](packages/vc-startup-funding-research-mcp/README.md) · [中文](packages/vc-startup-funding-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/telegram-channel-research-mcp` | 6 | Research known public Telegram channels, recent post samples and individual posts. | [EN](packages/telegram-channel-research-mcp/README.md) · [中文](packages/telegram-channel-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/spotify-podcast-research-mcp` | 6 | Search Spotify and research known podcast shows and episode metadata for content planning. | [EN](packages/spotify-podcast-research-mcp/README.md) · [中文](packages/spotify-podcast-research-mcp/docs/README.zh-CN.md) |
 
 ## Quick Start
 
