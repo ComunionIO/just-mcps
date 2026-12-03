@@ -107,6 +107,7 @@ English | [简体中文](docs/README.zh-CN.md)
 | `@openanysi/crypto-market-research-mcp` | 6 | Research cryptocurrency market metadata and available historical observations. | [EN](packages/crypto-market-research-mcp/README.md) · [中文](packages/crypto-market-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/defi-protocol-research-mcp` | 5 | Research DeFi protocol metadata and available TVL observations. | [EN](packages/defi-protocol-research-mcp/README.md) · [中文](packages/defi-protocol-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/remote-job-research-mcp` | 5 | Research public remote-job listings for supplied role and location criteria. | [EN](packages/remote-job-research-mcp/README.md) · [中文](packages/remote-job-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/china-tender-bid-mcp` | 5 | Research Chinese tender participants and company tender or award records for procurement research. | [EN](packages/china-tender-bid-mcp/README.md) · [中文](packages/china-tender-bid-mcp/docs/README.zh-CN.md) |
 
 ## Quick Start
 
