@@ -1,0 +1,533 @@
+[
+  {
+    "tool": "search_stays",
+    "input": {
+      "request": {
+        "q": "Austin, TX",
+        "adults": 2,
+        "page": 1
+      }
+    },
+    "contract": {
+      "api": "litescrape_post_api_airbnb_search",
+      "api_version": "8a05a1e49660e5c9a585a7b3fba953031edbb4feab875bbbd236c490e8bc8e37",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "additionalProperties": false,
+            "description": "Search Airbnb stays by destination and dates.",
+            "examples": [
+              {
+                "adults": 2,
+                "amenities": "wifi",
+                "page": 1,
+                "q": "Austin, TX"
+              }
+            ],
+            "properties": {
+              "accessibility_features": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Comma-separated accessibility features.",
+                "title": "Accessibility Features",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Accessibility features",
+                  "summary": "Comma-separated accessibility features."
+                }
+              },
+              "adults": {
+                "anyOf": [
+                  {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Number of guests aged 13 or above.",
+                "title": "Adults",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Adults",
+                  "summary": "Number of guests aged 13 or above."
+                }
+              },
+              "airbnb_domain": {
+                "default": "airbnb.com",
+                "description": "Airbnb localization domain.",
+                "title": "Airbnb Domain",
+                "type": "string",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Airbnb domain",
+                  "summary": "Airbnb localization domain."
+                }
+              },
+              "amenities": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Comma-separated required amenities.",
+                "title": "Amenities",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Amenities",
+                  "summary": "Comma-separated required amenities."
+                }
+              },
+              "bathrooms": {
+                "anyOf": [
+                  {
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Minimum bathrooms.",
+                "title": "Bathrooms",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Bathrooms",
+                  "summary": "Minimum bathrooms."
+                }
+              },
+              "bedrooms": {
+                "anyOf": [
+                  {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Minimum bedrooms.",
+                "title": "Bedrooms",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Bedrooms",
+                  "summary": "Minimum bedrooms."
+                }
+              },
+              "beds": {
+                "anyOf": [
+                  {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Minimum beds.",
+                "title": "Beds",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Beds",
+                  "summary": "Minimum beds."
+                }
+              },
+              "check_in_date": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Check-in date in YYYY-MM-DD format.",
+                "title": "Check In Date",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Check in date",
+                  "summary": "Check-in date in YYYY-MM-DD format."
+                }
+              },
+              "check_out_date": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Check-out date, later than check-in.",
+                "title": "Check Out Date",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Check out date",
+                  "summary": "Check-out date, later than check-in."
+                }
+              },
+              "children": {
+                "anyOf": [
+                  {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Number of guests aged 2 to 12.",
+                "title": "Children",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Children",
+                  "summary": "Number of guests aged 2 to 12."
+                }
+              },
+              "currency": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Currency code for returned prices.",
+                "title": "Currency",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Currency",
+                  "summary": "Currency code for returned prices."
+                }
+              },
+              "guest_favorite": {
+                "default": false,
+                "description": "Only Guest favorites.",
+                "title": "Guest Favorite",
+                "type": "boolean",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Guest favorite",
+                  "summary": "Only Guest favorites."
+                }
+              },
+              "host_languages": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Comma-separated host language codes.",
+                "title": "Host Languages",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Host languages",
+                  "summary": "Comma-separated host language codes."
+                }
+              },
+              "infants": {
+                "anyOf": [
+                  {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Number of guests under 2.",
+                "title": "Infants",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Infants",
+                  "summary": "Number of guests under 2."
+                }
+              },
+              "instant_book": {
+                "default": false,
+                "description": "Require instant booking.",
+                "title": "Instant Book",
+                "type": "boolean",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Instant book",
+                  "summary": "Require instant booking."
+                }
+              },
+              "luxe": {
+                "default": false,
+                "description": "Only Airbnb Luxe places.",
+                "title": "Luxe",
+                "type": "boolean",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Luxe",
+                  "summary": "Only Airbnb Luxe places."
+                }
+              },
+              "map_bounds": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "North,east,south,west map coordinates.",
+                "title": "Map Bounds",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Map bounds",
+                  "summary": "North,east,south,west map coordinates."
+                }
+              },
+              "max_price": {
+                "anyOf": [
+                  {
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Maximum total trip price including fees.",
+                "title": "Max Price",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Max price",
+                  "summary": "Maximum total trip price including fees."
+                }
+              },
+              "min_price": {
+                "anyOf": [
+                  {
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Minimum total trip price including fees.",
+                "title": "Min Price",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Min price",
+                  "summary": "Minimum total trip price including fees."
+                }
+              },
+              "page": {
+                "default": 1,
+                "description": "Results page, from 1 to 15.",
+                "maximum": 15,
+                "minimum": 1,
+                "title": "Page",
+                "type": "integer",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Page",
+                  "summary": "Results page, from 1 to 15."
+                }
+              },
+              "pets": {
+                "anyOf": [
+                  {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Number of pets.",
+                "title": "Pets",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Pets",
+                  "summary": "Number of pets."
+                }
+              },
+              "property_types": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Comma-separated property types.",
+                "title": "Property Types",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Property types",
+                  "summary": "Comma-separated property types."
+                }
+              },
+              "q": {
+                "anyOf": [
+                  {
+                    "maxLength": 500,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Destination, address, or landmark.",
+                "title": "Q",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Q",
+                  "summary": "Destination, address, or landmark."
+                }
+              },
+              "room_type": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "entire_home",
+                      "private_room"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Type of place.",
+                "title": "Room Type",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Room type",
+                  "summary": "Type of place."
+                }
+              },
+              "self_check_in": {
+                "default": false,
+                "description": "Require self check-in.",
+                "title": "Self Check In",
+                "type": "boolean",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Self check in",
+                  "summary": "Require self check-in."
+                }
+              }
+            },
+            "title": "Request",
+            "type": "object"
+          },
+          "timeout": {
+            "description": "Total request execution budget in seconds, greater than 0 and at most 90. Supply in the query string for GET or POST. page_timeout cannot extend this budget.",
+            "maximum": 90,
+            "type": "number"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "150",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.00015",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.00015 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api retrieved 2026-12-03. Fixture examples validate the input contract only and do not establish business availability."
+  }
+]
