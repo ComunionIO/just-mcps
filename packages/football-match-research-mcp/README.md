@@ -114,8 +114,8 @@ The server exposes **5 tools**: 2 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `get_league_fixtures` | `league_id` (integer, required); `output` (string, optional; json); `round` (string, optional); `season` (string, optional); `status` (string, optional; all, finished, upcoming); `team_id` (string, optional) | Get league fixtures | Original API response; business fields and completeness are provider-dependent. |
-| `get_team_matches` | `direction` (string, optional; last, next); `output` (string, optional; json); `page` (integer, optional); `team_id` (string, required) | Get team matches | Original API response; business fields and completeness are provider-dependent. |
+| `get_league_fixtures` | `league_id` (integer, required); `output` (string, optional; json); `round` (string, optional); `season` (string, optional); `status` (string, optional; all, finished, upcoming); `team_id` (string, optional) | Get league fixtures | `match_id`, `home`, `away`, `time`; fields and completeness are provider-dependent. |
+| `get_team_matches` | `direction` (string, optional; last, next); `output` (string, optional; json); `page` (integer, optional); `team_id` (string, required) | Get team matches | `id`, `home_team`, `away_team`; fields and completeness are provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 

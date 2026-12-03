@@ -56,6 +56,9 @@
         "season": "season",
         "status": "status",
         "team_id": "team_id"
+      },
+      "resultHints": {
+        "itemsPath": "/data/matches"
       }
     },
     {
@@ -101,6 +104,9 @@
         "output": "output",
         "page": "page",
         "team_id": "team_id"
+      },
+      "resultHints": {
+        "itemsPath": "/data/events"
       }
     }
   ],

@@ -116,8 +116,8 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `get_league_fixtures` | `league_id` (integer, required); `output` (string, optional; json); `round` (string, optional); `season` (string, optional); `status` (string, optional; all, finished, upcoming); `team_id` (string, optional) | Get league fixtures | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `get_team_matches` | `direction` (string, optional; last, next); `output` (string, optional; json); `page` (integer, optional); `team_id` (string, required) | Get team matches | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `get_league_fixtures` | `league_id` (integer, required); `output` (string, optional; json); `round` (string, optional); `season` (string, optional); `status` (string, optional; all, finished, upcoming); `team_id` (string, optional) | Get league fixtures | `match_id`, `home`, `away`, `time`；字段与完整性取决于实际来源。 |
+| `get_team_matches` | `direction` (string, optional; last, next); `output` (string, optional; json); `page` (integer, optional); `team_id` (string, required) | Get team matches | `id`, `home_team`, `away_team`；字段与完整性取决于实际来源。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 
