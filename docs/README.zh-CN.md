@@ -77,6 +77,7 @@
 | `@openanysi/app-review-research-mcp` | 6 | App Store 与 Google Play 评论及需求研究 | [EN](../packages/app-review-research-mcp/README.md) · [中文](../packages/app-review-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/google-maps-business-research-mcp` | 6 | 本地商家发现与公开商家资料研究 | [EN](../packages/google-maps-business-research-mcp/README.md) · [中文](../packages/google-maps-business-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/import-supply-chain-research-mcp` | 5 | 进口商、供应商及公开提单线索研究 | [EN](../packages/import-supply-chain-research-mcp/README.md) · [中文](../packages/import-supply-chain-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/dependency-risk-research-mcp` | 8 | 软件包元数据、版本与已知漏洞记录调研 | [EN](../packages/dependency-risk-research-mcp/README.md) · [中文](../packages/dependency-risk-research-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 

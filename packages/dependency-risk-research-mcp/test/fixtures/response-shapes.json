@@ -1,0 +1,16 @@
+[
+  {
+    "tool": "query_vulnerabilities",
+    "hints": {
+      "itemsPath": "/data/vulns"
+    },
+    "evidence": "Shape derived from the authorized 2026-12-03 response; test values are synthetic."
+  },
+  {
+    "tool": "batch_query_vulnerabilities",
+    "hints": {
+      "itemsPath": "/data/results/0/vulns"
+    },
+    "evidence": "Shape derived from the authorized 2026-12-03 response; test values are synthetic."
+  }
+]

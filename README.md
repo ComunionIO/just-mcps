@@ -77,6 +77,7 @@ English | [简体中文](docs/README.zh-CN.md)
 | `@openanysi/app-review-research-mcp` | 6 | Research App Store and Google Play app details and review samples. | [EN](packages/app-review-research-mcp/README.md) · [中文](packages/app-review-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/google-maps-business-research-mcp` | 6 | Research Google Maps business listings and available place details for local-market briefs. | [EN](packages/google-maps-business-research-mcp/README.md) · [中文](packages/google-maps-business-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/import-supply-chain-research-mcp` | 5 | Research ImportYeti company and shipment-related data for sourcing briefs. | [EN](packages/import-supply-chain-research-mcp/README.md) · [中文](packages/import-supply-chain-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/dependency-risk-research-mcp` | 8 | Research package metadata, releases and known vulnerability records for dependency risk reviews. | [EN](packages/dependency-risk-research-mcp/README.md) · [中文](packages/dependency-risk-research-mcp/docs/README.zh-CN.md) |
 
 ## Quick Start
 
