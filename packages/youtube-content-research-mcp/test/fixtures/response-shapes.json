@@ -1,0 +1,23 @@
+[
+  {
+    "tool": "search_videos",
+    "hints": {
+      "itemsPath": "/data/output/data/videos"
+    },
+    "evidence": "Shape derived from the authorized 2026-12-03 response; test values are synthetic."
+  },
+  {
+    "tool": "list_channel_videos",
+    "hints": {
+      "itemsPath": "/data/videos"
+    },
+    "evidence": "Shape derived from the authorized 2026-12-03 response; test values are synthetic."
+  },
+  {
+    "tool": "get_video_comments",
+    "hints": {
+      "itemsPath": "/data/output/data/comments"
+    },
+    "evidence": "Shape derived from the authorized 2026-12-03 response; test values are synthetic."
+  }
+]

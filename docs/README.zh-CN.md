@@ -20,8 +20,8 @@
 
 ## 核心特性
 
-- **单 Key 按次付费**：一个 `OPENANY_API_KEY` 即可接入 Claude Desktop、Cursor、Windsurf、Cline、Codex、Claude Code 及任意标准本地 `stdio` MCP 客户端，无需购买多套月费 SaaS、维护抓取代理或配置目标平台 Cookie。
-- **聚焦原子数据工具**：`packages/` 下每个子包都是独立发布的 npm 包（`@openanysi/<slug>`），聚焦单一垂直研究领域，工具精简、易于 Agent 稳定调用。
+- **单 Key 按次付费**：一个 `OPENANY_API_KEY` 即可接入 Claude Desktop、Cursor、Windsurf、Cline、Codex、Claude Code 及任意标准本地 `stdio` MCP 客户端，各包说明实际输入和访问边界。
+- **聚焦原子数据工具**：`packages/` 下每个子包都是独立版本管理的 npm 包（`@openanysi/<slug>`），聚焦单一垂直研究领域，工具精简、易于 Agent 稳定调用。
 - **内置 3 个免费无 Key 辅助工具**：每个服务均支持免费查询实时参数与报价（`get_tool_info`）、按需加载中英双语工作流指南（`get_workflow`）以及发现更多 OpenAny 能力（`search_openany_capabilities`）。
 - **安全 Fallback 与预算上限**：多数据源服务支持在确认安全且未扣费失败后自动切换兼容备选路由，并支持单次预算上限控制（`max_total_cost_usd` / `max_cost_usd`）。
 - **分析与导出留在客户端**：数据工具返回带来源的原始样本，翻页决策、综合分析、文案撰写与本地 Markdown/CSV 导出完全由你自己的 LLM 与客户端控制。
@@ -59,6 +59,12 @@
 | [`@openanysi/china-company-risk-mcp`](https://www.npmjs.com/package/@openanysi/china-company-risk-mcp) | 7 | 中国企业风险扫描、经营异常、行政处罚与立案信息核查 | [EN](../packages/china-company-risk-mcp/README.md) · [中文](../packages/china-company-risk-mcp/docs/README.zh-CN.md) |
 
 > 工具总数均包含每个服务内置的 3 个免费辅助工具（`get_tool_info`、`get_workflow`、`search_openany_capabilities`）。
+
+## 更多调研服务器
+
+| 软件包 | 工具数 | 范围 | 文档 |
+| --- | :---: | --- | --- |
+| `@openanysi/youtube-content-research-mcp` | 6 | 选题、频道与视频评论研究 | [EN](../packages/youtube-content-research-mcp/README.md) · [中文](../packages/youtube-content-research-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 

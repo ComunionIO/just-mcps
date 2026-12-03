@@ -20,8 +20,8 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Why Just MCPs?
 
-- **One API key, pay-per-request**: Connect Claude Desktop, Cursor, Windsurf, Cline, Codex, Claude Code, or any standard local `stdio` MCP client using a single `OPENANY_API_KEY` — no per-platform SaaS subscriptions, scraping proxies, or target-platform cookies required.
-- **Focused, atomic data tools**: Each package under `packages/` is an independently published npm package (`@openanysi/<slug>`) scoped to one clear research domain, keeping tool lists small and reliable for AI agents.
+- **One API key, pay-per-request**: Connect Claude Desktop, Cursor, Windsurf, Cline, Codex, Claude Code, or any standard local `stdio` MCP client using a single `OPENANY_API_KEY`; each package documents its actual input and access boundaries.
+- **Focused, atomic data tools**: Each package under `packages/` is an independently versioned npm package (`@openanysi/<slug>`) scoped to one clear research domain, keeping tool lists small and reliable for AI agents.
 - **Free keyless utilities in every server**: Inspect live schemas and per-call pricing (`get_tool_info`), load built-in Chinese/English workflow guides (`get_workflow`), and discover broader capabilities (`search_openany_capabilities`) before spending anything.
 - **Safe fallback & budget controls**: Multi-source packages support compatible cross-source fallback after confirmed safe, uncharged failures, with optional per-call spending caps (`max_total_cost_usd` / `max_cost_usd`).
 - **Keep analysis & export in your client**: Data tools return raw, source-backed records while your own LLM/agent controls pagination, synthesis, writing, and local Markdown/CSV exports.
@@ -59,6 +59,12 @@ English | [简体中文](docs/README.zh-CN.md)
 | [`@openanysi/china-company-risk-mcp`](https://www.npmjs.com/package/@openanysi/china-company-risk-mcp) | 7 | Chinese company risk scans, business exceptions, administrative penalties, and case filings | [EN](packages/china-company-risk-mcp/README.md) · [中文](packages/china-company-risk-mcp/docs/README.zh-CN.md) |
 
 > Tool counts include each server's 3 free utility tools (`get_tool_info`, `get_workflow`, `search_openany_capabilities`).
+
+## Additional Research Servers
+
+| Package | Tools | Scope | Docs |
+| --- | :---: | --- | --- |
+| `@openanysi/youtube-content-research-mcp` | 6 | Research YouTube videos, channel uploads and available comments for sourced content briefs. | [EN](packages/youtube-content-research-mcp/README.md) · [中文](packages/youtube-content-research-mcp/docs/README.zh-CN.md) |
 
 ## Quick Start
 
