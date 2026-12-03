@@ -1,0 +1,563 @@
+[
+  {
+    "tool": "list_fda_events",
+    "input": {
+      "date_from": "2026-11-01",
+      "date_to": "2026-12-03",
+      "page_size": 1,
+      "output": "json"
+    },
+    "contract": {
+      "api": "apish_get_benzinga_v1_calendar_fda",
+      "api_version": "a165f21e5d163de9d26954e134eeb2212e55a2c975155fbb0ab4fa87fc0a3cb5",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "description": "Day, `YYYY-MM-DD`.",
+            "type": "string"
+          },
+          "date_from": {
+            "description": "From day, `YYYY-MM-DD`.",
+            "type": "string"
+          },
+          "date_to": {
+            "description": "To day, `YYYY-MM-DD`.",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "importance": {
+            "description": "Minimum importance, 0-5.",
+            "type": "integer"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "Page, from 0.",
+            "type": "integer"
+          },
+          "page_size": {
+            "description": "Items per page (default 100, max 500).",
+            "type": "integer"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "Native CSV/NDJSON record selector; it has no effect on this JSON-only product.",
+            "type": "string"
+          },
+          "tickers": {
+            "description": "Comma-separated tickers, e.g. `AAPL`.",
+            "type": "string"
+          },
+          "updated_since": {
+            "description": "Only items updated after this unix time (seconds).",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api retrieved 2026-12-03. Fixture examples validate the input contract only and do not establish business availability."
+  },
+  {
+    "tool": "list_merger_events",
+    "input": {
+      "date_from": "2026-11-01",
+      "date_to": "2026-12-03",
+      "page_size": 1,
+      "output": "json"
+    },
+    "contract": {
+      "api": "apish_get_benzinga_v1_calendar_ma",
+      "api_version": "fb3ab0e0da5bace55ae89d58b84f014354c0608250c8cec32fc512ab1d089377",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "description": "Day, `YYYY-MM-DD`.",
+            "type": "string"
+          },
+          "date_from": {
+            "description": "From day, `YYYY-MM-DD`.",
+            "type": "string"
+          },
+          "date_to": {
+            "description": "To day, `YYYY-MM-DD`.",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "importance": {
+            "description": "Minimum importance, 0-5.",
+            "type": "integer"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "Page, from 0.",
+            "type": "integer"
+          },
+          "page_size": {
+            "description": "Items per page (default 100, max 500).",
+            "type": "integer"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "Native CSV/NDJSON record selector; it has no effect on this JSON-only product.",
+            "type": "string"
+          },
+          "tickers": {
+            "description": "Comma-separated tickers, e.g. `AAPL`.",
+            "type": "string"
+          },
+          "updated_since": {
+            "description": "Only items updated after this unix time (seconds).",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api retrieved 2026-12-03. Fixture examples validate the input contract only and do not establish business availability."
+  },
+  {
+    "tool": "list_options_activity",
+    "input": {
+      "date_from": "2026-11-01",
+      "date_to": "2026-12-03",
+      "page_size": 1,
+      "output": "json"
+    },
+    "contract": {
+      "api": "apish_get_benzinga_v1_calendar_options_activity",
+      "api_version": "0fc7d5b74f8b1abc17ad6ce5486d7cfe42a712a7d0f0e36549c2270e4a34d2c5",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "description": "Day, `YYYY-MM-DD`.",
+            "type": "string"
+          },
+          "date_from": {
+            "description": "From day, `YYYY-MM-DD`.",
+            "type": "string"
+          },
+          "date_to": {
+            "description": "To day, `YYYY-MM-DD`.",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "importance": {
+            "description": "Minimum importance, 0-5.",
+            "type": "integer"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "Page, from 0.",
+            "type": "integer"
+          },
+          "page_size": {
+            "description": "Items per page (default 100, max 500).",
+            "type": "integer"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "Native CSV/NDJSON record selector; it has no effect on this JSON-only product.",
+            "type": "string"
+          },
+          "tickers": {
+            "description": "Comma-separated tickers, e.g. `AAPL`.",
+            "type": "string"
+          },
+          "updated_since": {
+            "description": "Only items updated after this unix time (seconds).",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api retrieved 2026-12-03. Fixture examples validate the input contract only and do not establish business availability."
+  },
+  {
+    "tool": "list_rating_changes",
+    "input": {
+      "date_from": "2026-11-01",
+      "date_to": "2026-12-03",
+      "page_size": 1,
+      "output": "json"
+    },
+    "contract": {
+      "api": "apish_get_benzinga_v1_calendar_ratings",
+      "api_version": "a2f54b91e5a14b631a6360649fffaa2d36d4ae587523d0360f102d54c60fec53",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "description": "`upgrades`, `downgrades`, `initiates`, `maintains`, `reiterates`, `lowers` or `raises`.",
+            "enum": [
+              "upgrades",
+              "downgrades",
+              "initiates",
+              "maintains",
+              "reiterates",
+              "lowers",
+              "raises"
+            ],
+            "type": "string"
+          },
+          "analyst_id": {
+            "description": "Analyst id (from `analyst_id` in results).",
+            "type": "string"
+          },
+          "date": {
+            "description": "Day, `YYYY-MM-DD`.",
+            "type": "string"
+          },
+          "date_from": {
+            "description": "From day, `YYYY-MM-DD`.",
+            "type": "string"
+          },
+          "date_to": {
+            "description": "To day, `YYYY-MM-DD`.",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "firm_id": {
+            "description": "Research firm id (from `firm_id` in results).",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "importance": {
+            "description": "Minimum importance, 0-5.",
+            "type": "integer"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "Page, from 0.",
+            "type": "integer"
+          },
+          "page_size": {
+            "description": "Items per page (default 100, max 500).",
+            "type": "integer"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "Native CSV/NDJSON record selector; it has no effect on this JSON-only product.",
+            "type": "string"
+          },
+          "tickers": {
+            "description": "Comma-separated tickers, e.g. `AAPL`.",
+            "type": "string"
+          },
+          "updated_since": {
+            "description": "Only items updated after this unix time (seconds).",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api retrieved 2026-12-03. Fixture examples validate the input contract only and do not establish business availability."
+  }
+]

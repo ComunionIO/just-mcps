@@ -111,6 +111,7 @@ English | [简体中文](docs/README.zh-CN.md)
 | `@openanysi/vc-startup-funding-research-mcp` | 6 | Search startup funding rounds and research company funding histories and round investors. | [EN](packages/vc-startup-funding-research-mcp/README.md) · [中文](packages/vc-startup-funding-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/telegram-channel-research-mcp` | 6 | Research known public Telegram channels, recent post samples and individual posts. | [EN](packages/telegram-channel-research-mcp/README.md) · [中文](packages/telegram-channel-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/spotify-podcast-research-mcp` | 6 | Search Spotify and research known podcast shows and episode metadata for content planning. | [EN](packages/spotify-podcast-research-mcp/README.md) · [中文](packages/spotify-podcast-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/us-market-catalyst-research-mcp` | 7 | Research US stock analyst rating changes, M&A and FDA calendars, and unusual options activity. | [EN](packages/us-market-catalyst-research-mcp/README.md) · [中文](packages/us-market-catalyst-research-mcp/docs/README.zh-CN.md) |
 
 ## Quick Start
 

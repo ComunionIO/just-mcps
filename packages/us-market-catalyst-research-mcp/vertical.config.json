@@ -1,0 +1,308 @@
+{
+  "packageName": "@openanysi/us-market-catalyst-research-mcp",
+  "instructions": "Us Market Catalyst Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "list_fda_events",
+      "api": "apish_get_benzinga_v1_calendar_fda",
+      "title": "List fda events",
+      "description": "List fda events. Inspect get_tool_info before this single read-only request. FDA events, merger records, unusual options observations and analyst-rating changes are separate data sets. Preserve ticker, event type, dates and update time. Activity is not proof of inside information or a return forecast.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "description": "Day, `YYYY-MM-DD`.",
+            "type": "string"
+          },
+          "date_from": {
+            "description": "From day, `YYYY-MM-DD`.",
+            "type": "string"
+          },
+          "date_to": {
+            "description": "To day, `YYYY-MM-DD`.",
+            "type": "string"
+          },
+          "importance": {
+            "description": "Minimum importance, 0-5.",
+            "type": "integer"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "Page, from 0.",
+            "type": "integer"
+          },
+          "page_size": {
+            "description": "Items per page (default 100, max 500).",
+            "type": "integer"
+          },
+          "tickers": {
+            "description": "Comma-separated tickers, e.g. `AAPL`.",
+            "type": "string"
+          },
+          "updated_since": {
+            "description": "Only items updated after this unix time (seconds).",
+            "type": "string"
+          }
+        },
+        "required": []
+      },
+      "inputMapping": {
+        "date": "date",
+        "date_from": "date_from",
+        "date_to": "date_to",
+        "importance": "importance",
+        "output": "output",
+        "page": "page",
+        "page_size": "page_size",
+        "tickers": "tickers",
+        "updated_since": "updated_since"
+      }
+    },
+    {
+      "name": "list_merger_events",
+      "api": "apish_get_benzinga_v1_calendar_ma",
+      "title": "List merger events",
+      "description": "List merger events. Inspect get_tool_info before this single read-only request. FDA events, merger records, unusual options observations and analyst-rating changes are separate data sets. Preserve ticker, event type, dates and update time. Activity is not proof of inside information or a return forecast.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "description": "Day, `YYYY-MM-DD`.",
+            "type": "string"
+          },
+          "date_from": {
+            "description": "From day, `YYYY-MM-DD`.",
+            "type": "string"
+          },
+          "date_to": {
+            "description": "To day, `YYYY-MM-DD`.",
+            "type": "string"
+          },
+          "importance": {
+            "description": "Minimum importance, 0-5.",
+            "type": "integer"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "Page, from 0.",
+            "type": "integer"
+          },
+          "page_size": {
+            "description": "Items per page (default 100, max 500).",
+            "type": "integer"
+          },
+          "tickers": {
+            "description": "Comma-separated tickers, e.g. `AAPL`.",
+            "type": "string"
+          },
+          "updated_since": {
+            "description": "Only items updated after this unix time (seconds).",
+            "type": "string"
+          }
+        },
+        "required": []
+      },
+      "inputMapping": {
+        "date": "date",
+        "date_from": "date_from",
+        "date_to": "date_to",
+        "importance": "importance",
+        "output": "output",
+        "page": "page",
+        "page_size": "page_size",
+        "tickers": "tickers",
+        "updated_since": "updated_since"
+      }
+    },
+    {
+      "name": "list_options_activity",
+      "api": "apish_get_benzinga_v1_calendar_options_activity",
+      "title": "List options activity",
+      "description": "List options activity. Inspect get_tool_info before this single read-only request. FDA events, merger records, unusual options observations and analyst-rating changes are separate data sets. Preserve ticker, event type, dates and update time. Activity is not proof of inside information or a return forecast.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "description": "Day, `YYYY-MM-DD`.",
+            "type": "string"
+          },
+          "date_from": {
+            "description": "From day, `YYYY-MM-DD`.",
+            "type": "string"
+          },
+          "date_to": {
+            "description": "To day, `YYYY-MM-DD`.",
+            "type": "string"
+          },
+          "importance": {
+            "description": "Minimum importance, 0-5.",
+            "type": "integer"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "Page, from 0.",
+            "type": "integer"
+          },
+          "page_size": {
+            "description": "Items per page (default 100, max 500).",
+            "type": "integer"
+          },
+          "tickers": {
+            "description": "Comma-separated tickers, e.g. `AAPL`.",
+            "type": "string"
+          },
+          "updated_since": {
+            "description": "Only items updated after this unix time (seconds).",
+            "type": "string"
+          }
+        },
+        "required": []
+      },
+      "inputMapping": {
+        "date": "date",
+        "date_from": "date_from",
+        "date_to": "date_to",
+        "importance": "importance",
+        "output": "output",
+        "page": "page",
+        "page_size": "page_size",
+        "tickers": "tickers",
+        "updated_since": "updated_since"
+      }
+    },
+    {
+      "name": "list_rating_changes",
+      "api": "apish_get_benzinga_v1_calendar_ratings",
+      "title": "List rating changes",
+      "description": "List rating changes. Inspect get_tool_info before this single read-only request. FDA events, merger records, unusual options observations and analyst-rating changes are separate data sets. Preserve ticker, event type, dates and update time. Activity is not proof of inside information or a return forecast.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "description": "`upgrades`, `downgrades`, `initiates`, `maintains`, `reiterates`, `lowers` or `raises`.",
+            "enum": [
+              "upgrades",
+              "downgrades",
+              "initiates",
+              "maintains",
+              "reiterates",
+              "lowers",
+              "raises"
+            ],
+            "type": "string"
+          },
+          "analyst_id": {
+            "description": "Analyst id (from `analyst_id` in results).",
+            "type": "string"
+          },
+          "date": {
+            "description": "Day, `YYYY-MM-DD`.",
+            "type": "string"
+          },
+          "date_from": {
+            "description": "From day, `YYYY-MM-DD`.",
+            "type": "string"
+          },
+          "date_to": {
+            "description": "To day, `YYYY-MM-DD`.",
+            "type": "string"
+          },
+          "firm_id": {
+            "description": "Research firm id (from `firm_id` in results).",
+            "type": "string"
+          },
+          "importance": {
+            "description": "Minimum importance, 0-5.",
+            "type": "integer"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "Page, from 0.",
+            "type": "integer"
+          },
+          "page_size": {
+            "description": "Items per page (default 100, max 500).",
+            "type": "integer"
+          },
+          "tickers": {
+            "description": "Comma-separated tickers, e.g. `AAPL`.",
+            "type": "string"
+          },
+          "updated_since": {
+            "description": "Only items updated after this unix time (seconds).",
+            "type": "string"
+          }
+        },
+        "required": []
+      },
+      "inputMapping": {
+        "action": "action",
+        "analyst_id": "analyst_id",
+        "date": "date",
+        "date_from": "date_from",
+        "date_to": "date_to",
+        "firm_id": "firm_id",
+        "importance": "importance",
+        "output": "output",
+        "page": "page",
+        "page_size": "page_size",
+        "tickers": "tickers",
+        "updated_since": "updated_since"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}
