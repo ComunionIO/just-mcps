@@ -116,9 +116,9 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `search_models` | `author` (string, optional); `base_model` (string, optional); `cursor` (string, optional); `dataset` (string, optional); `gated` (string, optional; true, false); `inference` (string, optional; warm); `language` (string, optional); `library` (string, optional); `license` (string, optional); `limit` (integer, optional); `max_params` (string, optional); `min_params` (string, optional); `output` (string, optional; json); `provider` (string, optional); `query` (string, optional); `sort` (string, optional; trending, downloads, likes, created, modified); `tags` (string, optional); `task` (string, optional) | Search models | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `get_model` | `id` (string, required); `output` (string, optional; json) | Get model | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `get_dataset` | `id` (string, required); `include` (string, optional; splits); `output` (string, optional; json) | Get dataset | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `search_models` | `author` (string, optional); `base_model` (string, optional); `cursor` (string, optional); `dataset` (string, optional); `gated` (string, optional; true, false); `inference` (string, optional; warm); `language` (string, optional); `library` (string, optional); `license` (string, optional); `limit` (integer, optional); `max_params` (string, optional); `min_params` (string, optional); `output` (string, optional; json); `provider` (string, optional); `query` (string, optional); `sort` (string, optional; trending, downloads, likes, created, modified); `tags` (string, optional); `task` (string, optional) | Search models | `id`, `author`, `tags`, `licenses`；字段与完整性取决于实际来源。 |
+| `get_model` | `id` (string, required); `output` (string, optional; json) | Get model | `id`, `author`, `files`, `tags`, `licenses`；字段与完整性取决于实际来源。 |
+| `get_dataset` | `id` (string, required); `include` (string, optional; splits); `output` (string, optional; json) | Get dataset | `id`, `author`, `files`, `licenses`；字段与完整性取决于实际来源。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 

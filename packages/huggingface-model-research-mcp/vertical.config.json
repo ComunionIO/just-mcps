@@ -123,6 +123,9 @@
         "sort": "sort",
         "tags": "tags",
         "task": "task"
+      },
+      "resultHints": {
+        "itemsPath": "/data/items"
       }
     },
     {
