@@ -1,0 +1,190 @@
+{
+  "checked_at": "2026-12-01T07:43:49.023472+00:00",
+  "overall": "product_and_review_passed_creator_positive_data_not_verified",
+  "package": {
+    "name": "@openanysi/tiktok-shop-research-mcp",
+    "version": "0.1.0"
+  },
+  "transport": "actual local CLI over stdio",
+  "paid_attempts": 5,
+  "business_calls": [
+    {
+      "tool": "search_shop_products",
+      "input": {
+        "query": "phone case",
+        "country": "US",
+        "limit": 3
+      },
+      "request_id": "e1c7ad14-aee7-4019-8932-aeb45e517089",
+      "http_status": 200,
+      "isError": false,
+      "found": true,
+      "reason": null,
+      "elapsed_ms": 4297,
+      "charged_micro_usd": "950",
+      "execution_state": "unknown",
+      "charge_state": "unknown",
+      "usage_status": "success",
+      "usage_charge_status": "unknown",
+      "pg_sync_status": "unknown",
+      "balance_delta_matches_request_cost": true,
+      "referral_reason": null
+    },
+    {
+      "tool": "get_shop_product",
+      "input": {
+        "url": "https://www.tiktok.com/shop/pdp/1732818225990570750",
+        "region": "US"
+      },
+      "request_id": "51bcfe6f-9a09-439c-8f7e-d723509e1861",
+      "http_status": 200,
+      "isError": false,
+      "found": true,
+      "reason": null,
+      "elapsed_ms": 3992,
+      "charged_micro_usd": "950",
+      "execution_state": "unknown",
+      "charge_state": "unknown",
+      "usage_status": "success",
+      "usage_charge_status": "unknown",
+      "pg_sync_status": "unknown",
+      "balance_delta_matches_request_cost": true,
+      "referral_reason": null
+    },
+    {
+      "tool": "get_shop_product_reviews",
+      "input": {
+        "url": "https://www.tiktok.com/shop/pdp/1732818225990570750",
+        "region": "US",
+        "page": 1
+      },
+      "request_id": "060242c3-dbdc-4525-94d2-75a7c14d3a8e",
+      "http_status": 200,
+      "isError": false,
+      "found": true,
+      "reason": null,
+      "elapsed_ms": 3236,
+      "charged_micro_usd": "950",
+      "execution_state": "unknown",
+      "charge_state": "unknown",
+      "usage_status": "success",
+      "usage_charge_status": "unknown",
+      "pg_sync_status": "unknown",
+      "balance_delta_matches_request_cost": true,
+      "referral_reason": null
+    },
+    {
+      "tool": "get_shop_creator",
+      "input": {
+        "handle": "golinutrition",
+        "region": "US"
+      },
+      "request_id": "4ef77acc-178c-430d-90f1-576ff3152497",
+      "http_status": 200,
+      "isError": false,
+      "found": false,
+      "reason": "not_found",
+      "elapsed_ms": 3930,
+      "charged_micro_usd": "5500",
+      "execution_state": "unknown",
+      "charge_state": "unknown",
+      "usage_status": "success",
+      "usage_charge_status": "unknown",
+      "pg_sync_status": "unknown",
+      "balance_delta_matches_request_cost": true,
+      "referral_reason": null
+    },
+    {
+      "tool": "get_shop_creator",
+      "input": {
+        "handle": "simplymandys",
+        "region": "US"
+      },
+      "request_id": "234e1867-d1bc-409e-96b9-7cbc8f07c442",
+      "http_status": 200,
+      "isError": false,
+      "found": false,
+      "reason": "not_found",
+      "elapsed_ms": 4892,
+      "charged_micro_usd": "5500",
+      "execution_state": "unknown",
+      "charge_state": "unknown",
+      "usage_status": "success",
+      "usage_charge_status": "unknown",
+      "pg_sync_status": "unknown",
+      "balance_delta_matches_request_cost": true,
+      "referral_reason": "no_results"
+    }
+  ],
+  "business_api_ids_tested": 4,
+  "all_seven_tool_types_called": true,
+  "counts": {
+    "search_products": 3,
+    "detail_products": 1,
+    "review_records": 5,
+    "unique_review_ids": 5,
+    "readable_text_reviews": 3,
+    "blank_text_reviews": 2,
+    "review_pages": 1,
+    "creator_records": 0
+  },
+  "billing": {
+    "request_log_sum_micro_usd": "13850",
+    "balance_delta_micro_usd": "13850",
+    "monthly_usage_delta_micro_usd": "13850",
+    "verified_cost_usd": "0.01385",
+    "three_way_match": true,
+    "sdk_states_preserved_unknown": true,
+    "pg_sync_verified": false
+  },
+  "local_tests_passed": 13,
+  "anonymous_live_checks": 18,
+  "package_install_smoke": {
+    "passed": true,
+    "mode": "isolated offline npm exec local tarball",
+    "tools": 7,
+    "guide_reads": 8,
+    "companion_skill_files": 12,
+    "public_npm_install_verified": false
+  },
+  "registry_observation": {
+    "date": "2026-12-01",
+    "status": 404,
+    "public_npm_verified": false
+  },
+  "native_skill_auto_activation_verified": false,
+  "client_workflow_exercised": true,
+  "startup_ms_latest_session": 221,
+  "fix": {
+    "kind": "configuration_only_empty_result_referral",
+    "live_creator_miss_after_fix": "no_results",
+    "guide_versions": {
+      "product_research": "0.1.1",
+      "review_insights": "0.1.2",
+      "creator_research": "0.1.2",
+      "video_script": "0.1.1"
+    }
+  },
+  "limits": [
+    "US only in this run",
+    "one product and one review page",
+    "creator positive data not verified",
+    "no load test or P95",
+    "public npm package absent during check",
+    "no publication attempted",
+    "no cross-host native Skill activation test",
+    "gateway/PG chargeStatus remains unknown"
+  ],
+  "anonymous_live_report_checked_at": "2026-12-01T07:41:02.391Z",
+  "final_artifact_audit": {
+    "passed": true,
+    "pack_files": 29,
+    "actual_prepack_executed": true,
+    "private_env_excluded": true,
+    "real_key_found_in_package": false,
+    "real_key_found_in_deliverables": false,
+    "companion_skill_files": 12,
+    "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "csv_counts_verified": true
+  }
+}

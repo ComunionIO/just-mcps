@@ -1,0 +1,232 @@
+{
+  "provenance": "Anonymous public OpenAny contracts read 2026-12-02. All business inputs and response records below are synthetic; not proof of live availability.",
+  "fixtures": [
+    {
+      "tool": "get_product",
+      "adapter": "amazon",
+      "input": {
+        "url": "https://www.amazon.com/dp/B000000001"
+      },
+      "expected_backup_input": {
+        "asin": "B000000001",
+        "country": "US"
+      },
+      "contract": {
+        "api": "justoneapi_get_api_amazon_get_product_detail_v1",
+        "api_id": "a875201a-8d41-4772-8a57-0e73b46c1f1e",
+        "api_version": "006cad80661669acdf39f3c49b0c2f352f84fb906c6143939180de623d4c74b3",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": false,
+          "properties": {
+            "asin": {
+              "description": "ASIN (Amazon Standard Identification Number).",
+              "type": "string"
+            },
+            "country": {
+              "description": "Country code for the Amazon product.\n\nAvailable Values:\n- `US`: United States\n- `AU`: Australia\n- `BR`: Brazil\n- `CA`: Canada\n- `CN`: China\n- `FR`: France\n- `DE`: Germany\n- `IN`: India\n- `IT`: Italy\n- `MX`: Mexico\n- `NL`: Netherlands\n- `SG`: Singapore\n- `ES`: Spain\n- `TR`: Turkey\n- `AE`: United Arab Emirates\n- `GB`: United Kingdom\n- `JP`: Japan\n- `SA`: Saudi Arabia\n- `PL`: Poland\n- `SE`: Sweden\n- `BE`: Belgium\n- `EG`: Egypt\n- `ZA`: South Africa\n- `IE`: Ireland",
+              "enum": [
+                "US",
+                "AU",
+                "BR",
+                "CA",
+                "CN",
+                "FR",
+                "DE",
+                "IN",
+                "IT",
+                "MX",
+                "NL",
+                "SG",
+                "ES",
+                "TR",
+                "AE",
+                "GB",
+                "JP",
+                "SA",
+                "PL",
+                "SE",
+                "BE",
+                "EG",
+                "ZA",
+                "IE"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "asin"
+          ],
+          "type": "object"
+        },
+        "limitations": null,
+        "pricing": {
+          "charge_condition": {
+            "op": "eq",
+            "pointer": "/code",
+            "source": "body",
+            "value": 0
+          },
+          "currency": "USD",
+          "mode": "fixed",
+          "price_micro_usd": "15385",
+          "settlement": "gateway",
+          "status": "available",
+          "unit": "call"
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "request_id": "fixture-backup",
+        "data": {
+          "code": 0,
+          "data": {
+            "asin": "B000000001",
+            "product_title": "Fixture product"
+          }
+        }
+      },
+      "primary_contract": {
+        "api": "anyapi_post_v1_run_amazon_product",
+        "api_id": "7e184af3-8b02-4367-b2d4-2278bffe7755",
+        "api_version": "532eea3718502592d03c9a6ad0b0852088d9c6139e9ea215dc179a5d9020e689",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": false,
+          "properties": {
+            "Idempotency-Key": {
+              "description": "Optional wallet idempotency key, scoped to this customer for 24 hours. When the gateway honors the key, this synchronous in-process execution can continue after the caller disconnects, bounded by its execution deadline. A completed replayable result charges normally exactly once and can be replayed without another provider run or charge. A pending duplicate returns 409 idempotency_in_progress; reuse with different request semantics returns 409 idempotency_conflict.",
+              "type": "string"
+            },
+            "allowFallbacks": {
+              "description": "Optional, default true. When false, only the sources listed in `source` may serve; the request is refused with no charge if none of them can. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+              "type": "boolean"
+            },
+            "fields": {
+              "description": "Optional. Comma-separated keys (dotted paths like `author.name` descend into nested objects) to keep on each result item: each row of the API's result list, or the `data` object itself for an API that returns one record. Keys are matched relative to that item, not against the top-level response envelope, so use `jq` to reshape the whole envelope. Shrinks the response without changing cost.",
+              "type": "string"
+            },
+            "ignoreSources": {
+              "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves and the price is that of the dearest remaining source. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "jq": {
+              "description": "Optional. A jq expression applied to the result envelope; its output replaces `output` (multiple outputs collect into an array). Reshape freely, e.g. `jq=.data | {title, description, md: .markdown[:3500]}`. Runs sandboxed with a 250ms / 2MB budget; on failure the full result is returned with a `jqError`. Does not change cost.",
+              "type": "string"
+            },
+            "max_cost_usd": {
+              "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price.",
+              "type": "string"
+            },
+            "max_items": {
+              "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "preferLatencyUnderMs": {
+              "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "requireFields": {
+              "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `category` or `condition`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a product that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "source": {
+              "description": "Optional. Source ids to prefer, in order, taken from this endpoint's `lanes[].source.id` in /catalog or /apis. Omit it and the cheapest source serves, with automatic failover. Listed sources are tried first in the order given, then the others, unless `allowFallbacks` is false. A single source with `allowFallbacks` false is served only by that source at its price, quoted and charged exactly, with no failover. The price is that of the dearest source that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "summary": {
+              "description": "Optional. Return only a structural outline (top-level keys, item counts, and per-field byte sizes) instead of the full data. Does not change cost.",
+              "type": "boolean"
+            },
+            "url": {
+              "description": "Full Amazon product URL (e.g. https://www.amazon.com/dp/B0CX23V2ZK).",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        },
+        "limitations": null,
+        "pricing": {
+          "charge_condition": {
+            "op": "eq",
+            "pointer": null,
+            "source": "http_status",
+            "value": 200
+          },
+          "currency": "USD",
+          "mode": "rules",
+          "policy": {
+            "parameters": [
+              {
+                "default": [
+                  "anonymous-koala"
+                ],
+                "id": "selected_source",
+                "location": "body",
+                "pointer": "/source",
+                "required": false,
+                "type": "array"
+              },
+              {
+                "default": false,
+                "id": "allow_fallbacks",
+                "location": "body",
+                "pointer": "/allowFallbacks",
+                "required": false,
+                "type": "boolean"
+              }
+            ],
+            "policy_version": 2,
+            "sale": {
+              "addons": [],
+              "base_price_micro_usd": "1801",
+              "max_cost_micro_usd": "1800",
+              "quantities": [],
+              "rounding": "ceil",
+              "variants": [
+                {
+                  "id": "selected_source_only",
+                  "label": "\u6307\u5b9a\u6765\u6e90\u4e14\u5173\u95ed\u56de\u9000\u65f6\u7684\u539f\u5382\u57fa\u7840\u8d39",
+                  "price_micro_usd": "1800",
+                  "when": [
+                    {
+                      "op": "eq",
+                      "parameter": "selected_source",
+                      "value": [
+                        "anonymous-koala"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "parameter": "allow_fallbacks",
+                      "value": false
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "settlement": "gateway",
+          "status": "available"
+        }
+      },
+      "incompatible_input": {
+        "url": "https://www.amazon.com/dp/B000000001?language=de_DE"
+      }
+    }
+  ]
+}

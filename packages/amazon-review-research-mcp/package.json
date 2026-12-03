@@ -1,0 +1,69 @@
+{
+  "name": "@openanysi/amazon-review-research-mcp",
+  "version": "0.2.1",
+  "description": "MCP server for Amazon ASIN product details, customer review analysis, and Voice of Customer (VoC) insights for competitor research & bilingual guides. For Claude, Cursor, and other AI agents. Powered by OpenAny.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "Apache-2.0",
+  "bin": {
+    "amazon-review-research-mcp": "./bin/server.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "vertical.config.json",
+    "workflows",
+    "README.md",
+    "docs/README.zh-CN.md",
+    "CONTRIBUTING.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check.mjs",
+    "smoke:package": "node scripts/smoke-package.mjs",
+    "verify:catalog": "node scripts/verify-catalog.mjs",
+    "verify:fallbacks": "node scripts/verify-fallbacks.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "amazon",
+    "amazon-mcp",
+    "amazon-reviews",
+    "ecommerce",
+    "product-research",
+    "review-analysis",
+    "customer-feedback",
+    "voice-of-customer",
+    "product-improvement",
+    "competitor-research",
+    "ai-agents",
+    "claude",
+    "cursor",
+    "no-cookie",
+    "asin",
+    "amazon-product-reviews",
+    "亚马逊",
+    "评论分析"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/openanysi/mcp-servers.git",
+    "directory": "packages/amazon-review-research-mcp"
+  },
+  "dependencies": {
+    "@openanysi/openany-core": "0.1.2"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0"
+  },
+  "homepage": "https://github.com/openanysi/mcp-servers/tree/main/packages/amazon-review-research-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/openanysi/mcp-servers/issues"
+  }
+}

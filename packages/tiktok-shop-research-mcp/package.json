@@ -1,0 +1,71 @@
+{
+  "name": "@openanysi/tiktok-shop-research-mcp",
+  "version": "0.2.1",
+  "description": "MCP server for TikTok Shop product search, details, buyer reviews, public creator showcases, and bilingual research & video script guides. For Claude, Cursor, and other AI agents. Powered by OpenAny.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "Apache-2.0",
+  "bin": {
+    "tiktok-shop-research-mcp": "./bin/server.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "vertical.config.json",
+    "workflows",
+    "README.md",
+    "docs/README.zh-CN.md",
+    "LICENSE",
+    "skills"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check.mjs",
+    "smoke:package": "node scripts/smoke-package.mjs",
+    "verify:mcp": "node scripts/verify-mcp.mjs",
+    "sync:guides": "node scripts/sync-guides.mjs",
+    "prepack": "node scripts/sync-guides.mjs",
+    "verify:fallbacks": "node scripts/verify-fallbacks.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "tiktok",
+    "tiktok-shop",
+    "tiktok-shop-mcp",
+    "tiktok-shop-api",
+    "ecommerce",
+    "social-commerce",
+    "product-research",
+    "review-analysis",
+    "creator-research",
+    "competitor-research",
+    "ai-agents",
+    "claude",
+    "cursor",
+    "no-cookie",
+    "video-script",
+    "buyer-reviews",
+    "TikTok选品",
+    "达人橱窗"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/openanysi/mcp-servers.git",
+    "directory": "packages/tiktok-shop-research-mcp"
+  },
+  "dependencies": {
+    "@openanysi/openany-core": "0.1.2"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0"
+  },
+  "homepage": "https://github.com/openanysi/mcp-servers/tree/main/packages/tiktok-shop-research-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/openanysi/mcp-servers/issues"
+  }
+}

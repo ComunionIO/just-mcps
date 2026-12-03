@@ -1,0 +1,124 @@
+{
+  "checked_at": "2026-12-01T08:18:54.703Z",
+  "passed": true,
+  "package": {
+    "name": "@openanysi/tiktok-shop-research-mcp",
+    "version": "0.1.0"
+  },
+  "config_sha256": "4d6c69d1ec62c2025c3327a399e864c78109ba71ba0e5e74a01117be3bbb73da",
+  "sdk": "@openanysi/openany-core@0.1.0",
+  "removed_tool": "get_shop_creator",
+  "tools": [
+    "search_shop_products",
+    "get_shop_product",
+    "get_shop_product_reviews",
+    "get_creator_profile",
+    "get_creator_showcase",
+    "get_tool_info",
+    "search_openany_capabilities",
+    "get_workflow"
+  ],
+  "business_tool_count": 5,
+  "total_tool_count": 8,
+  "workflow_version": "0.2.0",
+  "business_results": [
+    {
+      "tool": "get_creator_profile",
+      "request_id": "d656e126-b27c-4461-a4bb-5e9a5de22314",
+      "elapsed_ms": 2647,
+      "execution_state": "unknown",
+      "charge_state": "unknown",
+      "billing": {
+        "charged_micro_usd": "1880",
+        "balance_delta_micro_usd": "1880",
+        "key_usage_delta_micro_usd": "1880",
+        "usage_status": "success",
+        "charge_status": "unknown",
+        "pg_sync_status": "unknown"
+      },
+      "handle": "simplymandys",
+      "user_id": "7014603102829593606",
+      "stats": {
+        "diggCount": 0,
+        "followerCount": 1300000,
+        "followingCount": 229,
+        "friendCount": 179,
+        "heart": 10700000,
+        "heartCount": 10700000,
+        "videoCount": 2302
+      },
+      "statsV2": {
+        "diggCount": "0",
+        "followerCount": "1296442",
+        "followingCount": "229",
+        "friendCount": "179",
+        "heart": "10732710",
+        "heartCount": "10732710",
+        "videoCount": "2302"
+      }
+    },
+    {
+      "tool": "get_creator_showcase",
+      "request_id": "14b5ba7b-319b-41e8-981d-5f1fda44272b",
+      "elapsed_ms": 5250,
+      "execution_state": "unknown",
+      "charge_state": "unknown",
+      "billing": {
+        "charged_micro_usd": "1880",
+        "balance_delta_micro_usd": "1880",
+        "key_usage_delta_micro_usd": "1880",
+        "usage_status": "success",
+        "charge_status": "unknown",
+        "pg_sync_status": "unknown"
+      },
+      "product_count": 17,
+      "has_cursor": true,
+      "additional_pages_requested": 0
+    }
+  ],
+  "real_cli_paid_requests": 2,
+  "cost_micro_usd": "3760",
+  "cost_usd": "0.00376",
+  "startup_ms": 198,
+  "local_tests_passed": 14,
+  "anonymous_live_checks": 20,
+  "anonymous_business_calls": 0,
+  "tarball_smoke": {
+    "passed": true,
+    "tools": 8,
+    "guide_reads": 8,
+    "companion_skill_files": 12,
+    "public_npm_install_verified": false
+  },
+  "installed_skill_matches_source": true,
+  "skill_format_validation": "passed",
+  "registry_status": 404,
+  "publication_attempted": false,
+  "unchanged_product_tools": "retained; prior real data evidence and current local/live-contract checks",
+  "pagination_business_requests": 0,
+  "server_or_sdk_orchestration_added": false,
+  "limits": [
+    "one known account and one US showcase page",
+    "no GMV or commission analytics",
+    "other showcase markets not real-tested",
+    "no concurrent load or P95 test",
+    "public npm installation not tested because package absent",
+    "native Skill auto activation not tested",
+    "SDK execution/charge and usage chargeStatus/pgSyncStatus remain unknown"
+  ],
+  "artifact_audit": {
+    "passed": true,
+    "pack_files": 29,
+    "actual_prepack_executed": true,
+    "tools": 8,
+    "old_tool_absent": true,
+    "private_env_excluded": true,
+    "credential_leak_found": false,
+    "readme_matches_tarball": true,
+    "installed_skill_and_zip_match": true,
+    "skill_files": 12,
+    "csv_rows": 17,
+    "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "public_npm_verified": false
+  }
+}

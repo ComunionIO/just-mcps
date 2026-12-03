@@ -1,0 +1,956 @@
+{
+  "provenance": "Anonymous public OpenAny contracts read 2026-12-02. All business inputs and response records below are synthetic; not proof of live availability.",
+  "fixtures": [
+    {
+      "tool": "search_shop_products",
+      "adapter": "shop_search",
+      "input": {
+        "query": "fixture gear",
+        "country": "US",
+        "limit": 1
+      },
+      "expected_backup_input": {
+        "query": "fixture gear",
+        "region": "US"
+      },
+      "contract": {
+        "api": "scrapecreators_get_v1_tiktok_shop_search",
+        "api_id": "e9cdddfc-8e60-4c2e-b4a8-b53415a9329c",
+        "api_version": "d7402bec18058e0cdf067ff4620db835c7078d08db3803a1eff1c90ebe7d8ce0",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": false,
+          "properties": {
+            "page": {
+              "description": "Page number to retrieve",
+              "type": "number"
+            },
+            "query": {
+              "description": "Term you want to search for",
+              "type": "string"
+            },
+            "region": {
+              "description": "Region to search shop products in. Non-US TikTok Shop regions are not reliable right now and may return limited or inconsistent results. Sorry for the inconvenience.",
+              "enum": [
+                "US",
+                "GB",
+                "DE",
+                "FR",
+                "IT",
+                "ID",
+                "MY",
+                "MX",
+                "PH",
+                "SG",
+                "ES",
+                "TH",
+                "VN",
+                "BR",
+                "JP",
+                "IE"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "type": "object"
+        },
+        "limitations": null,
+        "pricing": {
+          "charge_condition": {
+            "op": "eq",
+            "pointer": null,
+            "source": "http_status",
+            "value": 200
+          },
+          "currency": "USD",
+          "mode": "fixed",
+          "price_micro_usd": "1880",
+          "settlement": "gateway",
+          "status": "available",
+          "unit": "call"
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "request_id": "fixture-backup",
+        "data": {
+          "success": true,
+          "products": [
+            {
+              "product_id": "1234567890123",
+              "title": "Fixture product"
+            },
+            {
+              "product_id": "2234567890123",
+              "title": "Second product"
+            }
+          ]
+        }
+      },
+      "primary_contract": {
+        "api": "anyapi_post_v1_run_tiktok_shop_search",
+        "api_version": "4c630363690dea7d1f01a4e2528bba0fcaa2112c68c8b646dd2bc5f708ef35d2",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": false,
+          "properties": {
+            "Idempotency-Key": {
+              "description": "Optional wallet idempotency key, scoped to this customer for 24 hours. When the gateway honors the key, this synchronous in-process execution can continue after the caller disconnects, bounded by its execution deadline. A completed replayable result charges normally exactly once and can be replayed without another provider run or charge. A pending duplicate returns 409 idempotency_in_progress; reuse with different request semantics returns 409 idempotency_conflict.",
+              "type": "string"
+            },
+            "allowFallbacks": {
+              "description": "Optional, default true. When false, only the sources listed in `source` may serve; the request is refused with no charge if none of them can. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+              "type": "boolean"
+            },
+            "country": {
+              "description": "Country code of the TikTok Shop market to search (e.g. US).",
+              "enum": [
+                "US",
+                "VN",
+                "TH",
+                "PH",
+                "MY",
+                "ID",
+                "GB",
+                "SG",
+                "ES",
+                "MX",
+                "DE",
+                "IT",
+                "FR",
+                "BR",
+                "JP"
+              ],
+              "type": "string"
+            },
+            "fields": {
+              "description": "Optional. Comma-separated keys (dotted paths like `author.name` descend into nested objects) to keep on each result item: each row of the API's result list, or the `data` object itself for an API that returns one record. Keys are matched relative to that item, not against the top-level response envelope, so use `jq` to reshape the whole envelope. Shrinks the response without changing cost.",
+              "type": "string"
+            },
+            "ignoreSources": {
+              "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves and the price is that of the dearest remaining source. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "jq": {
+              "description": "Optional. A jq expression applied to the result envelope; its output replaces `output` (multiple outputs collect into an array). Reshape freely, e.g. `jq=.data | {title, description, md: .markdown[:3500]}`. Runs sandboxed with a 250ms / 2MB budget; on failure the full result is returned with a `jqError`. Does not change cost.",
+              "type": "string"
+            },
+            "limit": {
+              "description": "Maximum products to return, honoured on US searches up to 30. Other countries and larger values return every product TikTok Shop gives for the query, typically about 30 and occasionally more than 50. The price per call is the same either way.",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "max_cost_usd": {
+              "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price.",
+              "type": "string"
+            },
+            "max_items": {
+              "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "preferLatencyUnderMs": {
+              "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "query": {
+              "description": "Search keyword for TikTok Shop products (e.g. wireless earbuds).",
+              "type": "string"
+            },
+            "requireFields": {
+              "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `currency`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a product that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "source": {
+              "description": "Optional. Source ids to prefer, in order, taken from this endpoint's `lanes[].source.id` in /catalog or /apis. Omit it and the cheapest source serves, with automatic failover. Listed sources are tried first in the order given, then the others, unless `allowFallbacks` is false. A single source with `allowFallbacks` false is served only by that source at its price, quoted and charged exactly, with no failover. The price is that of the dearest source that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "summary": {
+              "description": "Optional. Return only a structural outline (top-level keys, item counts, and per-field byte sizes) instead of the full data. Does not change cost.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "type": "object"
+        },
+        "pricing": {
+          "charge_condition": {
+            "op": "eq",
+            "pointer": null,
+            "source": "http_status",
+            "value": 200
+          },
+          "currency": "USD",
+          "mode": "rules",
+          "policy": {
+            "parameters": [
+              {
+                "default": [
+                  "anonymous-flamingo"
+                ],
+                "id": "selected_source",
+                "location": "body",
+                "pointer": "/source",
+                "required": false,
+                "type": "array"
+              },
+              {
+                "default": false,
+                "id": "allow_fallbacks",
+                "location": "body",
+                "pointer": "/allowFallbacks",
+                "required": false,
+                "type": "boolean"
+              }
+            ],
+            "policy_version": 2,
+            "sale": {
+              "addons": [],
+              "base_price_micro_usd": "951",
+              "max_cost_micro_usd": "950",
+              "quantities": [],
+              "rounding": "ceil",
+              "variants": [
+                {
+                  "id": "selected_source_only",
+                  "label": "\u6307\u5b9a\u6765\u6e90\u4e14\u5173\u95ed\u56de\u9000\u65f6\u7684\u539f\u5382\u57fa\u7840\u8d39",
+                  "price_micro_usd": "950",
+                  "when": [
+                    {
+                      "op": "eq",
+                      "parameter": "selected_source",
+                      "value": [
+                        "anonymous-flamingo"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "parameter": "allow_fallbacks",
+                      "value": false
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "settlement": "gateway",
+          "status": "available"
+        },
+        "limitations": null
+      }
+    },
+    {
+      "tool": "get_shop_product",
+      "adapter": "shop_product",
+      "input": {
+        "url": "https://www.tiktok.com/shop/pdp/fixture/1234567890123",
+        "region": "US"
+      },
+      "expected_backup_input": {
+        "url": "https://www.tiktok.com/shop/pdp/fixture/1234567890123",
+        "region": "US"
+      },
+      "contract": {
+        "api": "scrapecreators_get_v1_tiktok_product",
+        "api_id": "5f0f32fb-94a6-4e67-9c19-d3dbeee02700",
+        "api_version": "2e79bf419188e8f5060ad892536b69511e6098071d6be9db7f52d8b6273663a6",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": false,
+          "properties": {
+            "region": {
+              "description": "Region for the product details request. US is the reliable region right now; non-US regions should not be considered reliable and may return `bad_request` or missing product data. Sorry for the inconvenience.",
+              "type": "string"
+            },
+            "url": {
+              "description": "The URL of the product to get details for.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        },
+        "limitations": null,
+        "pricing": {
+          "charge_condition": {
+            "op": "eq",
+            "pointer": null,
+            "source": "http_status",
+            "value": 200
+          },
+          "currency": "USD",
+          "mode": "fixed",
+          "price_micro_usd": "1880",
+          "settlement": "gateway",
+          "status": "available",
+          "unit": "call"
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "request_id": "fixture-backup",
+        "data": {
+          "success": true,
+          "product_info": {
+            "product_id": "1234567890123",
+            "title": "Fixture product"
+          }
+        }
+      },
+      "primary_contract": {
+        "api": "anyapi_post_v1_run_tiktok_shop_product",
+        "api_version": "4566a4d13349110536c3934fd61d5c833bd2099292b427d7438f47fdea6f42af",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": false,
+          "properties": {
+            "Idempotency-Key": {
+              "description": "Optional wallet idempotency key, scoped to this customer for 24 hours. When the gateway honors the key, this synchronous in-process execution can continue after the caller disconnects, bounded by its execution deadline. A completed replayable result charges normally exactly once and can be replayed without another provider run or charge. A pending duplicate returns 409 idempotency_in_progress; reuse with different request semantics returns 409 idempotency_conflict.",
+              "type": "string"
+            },
+            "allowFallbacks": {
+              "description": "Optional, default true. When false, only the sources listed in `source` may serve; the request is refused with no charge if none of them can. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+              "type": "boolean"
+            },
+            "fields": {
+              "description": "Optional. Comma-separated keys (dotted paths like `author.name` descend into nested objects) to keep on each result item: each row of the API's result list, or the `data` object itself for an API that returns one record. Keys are matched relative to that item, not against the top-level response envelope, so use `jq` to reshape the whole envelope. Shrinks the response without changing cost.",
+              "type": "string"
+            },
+            "ignoreSources": {
+              "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves and the price is that of the dearest remaining source. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "jq": {
+              "description": "Optional. A jq expression applied to the result envelope; its output replaces `output` (multiple outputs collect into an array). Reshape freely, e.g. `jq=.data | {title, description, md: .markdown[:3500]}`. Runs sandboxed with a 250ms / 2MB budget; on failure the full result is returned with a `jqError`. Does not change cost.",
+              "type": "string"
+            },
+            "max_cost_usd": {
+              "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price.",
+              "type": "string"
+            },
+            "max_items": {
+              "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "preferLatencyUnderMs": {
+              "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "region": {
+              "description": "Two-letter country code for the proxy location used to access region-specific products (e.g. US, GB, FR). Defaults to US.",
+              "type": "string"
+            },
+            "requireFields": {
+              "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `sellerLocation`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a product that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "source": {
+              "description": "Optional. Source ids to prefer, in order, taken from this endpoint's `lanes[].source.id` in /catalog or /apis. Omit it and the cheapest source serves, with automatic failover. Listed sources are tried first in the order given, then the others, unless `allowFallbacks` is false. A single source with `allowFallbacks` false is served only by that source at its price, quoted and charged exactly, with no failover. The price is that of the dearest source that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "summary": {
+              "description": "Optional. Return only a structural outline (top-level keys, item counts, and per-field byte sizes) instead of the full data. Does not change cost.",
+              "type": "boolean"
+            },
+            "url": {
+              "description": "TikTok Shop product detail page URL (e.g. https://www.tiktok.com/shop/pdp/.../1729587769570529799).",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        },
+        "pricing": {
+          "charge_condition": {
+            "op": "eq",
+            "pointer": null,
+            "source": "http_status",
+            "value": 200
+          },
+          "currency": "USD",
+          "mode": "rules",
+          "policy": {
+            "parameters": [
+              {
+                "default": [
+                  "anonymous-flamingo"
+                ],
+                "id": "selected_source",
+                "location": "body",
+                "pointer": "/source",
+                "required": false,
+                "type": "array"
+              },
+              {
+                "default": false,
+                "id": "allow_fallbacks",
+                "location": "body",
+                "pointer": "/allowFallbacks",
+                "required": false,
+                "type": "boolean"
+              }
+            ],
+            "policy_version": 2,
+            "sale": {
+              "addons": [],
+              "base_price_micro_usd": "951",
+              "max_cost_micro_usd": "950",
+              "quantities": [],
+              "rounding": "ceil",
+              "variants": [
+                {
+                  "id": "selected_source_only",
+                  "label": "\u6307\u5b9a\u6765\u6e90\u4e14\u5173\u95ed\u56de\u9000\u65f6\u7684\u539f\u5382\u57fa\u7840\u8d39",
+                  "price_micro_usd": "950",
+                  "when": [
+                    {
+                      "op": "eq",
+                      "parameter": "selected_source",
+                      "value": [
+                        "anonymous-flamingo"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "parameter": "allow_fallbacks",
+                      "value": false
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "settlement": "gateway",
+          "status": "available"
+        },
+        "limitations": null
+      },
+      "incompatible_input": {
+        "url": "https://www.tiktok.com/shop/pdp/fixture/1234567890123",
+        "region": "GB"
+      }
+    },
+    {
+      "tool": "get_shop_product_reviews",
+      "adapter": "shop_reviews",
+      "input": {
+        "url": "https://www.tiktok.com/shop/pdp/fixture/1234567890123",
+        "region": "US",
+        "page": 2
+      },
+      "expected_backup_input": {
+        "url": "https://www.tiktok.com/shop/pdp/fixture/1234567890123",
+        "region": "US",
+        "page": 2
+      },
+      "contract": {
+        "api": "scrapecreators_get_v1_tiktok_shop_product_reviews",
+        "api_id": "55100c0c-b685-4ed3-967e-05db196c2d9d",
+        "api_version": "7403951efaf6b17cd897fd0901c91c46bcef2be21a91b6975d0b33f063207ce8",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": false,
+          "properties": {
+            "page": {
+              "description": "The page number of the reviews",
+              "type": "number"
+            },
+            "product_id": {
+              "description": "The ID of the product (required if url is not provided)",
+              "type": "string"
+            },
+            "region": {
+              "description": "The region of the product. US is the reliable region right now; non-US regions should not be considered reliable and may return limited or inconsistent review data. Sorry for the inconvenience.",
+              "type": "string"
+            },
+            "url": {
+              "description": "The URL of the product (required if product_id is not provided)",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "limitations": null,
+        "pricing": {
+          "charge_condition": {
+            "op": "eq",
+            "pointer": null,
+            "source": "http_status",
+            "value": 200
+          },
+          "currency": "USD",
+          "mode": "fixed",
+          "price_micro_usd": "1880",
+          "settlement": "gateway",
+          "status": "available",
+          "unit": "call"
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "request_id": "fixture-backup",
+        "data": {
+          "success": true,
+          "product_reviews": [
+            {
+              "product_id": "1234567890123",
+              "review_id": "fixture-review",
+              "review_text": "Fixture feedback"
+            }
+          ]
+        }
+      },
+      "primary_contract": {
+        "api": "anyapi_post_v1_run_tiktok_shop_product_reviews",
+        "api_version": "41fd3c9c8fdc795ab422569342405f0d6164c7f48beb210534a5ca9738e951cf",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": false,
+          "properties": {
+            "Idempotency-Key": {
+              "description": "Optional wallet idempotency key, scoped to this customer for 24 hours. When the gateway honors the key, this synchronous in-process execution can continue after the caller disconnects, bounded by its execution deadline. A completed replayable result charges normally exactly once and can be replayed without another provider run or charge. A pending duplicate returns 409 idempotency_in_progress; reuse with different request semantics returns 409 idempotency_conflict.",
+              "type": "string"
+            },
+            "allowFallbacks": {
+              "description": "Optional, default true. When false, only the sources listed in `source` may serve; the request is refused with no charge if none of them can. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+              "type": "boolean"
+            },
+            "fields": {
+              "description": "Optional. Comma-separated keys (dotted paths like `author.name` descend into nested objects) to keep on each result item: each row of the API's result list, or the `data` object itself for an API that returns one record. Keys are matched relative to that item, not against the top-level response envelope, so use `jq` to reshape the whole envelope. Shrinks the response without changing cost.",
+              "type": "string"
+            },
+            "ignoreSources": {
+              "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves and the price is that of the dearest remaining source. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "jq": {
+              "description": "Optional. A jq expression applied to the result envelope; its output replaces `output` (multiple outputs collect into an array). Reshape freely, e.g. `jq=.data | {title, description, md: .markdown[:3500]}`. Runs sandboxed with a 250ms / 2MB budget; on failure the full result is returned with a `jqError`. Does not change cost.",
+              "type": "string"
+            },
+            "max_cost_usd": {
+              "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price.",
+              "type": "string"
+            },
+            "max_items": {
+              "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "page": {
+              "description": "1-based results page. Use with hasMore in the output to paginate.",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "preferLatencyUnderMs": {
+              "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "region": {
+              "description": "Two-letter country code of the product's shop region (e.g. US). Strongly recommended for correct results.",
+              "type": "string"
+            },
+            "requireFields": {
+              "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `images`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be empty on a review that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "source": {
+              "description": "Optional. Source ids to prefer, in order, taken from this endpoint's `lanes[].source.id` in /catalog or /apis. Omit it and the cheapest source serves, with automatic failover. Listed sources are tried first in the order given, then the others, unless `allowFallbacks` is false. A single source with `allowFallbacks` false is served only by that source at its price, quoted and charged exactly, with no failover. The price is that of the dearest source that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "summary": {
+              "description": "Optional. Return only a structural outline (top-level keys, item counts, and per-field byte sizes) instead of the full data. Does not change cost.",
+              "type": "boolean"
+            },
+            "url": {
+              "description": "TikTok Shop product URL (e.g. https://www.tiktok.com/shop/pdp/.../1729385633899532161).",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        },
+        "pricing": {
+          "charge_condition": {
+            "op": "eq",
+            "pointer": null,
+            "source": "http_status",
+            "value": 200
+          },
+          "currency": "USD",
+          "mode": "rules",
+          "policy": {
+            "parameters": [
+              {
+                "default": [
+                  "anonymous-flamingo"
+                ],
+                "id": "selected_source",
+                "location": "body",
+                "pointer": "/source",
+                "required": false,
+                "type": "array"
+              },
+              {
+                "default": false,
+                "id": "allow_fallbacks",
+                "location": "body",
+                "pointer": "/allowFallbacks",
+                "required": false,
+                "type": "boolean"
+              }
+            ],
+            "policy_version": 2,
+            "sale": {
+              "addons": [],
+              "base_price_micro_usd": "951",
+              "max_cost_micro_usd": "950",
+              "quantities": [],
+              "rounding": "ceil",
+              "variants": [
+                {
+                  "id": "selected_source_only",
+                  "label": "\u6307\u5b9a\u6765\u6e90\u4e14\u5173\u95ed\u56de\u9000\u65f6\u7684\u539f\u5382\u57fa\u7840\u8d39",
+                  "price_micro_usd": "950",
+                  "when": [
+                    {
+                      "op": "eq",
+                      "parameter": "selected_source",
+                      "value": [
+                        "anonymous-flamingo"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "parameter": "allow_fallbacks",
+                      "value": false
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "settlement": "gateway",
+          "status": "available"
+        },
+        "limitations": null
+      },
+      "incompatible_input": {
+        "url": "https://www.tiktok.com/shop/pdp/fixture/1234567890123",
+        "region": "GB",
+        "page": 2
+      }
+    },
+    {
+      "tool": "get_creator_profile",
+      "adapter": "profile",
+      "input": {
+        "handle": "fixture_account"
+      },
+      "expected_backup_input": {
+        "uniqueId": "fixture_account"
+      },
+      "contract": {
+        "api": "justoneapi_get_api_tiktok_get_user_detail_v1",
+        "api_id": "6816ebdf-dd24-4c8a-a514-ebf8a32299cd",
+        "api_version": "37b31bfd18b7789abe95d40874a8228f61c66ebf3053f225223ae23c46643b19",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": false,
+          "properties": {
+            "secUid": {
+              "description": "The unique security ID of the user.",
+              "type": "string"
+            },
+            "uniqueId": {
+              "description": "The public TikTok handle or username of the user.",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "limitations": null,
+        "pricing": {
+          "charge_condition": {
+            "op": "eq",
+            "pointer": "/code",
+            "source": "body",
+            "value": 0
+          },
+          "currency": "USD",
+          "mode": "fixed",
+          "price_micro_usd": "15385",
+          "settlement": "gateway",
+          "status": "available",
+          "unit": "call"
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "request_id": "fixture-backup",
+        "data": {
+          "code": 0,
+          "data": {
+            "userInfo": {
+              "user": {
+                "uniqueId": "fixture_account",
+                "id": "12345"
+              }
+            }
+          }
+        }
+      },
+      "primary_contract": {
+        "api": "scrapecreators_get_v1_tiktok_profile",
+        "api_id": "9181f624-b132-4952-8b4c-00fbdbc56076",
+        "api_version": "b71ea650c9caba4ae9531f10b36429f2a2ca2b1181bcda749e2d1c0c31076c5c",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": false,
+          "properties": {
+            "cache_max_age": {
+              "description": "If we have a response in the cache that is this many days old or newer, return the cached response (0 credits, with \"cached\": true and a \"cached_at\" timestamp). Otherwise, scrape a live result (1 credit). [See the Caching page for details.](https://docs.scrapecreators.com/caching)",
+              "enum": [
+                "1d",
+                "3d",
+                "7d",
+                "14d",
+                "30d"
+              ],
+              "type": "string"
+            },
+            "handle": {
+              "description": "TikTok handle. You can pass handle or user_id.",
+              "type": "string"
+            },
+            "user_id": {
+              "description": "TikTok user id.",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "limitations": null,
+        "pricing": {
+          "charge_condition": {
+            "op": "eq",
+            "pointer": null,
+            "source": "http_status",
+            "value": 200
+          },
+          "currency": "USD",
+          "mode": "fixed",
+          "price_micro_usd": "1880",
+          "settlement": "gateway",
+          "status": "available",
+          "unit": "call"
+        }
+      },
+      "incompatible_input": {
+        "handle": "unsupported:handle"
+      }
+    },
+    {
+      "tool": "get_creator_showcase",
+      "adapter": "showcase",
+      "input": {
+        "handle": "fixture_account",
+        "region": "US"
+      },
+      "expected_backup_input": {
+        "handle": "fixture_account",
+        "region": "US"
+      },
+      "contract": {
+        "api": "anyapi_post_v1_run_tiktok_shop_user_showcase",
+        "api_id": "766d6ac3-87dd-4b9b-ad72-a3c3f2eaca95",
+        "api_version": "e4eabf13144a6be583cdc45acb1cd235718c81c9bff91d24e17845159e81a904",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": false,
+          "properties": {
+            "Idempotency-Key": {
+              "description": "Optional wallet idempotency key, scoped to this customer for 24 hours. When the gateway honors the key, this synchronous in-process execution can continue after the caller disconnects, bounded by its execution deadline. A completed replayable result charges normally exactly once and can be replayed without another provider run or charge. A pending duplicate returns 409 idempotency_in_progress; reuse with different request semantics returns 409 idempotency_conflict.",
+              "type": "string"
+            },
+            "allowFallbacks": {
+              "description": "Optional, default true. When false, only the sources listed in `source` may serve; the request is refused with no charge if none of them can. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+              "type": "boolean"
+            },
+            "cursor": {
+              "description": "Pagination token for retrieving subsequent product pages.",
+              "type": "string"
+            },
+            "fields": {
+              "description": "Optional. Comma-separated keys (dotted paths like `author.name` descend into nested objects) to keep on each result item: each row of the API's result list, or the `data` object itself for an API that returns one record. Keys are matched relative to that item, not against the top-level response envelope, so use `jq` to reshape the whole envelope. Shrinks the response without changing cost.",
+              "type": "string"
+            },
+            "handle": {
+              "description": "The handle of the TikTok user (e.g. mrtiktokreviews).",
+              "type": "string"
+            },
+            "ignoreSources": {
+              "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves and the price is that of the dearest remaining source. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "jq": {
+              "description": "Optional. A jq expression applied to the result envelope; its output replaces `output` (multiple outputs collect into an array). Reshape freely, e.g. `jq=.data | {title, description, md: .markdown[:3500]}`. Runs sandboxed with a 250ms / 2MB budget; on failure the full result is returned with a `jqError`. Does not change cost.",
+              "type": "string"
+            },
+            "max_cost_usd": {
+              "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price.",
+              "type": "string"
+            },
+            "max_items": {
+              "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "preferLatencyUnderMs": {
+              "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "region": {
+              "description": "Geographical region for proxy placement (defaults to US).",
+              "type": "string"
+            },
+            "source": {
+              "description": "Optional. Source ids to prefer, in order, taken from this endpoint's `lanes[].source.id` in /catalog or /apis. Omit it and the cheapest source serves, with automatic failover. Listed sources are tried first in the order given, then the others, unless `allowFallbacks` is false. A single source with `allowFallbacks` false is served only by that source at its price, quoted and charged exactly, with no failover. The price is that of the dearest source that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "summary": {
+              "description": "Optional. Return only a structural outline (top-level keys, item counts, and per-field byte sizes) instead of the full data. Does not change cost.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "handle"
+          ],
+          "type": "object"
+        },
+        "limitations": null,
+        "pricing": {
+          "charge_condition": {
+            "op": "eq",
+            "pointer": null,
+            "source": "http_status",
+            "value": 200
+          },
+          "currency": "USD",
+          "mode": "fixed",
+          "price_micro_usd": "1200",
+          "settlement": "gateway",
+          "status": "available",
+          "unit": "call"
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "request_id": "fixture-backup",
+        "data": {
+          "output": {
+            "found": true,
+            "data": {
+              "products": []
+            }
+          }
+        }
+      },
+      "primary_contract": {
+        "api": "scrapecreators_get_v1_tiktok_user_showcase",
+        "api_id": "4a27ef6e-316e-4159-80d3-e3e9fda4f4d9",
+        "api_version": "1561d235f8db210c44f8ec6fac3d91cc45b1cfbade130ce8345656a17d2908a6",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": false,
+          "properties": {
+            "cursor": {
+              "description": "The cursor to the next page of products",
+              "type": "string"
+            },
+            "handle": {
+              "description": "The handle of the user",
+              "type": "string"
+            },
+            "region": {
+              "description": "Region to put the proxy in. Non-US TikTok Shop regions are not reliable right now and may return limited or inconsistent showcase data. Sorry for the inconvenience.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "handle"
+          ],
+          "type": "object"
+        },
+        "limitations": null,
+        "pricing": {
+          "charge_condition": {
+            "op": "eq",
+            "pointer": null,
+            "source": "http_status",
+            "value": 200
+          },
+          "currency": "USD",
+          "mode": "fixed",
+          "price_micro_usd": "1880",
+          "settlement": "gateway",
+          "status": "available",
+          "unit": "call"
+        }
+      },
+      "incompatible_input": {
+        "handle": "fixture_account",
+        "region": "US",
+        "cursor": "source-cursor"
+      }
+    }
+  ]
+}

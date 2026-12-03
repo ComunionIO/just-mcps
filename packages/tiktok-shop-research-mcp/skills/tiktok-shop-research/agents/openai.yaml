@@ -1,0 +1,4 @@
+interface:
+  display_name: "TikTok Shop Research"
+  short_description: "Compare products, profiles, showcases and review samples"
+  default_prompt: "Use $tiktok-shop-research to compare TikTok Shop products, organize review evidence and draft an original video script from my product facts."

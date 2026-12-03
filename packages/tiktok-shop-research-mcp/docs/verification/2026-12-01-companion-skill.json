@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-01",
+  "companion_skill": "tiktok-shop-research",
+  "skill_validation": "passed",
+  "portable_skill_files": 12,
+  "workflow_guide_version": "0.1.1",
+  "canonical_source": "skills/tiktok-shop-research/references",
+  "generated_guides": "workflows",
+  "local_tests_passed": 8,
+  "sync_guard": {
+    "passed": true,
+    "check_mode_detects_drift_without_writes": true,
+    "prepack_regenerates_bundled_guides": true,
+    "skill_files_in_actual_tarball": 12,
+    "paid_business_calls": 0
+  },
+  "package_smoke": {
+    "passed": true,
+    "mode": "offline npm exec / npx tarball",
+    "tools": 7,
+    "guide_reads": 8,
+    "companion_skill_files": 12,
+    "registry_sdk": "0.1.0",
+    "public_npm_install_verified": false,
+    "business_calls": 0
+  },
+  "native_skill_auto_activation_verified": false,
+  "mcp_skills_extension_registered": false,
+  "live_supplier_business_calls": 0,
+  "live_catalog_repeated_for_this_text_upgrade": false,
+  "publication_attempted": false,
+  "package_consumer_install_scripts_bypassed": false,
+  "clean_npm_ci": "passed",
+  "installed_skill_path": "/Users/allin/.codex/skills/tiktok-shop-research"
+}

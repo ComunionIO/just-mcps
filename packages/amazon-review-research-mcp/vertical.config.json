@@ -1,0 +1,674 @@
+{
+  "packageName": "@openanysi/amazon-review-research-mcp",
+  "instructions": "Research known Amazon products with atomic data tools. Read get_tool_info and current pricing before each data tool; use on-demand bilingual workflows for sampling and evidence. Keep ordinary and top-review samples separate. Do not infer population defect or return rates, invent missing fields, automatically retry, switch APIs or simulate pagination. The client performs analysis and local export. If a capability is absent or unavailable, offer the general OpenAny MCP at https://mcp.openany.si/ and https://openany.si/setup.md without automatically executing alternatives. Compatible fallbacks listed by get_tool_info are enabled by default, with at most one backup after a safe confirmed uncharged failure. Set allow_fallback=false to disable. The default per-call budget is the largest inspected route ceiling; max_total_cost_usd and any existing max_cost_usd can lower it. Preserve attempt records and source_payload; never cross route-specific cursors. Unknown outcomes require original-request inspection.",
+  "bindings": [
+    {
+      "name": "get_product",
+      "api": "anyapi_post_v1_run_amazon_product",
+      "title": "Get Amazon product details",
+      "description": "Read available Amazon product details from one product URL to establish product and variant context for customer-review research.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "url": {
+            "type": "string",
+            "pattern": "^https://(?:www\\.)?(?:amazon\\.com|amazon\\.ca|amazon\\.de|amazon\\.fr|amazon\\.co\\.uk|amazon\\.it|amazon\\.es|amazon\\.com\\.au|amazon\\.co\\.jp|amazon\\.com\\.br|amazon\\.com\\.mx|amazon\\.nl|amazon\\.ie|amazon\\.se|amazon\\.com\\.tr|amazon\\.ae|amazon\\.sg|amazon\\.sa|amazon\\.pl|amazon\\.com\\.be|amazon\\.eg|amazon\\.in)/(?:[^/?#]+/)*(?:dp|gp/product|product-reviews)/[A-Z0-9]{10}(?:[/?#].*)?$",
+            "description": "HTTPS Amazon product URL containing an ASIN after /dp/, /gp/product/ or /product-reviews/. Use a supported storefront; inspect tool information for the exact pattern."
+          },
+          "max_cost_usd": {
+            "type": "string",
+            "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?$"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "inputMapping": {
+        "url": "url",
+        "max_cost_usd": "max_cost_usd"
+      }
+    },
+    {
+      "name": "get_reviews",
+      "api": "anyapi_post_v1_run_amazon_reviews",
+      "title": "Get Amazon reviews",
+      "description": "Read one Amazon customer-review sample for a product and storefront, with optional rating, date, keyword and verified-purchase filters. No pagination is exposed; actual coverage and filter behavior depend on the current service.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "product": {
+            "type": "string",
+            "anyOf": [
+              {
+                "pattern": "^[A-Z0-9]{10}$"
+              },
+              {
+                "pattern": "^https://(?:www\\.)?(?:amazon\\.com|amazon\\.ca|amazon\\.de|amazon\\.fr|amazon\\.co\\.uk|amazon\\.it|amazon\\.es|amazon\\.com\\.au|amazon\\.co\\.jp|amazon\\.com\\.br|amazon\\.com\\.mx|amazon\\.nl|amazon\\.ie|amazon\\.se|amazon\\.com\\.tr|amazon\\.ae|amazon\\.sg|amazon\\.sa|amazon\\.pl|amazon\\.com\\.be|amazon\\.eg|amazon\\.in)/(?:[^/?#]+/)*(?:dp|gp/product|product-reviews)/[A-Z0-9]{10}(?:[/?#].*)?$"
+              }
+            ],
+            "description": "Ten-character uppercase ASIN or a supported HTTPS Amazon product URL. A URL storefront must match region."
+          },
+          "region": {
+            "description": "Amazon storefront hostname. Required explicitly for a consistent research sample; must match the product URL when supplied.",
+            "enum": [
+              "amazon.com",
+              "amazon.ca",
+              "amazon.de",
+              "amazon.fr",
+              "amazon.co.uk",
+              "amazon.it",
+              "amazon.es",
+              "amazon.com.au",
+              "amazon.co.jp",
+              "amazon.com.br",
+              "amazon.com.mx",
+              "amazon.nl",
+              "amazon.ie",
+              "amazon.se",
+              "amazon.com.tr",
+              "amazon.ae",
+              "amazon.sg",
+              "amazon.sa",
+              "amazon.pl",
+              "amazon.com.be",
+              "amazon.eg",
+              "amazon.in"
+            ],
+            "type": "string"
+          },
+          "sort": {
+            "description": "Review sort order: most helpful first or most recent first (e.g. recent).",
+            "enum": [
+              "helpful",
+              "recent"
+            ],
+            "type": "string"
+          },
+          "ratings": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            }
+          },
+          "limit": {
+            "description": "Maximum number of results to return (1-50, default 50).",
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "keyword": {
+            "type": "string",
+            "minLength": 1
+          },
+          "start_date": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$",
+            "description": "Inclusive YYYY-MM-DD boundary. Check calendar validity and start/end ordering before calling; format validation alone does not prove a valid date."
+          },
+          "end_date": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$",
+            "description": "Inclusive YYYY-MM-DD boundary. Check calendar validity and start/end ordering before calling; format validation alone does not prove a valid date."
+          },
+          "verified_only": {
+            "type": "boolean"
+          },
+          "max_cost_usd": {
+            "type": "string",
+            "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?$"
+          }
+        },
+        "required": [
+          "product",
+          "region"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "product": {
+                  "pattern": "^https://(?:www\\.)?amazon\\.com/",
+                  "type": "string"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "region": {
+                  "const": "amazon.com"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "product": {
+                  "pattern": "^https://(?:www\\.)?amazon\\.ca/",
+                  "type": "string"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "region": {
+                  "const": "amazon.ca"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "product": {
+                  "pattern": "^https://(?:www\\.)?amazon\\.de/",
+                  "type": "string"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "region": {
+                  "const": "amazon.de"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "product": {
+                  "pattern": "^https://(?:www\\.)?amazon\\.fr/",
+                  "type": "string"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "region": {
+                  "const": "amazon.fr"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "product": {
+                  "pattern": "^https://(?:www\\.)?amazon\\.co\\.uk/",
+                  "type": "string"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "region": {
+                  "const": "amazon.co.uk"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "product": {
+                  "pattern": "^https://(?:www\\.)?amazon\\.it/",
+                  "type": "string"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "region": {
+                  "const": "amazon.it"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "product": {
+                  "pattern": "^https://(?:www\\.)?amazon\\.es/",
+                  "type": "string"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "region": {
+                  "const": "amazon.es"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "product": {
+                  "pattern": "^https://(?:www\\.)?amazon\\.com\\.au/",
+                  "type": "string"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "region": {
+                  "const": "amazon.com.au"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "product": {
+                  "pattern": "^https://(?:www\\.)?amazon\\.co\\.jp/",
+                  "type": "string"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "region": {
+                  "const": "amazon.co.jp"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "product": {
+                  "pattern": "^https://(?:www\\.)?amazon\\.com\\.br/",
+                  "type": "string"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "region": {
+                  "const": "amazon.com.br"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "product": {
+                  "pattern": "^https://(?:www\\.)?amazon\\.com\\.mx/",
+                  "type": "string"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "region": {
+                  "const": "amazon.com.mx"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "product": {
+                  "pattern": "^https://(?:www\\.)?amazon\\.nl/",
+                  "type": "string"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "region": {
+                  "const": "amazon.nl"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "product": {
+                  "pattern": "^https://(?:www\\.)?amazon\\.ie/",
+                  "type": "string"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "region": {
+                  "const": "amazon.ie"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "product": {
+                  "pattern": "^https://(?:www\\.)?amazon\\.se/",
+                  "type": "string"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "region": {
+                  "const": "amazon.se"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "product": {
+                  "pattern": "^https://(?:www\\.)?amazon\\.com\\.tr/",
+                  "type": "string"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "region": {
+                  "const": "amazon.com.tr"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "product": {
+                  "pattern": "^https://(?:www\\.)?amazon\\.ae/",
+                  "type": "string"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "region": {
+                  "const": "amazon.ae"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "product": {
+                  "pattern": "^https://(?:www\\.)?amazon\\.sg/",
+                  "type": "string"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "region": {
+                  "const": "amazon.sg"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "product": {
+                  "pattern": "^https://(?:www\\.)?amazon\\.sa/",
+                  "type": "string"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "region": {
+                  "const": "amazon.sa"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "product": {
+                  "pattern": "^https://(?:www\\.)?amazon\\.pl/",
+                  "type": "string"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "region": {
+                  "const": "amazon.pl"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "product": {
+                  "pattern": "^https://(?:www\\.)?amazon\\.com\\.be/",
+                  "type": "string"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "region": {
+                  "const": "amazon.com.be"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "product": {
+                  "pattern": "^https://(?:www\\.)?amazon\\.eg/",
+                  "type": "string"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "region": {
+                  "const": "amazon.eg"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "product": {
+                  "pattern": "^https://(?:www\\.)?amazon\\.in/",
+                  "type": "string"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "region": {
+                  "const": "amazon.in"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "inputMapping": {
+        "product": "product",
+        "region": "region",
+        "sort": "sort",
+        "ratings": "ratings",
+        "limit": "limit",
+        "keyword": "keyword",
+        "start_date": "startDate",
+        "end_date": "endDate",
+        "verified_only": "verifiedOnly",
+        "max_cost_usd": "max_cost_usd"
+      }
+    },
+    {
+      "name": "get_top_reviews",
+      "api": "justoneapi_get_api_amazon_get_product_top_reviews_v1",
+      "title": "Get top Amazon reviews",
+      "description": "Read the top-review sample for an Amazon ASIN and country. Top reviews are selected rather than representative and do not support the general review filters.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "asin": {
+            "type": "string",
+            "pattern": "^[A-Z0-9]{10}$",
+            "description": "Ten-character uppercase Amazon Standard Identification Number; not a URL."
+          },
+          "country": {
+            "description": "Explicit country code for this sample, such as US, GB or JP. This is a country code, not an Amazon storefront hostname.",
+            "enum": [
+              "US",
+              "AU",
+              "BR",
+              "CA",
+              "CN",
+              "FR",
+              "DE",
+              "IN",
+              "IT",
+              "MX",
+              "NL",
+              "SG",
+              "ES",
+              "TR",
+              "AE",
+              "GB",
+              "JP",
+              "SA",
+              "PL",
+              "SE",
+              "BE",
+              "EG",
+              "ZA",
+              "IE"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "asin",
+          "country"
+        ]
+      },
+      "inputMapping": {
+        "asin": "asin",
+        "country": "country"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "review_research",
+      "version": "0.2.0",
+      "files": {
+        "zh": "workflows/review-research.zh.md",
+        "en": "workflows/review-research.en.md"
+      }
+    },
+    {
+      "id": "competitor_review_comparison",
+      "version": "0.2.0",
+      "files": {
+        "zh": "workflows/competitor-review-comparison.zh.md",
+        "en": "workflows/competitor-review-comparison.en.md"
+      }
+    },
+    {
+      "id": "product_improvement_brief",
+      "version": "0.2.0",
+      "files": {
+        "zh": "workflows/product-improvement-brief.zh.md",
+        "en": "workflows/product-improvement-brief.en.md"
+      }
+    }
+  ],
+  "fallbacks": {
+    "get_product": {
+      "adapter": "amazon",
+      "scope": "Standard Amazon /dp/ASIN or /gp/product/ASIN URLs without query options; preserve the storefront country.",
+      "binding": {
+        "name": "get_product_backup",
+        "api": "justoneapi_get_api_amazon_get_product_detail_v1",
+        "readOnly": true,
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "asin": {
+              "description": "ASIN (Amazon Standard Identification Number).",
+              "type": "string"
+            },
+            "country": {
+              "description": "Country code for the Amazon product.\n\nAvailable Values:\n- `US`: United States\n- `AU`: Australia\n- `BR`: Brazil\n- `CA`: Canada\n- `CN`: China\n- `FR`: France\n- `DE`: Germany\n- `IN`: India\n- `IT`: Italy\n- `MX`: Mexico\n- `NL`: Netherlands\n- `SG`: Singapore\n- `ES`: Spain\n- `TR`: Turkey\n- `AE`: United Arab Emirates\n- `GB`: United Kingdom\n- `JP`: Japan\n- `SA`: Saudi Arabia\n- `PL`: Poland\n- `SE`: Sweden\n- `BE`: Belgium\n- `EG`: Egypt\n- `ZA`: South Africa\n- `IE`: Ireland",
+              "enum": [
+                "US",
+                "AU",
+                "BR",
+                "CA",
+                "CN",
+                "FR",
+                "DE",
+                "IN",
+                "IT",
+                "MX",
+                "NL",
+                "SG",
+                "ES",
+                "TR",
+                "AE",
+                "GB",
+                "JP",
+                "SA",
+                "PL",
+                "SE",
+                "BE",
+                "EG",
+                "ZA",
+                "IE"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "asin"
+          ]
+        },
+        "inputMapping": {
+          "asin": "asin",
+          "country": "country"
+        }
+      }
+    }
+  }
+}
