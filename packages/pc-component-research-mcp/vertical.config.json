@@ -127,6 +127,9 @@
         "price_min": "price_min",
         "query": "q",
         "sort": "sort"
+      },
+      "resultHints": {
+        "itemsPath": "/data/products"
       }
     },
     {

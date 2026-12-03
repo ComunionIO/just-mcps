@@ -114,12 +114,15 @@ The server exposes **5 tools**: 2 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `search_components` | `category` (string, required; cpu, cpu-cooler, motherboard, memory, internal-hard-drive, video-card, case, power-supply, os, monitor, sound-card, wired-network-card, wireless-network-card, headphones, keyboard, mouse, speakers, webcam, case-accessory, case-fan, fan-controller, thermal-paste, external-hard-drive, optical-drive, ups); `compatible_only` (string, optional; false); `country` (string, optional; us, au, at, be, ca, cz, dk, fi, fr, de, hu, ie, it, nl, nz, no, pl, pt, ro, sa, sk, es, se, uk); `filter_m` (string, optional); `output` (string, optional; json); `page` (integer, optional); `price_max` (string, optional); `price_min` (string, optional); `query` (string, optional); `sort` (string, optional) | Search components | Original API response; business fields and completeness are provider-dependent. |
-| `get_component` | `country` (string, optional; us, au, at, be, ca, cz, dk, fi, fr, de, hu, ie, it, nl, nz, no, pl, pt, ro, sa, sk, es, se, uk); `history_days` (string, optional; 30, 90, 180, 365, 730); `id` (string, required); `output` (string, optional; json) | Get component | Original API response; business fields and completeness are provider-dependent. |
+| `search_components` | `category` (string, required; cpu, cpu-cooler, motherboard, memory, internal-hard-drive, video-card, case, power-supply, os, monitor, sound-card, wired-network-card, wireless-network-card, headphones, keyboard, mouse, speakers, webcam, case-accessory, case-fan, fan-controller, thermal-paste, external-hard-drive, optical-drive, ups); `compatible_only` (string, optional; false); `country` (string, optional; us, au, at, be, ca, cz, dk, fi, fr, de, hu, ie, it, nl, nz, no, pl, pt, ro, sa, sk, es, se, uk); `filter_m` (string, optional); `output` (string, optional; json); `page` (integer, optional); `price_max` (string, optional); `price_min` (string, optional); `query` (string, optional); `sort` (string, optional) | Search components | `id`, `name`, `url`, `specs`; fields and completeness are provider-dependent. |
+| `get_component` | `country` (string, optional; us, au, at, be, ca, cz, dk, fi, fr, de, hu, ie, it, nl, nz, no, pl, pt, ro, sa, sk, es, se, uk); `history_days` (string, optional; 30, 90, 180, 365, 730); `id` (string, required); `output` (string, optional; json) | Get component | `id`, `name`, `url`; fields and completeness are provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 
 Read component listings and a supplied component ID with country context. A compatibility filter is not a full build validation; preserve sockets, units, prices and dates. No purchase or guaranteed system compatibility.
+
+
+Some component pages return identity and rating metadata with no specification, seller-price or history rows. Report those sections as unavailable rather than inferring values.
 
 ### Utility Tools (Free, No API Key Required)
 
