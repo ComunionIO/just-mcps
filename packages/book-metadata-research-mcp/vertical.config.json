@@ -1,0 +1,213 @@
+{
+  "packageName": "@openanysi/book-metadata-research-mcp",
+  "instructions": "Book Metadata Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_books",
+      "api": "apish_get_books_v1_search",
+      "title": "Search books",
+      "description": "Search books. Inspect get_tool_info before this atomic read-only request. Bibliographic discovery, ISBN lookup and edition IDs identify different levels of a work. Distinguish work, edition, author and publication date; this package does not download or reproduce full books.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "author": {
+            "description": "Author.",
+            "type": "string"
+          },
+          "ebook_access": {
+            "description": "Ebook access.",
+            "enum": [
+              "public",
+              "borrowable",
+              "printdisabled"
+            ],
+            "type": "string"
+          },
+          "from_year": {
+            "description": "From year.",
+            "type": "integer"
+          },
+          "has_fulltext": {
+            "description": "Has fulltext.",
+            "type": "boolean"
+          },
+          "isbn": {
+            "description": "Isbn.",
+            "type": "string"
+          },
+          "language": {
+            "description": "Language.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Limit.",
+            "type": "integer"
+          },
+          "output": {
+            "description": "Output.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "Page.",
+            "type": "integer"
+          },
+          "person": {
+            "description": "Person.",
+            "type": "string"
+          },
+          "place": {
+            "description": "Place.",
+            "type": "string"
+          },
+          "publisher": {
+            "description": "Publisher.",
+            "type": "string"
+          },
+          "query": {
+            "description": "Query.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Sort.",
+            "enum": [
+              "relevance",
+              "new",
+              "old",
+              "rating",
+              "editions",
+              "title",
+              "random"
+            ],
+            "type": "string"
+          },
+          "subject": {
+            "description": "Subject.",
+            "type": "string"
+          },
+          "time": {
+            "description": "Time.",
+            "type": "string"
+          },
+          "title": {
+            "description": "Title.",
+            "type": "string"
+          },
+          "to_year": {
+            "description": "To year.",
+            "type": "integer"
+          }
+        },
+        "required": []
+      },
+      "inputMapping": {
+        "author": "author",
+        "ebook_access": "ebook_access",
+        "from_year": "from_year",
+        "has_fulltext": "has_fulltext",
+        "isbn": "isbn",
+        "language": "language",
+        "limit": "limit",
+        "output": "output",
+        "page": "page",
+        "person": "person",
+        "place": "place",
+        "publisher": "publisher",
+        "query": "q",
+        "sort": "sort",
+        "subject": "subject",
+        "time": "time",
+        "title": "title",
+        "to_year": "to_year"
+      }
+    },
+    {
+      "name": "get_book_by_isbn",
+      "api": "apish_get_books_v1_isbn",
+      "title": "Get book by isbn",
+      "description": "Get book by isbn. Inspect get_tool_info before this atomic read-only request. Bibliographic discovery, ISBN lookup and edition IDs identify different levels of a work. Distinguish work, edition, author and publication date; this package does not download or reproduce full books.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "isbn": {
+            "description": "Isbn.",
+            "type": "string"
+          },
+          "output": {
+            "description": "Output.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "isbn"
+        ]
+      },
+      "inputMapping": {
+        "isbn": "isbn",
+        "output": "output"
+      }
+    },
+    {
+      "name": "get_edition",
+      "api": "apish_get_books_v1_edition",
+      "title": "Get edition",
+      "description": "Get edition. Inspect get_tool_info before this atomic read-only request. Bibliographic discovery, ISBN lookup and edition IDs identify different levels of a work. Distinguish work, edition, author and publication date; this package does not download or reproduce full books.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "Id.",
+            "type": "string"
+          },
+          "output": {
+            "description": "Output.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "inputMapping": {
+        "id": "id",
+        "output": "output"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}

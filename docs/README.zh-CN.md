@@ -133,6 +133,7 @@
 | `@openanysi/biodiversity-observation-research-mcp` | 6 | 物种与生物多样性观察数据研究 | [EN](../packages/biodiversity-observation-research-mcp/README.md) · [中文](../packages/biodiversity-observation-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/university-directory-research-mcp` | 5 | 大学目录与排名资料研究 | [EN](../packages/university-directory-research-mcp/README.md) · [中文](../packages/university-directory-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/course-catalog-research-mcp` | 6 | 课程发现、课程资料与学习路径研究 | [EN](../packages/course-catalog-research-mcp/README.md) · [中文](../packages/course-catalog-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/book-metadata-research-mcp` | 6 | 图书、版本和作者资料研究 | [EN](../packages/book-metadata-research-mcp/README.md) · [中文](../packages/book-metadata-research-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 
