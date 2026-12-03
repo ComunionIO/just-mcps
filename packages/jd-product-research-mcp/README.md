@@ -115,8 +115,8 @@ The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `search_products` | `query` (string, required); `page` (string, optional) | Search products | Original API response; business fields and completeness are provider-dependent. |
-| `get_product` | `item_id` (string, required) | Get product | Original API response; business fields and completeness are provider-dependent. |
+| `search_products` | `query` (string, required); `page` (string, optional); `allow_fallback` (optional boolean, default `true`); `max_total_cost_usd` (optional positive USD string) | Search products | Source-dependent; backup records may include `wareId`, `wname`, `jdPrice`, `imageurl`. |
+| `get_product` | `item_id` (string, required); `allow_fallback` (optional boolean, default `true`); `max_total_cost_usd` (optional positive USD string) | Get product | Source-dependent; backup records may include `num_iid`, `title`, `price`, `brand`, `skus`. |
 | `get_product_reviews` | `item_id` (string, required); `page` (string, optional) | Get product reviews | Original API response; business fields and completeness are provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
@@ -138,8 +138,8 @@ A compatible backup is enabled by default for `search_products`, `get_product`. 
 
 | Tool | Supported backup scope |
 | --- | --- |
-| `search_products` | First-page keyword product search, retaining exact string SKU IDs; response layouts and sample coverage may differ. |
-| `get_product` | The exact supplied product ID, with returned item identity verified. |
+| `search_products` | Source-dependent; backup records may include `wareId`, `wname`, `jdPrice`, `imageurl`. |
+| `get_product` | Source-dependent; backup records may include `num_iid`, `title`, `price`, `brand`, `skus`. |
 
 For these tools only, `allow_fallback` is an optional boolean (default `true`); `max_total_cost_usd` is an optional positive decimal USD string with at most six decimal places. The default total ceiling is the larger inspected route quote. An existing `max_cost_usd` remains a stricter cap. Set `allow_fallback: false` to use only the primary route.
 
@@ -190,7 +190,7 @@ Your client agent writes the report. `get_workflow` supplies instructions and a 
 
 ### Does it paginate or retry automatically?
 
-No. The client selects each subsequent page, and uncertain requests are not replayed automatically. Keep cursors within their original operation and query context.
+The client chooses subsequent pages. Eligible tools can use one compatible backup after a confirmed safe, uncharged failure; uncertain requests are never replayed. Keep cursors within their original route and query context.
 
 ### What if I need another capability?
 
