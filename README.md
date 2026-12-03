@@ -100,6 +100,7 @@ English | [简体中文](docs/README.zh-CN.md)
 | `@openanysi/ev-charging-location-mcp` | 6 | Research EV charging locations and available station information. | [EN](packages/ev-charging-location-mcp/README.md) · [中文](packages/ev-charging-location-mcp/docs/README.zh-CN.md) |
 | `@openanysi/event-conference-research-mcp` | 5 | Research conferences and public events for business and attendance planning. | [EN](packages/event-conference-research-mcp/README.md) · [中文](packages/event-conference-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/docker-image-research-mcp` | 6 | Research Docker Hub images, tags and available repository metadata. | [EN](packages/docker-image-research-mcp/README.md) · [中文](packages/docker-image-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/news-source-research-mcp` | 5 | Research news search results and RSS sources for evidence-based briefs. | [EN](packages/news-source-research-mcp/README.md) · [中文](packages/news-source-research-mcp/docs/README.zh-CN.md) |
 
 ## Quick Start
 
