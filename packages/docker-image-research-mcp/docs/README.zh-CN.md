@@ -116,9 +116,9 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `search_images` | `architecture` (string, optional); `category` (string, optional); `limit` (integer, optional); `official` (string, optional); values: `true`, `false`; `open_source` (string, optional); values: `true`, `false`; `os` (string, optional); values: `linux`, `windows`; `output` (string, optional); values: `json`; `page` (integer, optional); `query` (string, optional); `sort` (string, optional); values: `best_match`, `pull_count`, `updated_at`; `type` (string, optional); values: `image`, `extension`, `plugin`; `verified` (string, optional); values: `true`, `false` | Search images | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `list_image_tags` | `limit` (integer, optional); `name` (string, required); `output` (string, optional); values: `json`; `page` (integer, optional); `query` (string, optional); `sort` (string, optional); values: `last_updated`, `name` | List image tags | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `get_repository` | `name` (string, required); `output` (string, optional); values: `json` | Get repository | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `search_images` | `architecture` (string, optional); `category` (string, optional); `limit` (integer, optional); `official` (string, optional); values: `true`, `false`; `open_source` (string, optional); values: `true`, `false`; `os` (string, optional); values: `linux`, `windows`; `output` (string, optional); values: `json`; `page` (integer, optional); `query` (string, optional); `sort` (string, optional); values: `best_match`, `pull_count`, `updated_at`; `type` (string, optional); values: `image`, `extension`, `plugin`; `verified` (string, optional); values: `true`, `false` | Search images | `name`, `namespace`, `description`, `url`, `official`；字段及完整性由来源决定。 |
+| `list_image_tags` | `limit` (integer, optional); `name` (string, required); `output` (string, optional); values: `json`; `page` (integer, optional); `query` (string, optional); `sort` (string, optional); values: `last_updated`, `name` | List image tags | `name`, `digest`, `size_bytes`, `images`, `last_updated`；字段及完整性由来源决定。 |
+| `get_repository` | `name` (string, required); `output` (string, optional); values: `json` | Get repository | `name`, `namespace`, `full_name`, `description`, `stars`；字段及完整性由来源决定。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 

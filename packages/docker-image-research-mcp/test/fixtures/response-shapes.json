@@ -1,0 +1,16 @@
+[
+  {
+    "tool": "search_images",
+    "hints": {
+      "itemsPath": "/data/items"
+    },
+    "evidence": "Pointer observed in authorized real response; test values are synthetic."
+  },
+  {
+    "tool": "list_image_tags",
+    "hints": {
+      "itemsPath": "/data/items"
+    },
+    "evidence": "Pointer observed in authorized real response; test values are synthetic."
+  }
+]

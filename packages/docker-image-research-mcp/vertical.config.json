@@ -105,6 +105,9 @@
         "sort": "sort",
         "type": "type",
         "verified": "verified"
+      },
+      "resultHints": {
+        "itemsPath": "/data/items"
       }
     },
     {
@@ -160,6 +163,9 @@
         "page": "page",
         "query": "q",
         "sort": "sort"
+      },
+      "resultHints": {
+        "itemsPath": "/data/items"
       }
     },
     {
