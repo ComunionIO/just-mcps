@@ -88,6 +88,7 @@ English | [简体中文](docs/README.zh-CN.md)
 | `@openanysi/facebook-page-research-mcp` | 6 | Research public Facebook pages, posts and available comment samples. | [EN](packages/facebook-page-research-mcp/README.md) · [中文](packages/facebook-page-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/aliexpress-product-research-mcp` | 5 | Research AliExpress product search results and available product information. | [EN](packages/aliexpress-product-research-mcp/README.md) · [中文](packages/aliexpress-product-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/ebay-marketplace-research-mcp` | 6 | Research eBay listing data and available seller information. | [EN](packages/ebay-marketplace-research-mcp/README.md) · [中文](packages/ebay-marketplace-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/etsy-product-research-mcp` | 5 | Research Etsy search results and available product details. | [EN](packages/etsy-product-research-mcp/README.md) · [中文](packages/etsy-product-research-mcp/docs/README.zh-CN.md) |
 
 ## Quick Start
 

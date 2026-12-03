@@ -1,0 +1,202 @@
+[
+  {
+    "tool": "search_products",
+    "input": {
+      "request": {
+        "query": "ceramic mug"
+      }
+    },
+    "contract": {
+      "api": "litescrape_post_api_etsy_search",
+      "api_version": "bc9a04e46cabcc6df1faf8adeac49d3f0767d3b87d5707b546e19f82737e9bbf",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "additionalProperties": false,
+            "description": "Search Etsy listings with prices.",
+            "examples": [
+              {
+                "query": "ceramic mug"
+              }
+            ],
+            "properties": {
+              "page": {
+                "default": 1,
+                "description": "One-based result page.",
+                "maximum": 100,
+                "minimum": 1,
+                "title": "Page",
+                "type": "integer",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "summary": "One-based result page."
+                }
+              },
+              "query": {
+                "description": "Product keywords to search for.",
+                "maxLength": 500,
+                "minLength": 1,
+                "title": "Query",
+                "type": "string",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "summary": "Product keywords to search for."
+                },
+                "x-retail-text": true
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "title": "Request",
+            "type": "object"
+          },
+          "timeout": {
+            "description": "Total request execution budget in seconds, greater than 0 and at most 90. Supply in the query string for GET or POST. page_timeout cannot extend this budget.",
+            "maximum": 90,
+            "type": "number"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "150",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.00015",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.00015 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api retrieved 2026-12-03. Fixture examples validate the input contract only and do not establish business availability."
+  },
+  {
+    "tool": "get_product",
+    "input": {
+      "request": {
+        "url": "https://www.etsy.com/listing/1510223855/the-libby-travel-mug-hand-thrown-ceramic"
+      }
+    },
+    "contract": {
+      "api": "litescrape_post_api_etsy_product",
+      "api_version": "f191579e7b05dd242cad627b4489d890baa1283ee7340fc8d68b7f23d7a8a950",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "additionalProperties": false,
+            "description": "Get an Etsy listing's details and price.",
+            "examples": [
+              {
+                "url": "https://www.etsy.com/listing/1510223855/the-libby-travel-mug-hand-thrown-ceramic"
+              }
+            ],
+            "properties": {
+              "url": {
+                "description": "Public HTTPS product URL on this retailer's site.",
+                "maxLength": 4096,
+                "minLength": 1,
+                "title": "Url",
+                "type": "string",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "summary": "Public HTTPS product URL on this retailer's site."
+                },
+                "x-retail-product": {
+                  "hosts": [
+                    "www.etsy.com"
+                  ],
+                  "pathPattern": "/(?:[a-z]{2}/)?listing/(\\d+)(?:/[^/]+)?/?"
+                }
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "title": "Request",
+            "type": "object"
+          },
+          "timeout": {
+            "description": "Total request execution budget in seconds, greater than 0 and at most 90. Supply in the query string for GET or POST. page_timeout cannot extend this budget.",
+            "maximum": 90,
+            "type": "number"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "150",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.00015",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.00015 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api retrieved 2026-12-03. Fixture examples validate the input contract only and do not establish business availability."
+  }
+]
