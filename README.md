@@ -109,6 +109,7 @@ English | [简体中文](docs/README.zh-CN.md)
 | `@openanysi/remote-job-research-mcp` | 5 | Research public remote-job listings for supplied role and location criteria. | [EN](packages/remote-job-research-mcp/README.md) · [中文](packages/remote-job-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/china-tender-bid-mcp` | 5 | Research Chinese tender participants and company tender or award records for procurement research. | [EN](packages/china-tender-bid-mcp/README.md) · [中文](packages/china-tender-bid-mcp/docs/README.zh-CN.md) |
 | `@openanysi/vc-startup-funding-research-mcp` | 6 | Search startup funding rounds and research company funding histories and round investors. | [EN](packages/vc-startup-funding-research-mcp/README.md) · [中文](packages/vc-startup-funding-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/telegram-channel-research-mcp` | 6 | Research known public Telegram channels, recent post samples and individual posts. | [EN](packages/telegram-channel-research-mcp/README.md) · [中文](packages/telegram-channel-research-mcp/docs/README.zh-CN.md) |
 
 ## Quick Start
 

@@ -1,0 +1,102 @@
+{
+  "packageName": "@openanysi/telegram-channel-research-mcp",
+  "instructions": "Telegram Channel Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "get_channel",
+      "api": "scrapecreators_get_v1_telegram_channel",
+      "title": "Get channel",
+      "description": "Get channel. Inspect get_tool_info before this single read-only request. Read a supplied public channel handle, one page of posts or a specific public post URL. No platform-wide discovery, private groups, member lists, real-time monitoring or messages are included.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "handle": {
+            "description": "Public Telegram handle, @handle, or t.me channel URL.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "handle"
+        ]
+      },
+      "inputMapping": {
+        "handle": "handle"
+      }
+    },
+    {
+      "name": "list_channel_posts",
+      "api": "scrapecreators_get_v1_telegram_channel_posts",
+      "title": "List channel posts",
+      "description": "List channel posts. Inspect get_tool_info before this single read-only request. Read a supplied public channel handle, one page of posts or a specific public post URL. No platform-wide discovery, private groups, member lists, real-time monitoring or messages are included.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "description": "Numeric cursor returned by the previous page. Omit it for the latest posts.",
+            "type": "string"
+          },
+          "handle": {
+            "description": "Public Telegram handle, @handle, or t.me channel URL.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "handle"
+        ]
+      },
+      "inputMapping": {
+        "cursor": "cursor",
+        "handle": "handle"
+      }
+    },
+    {
+      "name": "get_post",
+      "api": "scrapecreators_get_v1_telegram_post",
+      "title": "Get post",
+      "description": "Get post. Inspect get_tool_info before this single read-only request. Read a supplied public channel handle, one page of posts or a specific public post URL. No platform-wide discovery, private groups, member lists, real-time monitoring or messages are included.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "url": {
+            "description": "Public Telegram post URL.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "inputMapping": {
+        "url": "url"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}
