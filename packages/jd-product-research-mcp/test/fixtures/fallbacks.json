@@ -1,0 +1,585 @@
+[
+  {
+    "tool": "search_products",
+    "input": {
+      "query": "fixture research",
+      "page": "1"
+    },
+    "backup_input": {
+      "keyword": "fixture research",
+      "page": "1"
+    },
+    "response": {
+      "http_status": 200,
+      "request_id": "synthetic-backup",
+      "data": {
+        "openany_cost": 0,
+        "code": 0,
+        "data": {
+          "wareInfo": [
+            {
+              "wareId": "synthetic-record",
+              "wname": "Synthetic record"
+            }
+          ]
+        }
+      }
+    },
+    "contract": {
+      "api": "justoneapi_get_api_jd_search_item_list_v3",
+      "api_id": "18306232-55ac-4c11-839a-0c317870e861",
+      "api_version": "9c77695cfd6ffa990e20a0d490cb2cb48b35a9c2a9dd01e9eab26c95d42b5ef3",
+      "benefits": {
+        "applicability": "OpenAny account benefits are subject to eligibility and are separate from API and model prices.",
+        "checkAccount": {
+          "tool": "get_account",
+          "url": "https://openany.si/dashboard/?page=api-keys"
+        },
+        "publicPolicy": {
+          "version": 1,
+          "policyRevision": "5b6d032b07585f5e229468dda4e94017fe3103db1a3c4fa49601aee7a7499789",
+          "status": "available",
+          "asOf": "2026-12-03T13:21:17.208Z",
+          "lang": "en",
+          "summary": "Eligible Agent newcomers automatically receive trial credit after registration. Referral rewards use each invited user's cumulative qualifying top-ups and marginal tiers, and are automatically credited to the inviter's OpenAny balance. See the current rules.",
+          "links": {
+            "account": "https://openany.si/dashboard/?page=api-keys",
+            "register": "https://openany.si/dashboard/?page=api-keys",
+            "topUp": "https://openany.si/dashboard/?page=credits",
+            "setup": "https://openany.si/setup.md",
+            "referralRules": "https://openany.si/dashboard/?page=rewards&rewardsTab=referral",
+            "publicPolicy": "https://openany.si/api/v1/agent-onboarding"
+          },
+          "signupCredit": {
+            "automatic": true,
+            "status": "enabled",
+            "amountMicroUsd": "100000",
+            "currency": "USD",
+            "eligibleChannels": [
+              "agent_wallet",
+              "cli_email"
+            ],
+            "rulesUrl": "https://openany.si/api/v1/agent-onboarding"
+          },
+          "referralReward": {
+            "automatic": true,
+            "recipient": "inviter",
+            "rulesUrl": "https://openany.si/dashboard/?page=rewards&rewardsTab=referral",
+            "tiers": [
+              {
+                "fromMicroUsd": "10000000",
+                "toMicroUsd": "499000000",
+                "displayFromMicroUsd": "10000000",
+                "displayToMicroUsd": "499000000",
+                "rateBps": 500
+              },
+              {
+                "fromMicroUsd": "500000000",
+                "toMicroUsd": "1000000000",
+                "displayFromMicroUsd": "500000000",
+                "displayToMicroUsd": "999000000",
+                "rateBps": 450
+              },
+              {
+                "fromMicroUsd": "1000000000",
+                "toMicroUsd": "5000000000",
+                "displayFromMicroUsd": "1000000000",
+                "displayToMicroUsd": "4999000000",
+                "rateBps": 400
+              },
+              {
+                "fromMicroUsd": "5000000000",
+                "toMicroUsd": "10000000000",
+                "displayFromMicroUsd": "5000000000",
+                "displayToMicroUsd": "10000000000",
+                "rateBps": 350
+              }
+            ],
+            "minimumTopupMicroUsd": "10000000",
+            "minimumIsExclusive": true,
+            "capMicroUsd": "10000000000",
+            "capAppliesTo": "cumulative_topups_per_invited_user",
+            "calculation": "marginal_tiers"
+          }
+        },
+        "rulesUrl": "https://openany.si/api/v1/agent-onboarding"
+      },
+      "capability": {
+        "id": "6ce3df7b-1ae5-4442-9753-0a3c2191f74b",
+        "key": "justoneapi.operation.a9ace457db056ec705da",
+        "name": "Jdcom JD.com Product Search (V3) API",
+        "description": "Get Jdcom JD.com Product Search (V3) data via REST or OpenAny MCP—with pay-per-use pricing and no subscription. Powered by JustOneAPI, pass parameters such as keyword, page, sort, and retrieve structured data including business status code, returned hc cid1 field, returned hc cid2 field, returned hc"
+      },
+      "categories": [
+        "e-commerce",
+        "data"
+      ],
+      "data_platform": "jdcom",
+      "data_product": "general",
+      "description": "Get Jdcom JD.com Product Search (V3) data via REST or OpenAny MCP—with pay-per-use pricing and no subscription. Powered by JustOneAPI, pass parameters such as keyword, page, sort, and retrieve structured data including business status code, returned hc cid1 field, returned hc cid2 field, returned hc cid3 field, and returned merge skutype field to search interfaces and source review, and integration reference.\nUses the caller's OpenAny gateway credentials. Charges and authorization are determined by the gateway.",
+      "examples": {
+        "items": [
+          {
+            "input": {
+              "keyword": "手机",
+              "page": "1",
+              "sort": "0"
+            },
+            "kind": "example",
+            "name": "Third-party reference · OpenAny testnet verified pair"
+          }
+        ],
+        "status": "available",
+        "supplier_verified": false,
+        "validation": "mcp_schema_and_http_encoding"
+      },
+      "input_guidance": "Read input_schema for conditional and cross-field constraints. Examples preserve public business parameters and pass the current MCP schema and HTTP encoder; upstream acceptance is not verified. Templates require replacement of placeholder_paths. An empty_request accepts input {} locally. supported_media_types describes service capabilities, not this API's guaranteed response format.",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "brand": {
+            "description": "Brand name, for example iQOO or iPhone.",
+            "type": "string"
+          },
+          "cid": {
+            "description": "Numeric category ID used to filter the search results.",
+            "type": "string"
+          },
+          "cidLevel": {
+            "description": "Category ID level: 1 for a first-level category, 2 for a second-level category, or 3 for a third-level category.\n\nAvailable Values:\n- `1`: First-level category\n- `2`: Second-level category\n- `3`: Third-level category",
+            "enum": [
+              "1",
+              "2",
+              "3"
+            ],
+            "type": "string"
+          },
+          "keyword": {
+            "description": "Search keyword. Required even when a category is selected.",
+            "type": "string"
+          },
+          "page": {
+            "description": "Page number, starting at 1.",
+            "type": "string"
+          },
+          "priceInterval": {
+            "description": "Price range in minimum-maximum format, for example 0-100. Both values must be non-negative and the minimum must not exceed the maximum.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Sort order for the search results.\n\nAvailable Values:\n- `0`: Comprehensive sorting\n- `1`: Sort by sales volume\n- `2`: Price, highest first\n- `3`: Price, lowest first\n- `6`: Sort by comments",
+            "enum": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "6"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "keyword"
+        ],
+        "type": "object"
+      },
+      "kind": "api",
+      "limitations": null,
+      "metadata_available": true,
+      "method": "GET",
+      "price_summary": {
+        "amount_usd": "0.046154",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "description": "USD 0.046154 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "46154",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "provider": "justoneapi",
+      "public_path": "/v1/agent-apis/justoneapi/api/jd/search-item-list/v3",
+      "required_inputs": [
+        {
+          "description": "Search keyword. Required even when a category is selected.",
+          "path": "/keyword",
+          "scope": "request",
+          "type": "string"
+        }
+      ],
+      "response_hint": {
+        "authoritative": false,
+        "sample_http_status": 200,
+        "shape": {
+          "fields": [
+            "code",
+            "data",
+            "message",
+            "openany_cost",
+            "recordTime",
+            "requestId",
+            "requestParams"
+          ],
+          "items": null,
+          "type": "object"
+        },
+        "source": "public_sample_structure",
+        "status": "available",
+        "supported_media_types": [
+          "application/json",
+          "application/*+json",
+          "text/plain",
+          "text/markdown"
+        ]
+      },
+      "title": "JD.com Product Search API (V3)"
+    },
+    "primary_contract": {
+      "api": "justoneapi_get_api_jd_search_item_list_v1",
+      "api_version": "625454f12f70dd1ce55a5a10e30aa1ce668a0f7a9e971a01cfde30c1f9940900",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "keyword": {
+            "description": "Search keyword.",
+            "type": "string"
+          },
+          "page": {
+            "description": "Page number for pagination.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "keyword"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "23077",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.023077",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "description": "USD 0.023077 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "template_only"
+      }
+    },
+    "incompatible_input": {
+      "query": "fixture research",
+      "page": "2"
+    },
+    "provenance": "Public catalog contracts; synthetic business content for offline protocol tests. No real credentials or collected business content."
+  },
+  {
+    "tool": "get_product",
+    "input": {
+      "item_id": "123456789012"
+    },
+    "backup_input": {
+      "itemId": "123456789012"
+    },
+    "response": {
+      "http_status": 200,
+      "request_id": "synthetic-backup",
+      "data": {
+        "openany_cost": 0,
+        "code": 0,
+        "data": {
+          "num_iid": "123456789012",
+          "title": "Synthetic record"
+        }
+      }
+    },
+    "contract": {
+      "api": "justoneapi_get_api_jd_get_item_detail_v3",
+      "api_id": "25f303a0-e695-4f4f-a5ae-c6887bd11927",
+      "api_version": "f34419e8fbfbc289f3769301d235efc192b19534885838a49b910e2c2188c9c7",
+      "benefits": {
+        "applicability": "OpenAny account benefits are subject to eligibility and are separate from API and model prices.",
+        "checkAccount": {
+          "tool": "get_account",
+          "url": "https://openany.si/dashboard/?page=api-keys"
+        },
+        "publicPolicy": {
+          "version": 1,
+          "policyRevision": "5b6d032b07585f5e229468dda4e94017fe3103db1a3c4fa49601aee7a7499789",
+          "status": "available",
+          "asOf": "2026-12-03T13:21:17.208Z",
+          "lang": "en",
+          "summary": "Eligible Agent newcomers automatically receive trial credit after registration. Referral rewards use each invited user's cumulative qualifying top-ups and marginal tiers, and are automatically credited to the inviter's OpenAny balance. See the current rules.",
+          "links": {
+            "account": "https://openany.si/dashboard/?page=api-keys",
+            "register": "https://openany.si/dashboard/?page=api-keys",
+            "topUp": "https://openany.si/dashboard/?page=credits",
+            "setup": "https://openany.si/setup.md",
+            "referralRules": "https://openany.si/dashboard/?page=rewards&rewardsTab=referral",
+            "publicPolicy": "https://openany.si/api/v1/agent-onboarding"
+          },
+          "signupCredit": {
+            "automatic": true,
+            "status": "enabled",
+            "amountMicroUsd": "100000",
+            "currency": "USD",
+            "eligibleChannels": [
+              "agent_wallet",
+              "cli_email"
+            ],
+            "rulesUrl": "https://openany.si/api/v1/agent-onboarding"
+          },
+          "referralReward": {
+            "automatic": true,
+            "recipient": "inviter",
+            "rulesUrl": "https://openany.si/dashboard/?page=rewards&rewardsTab=referral",
+            "tiers": [
+              {
+                "fromMicroUsd": "10000000",
+                "toMicroUsd": "499000000",
+                "displayFromMicroUsd": "10000000",
+                "displayToMicroUsd": "499000000",
+                "rateBps": 500
+              },
+              {
+                "fromMicroUsd": "500000000",
+                "toMicroUsd": "1000000000",
+                "displayFromMicroUsd": "500000000",
+                "displayToMicroUsd": "999000000",
+                "rateBps": 450
+              },
+              {
+                "fromMicroUsd": "1000000000",
+                "toMicroUsd": "5000000000",
+                "displayFromMicroUsd": "1000000000",
+                "displayToMicroUsd": "4999000000",
+                "rateBps": 400
+              },
+              {
+                "fromMicroUsd": "5000000000",
+                "toMicroUsd": "10000000000",
+                "displayFromMicroUsd": "5000000000",
+                "displayToMicroUsd": "10000000000",
+                "rateBps": 350
+              }
+            ],
+            "minimumTopupMicroUsd": "10000000",
+            "minimumIsExclusive": true,
+            "capMicroUsd": "10000000000",
+            "capAppliesTo": "cumulative_topups_per_invited_user",
+            "calculation": "marginal_tiers"
+          }
+        },
+        "rulesUrl": "https://openany.si/api/v1/agent-onboarding"
+      },
+      "capability": {
+        "id": "4d7920f7-d1c9-401e-83c6-0cb91cde3965",
+        "key": "justoneapi.operation.a405608a562e789c569b",
+        "name": "Jdcom JD.com Product Details (V3) API",
+        "description": "Get Jdcom JD.com Product Details (V3) data via REST or OpenAny MCP—with pay-per-use pricing and no subscription. Powered by JustOneAPI, pass parameters such as itemId, and retrieve structured data including business status code, title, returned ddf field, returned brand field, and returned brand id "
+      },
+      "categories": [
+        "e-commerce",
+        "data"
+      ],
+      "data_platform": "jdcom",
+      "data_product": "general",
+      "description": "Get Jdcom JD.com Product Details (V3) data via REST or OpenAny MCP—with pay-per-use pricing and no subscription. Powered by JustOneAPI, pass parameters such as itemId, and retrieve structured data including business status code, title, returned ddf field, returned brand field, and returned brand id field for application integration and result review, and integration reference.\nUses the caller's OpenAny gateway credentials. Charges and authorization are determined by the gateway.",
+      "examples": {
+        "items": [
+          {
+            "input": {
+              "itemId": "<REPLACE_ITEMID>"
+            },
+            "kind": "template",
+            "name": "Official example · Historical response; independent request temp",
+            "placeholder_paths": [
+              "/itemId"
+            ]
+          }
+        ],
+        "status": "template_only",
+        "supplier_verified": false,
+        "validation": "mcp_schema_and_http_encoding"
+      },
+      "input_guidance": "Read input_schema for conditional and cross-field constraints. Examples preserve public business parameters and pass the current MCP schema and HTTP encoder; upstream acceptance is not verified. Templates require replacement of placeholder_paths. An empty_request accepts input {} locally. supported_media_types describes service capabilities, not this API's guaranteed response format.",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "itemId": {
+            "description": "A unique product identifier on JD.com (item ID).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "itemId"
+        ],
+        "type": "object"
+      },
+      "kind": "api",
+      "limitations": null,
+      "metadata_available": true,
+      "method": "GET",
+      "price_summary": {
+        "amount_usd": "0.061538",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "description": "USD 0.061538 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "61538",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "provider": "justoneapi",
+      "public_path": "/v1/agent-apis/justoneapi/api/jd/get-item-detail/v3",
+      "required_inputs": [
+        {
+          "description": "A unique product identifier on JD.com (item ID).",
+          "path": "/itemId",
+          "scope": "request",
+          "type": "string"
+        }
+      ],
+      "response_hint": {
+        "authoritative": false,
+        "sample_http_status": 200,
+        "shape": {
+          "fields": [
+            "code",
+            "data",
+            "message",
+            "recordTime"
+          ],
+          "items": null,
+          "type": "object"
+        },
+        "source": "public_sample_structure",
+        "status": "available",
+        "supported_media_types": [
+          "application/json",
+          "application/*+json",
+          "text/plain",
+          "text/markdown"
+        ]
+      },
+      "title": "JD.com Product Details API (V3)"
+    },
+    "primary_contract": {
+      "api": "justoneapi_get_api_jd_get_item_detail_v1",
+      "api_version": "8543360de4a2e371e25a65fa1e1f7939669f14cc7b3d29c63e31fe859dfae52d",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "itemId": {
+            "description": "A unique product identifier on JD.com (item ID).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "itemId"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "30769",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.030769",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "description": "USD 0.030769 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "template_only"
+      }
+    },
+    "incompatible_input": {
+      "item_id": "not-a-product-id"
+    },
+    "provenance": "Public catalog contracts; synthetic business content for offline protocol tests. No real credentials or collected business content."
+  }
+]

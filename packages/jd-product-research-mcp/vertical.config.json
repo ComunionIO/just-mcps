@@ -1,6 +1,6 @@
 {
   "packageName": "@openanysi/jd-product-research-mcp",
-  "instructions": "Jd Product Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "instructions": "Jd Product Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically. Compatible fallbacks are enabled by default where listed in get_tool_info. Inspect both quotes. Unknown execution or billing, parameter errors and successful empty/partial results never trigger another route. Preserve sample scope and source identities.",
   "bindings": [
     {
       "name": "search_products",
@@ -89,7 +89,7 @@
   "workflows": [
     {
       "id": "research",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": {
         "zh": "workflows/research.zh.md",
         "en": "workflows/research.en.md"
@@ -97,11 +97,130 @@
     },
     {
       "id": "evidence_brief",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": {
         "zh": "workflows/evidence-brief.zh.md",
         "en": "workflows/evidence-brief.en.md"
       }
     }
-  ]
+  ],
+  "fallbacks": {
+    "search_products": {
+      "adapter": "jd_search",
+      "rows": "/data/data/wareInfo",
+      "fields": [
+        "wareId",
+        "wname"
+      ],
+      "identity": null,
+      "scope": "First-page keyword product search, retaining exact string SKU IDs; response layouts and sample coverage may differ.",
+      "codes": [
+        0
+      ],
+      "binding": {
+        "name": "search_products_backup",
+        "api": "justoneapi_get_api_jd_search_item_list_v3",
+        "title": "Compatible read-only backup",
+        "description": "Internal alternative for the same research task.",
+        "readOnly": true,
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "brand": {
+              "description": "Brand name, for example iQOO or iPhone.",
+              "type": "string"
+            },
+            "cid": {
+              "description": "Numeric category ID used to filter the search results.",
+              "type": "string"
+            },
+            "cidLevel": {
+              "description": "Category ID level: 1 for a first-level category, 2 for a second-level category, or 3 for a third-level category.\n\nAvailable Values:\n- `1`: First-level category\n- `2`: Second-level category\n- `3`: Third-level category",
+              "enum": [
+                "1",
+                "2",
+                "3"
+              ],
+              "type": "string"
+            },
+            "keyword": {
+              "description": "Search keyword. Required even when a category is selected.",
+              "type": "string"
+            },
+            "page": {
+              "description": "Page number, starting at 1.",
+              "type": "string"
+            },
+            "priceInterval": {
+              "description": "Price range in minimum-maximum format, for example 0-100. Both values must be non-negative and the minimum must not exceed the maximum.",
+              "type": "string"
+            },
+            "sort": {
+              "description": "Sort order for the search results.\n\nAvailable Values:\n- `0`: Comprehensive sorting\n- `1`: Sort by sales volume\n- `2`: Price, highest first\n- `3`: Price, lowest first\n- `6`: Sort by comments",
+              "enum": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "6"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "keyword"
+          ],
+          "type": "object"
+        },
+        "inputMapping": {
+          "brand": "brand",
+          "cid": "cid",
+          "cidLevel": "cidLevel",
+          "keyword": "keyword",
+          "page": "page",
+          "priceInterval": "priceInterval",
+          "sort": "sort"
+        },
+        "resultHints": {
+          "itemsPath": "/data/data/wareInfo"
+        }
+      }
+    },
+    "get_product": {
+      "adapter": "jd_product",
+      "rows": "/data/data",
+      "fields": [
+        "num_iid",
+        "title"
+      ],
+      "identity": "jd_product",
+      "scope": "The exact supplied product ID, with returned item identity verified.",
+      "codes": [
+        0
+      ],
+      "binding": {
+        "name": "get_product_backup",
+        "api": "justoneapi_get_api_jd_get_item_detail_v3",
+        "title": "Compatible read-only backup",
+        "description": "Internal alternative for the same research task.",
+        "readOnly": true,
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "itemId": {
+              "description": "A unique product identifier on JD.com (item ID).",
+              "type": "string"
+            }
+          },
+          "required": [
+            "itemId"
+          ],
+          "type": "object"
+        },
+        "inputMapping": {
+          "itemId": "itemId"
+        }
+      }
+    }
+  }
 }
