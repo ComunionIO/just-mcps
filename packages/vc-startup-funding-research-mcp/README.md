@@ -122,6 +122,8 @@ Responses are passed through rather than normalized into an invented common busi
 
 Funding-round discovery, known-company funding history and known-round investors are distinct operations. Company UUIDs and deal UUIDs are not interchangeable; coverage may lag and request prices must be checked.
 
+Company history requires at least one company identifier. Round search requires a non-empty filter object, in addition to optional paging settings.
+
 ### Utility Tools (Free, No API Key Required)
 
 | Tool | Parameters | Behavior |

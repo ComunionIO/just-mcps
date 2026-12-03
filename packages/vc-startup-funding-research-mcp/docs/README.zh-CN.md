@@ -132,6 +132,8 @@
 | `get_workflow` | 必填 `workflow`；可选 `language`，zh/en，默认 zh | 读取指南；英文传 `language: "en"` |
 | `search_openany_capabilities` | 必填 `query`，1–256 字符；可选 `limit`，1–10，默认 5 | 查找候选能力，不执行 |
 
+企业融资历史至少需要一个企业标识；融资轮次搜索需要非空筛选对象，不能仅提供分页设置。
+
 ## 内置工作流指南
 
 `get_workflow` 返回客户端使用的说明和模板，本身不调用数据、模型，也不直接生成报告。
