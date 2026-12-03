@@ -96,6 +96,7 @@ English | [简体中文](docs/README.zh-CN.md)
 | `@openanysi/airbnb-listing-research-mcp` | 4 | Research available Airbnb search results for supplied travel criteria. | [EN](packages/airbnb-listing-research-mcp/README.md) · [中文](packages/airbnb-listing-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/zillow-property-research-mcp` | 5 | Research Zillow property listings and available property details. | [EN](packages/zillow-property-research-mcp/README.md) · [中文](packages/zillow-property-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/flight-fare-research-mcp` | 4 | Research available Google Flights itineraries and fare quotes for supplied routes and dates. | [EN](packages/flight-fare-research-mcp/README.md) · [中文](packages/flight-fare-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/airport-flight-status-research-mcp` | 5 | Research airline airborne-flight lists and available airport flight-board information. | [EN](packages/airport-flight-status-research-mcp/README.md) · [中文](packages/airport-flight-status-research-mcp/docs/README.zh-CN.md) |
 
 ## Quick Start
 

@@ -1,0 +1,142 @@
+{
+  "packageName": "@openanysi/airport-flight-status-research-mcp",
+  "instructions": "Airport Flight Status Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "list_airline_airborne_flights",
+      "api": "apish_get_flightaware_v1_operator_flights",
+      "title": "List airline airborne flights",
+      "description": "List airline airborne flights. Inspect get_tool_info before this single read-only request. List airborne flights for an airline ICAO code or read an airport board by IATA/ICAO code. Coverage and delay vary; these tools do not provide every flight trajectory or operational flight-safety guidance.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Airline ICAO code, e.g. `UAL`, `BAW`, `DAL`."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Row offset, a multiple of 20."
+          },
+          "order": {
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "type": "string",
+            "description": "Sort direction."
+          },
+          "output": {
+            "enum": [
+              "json"
+            ],
+            "type": "string",
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported."
+          },
+          "sort": {
+            "enum": [
+              "ident",
+              "type",
+              "origin",
+              "destination",
+              "departure",
+              "arrival"
+            ],
+            "type": "string",
+            "description": "Sort column."
+          }
+        },
+        "required": [
+          "code"
+        ]
+      },
+      "inputMapping": {
+        "code": "code",
+        "offset": "offset",
+        "order": "order",
+        "output": "output",
+        "sort": "sort"
+      }
+    },
+    {
+      "name": "get_airport_board",
+      "api": "apish_get_flightradar24_v1_airport",
+      "title": "Get airport board",
+      "description": "Get airport board. Inspect get_tool_info before this single read-only request. List airborne flights for an airline ICAO code or read an airport board by IATA/ICAO code. Coverage and delay vary; these tools do not provide every flight trajectory or operational flight-safety guidance.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "IATA or ICAO airport code, e.g. `JFK` or `KJFK`."
+          },
+          "date": {
+            "type": "string",
+            "description": "Show the board from this time: ISO date or date-time (UTC), or a Unix timestamp, e.g. `2026-11-02T08:00:00Z`. Default: now."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Flights per page, 1-100 (default 100)."
+          },
+          "mode": {
+            "enum": [
+              "arrivals",
+              "departures",
+              "ground"
+            ],
+            "type": "string",
+            "description": "Board: arrivals (default), departures or ground."
+          },
+          "output": {
+            "enum": [
+              "json"
+            ],
+            "type": "string",
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported."
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page, from 1."
+          }
+        },
+        "required": [
+          "code"
+        ]
+      },
+      "inputMapping": {
+        "code": "code",
+        "date": "date",
+        "limit": "limit",
+        "mode": "mode",
+        "output": "output",
+        "page": "page"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}
