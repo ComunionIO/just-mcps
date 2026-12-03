@@ -1,0 +1,205 @@
+{
+  "packageName": "@openanysi/web-archive-research-mcp",
+  "instructions": "Web Archive Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "list_snapshots",
+      "api": "apish_get_wayback_v1_snapshots",
+      "title": "List snapshots",
+      "description": "List snapshots. Inspect get_tool_info before this single read-only request. List captures, find a nearby dated capture or read archived content. Keep original and archived URLs, requested and actual snapshot dates distinct; gaps do not prove that a page never existed.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "collapse": {
+            "description": "One capture per hour, day, month, year, content or url.",
+            "enum": [
+              "hour",
+              "day",
+              "month",
+              "year",
+              "content",
+              "url"
+            ],
+            "type": "string"
+          },
+          "cursor": {
+            "description": "next_cursor from the previous page.",
+            "type": "string"
+          },
+          "from": {
+            "description": "From date: YYYY, YYYYMM, YYYYMMDD or YYYYMMDDhhmmss (dashes allowed).",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Captures per page, up to 1000 (default 100).",
+            "type": "integer"
+          },
+          "match": {
+            "description": "exact (default), prefix, host or domain.",
+            "enum": [
+              "exact",
+              "prefix",
+              "host",
+              "domain"
+            ],
+            "type": "string"
+          },
+          "mime": {
+            "description": "MIME type filter: text/html, application/pdf, image/*.",
+            "type": "string"
+          },
+          "order": {
+            "description": "oldest (default) or newest.",
+            "enum": [
+              "oldest",
+              "newest"
+            ],
+            "type": "string"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "status": {
+            "description": "HTTP status filter: 200, 3xx, !404.",
+            "type": "string"
+          },
+          "to": {
+            "description": "To date, same forms.",
+            "type": "string"
+          },
+          "url": {
+            "description": "A page link or a domain, with or without https://.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "inputMapping": {
+        "collapse": "collapse",
+        "cursor": "cursor",
+        "from": "from",
+        "limit": "limit",
+        "match": "match",
+        "mime": "mime",
+        "order": "order",
+        "output": "output",
+        "status": "status",
+        "to": "to",
+        "url": "url"
+      }
+    },
+    {
+      "name": "get_archived_page",
+      "api": "apish_get_wayback_v1_page",
+      "title": "Get archived page",
+      "description": "Get archived page. Inspect get_tool_info before this single read-only request. List captures, find a nearby dated capture or read archived content. Keep original and archived URLs, requested and actual snapshot dates distinct; gaps do not prove that a page never existed.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "format": {
+            "description": "markdown (default), text, html or raw.",
+            "enum": [
+              "markdown",
+              "text",
+              "html",
+              "raw"
+            ],
+            "type": "string"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "timestamp": {
+            "description": "Date: YYYY, YYYYMM, YYYYMMDD or YYYYMMDDhhmmss (dashes allowed).",
+            "type": "string"
+          },
+          "url": {
+            "description": "A page link or a domain, with or without https://.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "inputMapping": {
+        "format": "format",
+        "output": "output",
+        "timestamp": "timestamp",
+        "url": "url"
+      }
+    },
+    {
+      "name": "find_nearest_snapshot",
+      "api": "apish_get_wayback_v1_closest",
+      "title": "Find nearest snapshot",
+      "description": "Find nearest snapshot. Inspect get_tool_info before this single read-only request. List captures, find a nearby dated capture or read archived content. Keep original and archived URLs, requested and actual snapshot dates distinct; gaps do not prove that a page never existed.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "timestamp": {
+            "description": "Date: YYYY, YYYYMM, YYYYMMDD or YYYYMMDDhhmmss (dashes allowed).",
+            "type": "string"
+          },
+          "url": {
+            "description": "A page link or a domain, with or without https://.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "inputMapping": {
+        "output": "output",
+        "timestamp": "timestamp",
+        "url": "url"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}
