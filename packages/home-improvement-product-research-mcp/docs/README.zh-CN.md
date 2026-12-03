@@ -116,8 +116,8 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `search_home_depot` | `request` (object, required) | Search home depot | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `get_ikea_product` | `request` (object, required) | Get ikea product | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `search_home_depot` | `request` (object, required) | Search home depot | `product_id`, `title`, `url`, `price`；字段与完整性取决于实际来源。 |
+| `get_ikea_product` | `request` (object, required) | Get ikea product | `product_id`, `title`, `url`, `price`；字段与完整性取决于实际来源。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 
