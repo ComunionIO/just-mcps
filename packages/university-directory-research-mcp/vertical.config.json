@@ -54,6 +54,9 @@
         "page": "page",
         "query": "q",
         "state": "state"
+      },
+      "resultHints": {
+        "itemsPath": "/data/items"
       }
     },
     {
@@ -148,6 +151,9 @@
         "study_level": "study_level",
         "subject": "subject",
         "year": "year"
+      },
+      "resultHints": {
+        "itemsPath": "/data/items"
       }
     }
   ],

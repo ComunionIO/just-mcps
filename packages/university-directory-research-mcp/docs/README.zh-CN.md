@@ -116,8 +116,8 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `search_universities` | `country` (string, optional); `domain` (string, optional); `limit` (integer, optional); `output` (string, optional; json); `page` (integer, optional); `query` (string, optional); `state` (string, optional) | Search universities | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `get_rankings` | `city` (string, optional); `country` (string, optional); `order` (string, optional; asc, desc); `output` (string, optional; json); `page` (integer, optional); `per_page` (integer, optional); `query` (string, optional); `ranking` (string, optional); `region` (string, optional); `sort_by` (string, optional); `study_level` (string, optional; 2, 3, 4, 5); `subject` (string, optional); `year` (string, optional) | Get rankings | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `search_universities` | `country` (string, optional); `domain` (string, optional); `limit` (integer, optional); `output` (string, optional; json); `page` (integer, optional); `query` (string, optional); `state` (string, optional) | Search universities | `name`, `country`, `domains`, `web_pages`；字段与完整性取决于实际来源。 |
+| `get_rankings` | `city` (string, optional); `country` (string, optional); `order` (string, optional; asc, desc); `output` (string, optional; json); `page` (integer, optional); `per_page` (integer, optional); `query` (string, optional); `ranking` (string, optional); `region` (string, optional); `sort_by` (string, optional); `study_level` (string, optional; 2, 3, 4, 5); `subject` (string, optional); `year` (string, optional) | Get rankings | `id`, `name`, `rank`, `country`；字段与完整性取决于实际来源。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 
