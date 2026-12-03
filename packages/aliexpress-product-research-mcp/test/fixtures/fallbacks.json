@@ -1,0 +1,366 @@
+[
+  {
+    "tool": "search_products",
+    "input": {
+      "request": {
+        "query": "fixture product",
+        "page": 1
+      }
+    },
+    "backup_input": {
+      "q": "fixture product",
+      "page": "1"
+    },
+    "response": {
+      "http_status": 200,
+      "request_id": "synthetic-backup",
+      "data": {
+        "openany_cost": 0,
+        "code": 0,
+        "data": {
+          "result": {
+            "resultList": [
+              {
+                "item": {
+                  "itemId": "Synthetic record",
+                  "title": "Synthetic record"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "contract": {
+      "api": "justoneapi_get_api_aliexpress_search_products_v1",
+      "api_id": "7054e898-92b5-45a6-b5ba-3d820c69711a",
+      "api_version": "d095c2d537c70a86b33bd2d4fb28f5a31170da17ad7e9f5df7ce1b2228a248a4",
+      "benefits": {
+        "applicability": "OpenAny account benefits are subject to eligibility and are separate from API and model prices.",
+        "checkAccount": {
+          "tool": "get_account",
+          "url": "https://openany.si/dashboard/?page=api-keys"
+        },
+        "publicPolicy": {
+          "version": 1,
+          "policyRevision": "5b6d032b07585f5e229468dda4e94017fe3103db1a3c4fa49601aee7a7499789",
+          "status": "available",
+          "asOf": "2026-12-03T13:21:17.208Z",
+          "lang": "en",
+          "summary": "Eligible Agent newcomers automatically receive trial credit after registration. Referral rewards use each invited user's cumulative qualifying top-ups and marginal tiers, and are automatically credited to the inviter's OpenAny balance. See the current rules.",
+          "links": {
+            "account": "https://openany.si/dashboard/?page=api-keys",
+            "register": "https://openany.si/dashboard/?page=api-keys",
+            "topUp": "https://openany.si/dashboard/?page=credits",
+            "setup": "https://openany.si/setup.md",
+            "referralRules": "https://openany.si/dashboard/?page=rewards&rewardsTab=referral",
+            "publicPolicy": "https://openany.si/api/v1/agent-onboarding"
+          },
+          "signupCredit": {
+            "automatic": true,
+            "status": "enabled",
+            "amountMicroUsd": "100000",
+            "currency": "USD",
+            "eligibleChannels": [
+              "agent_wallet",
+              "cli_email"
+            ],
+            "rulesUrl": "https://openany.si/api/v1/agent-onboarding"
+          },
+          "referralReward": {
+            "automatic": true,
+            "recipient": "inviter",
+            "rulesUrl": "https://openany.si/dashboard/?page=rewards&rewardsTab=referral",
+            "tiers": [
+              {
+                "fromMicroUsd": "10000000",
+                "toMicroUsd": "499000000",
+                "displayFromMicroUsd": "10000000",
+                "displayToMicroUsd": "499000000",
+                "rateBps": 500
+              },
+              {
+                "fromMicroUsd": "500000000",
+                "toMicroUsd": "1000000000",
+                "displayFromMicroUsd": "500000000",
+                "displayToMicroUsd": "999000000",
+                "rateBps": 450
+              },
+              {
+                "fromMicroUsd": "1000000000",
+                "toMicroUsd": "5000000000",
+                "displayFromMicroUsd": "1000000000",
+                "displayToMicroUsd": "4999000000",
+                "rateBps": 400
+              },
+              {
+                "fromMicroUsd": "5000000000",
+                "toMicroUsd": "10000000000",
+                "displayFromMicroUsd": "5000000000",
+                "displayToMicroUsd": "10000000000",
+                "rateBps": 350
+              }
+            ],
+            "minimumTopupMicroUsd": "10000000",
+            "minimumIsExclusive": true,
+            "capMicroUsd": "10000000000",
+            "capAppliesTo": "cumulative_topups_per_invited_user",
+            "calculation": "marginal_tiers"
+          }
+        },
+        "rulesUrl": "https://openany.si/api/v1/agent-onboarding"
+      },
+      "capability": {
+        "id": "852468ed-3380-41cf-9758-5f25fe6bbb3d",
+        "key": "justoneapi.operation.f05500b7d9819cf2b053",
+        "name": "AliExpress Product Search (V1) API",
+        "description": "Get AliExpress Product Search (V1) data via REST or OpenAny MCP—with pay-per-use pricing, no subscription, and no proxies required. Powered by JustOneAPI, configure supported query parameters and filters, and retrieve structured data including business status code, returned base field, returned resu"
+      },
+      "categories": [
+        "e-commerce",
+        "data"
+      ],
+      "data_platform": "aliexpress",
+      "data_product": "general",
+      "description": "Get AliExpress Product Search (V1) data via REST or OpenAny MCP—with pay-per-use pricing, no subscription, and no proxies required. Powered by JustOneAPI, configure supported query parameters and filters, and retrieve structured data including business status code, returned base field, returned result list field, response message, and returned record time value to search interfaces and source review, and integration reference.\nUses the caller's OpenAny gateway credentials. Charges and authorization are determined by the gateway.",
+      "examples": {
+        "items": [
+          {
+            "input": {},
+            "kind": "example",
+            "name": "Official example · Historical response; independent request temp"
+          }
+        ],
+        "status": "available",
+        "supplier_verified": false,
+        "validation": "mcp_schema_and_http_encoding"
+      },
+      "input_guidance": "Read input_schema for conditional and cross-field constraints. Examples preserve public business parameters and pass the current MCP schema and HTTP encoder; upstream acceptance is not verified. Templates require replacement of placeholder_paths. An empty_request accepts input {} locally. supported_media_types describes service capabilities, not this API's guaranteed response format.",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "attr": {
+            "description": "Product attribute filter for search results.",
+            "type": "string"
+          },
+          "brandId": {
+            "description": "Brand ID used to filter product search results.",
+            "type": "string"
+          },
+          "catId": {
+            "description": "Category ID used to filter product search results.",
+            "type": "string"
+          },
+          "currency": {
+            "description": "Currency code used for product prices.",
+            "type": "string"
+          },
+          "endPrice": {
+            "description": "Maximum product price filter, inclusive.",
+            "type": "number"
+          },
+          "loc": {
+            "description": "Location filter for product search results.",
+            "type": "string"
+          },
+          "locale": {
+            "description": "Locale used for the AliExpress response.",
+            "type": "string"
+          },
+          "page": {
+            "description": "One-based page number for pagination.",
+            "type": "string"
+          },
+          "q": {
+            "description": "Product search query.",
+            "type": "string"
+          },
+          "region": {
+            "description": "AliExpress marketplace region.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Sort order for product search results.\n\nAvailable Values:\n- `default`: Default result order\n- `salesDesc`: Sales volume, highest first\n- `priceAsc`: Price, lowest first\n- `priceDesc`: Price, highest first",
+            "enum": [
+              "default",
+              "salesDesc",
+              "priceAsc",
+              "priceDesc"
+            ],
+            "type": "string"
+          },
+          "startPrice": {
+            "description": "Minimum product price filter, inclusive.",
+            "type": "number"
+          },
+          "switches": {
+            "description": "Search switches used to select optional result features.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "kind": "api",
+      "limitations": null,
+      "metadata_available": true,
+      "method": "GET",
+      "price_summary": {
+        "amount_usd": "0.015385",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "description": "USD 0.015385 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "15385",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "provider": "justoneapi",
+      "public_path": "/v1/agent-apis/justoneapi/api/aliexpress/search-products/v1",
+      "required_inputs": [],
+      "response_hint": {
+        "authoritative": false,
+        "sample_http_status": 200,
+        "shape": {
+          "fields": [
+            "code",
+            "data",
+            "message",
+            "recordTime"
+          ],
+          "items": null,
+          "type": "object"
+        },
+        "source": "public_sample_structure",
+        "status": "available",
+        "supported_media_types": [
+          "application/json",
+          "application/*+json",
+          "text/plain",
+          "text/markdown"
+        ]
+      },
+      "title": "AliExpress Product Search API (V1)"
+    },
+    "primary_contract": {
+      "api": "litescrape_post_api_aliexpress_search",
+      "api_version": "b02cb0b8916ee51b036cdb226194ed1c2c8476a1cc6627a45cb68fcfd245dd53",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "additionalProperties": false,
+            "description": "Search AliExpress products with prices.",
+            "examples": [
+              {
+                "query": "coffee mug"
+              }
+            ],
+            "properties": {
+              "page": {
+                "default": 1,
+                "description": "One-based result page.",
+                "maximum": 100,
+                "minimum": 1,
+                "title": "Page",
+                "type": "integer",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "summary": "One-based result page."
+                }
+              },
+              "query": {
+                "description": "Product keywords to search for.",
+                "maxLength": 500,
+                "minLength": 1,
+                "title": "Query",
+                "type": "string",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "summary": "Product keywords to search for."
+                },
+                "x-retail-text": true
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "title": "Request",
+            "type": "object"
+          },
+          "timeout": {
+            "description": "Total request execution budget in seconds, greater than 0 and at most 90. Supply in the query string for GET or POST. page_timeout cannot extend this budget.",
+            "maximum": 90,
+            "type": "number"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "150",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.00015",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.00015 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "incompatible_input": {
+      "request": {
+        "query": "fixture product",
+        "page": 2
+      }
+    },
+    "provenance": "Public catalog contracts; synthetic business content for offline protocol tests. No real credentials or collected business content."
+  }
+]

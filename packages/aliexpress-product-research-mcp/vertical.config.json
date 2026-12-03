@@ -1,6 +1,6 @@
 {
   "packageName": "@openanysi/aliexpress-product-research-mcp",
-  "instructions": "Aliexpress Product Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "instructions": "Aliexpress Product Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically. Compatible fallbacks are enabled by default where listed in get_tool_info. Inspect both quotes. Unknown execution or billing, parameter errors and successful empty/partial results never trigger another route. Preserve sample scope and source identities.",
   "bindings": [
     {
       "name": "search_products",
@@ -89,7 +89,7 @@
   "workflows": [
     {
       "id": "research",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": {
         "zh": "workflows/research.zh.md",
         "en": "workflows/research.en.md"
@@ -97,11 +97,115 @@
     },
     {
       "id": "evidence_brief",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": {
         "zh": "workflows/evidence-brief.zh.md",
         "en": "workflows/evidence-brief.en.md"
       }
     }
-  ]
+  ],
+  "fallbacks": {
+    "search_products": {
+      "adapter": "ali_search",
+      "rows": "/data/data/result/resultList",
+      "fields": [
+        "item/itemId",
+        "item/title"
+      ],
+      "identity": null,
+      "scope": "First-page keyword product search; currency, delivery and listing coverage may differ.",
+      "codes": [
+        0
+      ],
+      "binding": {
+        "name": "search_products_backup",
+        "api": "justoneapi_get_api_aliexpress_search_products_v1",
+        "title": "Compatible read-only backup",
+        "description": "Internal alternative for the same research task.",
+        "readOnly": true,
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "attr": {
+              "description": "Product attribute filter for search results.",
+              "type": "string"
+            },
+            "brandId": {
+              "description": "Brand ID used to filter product search results.",
+              "type": "string"
+            },
+            "catId": {
+              "description": "Category ID used to filter product search results.",
+              "type": "string"
+            },
+            "currency": {
+              "description": "Currency code used for product prices.",
+              "type": "string"
+            },
+            "endPrice": {
+              "description": "Maximum product price filter, inclusive.",
+              "type": "number"
+            },
+            "loc": {
+              "description": "Location filter for product search results.",
+              "type": "string"
+            },
+            "locale": {
+              "description": "Locale used for the AliExpress response.",
+              "type": "string"
+            },
+            "page": {
+              "description": "One-based page number for pagination.",
+              "type": "string"
+            },
+            "q": {
+              "description": "Product search query.",
+              "type": "string"
+            },
+            "region": {
+              "description": "AliExpress marketplace region.",
+              "type": "string"
+            },
+            "sort": {
+              "description": "Sort order for product search results.\n\nAvailable Values:\n- `default`: Default result order\n- `salesDesc`: Sales volume, highest first\n- `priceAsc`: Price, lowest first\n- `priceDesc`: Price, highest first",
+              "enum": [
+                "default",
+                "salesDesc",
+                "priceAsc",
+                "priceDesc"
+              ],
+              "type": "string"
+            },
+            "startPrice": {
+              "description": "Minimum product price filter, inclusive.",
+              "type": "number"
+            },
+            "switches": {
+              "description": "Search switches used to select optional result features.",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "inputMapping": {
+          "attr": "attr",
+          "brandId": "brandId",
+          "catId": "catId",
+          "currency": "currency",
+          "endPrice": "endPrice",
+          "loc": "loc",
+          "locale": "locale",
+          "page": "page",
+          "q": "q",
+          "region": "region",
+          "sort": "sort",
+          "startPrice": "startPrice",
+          "switches": "switches"
+        },
+        "resultHints": {
+          "itemsPath": "/data/data/result/resultList"
+        }
+      }
+    }
+  }
 }

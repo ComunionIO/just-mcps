@@ -21,3 +21,15 @@ Stop on missing required input, an unaffordable quote, an uncertain execution or
 Research AliExpress product search results and available product information.
 
 Product search and known-product details only. Keep market, currency, variants and collection time separate; no reviews, verified sales or profit projections are included.
+
+## Fallback decision
+
+A compatible backup is enabled by default for `search_products`. `get_tool_info` inspects both current contracts and prices. A request makes at most two physical attempts, and switches only after a confirmed safe, uncharged failure. Unknown execution or billing, timeouts, input/authentication errors, and successful empty or partial responses do not switch routes.
+
+| Tool | Supported backup scope |
+| --- | --- |
+| `search_products` | First-page keyword product search; currency, delivery and listing coverage may differ. |
+
+For these tools only, `allow_fallback` is an optional boolean (default `true`); `max_total_cost_usd` is an optional positive decimal USD string with at most six decimal places. The default total ceiling is the larger inspected route quote. An existing `max_cost_usd` remains a stricter cap. Set `allow_fallback: false` to use only the primary route.
+
+Backup payload layouts and sampling may differ. The response preserves the original source payload and labels the backup sample. Use the presented sample and its stated scope; do not move cursors between routes or treat a different page as equivalent coverage.
