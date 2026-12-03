@@ -28,6 +28,7 @@
 - [为什么选择本 MCP](#为什么选择本-mcp)
 - [可以构建与交付什么](#可以构建与交付什么)
 - [工具参考](#工具参考)
+- [兼容备用路径](#兼容备用路径)
 - [内置工作流指南](#内置工作流指南)
 - [完整示例](#完整示例)
 - [常见问题](#常见问题)
@@ -116,9 +117,9 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `search_posts` | `end_date` (string, optional); `query` (string, required); `start_date` (string, optional); `trim` (boolean, optional) | Search posts | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `get_post` | `trim` (boolean, optional); `url` (string, required) | Get post | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `get_profile` | `handle` (string, required) | Get profile | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `search_posts` | `end_date` (string, optional); `query` (string, required); `start_date` (string, optional); `trim` (boolean, optional) | Search posts | `code`, `caption`, `user`；字段与完整性取决于实际来源。 |
+| `get_post` | `trim` (boolean, optional); `url` (string, required) | Get post | `code`, `caption`, `user`；字段与完整性取决于实际来源。 |
+| `get_profile` | `handle` (string, required) | Get profile | `username`, `full_name`, `follower_count`；字段与完整性取决于实际来源。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 
@@ -131,6 +132,19 @@
 | `get_tool_info` | 必填 `tool_name`，取数据工具名 | 查看参数、价格与限制 |
 | `get_workflow` | 必填 `workflow`；可选 `language`，zh/en，默认 zh | 读取指南；英文传 `language: "en"` |
 | `search_openany_capabilities` | 必填 `query`，1–256 字符；可选 `limit`，1–10，默认 5 | 查找候选能力，不执行 |
+
+
+## 兼容备用路径
+
+以下工具默认启用兼容备用。使用 `get_tool_info` 检查两路报价；一次请求最多两次物理尝试，仅明确安全、未收费的失败可切换。执行或计费未知、超时、参数或鉴权错误，以及成功但为空或部分结果均不切换。
+
+| 工具 | 备用范围 |
+| --- | --- |
+| `search_posts` | 公开首批样本；搜索保留日期边界；帖子 trim 仅支持省略或 false。 |
+| `get_post` | 公开首批样本；搜索保留日期边界；帖子 trim 仅支持省略或 false。 |
+| `get_profile` | 公开首批样本；搜索保留日期边界；帖子 trim 仅支持省略或 false。 |
+
+仅上述工具支持 `allow_fallback`（可选布尔值，默认 `true`）和 `max_total_cost_usd`（可选正十进制 USD 字符串，最多六位小数）。默认总额上限取已检查的主备报价较大值；已有 `max_cost_usd` 仍为更严格上限。`allow_fallback: false` 仅使用主路径。备用布局与覆盖可能不同，应保留原始来源与样本标记，游标不跨路径使用。
 
 ## 内置工作流指南
 
