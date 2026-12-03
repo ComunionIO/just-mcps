@@ -1,0 +1,269 @@
+{
+  "packageName": "@openanysi/restaurant-review-research-mcp",
+  "instructions": "Restaurant Review Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_restaurants",
+      "api": "anyapi_post_v1_run_yelp_search",
+      "title": "Search restaurants",
+      "description": "Search restaurants. Inspect get_tool_info before this single read-only request. Restaurant discovery, Yelp business review samples and OpenTable availability searches are separate evidence groups. Encoded business IDs cannot be inferred from business slugs. No reservation or order is submitted.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Maximum number of results to return (1 to 20, default 20)."
+          },
+          "location": {
+            "type": "string",
+            "description": "City and state defining the search area (e.g. San Francisco, CA)."
+          },
+          "max_cost_usd": {
+            "type": "string",
+            "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price."
+          },
+          "max_items": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost."
+          },
+          "query": {
+            "type": "string",
+            "description": "Search term or category to look for (e.g. sushi)."
+          }
+        },
+        "required": [
+          "location",
+          "query"
+        ]
+      },
+      "inputMapping": {
+        "limit": "limit",
+        "location": "location",
+        "max_cost_usd": "max_cost_usd",
+        "max_items": "max_items",
+        "query": "query"
+      }
+    },
+    {
+      "name": "get_business_reviews",
+      "api": "litescrape_post_api_yelp_reviews",
+      "title": "Get business reviews",
+      "description": "Get business reviews. Inspect get_tool_info before this single read-only request. Restaurant discovery, Yelp business review samples and OpenTable availability searches are separate evidence groups. Encoded business IDs cannot be inferred from business slugs. No reservation or order is submitted.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request": {
+            "additionalProperties": false,
+            "properties": {
+              "hl": {
+                "type": "string"
+              },
+              "not_recommended": {
+                "type": "boolean"
+              },
+              "not_recommended_start": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "num": {
+                "type": "integer"
+              },
+              "place_id": {
+                "type": "string"
+              },
+              "q": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "rating": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "sortby": {
+                "enum": [
+                  "relevance_desc",
+                  "date_desc",
+                  "date_asc",
+                  "rating_desc",
+                  "rating_asc",
+                  "elites_desc"
+                ],
+                "type": "string"
+              },
+              "start": {
+                "type": "integer"
+              },
+              "yelp_domain": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "place_id"
+            ],
+            "type": "object",
+            "description": "Request object fields are listed in this schema; preserve exact identifiers and context."
+          }
+        },
+        "required": [
+          "request"
+        ]
+      },
+      "inputMapping": {
+        "request": "body"
+      }
+    },
+    {
+      "name": "search_restaurant_availability",
+      "api": "apish_get_opentable_v1_search",
+      "title": "Search restaurant availability",
+      "description": "Search restaurant availability. Inspect get_tool_info before this single read-only request. Restaurant discovery, Yelp business review samples and OpenTable availability searches are separate evidence groups. Encoded business IDs cannot be inferred from business slugs. No reservation or order is submitted.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "awards": {
+            "type": "string",
+            "description": "Award ids from the `filters` list (e.g. `MICHELIN`), comma-separated."
+          },
+          "cuisines": {
+            "type": "string",
+            "description": "Cuisine ids from the `filters` list, comma-separated."
+          },
+          "date": {
+            "type": "string",
+            "description": "Reservation date (YYYY-MM-DD, default tomorrow)."
+          },
+          "features": {
+            "type": "string",
+            "description": "Feature ids from the `filters` list (e.g. `Takeout`), comma-separated."
+          },
+          "latitude": {
+            "type": "number",
+            "description": "Latitude to search around, e.g. `40.7128`."
+          },
+          "longitude": {
+            "type": "number",
+            "description": "Longitude to search around, e.g. `-74.006`."
+          },
+          "neighborhoods": {
+            "type": "string",
+            "description": "Neighborhood ids from the `filters` list, comma-separated."
+          },
+          "output": {
+            "enum": [
+              "json"
+            ],
+            "type": "string",
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported."
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page number (`next_page` from the previous answer)."
+          },
+          "party_size": {
+            "type": "integer",
+            "description": "Party size (default 2)."
+          },
+          "price_bands": {
+            "type": "string",
+            "description": "Price bands, comma-separated: `2` ($30 and under), `3` ($31 to $50), `4` ($50 and over)."
+          },
+          "seating": {
+            "type": "string",
+            "description": "Seating ids from the `filters` list (e.g. `bar`, `outdoor`), comma-separated."
+          },
+          "sort": {
+            "enum": [
+              "featured",
+              "rating",
+              "distance",
+              "name",
+              "newest"
+            ],
+            "type": "string",
+            "description": "Order (default featured)."
+          },
+          "tags": {
+            "type": "string",
+            "description": "Tag ids from the `filters` list (e.g. `charming`), comma-separated."
+          },
+          "term": {
+            "type": "string",
+            "description": "Place, cuisine or restaurant name, e.g. `Chicago`, `italian`, `sushi`. Give this, a position, or both."
+          },
+          "time": {
+            "type": "string",
+            "description": "Reservation time, 24-hour HH:MM (default 19:00)."
+          }
+        },
+        "required": []
+      },
+      "inputMapping": {
+        "awards": "awards",
+        "cuisines": "cuisines",
+        "date": "date",
+        "features": "features",
+        "latitude": "latitude",
+        "longitude": "longitude",
+        "neighborhoods": "neighborhoods",
+        "output": "output",
+        "page": "page",
+        "party_size": "party_size",
+        "price_bands": "price_bands",
+        "seating": "seating",
+        "sort": "sort",
+        "tags": "tags",
+        "term": "term",
+        "time": "time"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}

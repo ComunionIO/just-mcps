@@ -1,0 +1,591 @@
+[
+  {
+    "tool": "search_restaurants",
+    "input": {
+      "query": "coffee",
+      "location": "Seattle, WA",
+      "limit": 1
+    },
+    "contract": {
+      "api": "anyapi_post_v1_run_yelp_search",
+      "api_version": "863155080dfd6e4c40bdb8684353128578acc9e0db692f249060d652027458f4",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "Idempotency-Key": {
+            "description": "Optional wallet idempotency key, scoped to this customer for 24 hours. When the gateway honors the key, this synchronous in-process execution can continue after the caller disconnects, bounded by its execution deadline. A completed replayable result charges normally exactly once and can be replayed without another provider run or charge. A pending duplicate returns 409 idempotency_in_progress; reuse with different request semantics returns 409 idempotency_conflict.",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Optional. Comma-separated keys (dotted paths like `author.name` descend into nested objects) to keep on each result item: each row of the API's result list, or the `data` object itself for an API that returns one record. Keys are matched relative to that item, not against the top-level response envelope, so use `jq` to reshape the whole envelope. Shrinks the response without changing cost.",
+            "type": "string"
+          },
+          "ignoreSources": {
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves and the price is that of the dearest remaining source. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "jq": {
+            "description": "Optional. A jq expression applied to the result envelope; its output replaces `output` (multiple outputs collect into an array). Reshape freely, e.g. `jq=.data | {title, description, md: .markdown[:3500]}`. Runs sandboxed with a 250ms / 2MB budget; on failure the full result is returned with a `jqError`. Does not change cost.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Maximum number of results to return (1 to 20, default 20).",
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "location": {
+            "description": "City and state defining the search area (e.g. San Francisco, CA).",
+            "type": "string"
+          },
+          "max_cost_usd": {
+            "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price.",
+            "type": "string"
+          },
+          "max_items": {
+            "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "preferLatencyUnderMs": {
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "query": {
+            "description": "Search term or category to look for (e.g. sushi).",
+            "type": "string"
+          },
+          "requireFields": {
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `is_closed` or `price`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a place that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "summary": {
+            "description": "Optional. Return only a structural outline (top-level keys, item counts, and per-field byte sizes) instead of the full data. Does not change cost.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "location",
+          "query"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [
+            {
+              "default": "0.0028",
+              "id": "max_cost_usd",
+              "location": "query",
+              "name": "max_cost_usd",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "3501",
+            "max_cost_micro_usd": "3500",
+            "quantities": [],
+            "rounding": "ceil",
+            "variants": [
+              {
+                "id": "capped_auto_routing",
+                "label": "预算内自动选源",
+                "price_micro_usd": "3500",
+                "when": [
+                  {
+                    "op": "eq",
+                    "parameter": "max_cost_usd",
+                    "value": "0.0028"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api retrieved 2026-12-03. Fixture examples validate the input contract only and do not establish business availability."
+  },
+  {
+    "tool": "get_business_reviews",
+    "input": {
+      "request": {
+        "place_id": "dDz2erKJ_Z2HMur0tQ_iJA",
+        "num": 1
+      }
+    },
+    "contract": {
+      "api": "litescrape_post_api_yelp_reviews",
+      "api_version": "8be4ad7f974b6aa657785710ff5addf38590ca1b7da744278e7b788f2e950723",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "additionalProperties": false,
+            "description": "Get reviews for a Yelp business.",
+            "examples": [
+              {
+                "place_id": "dDz2erKJ_Z2HMur0tQ_iJA"
+              }
+            ],
+            "properties": {
+              "hl": {
+                "default": "en",
+                "description": "Review language such as en or fr-FR.",
+                "title": "Hl",
+                "type": "string",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Language",
+                  "placeholder": "en",
+                  "summary": "Review language such as en or fr-FR."
+                }
+              },
+              "not_recommended": {
+                "default": false,
+                "description": "Fetch reviews that Yelp does not recommend.",
+                "title": "Not Recommended",
+                "type": "boolean",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "kind": "select",
+                  "label": "Not recommended",
+                  "options": [
+                    {
+                      "label": "Default (false)",
+                      "value": ""
+                    },
+                    {
+                      "label": "true",
+                      "value": "true"
+                    },
+                    {
+                      "label": "false",
+                      "value": "false"
+                    }
+                  ],
+                  "summary": "Fetch reviews that Yelp does not recommend."
+                }
+              },
+              "not_recommended_start": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Offset within not-recommended reviews. Requires not_recommended=true.",
+                "title": "Not Recommended Start",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "kind": "number",
+                  "label": "Hidden-feed offset",
+                  "placeholder": "0",
+                  "summary": "Offset within not-recommended reviews. Requires not_recommended=true."
+                }
+              },
+              "num": {
+                "default": 49,
+                "description": "Review count from 1 through 49.",
+                "title": "Num",
+                "type": "integer",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "kind": "number",
+                  "label": "Review count",
+                  "placeholder": "10",
+                  "summary": "Review count from 1 through 49."
+                }
+              },
+              "place_id": {
+                "description": "Required encoded Yelp business identifier.",
+                "title": "Place Id",
+                "type": "string",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Business ID",
+                  "placeholder": "dDz2erKJ_Z2HMur0tQ_iJA",
+                  "summary": "Required encoded Yelp business identifier."
+                }
+              },
+              "q": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Search review text for these terms.",
+                "title": "Q",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Review text query",
+                  "placeholder": "parking",
+                  "summary": "Search review text for these terms."
+                }
+              },
+              "rating": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Comma-separated ratings from 1 through 5.",
+                "title": "Rating",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Ratings",
+                  "placeholder": "5,4",
+                  "summary": "Comma-separated ratings from 1 through 5."
+                }
+              },
+              "sortby": {
+                "default": "relevance_desc",
+                "description": "Yelp review ordering.",
+                "enum": [
+                  "relevance_desc",
+                  "date_desc",
+                  "date_asc",
+                  "rating_desc",
+                  "rating_asc",
+                  "elites_desc"
+                ],
+                "title": "Sortby",
+                "type": "string",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "kind": "select",
+                  "label": "Sort",
+                  "options": [
+                    {
+                      "label": "relevance_desc",
+                      "value": "relevance_desc"
+                    },
+                    {
+                      "label": "date_desc",
+                      "value": "date_desc"
+                    },
+                    {
+                      "label": "date_asc",
+                      "value": "date_asc"
+                    },
+                    {
+                      "label": "rating_desc",
+                      "value": "rating_desc"
+                    },
+                    {
+                      "label": "rating_asc",
+                      "value": "rating_asc"
+                    },
+                    {
+                      "label": "elites_desc",
+                      "value": "elites_desc"
+                    }
+                  ],
+                  "summary": "Yelp review ordering."
+                }
+              },
+              "start": {
+                "default": 0,
+                "description": "Review offset from 0 through 10,000.",
+                "title": "Start",
+                "type": "integer",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "kind": "number",
+                  "label": "Start offset",
+                  "placeholder": "0",
+                  "summary": "Review offset from 0 through 10,000."
+                }
+              },
+              "yelp_domain": {
+                "default": "www.yelp.com",
+                "description": "Supported localized Yelp hostname.",
+                "title": "Yelp Domain",
+                "type": "string",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Yelp domain",
+                  "placeholder": "www.yelp.com",
+                  "summary": "Supported localized Yelp hostname."
+                }
+              }
+            },
+            "required": [
+              "place_id"
+            ],
+            "title": "Request",
+            "type": "object"
+          },
+          "timeout": {
+            "description": "Total request execution budget in seconds, greater than 0 and at most 90. Supply in the query string for GET or POST. page_timeout cannot extend this budget.",
+            "maximum": 90,
+            "type": "number"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "150",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.00015",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.00015 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api retrieved 2026-12-03. Fixture examples validate the input contract only and do not establish business availability."
+  },
+  {
+    "tool": "search_restaurant_availability",
+    "input": {
+      "term": "Seattle",
+      "page": 1,
+      "output": "json"
+    },
+    "contract": {
+      "api": "apish_get_opentable_v1_search",
+      "api_version": "855a15047b6f5a05282451c26b60f54af1bf73de8d5c81940bc031cee799ca77",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "awards": {
+            "description": "Award ids from the `filters` list (e.g. `MICHELIN`), comma-separated.",
+            "type": "string"
+          },
+          "cuisines": {
+            "description": "Cuisine ids from the `filters` list, comma-separated.",
+            "type": "string"
+          },
+          "date": {
+            "description": "Reservation date (YYYY-MM-DD, default tomorrow).",
+            "type": "string"
+          },
+          "features": {
+            "description": "Feature ids from the `filters` list (e.g. `Takeout`), comma-separated.",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "latitude": {
+            "description": "Latitude to search around, e.g. `40.7128`.",
+            "type": "number"
+          },
+          "longitude": {
+            "description": "Longitude to search around, e.g. `-74.006`.",
+            "type": "number"
+          },
+          "neighborhoods": {
+            "description": "Neighborhood ids from the `filters` list, comma-separated.",
+            "type": "string"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "Page number (`next_page` from the previous answer).",
+            "type": "integer"
+          },
+          "party_size": {
+            "description": "Party size (default 2).",
+            "type": "integer"
+          },
+          "price_bands": {
+            "description": "Price bands, comma-separated: `2` ($30 and under), `3` ($31 to $50), `4` ($50 and over).",
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "With output=csv|ndjson: the top-level list to turn into rows (e.g. `reviews`), or `.` for the whole object as one row.",
+            "type": "string"
+          },
+          "seating": {
+            "description": "Seating ids from the `filters` list (e.g. `bar`, `outdoor`), comma-separated.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Order (default featured).",
+            "enum": [
+              "featured",
+              "rating",
+              "distance",
+              "name",
+              "newest"
+            ],
+            "type": "string"
+          },
+          "tags": {
+            "description": "Tag ids from the `filters` list (e.g. `charming`), comma-separated.",
+            "type": "string"
+          },
+          "term": {
+            "description": "Place, cuisine or restaurant name, e.g. `Chicago`, `italian`, `sushi`. Give this, a position, or both.",
+            "type": "string"
+          },
+          "time": {
+            "description": "Reservation time, 24-hour HH:MM (default 19:00).",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api retrieved 2026-12-03. Fixture examples validate the input contract only and do not establish business availability."
+  }
+]
