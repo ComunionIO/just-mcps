@@ -233,6 +233,9 @@
         "limit": "limit",
         "offset": "offset",
         "sort_order": "sort_order"
+      },
+      "resultHints": {
+        "itemsPath": "/data/vintage_dates"
       }
     }
   ],

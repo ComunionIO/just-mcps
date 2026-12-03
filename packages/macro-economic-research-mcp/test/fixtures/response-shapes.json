@@ -12,5 +12,12 @@
       "itemsPath": "/data/observations"
     },
     "evidence": "Shape derived from the authorized 2026-12-03 response; test values are synthetic."
+  },
+  {
+    "tool": "get_vintage_dates",
+    "hints": {
+      "itemsPath": "/data/vintage_dates"
+    },
+    "evidence": "Confirmed response shape from authorized 2026-12-03 verification; test values are synthetic."
   }
 ]
