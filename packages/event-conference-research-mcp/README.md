@@ -115,11 +115,13 @@ The server exposes **5 tools**: 2 data tools and 3 free keyless utilities. Each 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
 | `search_events` | `request` (object, required): `location` optional, `page` optional, `q` optional | Search events | Original API response; business fields and completeness are provider-dependent. |
-| `get_event` | `event` (string, optional); `output` (string, optional); values: `json`; `url` (string, optional) | Get event | Original API response; business fields and completeness are provider-dependent. |
+| `get_event` | `event` (string, optional); `output` (string, optional); values: `json`; `url` (string, optional) | Get event | `id`, `slug`, `name`, `start_date`, `end_date`, `url`; provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 
 Event search and a known event detail page are separate operations. Verify dates, location, organizer and ticket terms from the source. No tickets are purchased and no organizer is contacted.
+
+`get_event` requires a non-empty `event` slug or `url`. Event search uses an Eventbrite location slug, not a free-text city name.
 
 ### Utility Tools (Free, No API Key Required)
 

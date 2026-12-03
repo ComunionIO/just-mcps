@@ -14,26 +14,29 @@
         "properties": {
           "request": {
             "additionalProperties": false,
+            "description": "Request object fields are listed in this schema; preserve exact identifiers and context.",
             "properties": {
               "location": {
+                "description": "Eventbrite location slug, such as tx--austin, ny--new-york, or online.",
                 "maxLength": 150,
                 "pattern": "^[a-z0-9]+(?:-[a-z0-9]+|--[a-z0-9]+)*$",
                 "type": "string"
               },
               "page": {
+                "description": "Results page, starting at 1.",
                 "maximum": 100,
                 "minimum": 1,
                 "type": "integer"
               },
               "q": {
+                "description": "Search keywords, such as music or python workshops.",
                 "maxLength": 200,
                 "minLength": 1,
                 "pattern": "^\\S+(?: \\S+)*$",
                 "type": "string"
               }
             },
-            "type": "object",
-            "description": "Request object fields are listed in this schema; preserve exact identifiers and context."
+            "type": "object"
           }
         },
         "required": [
@@ -55,19 +58,19 @@
         "additionalProperties": false,
         "properties": {
           "event": {
-            "type": "string",
-            "description": "A 10times event slug, e.g. sema-show (as in 10times.com/sema-show)."
+            "description": "A 10times event slug, e.g. sema-show (as in 10times.com/sema-show).",
+            "type": "string"
           },
           "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
             "enum": [
               "json"
             ],
-            "type": "string",
-            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed."
+            "type": "string"
           },
           "url": {
-            "type": "string",
-            "description": "Instead of event: the event page url."
+            "description": "Instead of event: the event page url.",
+            "type": "string"
           }
         },
         "required": [],

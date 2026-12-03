@@ -117,7 +117,7 @@
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
 | `search_events` | `request` (object, required): `location` optional, `page` optional, `q` optional | Search events | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `get_event` | `event` (string, optional); `output` (string, optional); values: `json`; `url` (string, optional) | Get event | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `get_event` | `event` (string, optional); `output` (string, optional); values: `json`; `url` (string, optional) | Get event | `id`, `slug`, `name`, `start_date`, `end_date`, `url`；字段及完整性由来源决定。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 
@@ -130,6 +130,8 @@
 | `get_tool_info` | 必填 `tool_name`，取数据工具名 | 查看参数、价格与限制 |
 | `get_workflow` | 必填 `workflow`；可选 `language`，zh/en，默认 zh | 读取指南；英文传 `language: "en"` |
 | `search_openany_capabilities` | 必填 `query`，1–256 字符；可选 `limit`，1–10，默认 5 | 查找候选能力，不执行 |
+
+`get_event` 至少需要非空 `event` 标识或 `url`。活动搜索的 location 使用 Eventbrite 地点 slug，而非自由填写城市名称。
 
 ## 内置工作流指南
 
