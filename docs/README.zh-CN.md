@@ -1,0 +1,123 @@
+# Just MCPs — OpenAny 垂直领域 MCP 服务集合
+
+面向社媒内容、电商评论、SEO/GEO、广告情报与 B2B 企业尽调的轻量级本地 `stdio` [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) 服务聚合仓库，由 [OpenAny](https://openany.si/) 提供支持。
+
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](../LICENSE)
+[![Node.js](https://img.shields.io/badge/node-%3E%3D22-brightgreen.svg)](https://nodejs.org/)
+[![OpenAny](https://img.shields.io/badge/powered%20by-OpenAny-orange.svg)](https://openany.si/)
+
+[English](../README.md) | 简体中文
+
+## 目录
+
+- [核心特性](#核心特性)
+- [MCP 服务目录](#mcp-服务目录)
+- [快速开始](#快速开始)
+- [架构与安全边界](#架构与安全边界)
+- [本地开发](#本地开发)
+- [关于 OpenAny](#关于-openany)
+- [许可证](#许可证)
+
+## 核心特性
+
+- **单 Key 按次付费**：一个 `OPENANY_API_KEY` 即可接入 Claude Desktop、Cursor、Windsurf、Cline、Codex、Claude Code 及任意标准本地 `stdio` MCP 客户端，无需购买多套月费 SaaS、维护抓取代理或配置目标平台 Cookie。
+- **聚焦原子数据工具**：`packages/` 下每个子包都是独立发布的 npm 包（`@openanysi/<slug>`），聚焦单一垂直研究领域，工具精简、易于 Agent 稳定调用。
+- **内置 3 个免费无 Key 辅助工具**：每个服务均支持免费查询实时参数与报价（`get_tool_info`）、按需加载中英双语工作流指南（`get_workflow`）以及发现更多 OpenAny 能力（`search_openany_capabilities`）。
+- **安全 Fallback 与预算上限**：多数据源服务支持在确认安全且未扣费失败后自动切换兼容备选路由，并支持单次预算上限控制（`max_total_cost_usd` / `max_cost_usd`）。
+- **分析与导出留在客户端**：数据工具返回带来源的原始样本，翻页决策、综合分析、文案撰写与本地 Markdown/CSV 导出完全由你自己的 LLM 与客户端控制。
+
+## MCP 服务目录
+
+### 内容与社交研究
+
+| npm 包名 | 工具数 | 能力范围 | 文档 |
+| --- | :---: | --- | --- |
+| [`@openanysi/xiaohongshu-research-mcp`](https://www.npmjs.com/package/@openanysi/xiaohongshu-research-mcp) | 6 | 免 Cookie 小红书关键词笔记搜索、笔记详情与头部评论样本，内置双语研究指南 | [EN](../packages/xiaohongshu-research-mcp/README.md) · [中文](../packages/xiaohongshu-research-mcp/docs/README.zh-CN.md) |
+| [`@openanysi/bilibili-creator-research-mcp`](https://www.npmjs.com/package/@openanysi/bilibili-creator-research-mcp) | 8 | B 站 UP 主资料、关系统计、投稿列表、视频详情与视频评论研究 | [EN](../packages/bilibili-creator-research-mcp/README.md) · [中文](../packages/bilibili-creator-research-mcp/docs/README.zh-CN.md) |
+| [`@openanysi/reddit-hn-painpoint-mcp`](https://www.npmjs.com/package/@openanysi/reddit-hn-painpoint-mcp) | 7 | Reddit 与 Hacker News 讨论检索及评论读取，用于用户痛点与产品机会挖掘 | [EN](../packages/reddit-hn-painpoint-mcp/README.md) · [中文](../packages/reddit-hn-painpoint-mcp/docs/README.zh-CN.md) |
+
+### 电商与商品评论研究
+
+| npm 包名 | 工具数 | 能力范围 | 文档 |
+| --- | :---: | --- | --- |
+| [`@openanysi/tiktok-shop-research-mcp`](https://www.npmjs.com/package/@openanysi/tiktok-shop-research-mcp) | 8 | TikTok Shop 商品搜索、详情、买家评论，以及已知达人公开资料与橱窗研究 | [EN](../packages/tiktok-shop-research-mcp/README.md) · [中文](../packages/tiktok-shop-research-mcp/docs/README.zh-CN.md) |
+| [`@openanysi/amazon-review-research-mcp`](https://www.npmjs.com/package/@openanysi/amazon-review-research-mcp) | 6 | Amazon 商品详情、可筛选普通评论样本与平台精选评论研究（支持 URL/ASIN） | [EN](../packages/amazon-review-research-mcp/README.md) · [中文](../packages/amazon-review-research-mcp/docs/README.zh-CN.md) |
+
+### SEO、GEO 与广告情报
+
+| npm 包名 | 工具数 | 能力范围 | 文档 |
+| --- | :---: | --- | --- |
+| [`@openanysi/competitor-seo-research-mcp`](https://www.npmjs.com/package/@openanysi/competitor-seo-research-mcp) | 6 | 域名排名关键词样本、外链摘要与关键词指标查询 | [EN](../packages/competitor-seo-research-mcp/README.md) · [中文](../packages/competitor-seo-research-mcp/docs/README.zh-CN.md) |
+| [`@openanysi/ai-search-visibility-mcp`](https://www.npmjs.com/package/@openanysi/ai-search-visibility-mcp) | 7 | Google AI Overview、Google AI Mode 答案与索引 Google/ChatGPT 品牌及域名提及检索 | [EN](../packages/ai-search-visibility-mcp/README.md) · [中文](../packages/ai-search-visibility-mcp/docs/README.zh-CN.md) |
+| [`@openanysi/ad-creative-research-mcp`](https://www.npmjs.com/package/@openanysi/ad-creative-research-mcp) | 7 | Meta 广告库搜索、创意详情、视频语音转录与 Google 广告主公开广告列表 | [EN](../packages/ad-creative-research-mcp/README.md) · [中文](../packages/ad-creative-research-mcp/docs/README.zh-CN.md) |
+
+### B2B 获客与企业风控
+
+| npm 包名 | 工具数 | 能力范围 | 文档 |
+| --- | :---: | --- | --- |
+| [`@openanysi/b2b-prospect-research-mcp`](https://www.npmjs.com/package/@openanysi/b2b-prospect-research-mcp) | 7 | 目标公司发现、域名公司资料补全、域名邮箱检索与已知姓名工作邮箱查找 | [EN](../packages/b2b-prospect-research-mcp/README.md) · [中文](../packages/b2b-prospect-research-mcp/docs/README.zh-CN.md) |
+| [`@openanysi/china-company-risk-mcp`](https://www.npmjs.com/package/@openanysi/china-company-risk-mcp) | 7 | 中国企业风险扫描、经营异常、行政处罚与立案信息核查 | [EN](../packages/china-company-risk-mcp/README.md) · [中文](../packages/china-company-risk-mcp/docs/README.zh-CN.md) |
+
+> 工具总数均包含每个服务内置的 3 个免费辅助工具（`get_tool_info`、`get_workflow`、`search_openany_capabilities`）。
+
+## 快速开始
+
+### 前置条件
+
+- **Node.js 22+**
+- 任意支持本地 `stdio` 的 MCP 客户端（**Claude Desktop、Cursor、Windsurf、Cline、Codex、Claude Code** 等）
+- 在 [OpenAny API Keys](https://openany.si/dashboard/?page=api-keys) 创建的 API Key（详见 [接入指南](https://openany.si/setup.md) 与 [用量与费用](https://openany.si/dashboard/?page=usage)）
+
+### 配置客户端
+
+在客户端的 `mcpServers` JSON 中添加所需服务：
+
+```json
+{
+  "mcpServers": {
+    "competitor-seo-research-mcp": {
+      "command": "npx",
+      "args": ["-y", "@openanysi/competitor-seo-research-mcp"],
+      "env": {
+        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
+      }
+    }
+  }
+}
+```
+
+### 验证可用性
+
+- **无 Key 免费试用**：不配置 `env`，直接让客户端调用 `get_tool_info` 查看工具参数与实时报价、调用 `get_workflow` 加载中文或英文指南，或调用 `search_openany_capabilities` 探索更多能力。
+- **带 Key 执行数据任务**：刷新客户端后直接提出研究问题，Agent 会先查价再按需发起单次数据请求。
+
+## 架构与安全边界
+
+- **统一公共运行时**：所有服务共享 [`@openanysi/openany-core`](https://www.npmjs.com/package/@openanysi/openany-core)，统一处理鉴权、契约读取、严格 JSON Schema 校验、单次请求执行与凭据脱敏。
+- **未知状态不自动重放**：若请求超时或返回未知执行/计费状态，服务会完整保留 `request_id` 与恢复建议，绝不盲目重试造成重复扣费。
+- **价格与能力透明**：每次数据调用前先通过 `get_tool_info` 检查最新参数与价格，各包 README 均明确标注采样范围与数据边界。
+
+## 本地开发
+
+在仓库根目录安装共享依赖并运行全仓检查与测试：
+
+```sh
+npm install --ignore-scripts
+npm run check
+npm test
+```
+
+针对单个包运行检查或测试：
+
+```sh
+npm run check -w @openanysi/xiaohongshu-research-mcp
+npm test -w @openanysi/xiaohongshu-research-mcp
+```
+
+## 关于 OpenAny
+
+[OpenAny](https://openany.si/) 是一个 **B2A（Business-to-Agent）市场**，提供 AI 模型、数据与业务 API、垂直 MCP 服务以及即调即用的 Runs，单 Key 按次计费、免月费订阅。如果需要本仓库之外的能力，可接入通用 [OpenAny MCP](https://mcp.openany.si/) 或在任意服务中调用 `search_openany_capabilities`。
+
+## 许可证
+
+[Apache-2.0](../LICENSE)

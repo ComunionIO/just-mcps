@@ -1,29 +1,76 @@
-# OpenAny MCP Servers
+# Just MCPs — OpenAny Vertical MCP Servers
 
-A monorepo of domain-specific local `stdio` [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) servers built on `@openanysi/openany-core` and powered by [OpenAny](https://openany.si/).
+A curated monorepo of lightweight, domain-specific `stdio` [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) servers for social media, e-commerce, SEO/GEO, ad intelligence, and B2B company research — powered by [OpenAny](https://openany.si/).
 
-Each package under `packages/` is an independently published npm package exposing focused, single-request data tools alongside free keyless utility tools (`get_tool_info`, `get_workflow`, and `search_openany_capabilities`).
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![Node.js](https://img.shields.io/badge/node-%3E%3D22-brightgreen.svg)](https://nodejs.org/)
+[![OpenAny](https://img.shields.io/badge/powered%20by-OpenAny-orange.svg)](https://openany.si/)
 
-## Packages
+English | [简体中文](docs/README.zh-CN.md)
 
-| Package | Directory | Scope |
-| --- | --- | --- |
-| [`@openanysi/ad-creative-research-mcp`](https://www.npmjs.com/package/@openanysi/ad-creative-research-mcp) | [`packages/ad-creative-research-mcp`](packages/ad-creative-research-mcp) | Meta Ad Library search/details/video transcripts and Google Ads Transparency lists |
-| [`@openanysi/ai-search-visibility-mcp`](https://www.npmjs.com/package/@openanysi/ai-search-visibility-mcp) | [`packages/ai-search-visibility-mcp`](packages/ai-search-visibility-mcp) | Google AI Overview, Google AI Mode, and indexed Google/ChatGPT brand & domain mentions |
-| [`@openanysi/amazon-review-research-mcp`](https://www.npmjs.com/package/@openanysi/amazon-review-research-mcp) | [`packages/amazon-review-research-mcp`](packages/amazon-review-research-mcp) | Amazon product details, filtered reviews, and top reviews by ASIN |
-| [`@openanysi/b2b-prospect-research-mcp`](https://www.npmjs.com/package/@openanysi/b2b-prospect-research-mcp) | [`packages/b2b-prospect-research-mcp`](packages/b2b-prospect-research-mcp) | B2B company discovery, domain enrichment, and business email lookup |
-| [`@openanysi/bilibili-creator-research-mcp`](https://www.npmjs.com/package/@openanysi/bilibili-creator-research-mcp) | [`packages/bilibili-creator-research-mcp`](packages/bilibili-creator-research-mcp) | Bilibili creator profiles, account statistics, uploads, video details, and comments |
-| [`@openanysi/china-company-risk-mcp`](https://www.npmjs.com/package/@openanysi/china-company-risk-mcp) | [`packages/china-company-risk-mcp`](packages/china-company-risk-mcp) | Chinese company risk scans, business exceptions, administrative penalties, and case filings |
-| [`@openanysi/competitor-seo-research-mcp`](https://www.npmjs.com/package/@openanysi/competitor-seo-research-mcp) | [`packages/competitor-seo-research-mcp`](packages/competitor-seo-research-mcp) | Domain ranked keywords, backlink summaries, and keyword metrics |
-| [`@openanysi/reddit-hn-painpoint-mcp`](https://www.npmjs.com/package/@openanysi/reddit-hn-painpoint-mcp) | [`packages/reddit-hn-painpoint-mcp`](packages/reddit-hn-painpoint-mcp) | Reddit and Hacker News discussion search and comment retrieval |
-| [`@openanysi/tiktok-shop-research-mcp`](https://www.npmjs.com/package/@openanysi/tiktok-shop-research-mcp) | [`packages/tiktok-shop-research-mcp`](packages/tiktok-shop-research-mcp) | TikTok Shop product search, details, reviews, and public creator profiles/showcases |
-| [`@openanysi/xiaohongshu-research-mcp`](https://www.npmjs.com/package/@openanysi/xiaohongshu-research-mcp) | [`packages/xiaohongshu-research-mcp`](packages/xiaohongshu-research-mcp) | No-cookie Xiaohongshu (RedNote) keyword note search, note details, and comments |
+## Table of Contents
+
+- [Why Just MCPs?](#why-just-mcps)
+- [MCP Server Catalog](#mcp-server-catalog)
+- [Quick Start](#quick-start)
+- [Architecture & Safety Guarantees](#architecture--safety-guarantees)
+- [Local Development](#local-development)
+- [About OpenAny](#about-openany)
+- [License](#license)
+
+## Why Just MCPs?
+
+- **One API key, pay-per-request**: Connect Claude Desktop, Cursor, Windsurf, Cline, Codex, Claude Code, or any standard local `stdio` MCP client using a single `OPENANY_API_KEY` — no per-platform SaaS subscriptions, scraping proxies, or target-platform cookies required.
+- **Focused, atomic data tools**: Each package under `packages/` is an independently published npm package (`@openanysi/<slug>`) scoped to one clear research domain, keeping tool lists small and reliable for AI agents.
+- **Free keyless utilities in every server**: Inspect live schemas and per-call pricing (`get_tool_info`), load built-in Chinese/English workflow guides (`get_workflow`), and discover broader capabilities (`search_openany_capabilities`) before spending anything.
+- **Safe fallback & budget controls**: Multi-source packages support compatible cross-source fallback after confirmed safe, uncharged failures, with optional per-call spending caps (`max_total_cost_usd` / `max_cost_usd`).
+- **Keep analysis & export in your client**: Data tools return raw, source-backed records while your own LLM/agent controls pagination, synthesis, writing, and local Markdown/CSV exports.
+
+## MCP Server Catalog
+
+### Social & Content Research
+
+| Package (npm) | Tools | Scope | Docs |
+| --- | :---: | --- | --- |
+| [`@openanysi/xiaohongshu-research-mcp`](https://www.npmjs.com/package/@openanysi/xiaohongshu-research-mcp) | 6 | No-cookie Xiaohongshu (RedNote) keyword note search, note details, and top comment samples with bilingual guides | [EN](packages/xiaohongshu-research-mcp/README.md) · [中文](packages/xiaohongshu-research-mcp/docs/README.zh-CN.md) |
+| [`@openanysi/bilibili-creator-research-mcp`](https://www.npmjs.com/package/@openanysi/bilibili-creator-research-mcp) | 8 | Bilibili creator profiles, relation stats, upload pages, video details, and comments | [EN](packages/bilibili-creator-research-mcp/README.md) · [中文](packages/bilibili-creator-research-mcp/docs/README.zh-CN.md) |
+| [`@openanysi/reddit-hn-painpoint-mcp`](https://www.npmjs.com/package/@openanysi/reddit-hn-painpoint-mcp) | 7 | Reddit and Hacker News discussion search and comment retrieval for pain-point discovery | [EN](packages/reddit-hn-painpoint-mcp/README.md) · [中文](packages/reddit-hn-painpoint-mcp/docs/README.zh-CN.md) |
+
+### E-Commerce & Product Reviews
+
+| Package (npm) | Tools | Scope | Docs |
+| --- | :---: | --- | --- |
+| [`@openanysi/tiktok-shop-research-mcp`](https://www.npmjs.com/package/@openanysi/tiktok-shop-research-mcp) | 8 | TikTok Shop product search, details, buyer reviews, and public creator profiles/showcases | [EN](packages/tiktok-shop-research-mcp/README.md) · [中文](packages/tiktok-shop-research-mcp/docs/README.zh-CN.md) |
+| [`@openanysi/amazon-review-research-mcp`](https://www.npmjs.com/package/@openanysi/amazon-review-research-mcp) | 6 | Amazon product details, filtered ordinary reviews, and top reviews by URL/ASIN | [EN](packages/amazon-review-research-mcp/README.md) · [中文](packages/amazon-review-research-mcp/docs/README.zh-CN.md) |
+
+### SEO, GEO & Ad Intelligence
+
+| Package (npm) | Tools | Scope | Docs |
+| --- | :---: | --- | --- |
+| [`@openanysi/competitor-seo-research-mcp`](https://www.npmjs.com/package/@openanysi/competitor-seo-research-mcp) | 6 | Domain ranked keywords, backlink summaries, and keyword metrics | [EN](packages/competitor-seo-research-mcp/README.md) · [中文](packages/competitor-seo-research-mcp/docs/README.zh-CN.md) |
+| [`@openanysi/ai-search-visibility-mcp`](https://www.npmjs.com/package/@openanysi/ai-search-visibility-mcp) | 7 | Google AI Overview, Google AI Mode, and indexed Google/ChatGPT brand & domain mentions | [EN](packages/ai-search-visibility-mcp/README.md) · [中文](packages/ai-search-visibility-mcp/docs/README.zh-CN.md) |
+| [`@openanysi/ad-creative-research-mcp`](https://www.npmjs.com/package/@openanysi/ad-creative-research-mcp) | 7 | Meta Ad Library search, creative details, video speech transcripts, and Google Ads Transparency lists | [EN](packages/ad-creative-research-mcp/README.md) · [中文](packages/ad-creative-research-mcp/docs/README.zh-CN.md) |
+
+### B2B & Company Intelligence
+
+| Package (npm) | Tools | Scope | Docs |
+| --- | :---: | --- | --- |
+| [`@openanysi/b2b-prospect-research-mcp`](https://www.npmjs.com/package/@openanysi/b2b-prospect-research-mcp) | 7 | B2B company discovery, domain enrichment, domain email search, and known-person email lookup | [EN](packages/b2b-prospect-research-mcp/README.md) · [中文](packages/b2b-prospect-research-mcp/docs/README.zh-CN.md) |
+| [`@openanysi/china-company-risk-mcp`](https://www.npmjs.com/package/@openanysi/china-company-risk-mcp) | 7 | Chinese company risk scans, business exceptions, administrative penalties, and case filings | [EN](packages/china-company-risk-mcp/README.md) · [中文](packages/china-company-risk-mcp/docs/README.zh-CN.md) |
+
+> Tool counts include each server's 3 free utility tools (`get_tool_info`, `get_workflow`, `search_openany_capabilities`).
 
 ## Quick Start
 
-All packages require **Node.js 22+** and work with any local `stdio` MCP client (Claude Desktop, Cursor, Windsurf, Cline, Codex, Claude Code, etc.).
+### Prerequisites
 
-Add the desired package to your client's `mcpServers` configuration:
+- **Node.js 22+**
+- Any local `stdio` MCP client (**Claude Desktop, Cursor, Windsurf, Cline, Codex, Claude Code**, etc.)
+- An OpenAny API key from [OpenAny API Keys](https://openany.si/dashboard/?page=api-keys) (see the [setup guide](https://openany.si/setup.md) and [usage & costs](https://openany.si/dashboard/?page=usage))
+
+### Configure Your Client
+
+Add one or more servers to your client's `mcpServers` JSON configuration:
 
 ```json
 {
@@ -39,13 +86,20 @@ Add the desired package to your client's `mcpServers` configuration:
 }
 ```
 
-- Get an API key from [OpenAny API Keys](https://openany.si/dashboard/?page=api-keys) or see the [setup guide](https://openany.si/setup.md).
-- Omit `env` to try any server anonymously with its free utility tools (`get_tool_info`, `get_workflow`, `search_openany_capabilities`).
-- See each package's README under `packages/<name>/README.md` for its exact tool contracts, workflow guides, and billing/sampling notes.
+### Verify It Works
+
+- **Without an API key (free)**: Omit `env` and ask your client to call `get_tool_info` for a tool, load a guide via `get_workflow` (pass `language: "en"` for English), or discover other capabilities via `search_openany_capabilities`.
+- **With an API key**: Refresh your client and ask a real research question; the agent will inspect current pricing first and run single, scoped data requests within your budget.
+
+## Architecture & Safety Guarantees
+
+- **Shared core runtime**: All packages build on [`@openanysi/openany-core`](https://www.npmjs.com/package/@openanysi/openany-core) for authentication, contract inspection, strict JSON Schema validation, single-request execution, and credential redaction.
+- **No silent retries on uncertain states**: If a request times out or returns an unknown execution/billing state, the server preserves the request ID and recovery guidance without replaying it automatically.
+- **Transparent pricing & boundaries**: Every data tool requires `get_tool_info` inspection before execution, and each package README documents exact parameter schemas, sampling limits, and data boundaries.
 
 ## Local Development
 
-Install workspace dependencies and run checks/tests across all packages:
+Install shared workspace dependencies and run checks/tests across all packages:
 
 ```sh
 npm install --ignore-scripts
@@ -59,6 +113,10 @@ Run checks or tests for a single package:
 npm run check -w @openanysi/xiaohongshu-research-mcp
 npm test -w @openanysi/xiaohongshu-research-mcp
 ```
+
+## About OpenAny
+
+[OpenAny](https://openany.si/) is a **B2A (Business-to-Agent) marketplace** providing AI models, data and business APIs, vertical MCP servers, and ready-to-call Runs with one API key and pay-per-request billing. Looking for capabilities beyond the servers listed here? Connect the general [OpenAny MCP](https://mcp.openany.si/) or run `search_openany_capabilities` in any server.
 
 ## License
 
