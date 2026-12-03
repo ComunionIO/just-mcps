@@ -1,0 +1,1151 @@
+[
+  {
+    "tool": "search_places",
+    "input": {
+      "query": "fixture research",
+      "limit": 1
+    },
+    "backup_input": {
+      "body": {
+        "q": "fixture research",
+        "num": 1,
+        "place_type": "all"
+      }
+    },
+    "response": {
+      "http_status": 200,
+      "request_id": "synthetic-backup",
+      "data": {
+        "openany_cost": 0,
+        "search_results": [
+          {
+            "place_id": "Synthetic record",
+            "title": "Synthetic record"
+          }
+        ]
+      }
+    },
+    "contract": {
+      "api": "litescrape_post_api_tripadvisor_search",
+      "api_id": "46d83260-0307-4b71-82e1-1dc785111c07",
+      "api_version": "7bcdc30e7abb77e804a066b479545f7116c79d78610eef9bcbcdec10fe6d20f1",
+      "benefits": {
+        "applicability": "OpenAny account benefits are subject to eligibility and are separate from API and model prices.",
+        "checkAccount": {
+          "tool": "get_account",
+          "url": "https://openany.si/dashboard/?page=api-keys"
+        },
+        "publicPolicy": {
+          "version": 1,
+          "policyRevision": "5b6d032b07585f5e229468dda4e94017fe3103db1a3c4fa49601aee7a7499789",
+          "status": "available",
+          "asOf": "2026-12-03T13:21:17.208Z",
+          "lang": "en",
+          "summary": "Eligible Agent newcomers automatically receive trial credit after registration. Referral rewards use each invited user's cumulative qualifying top-ups and marginal tiers, and are automatically credited to the inviter's OpenAny balance. See the current rules.",
+          "links": {
+            "account": "https://openany.si/dashboard/?page=api-keys",
+            "register": "https://openany.si/dashboard/?page=api-keys",
+            "topUp": "https://openany.si/dashboard/?page=credits",
+            "setup": "https://openany.si/setup.md",
+            "referralRules": "https://openany.si/dashboard/?page=rewards&rewardsTab=referral",
+            "publicPolicy": "https://openany.si/api/v1/agent-onboarding"
+          },
+          "signupCredit": {
+            "automatic": true,
+            "status": "enabled",
+            "amountMicroUsd": "100000",
+            "currency": "USD",
+            "eligibleChannels": [
+              "agent_wallet",
+              "cli_email"
+            ],
+            "rulesUrl": "https://openany.si/api/v1/agent-onboarding"
+          },
+          "referralReward": {
+            "automatic": true,
+            "recipient": "inviter",
+            "rulesUrl": "https://openany.si/dashboard/?page=rewards&rewardsTab=referral",
+            "tiers": [
+              {
+                "fromMicroUsd": "10000000",
+                "toMicroUsd": "499000000",
+                "displayFromMicroUsd": "10000000",
+                "displayToMicroUsd": "499000000",
+                "rateBps": 500
+              },
+              {
+                "fromMicroUsd": "500000000",
+                "toMicroUsd": "1000000000",
+                "displayFromMicroUsd": "500000000",
+                "displayToMicroUsd": "999000000",
+                "rateBps": 450
+              },
+              {
+                "fromMicroUsd": "1000000000",
+                "toMicroUsd": "5000000000",
+                "displayFromMicroUsd": "1000000000",
+                "displayToMicroUsd": "4999000000",
+                "rateBps": 400
+              },
+              {
+                "fromMicroUsd": "5000000000",
+                "toMicroUsd": "10000000000",
+                "displayFromMicroUsd": "5000000000",
+                "displayToMicroUsd": "10000000000",
+                "rateBps": 350
+              }
+            ],
+            "minimumTopupMicroUsd": "10000000",
+            "minimumIsExclusive": true,
+            "capMicroUsd": "10000000000",
+            "capAppliesTo": "cumulative_topups_per_invited_user",
+            "calculation": "marginal_tiers"
+          }
+        },
+        "rulesUrl": "https://openany.si/api/v1/agent-onboarding"
+      },
+      "capability": {
+        "id": "ed7ca4c6-30bf-4a70-8704-89ebc3b31259",
+        "key": "tripadvisor.operation.litescrape.9d505c8e7419d2a47bc0",
+        "name": "Tripadvisor Search API",
+        "description": "Search Tripadvisor via REST or OpenAny MCP—with pay-per-use pricing, no subscription, and no proxies required. Powered by LiteScrape, pass parameters such as q, and retrieve structured data including nullable search-result container, pagination container when returned, and map-preview container when"
+      },
+      "categories": [
+        "reviews-apps",
+        "scrapers"
+      ],
+      "data_platform": "tripadvisor",
+      "data_product": "general",
+      "description": "Search Tripadvisor via REST or OpenAny MCP—with pay-per-use pricing, no subscription, and no proxies required. Powered by LiteScrape, pass parameters such as q, and retrieve structured data including nullable search-result container, pagination container when returned, and map-preview container when returned for travel discovery, and search continuation, ready for production pipelines and AI agent automation.\nUses the caller's OpenAny gateway credentials. Charges and authorization are determined by the gateway.",
+      "examples": {
+        "items": [
+          {
+            "input": {
+              "body": {
+                "q": "coffee Austin Texas"
+              }
+            },
+            "kind": "example",
+            "name": "Schema template (HTTP assumed)"
+          }
+        ],
+        "status": "available",
+        "supplier_verified": false,
+        "validation": "mcp_schema_and_http_encoding"
+      },
+      "input_guidance": "Read input_schema for conditional and cross-field constraints. Examples preserve public business parameters and pass the current MCP schema and HTTP encoder; upstream acceptance is not verified. Templates require replacement of placeholder_paths. An empty_request accepts input {} locally. supported_media_types describes service capabilities, not this API's guaranteed response format.",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "additionalProperties": false,
+            "description": "Search Tripadvisor hotels, restaurants and attractions.",
+            "examples": [
+              {
+                "q": "coffee Austin Texas"
+              }
+            ],
+            "properties": {
+              "geo_id": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional positive Tripadvisor geography identifier.",
+                "title": "Geo Id",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Geography ID",
+                  "placeholder": "30196",
+                  "summary": "Optional positive Tripadvisor geography identifier."
+                }
+              },
+              "lat": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional search-center latitude; requires lon.",
+                "title": "Lat",
+                "x-litescrape": {
+                  "conditional": true,
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Latitude",
+                  "placeholder": "30.27",
+                  "summary": "Optional search-center latitude; requires lon."
+                }
+              },
+              "locale": {
+                "default": "en-US",
+                "description": "Language or language-COUNTRY code.",
+                "title": "Locale",
+                "type": "string",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Locale",
+                  "placeholder": "en-US",
+                  "summary": "Language or language-COUNTRY code."
+                }
+              },
+              "lon": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional search-center longitude; requires lat.",
+                "title": "Lon",
+                "x-litescrape": {
+                  "conditional": true,
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Longitude",
+                  "placeholder": "-97.74",
+                  "summary": "Optional search-center longitude; requires lat."
+                }
+              },
+              "num": {
+                "default": 30,
+                "description": "Result count from 1 through 30.",
+                "title": "Num",
+                "type": "integer",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "kind": "number",
+                  "label": "Result count",
+                  "placeholder": "5",
+                  "summary": "Result count from 1 through 30."
+                }
+              },
+              "page_token": {
+                "default": "",
+                "description": "Use pagination.next_page_token with the next start offset and the same search settings to fetch the next page directly.\n\nFollow pagination.next to preserve all pagination parameters automatically. Some searches may require another lookup before a continuation token is available.",
+                "maxLength": 16000,
+                "title": "Page Token",
+                "type": "string",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Page token",
+                  "notes": [
+                    "Follow pagination.next to preserve all pagination parameters automatically. Some searches may require another lookup before a continuation token is available."
+                  ],
+                  "placeholder": "",
+                  "summary": "Use pagination.next_page_token with the next start offset and the same search settings to fetch the next page directly."
+                }
+              },
+              "place_type": {
+                "default": "all",
+                "description": "Result entity type.",
+                "enum": [
+                  "all",
+                  "accommodation",
+                  "attraction",
+                  "attraction_product",
+                  "eatery",
+                  "geo"
+                ],
+                "title": "Place Type",
+                "type": "string",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "kind": "select",
+                  "label": "Place type",
+                  "options": [
+                    {
+                      "label": "all",
+                      "value": "all"
+                    },
+                    {
+                      "label": "accommodation",
+                      "value": "accommodation"
+                    },
+                    {
+                      "label": "attraction",
+                      "value": "attraction"
+                    },
+                    {
+                      "label": "attraction_product",
+                      "value": "attraction_product"
+                    },
+                    {
+                      "label": "eatery",
+                      "value": "eatery"
+                    },
+                    {
+                      "label": "geo",
+                      "value": "geo"
+                    }
+                  ],
+                  "summary": "Result entity type."
+                }
+              },
+              "q": {
+                "description": "Required search text, up to 500 characters.",
+                "title": "Q",
+                "type": "string",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Query",
+                  "placeholder": "coffee",
+                  "summary": "Required search text, up to 500 characters."
+                }
+              },
+              "start": {
+                "default": 0,
+                "description": "Result offset from 0 through 10,000.",
+                "title": "Start",
+                "type": "integer",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "kind": "number",
+                  "label": "Start offset",
+                  "placeholder": "0",
+                  "summary": "Result offset from 0 through 10,000."
+                }
+              },
+              "tripadvisor_domain": {
+                "default": "www.tripadvisor.com",
+                "description": "Supported localized Tripadvisor hostname.",
+                "title": "Tripadvisor Domain",
+                "type": "string",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Tripadvisor domain",
+                  "placeholder": "www.tripadvisor.com",
+                  "summary": "Supported localized Tripadvisor hostname."
+                }
+              }
+            },
+            "required": [
+              "q"
+            ],
+            "title": "Request",
+            "type": "object"
+          },
+          "timeout": {
+            "description": "Total request execution budget in seconds, greater than 0 and at most 90. Supply in the query string for GET or POST. page_timeout cannot extend this budget.",
+            "maximum": 90,
+            "type": "number"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "kind": "api",
+      "limitations": null,
+      "metadata_available": true,
+      "method": "POST",
+      "price_summary": {
+        "amount_usd": "0.00015",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.00015 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "150",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "provider": "litescrape",
+      "public_path": "/v1/agent-apis/litescrape/api/tripadvisor/search",
+      "required_inputs": [
+        {
+          "description": "Search Tripadvisor hotels, restaurants and attractions.",
+          "path": "/body",
+          "scope": "request",
+          "type": "object"
+        },
+        {
+          "description": "Required search text, up to 500 characters.",
+          "path": "/body/q",
+          "scope": "if_parent_is_object",
+          "type": "string"
+        }
+      ],
+      "response_hint": {
+        "authoritative": false,
+        "sample_http_status": 200,
+        "shape": {
+          "fields": [
+            "map_previews",
+            "pagination",
+            "search_information",
+            "search_metadata",
+            "search_parameters",
+            "search_results",
+            "submit_feedback_for_this_response_here"
+          ],
+          "items": null,
+          "type": "object"
+        },
+        "source": "public_sample_structure",
+        "status": "available",
+        "supported_media_types": [
+          "application/json",
+          "application/*+json",
+          "text/plain",
+          "text/markdown"
+        ]
+      },
+      "title": "Tripadvisor Search"
+    },
+    "primary_contract": {
+      "api": "anyapi_post_v1_run_tripadvisor_search",
+      "api_version": "30fa56f61efdc680c73283687d3cb3ad019fd9d7704bf946082288da3bb2867f",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "Idempotency-Key": {
+            "description": "Optional wallet idempotency key, scoped to this customer for 24 hours. When the gateway honors the key, this synchronous in-process execution can continue after the caller disconnects, bounded by its execution deadline. A completed replayable result charges normally exactly once and can be replayed without another provider run or charge. A pending duplicate returns 409 idempotency_in_progress; reuse with different request semantics returns 409 idempotency_conflict.",
+            "type": "string"
+          },
+          "allowFallbacks": {
+            "description": "Optional, default true. When false, only the sources listed in `source` may serve; the request is refused with no charge if none of them can. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+            "type": "boolean"
+          },
+          "currency": {
+            "description": "ISO currency code for prices (e.g. USD, EUR).",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Optional. Comma-separated keys (dotted paths like `author.name` descend into nested objects) to keep on each result item: each row of the API's result list, or the `data` object itself for an API that returns one record. Keys are matched relative to that item, not against the top-level response envelope, so use `jq` to reshape the whole envelope. Shrinks the response without changing cost.",
+            "type": "string"
+          },
+          "ignoreSources": {
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves and the price is that of the dearest remaining source. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "includeAttractions": {
+            "description": "Include attractions and things to do in the results; set false to exclude them (e.g. false). Defaults to true.",
+            "type": "boolean"
+          },
+          "includeHotels": {
+            "description": "Include hotels in the results; set false to exclude them (e.g. false). Defaults to true.",
+            "type": "boolean"
+          },
+          "includeRestaurants": {
+            "description": "Include restaurants in the results; set false to exclude them (e.g. false). Defaults to true.",
+            "type": "boolean"
+          },
+          "jq": {
+            "description": "Optional. A jq expression applied to the result envelope; its output replaces `output` (multiple outputs collect into an array). Reshape freely, e.g. `jq=.data | {title, description, md: .markdown[:3500]}`. Runs sandboxed with a 250ms / 2MB budget; on failure the full result is returned with a `jqError`. Does not change cost.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Maximum number of results to return (1-20, default 20).",
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "max_cost_usd": {
+            "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price.",
+            "type": "string"
+          },
+          "max_items": {
+            "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "preferLatencyUnderMs": {
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "query": {
+            "description": "Destination or keyword to search for (e.g. Barcelona).",
+            "type": "string"
+          },
+          "requireFields": {
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `phone` or `website`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a place that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "source": {
+            "description": "Optional. Source ids to prefer, in order, taken from this endpoint's `lanes[].source.id` in /catalog or /apis. Omit it and the cheapest source serves, with automatic failover. Listed sources are tried first in the order given, then the others, unless `allowFallbacks` is false. A single source with `allowFallbacks` false is served only by that source at its price, quoted and charged exactly, with no failover. The price is that of the dearest source that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "summary": {
+            "description": "Optional. Return only a structural outline (top-level keys, item counts, and per-field byte sizes) instead of the full data. Does not change cost.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [
+            {
+              "default": [
+                "anonymous-ibex"
+              ],
+              "id": "selected_source",
+              "location": "body",
+              "pointer": "/source",
+              "required": false,
+              "type": "array"
+            },
+            {
+              "default": false,
+              "id": "allow_fallbacks",
+              "location": "body",
+              "pointer": "/allowFallbacks",
+              "required": false,
+              "type": "boolean"
+            }
+          ],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "3001",
+            "max_cost_micro_usd": "3000",
+            "quantities": [],
+            "rounding": "ceil",
+            "variants": [
+              {
+                "id": "selected_source_only",
+                "label": "指定来源且关闭回退时的原厂基础费",
+                "price_micro_usd": "3000",
+                "when": [
+                  {
+                    "op": "eq",
+                    "parameter": "selected_source",
+                    "value": [
+                      "anonymous-ibex"
+                    ]
+                  },
+                  {
+                    "op": "eq",
+                    "parameter": "allow_fallbacks",
+                    "value": false
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "incompatible_input": {
+      "query": "fixture research",
+      "limit": 1,
+      "currency": "USD"
+    },
+    "provenance": "Public catalog contracts; synthetic business content for offline protocol tests. No real credentials or collected business content."
+  },
+  {
+    "tool": "get_place_reviews",
+    "input": {
+      "url": "https://www.tripadvisor.com/Attraction_Review-g123-d12345-Reviews-Example.html",
+      "limit": 1
+    },
+    "backup_input": {
+      "body": {
+        "place_id": 12345,
+        "num": 1
+      }
+    },
+    "response": {
+      "http_status": 200,
+      "request_id": "synthetic-backup",
+      "data": {
+        "openany_cost": 0,
+        "reviews": [
+          {
+            "id": "synthetic-record",
+            "text": "Synthetic record"
+          }
+        ],
+        "search_parameters": {
+          "place_id": 12345
+        }
+      }
+    },
+    "contract": {
+      "api": "litescrape_post_api_tripadvisor_reviews",
+      "api_id": "323174f9-d101-4fd3-8581-f1d46f3085f6",
+      "api_version": "3978bdc39f2104a24243d153fc78441b83aba68f5fb3d5d534f904a1e9ef598b",
+      "benefits": {
+        "applicability": "OpenAny account benefits are subject to eligibility and are separate from API and model prices.",
+        "checkAccount": {
+          "tool": "get_account",
+          "url": "https://openany.si/dashboard/?page=api-keys"
+        },
+        "publicPolicy": {
+          "version": 1,
+          "policyRevision": "5b6d032b07585f5e229468dda4e94017fe3103db1a3c4fa49601aee7a7499789",
+          "status": "available",
+          "asOf": "2026-12-03T13:21:17.208Z",
+          "lang": "en",
+          "summary": "Eligible Agent newcomers automatically receive trial credit after registration. Referral rewards use each invited user's cumulative qualifying top-ups and marginal tiers, and are automatically credited to the inviter's OpenAny balance. See the current rules.",
+          "links": {
+            "account": "https://openany.si/dashboard/?page=api-keys",
+            "register": "https://openany.si/dashboard/?page=api-keys",
+            "topUp": "https://openany.si/dashboard/?page=credits",
+            "setup": "https://openany.si/setup.md",
+            "referralRules": "https://openany.si/dashboard/?page=rewards&rewardsTab=referral",
+            "publicPolicy": "https://openany.si/api/v1/agent-onboarding"
+          },
+          "signupCredit": {
+            "automatic": true,
+            "status": "enabled",
+            "amountMicroUsd": "100000",
+            "currency": "USD",
+            "eligibleChannels": [
+              "agent_wallet",
+              "cli_email"
+            ],
+            "rulesUrl": "https://openany.si/api/v1/agent-onboarding"
+          },
+          "referralReward": {
+            "automatic": true,
+            "recipient": "inviter",
+            "rulesUrl": "https://openany.si/dashboard/?page=rewards&rewardsTab=referral",
+            "tiers": [
+              {
+                "fromMicroUsd": "10000000",
+                "toMicroUsd": "499000000",
+                "displayFromMicroUsd": "10000000",
+                "displayToMicroUsd": "499000000",
+                "rateBps": 500
+              },
+              {
+                "fromMicroUsd": "500000000",
+                "toMicroUsd": "1000000000",
+                "displayFromMicroUsd": "500000000",
+                "displayToMicroUsd": "999000000",
+                "rateBps": 450
+              },
+              {
+                "fromMicroUsd": "1000000000",
+                "toMicroUsd": "5000000000",
+                "displayFromMicroUsd": "1000000000",
+                "displayToMicroUsd": "4999000000",
+                "rateBps": 400
+              },
+              {
+                "fromMicroUsd": "5000000000",
+                "toMicroUsd": "10000000000",
+                "displayFromMicroUsd": "5000000000",
+                "displayToMicroUsd": "10000000000",
+                "rateBps": 350
+              }
+            ],
+            "minimumTopupMicroUsd": "10000000",
+            "minimumIsExclusive": true,
+            "capMicroUsd": "10000000000",
+            "capAppliesTo": "cumulative_topups_per_invited_user",
+            "calculation": "marginal_tiers"
+          }
+        },
+        "rulesUrl": "https://openany.si/api/v1/agent-onboarding"
+      },
+      "capability": {
+        "id": "73969892-c47c-464d-9c76-4b51d909279a",
+        "key": "tripadvisor.operation.litescrape.c816d34164ec357077eb",
+        "name": "Tripadvisor Reviews API",
+        "description": "Get Tripadvisor Reviews data via REST or OpenAny MCP—with pay-per-use pricing, no subscription, and no proxies required. Powered by LiteScrape, pass parameters such as num, place_id, and retrieve structured data including nullable review-result container and pagination container when returned to rev"
+      },
+      "categories": [
+        "reviews-apps",
+        "scrapers"
+      ],
+      "data_platform": "tripadvisor",
+      "data_product": "general",
+      "description": "Get Tripadvisor Reviews data via REST or OpenAny MCP—with pay-per-use pricing, no subscription, and no proxies required. Powered by LiteScrape, pass parameters such as num, place_id, and retrieve structured data including nullable review-result container and pagination container when returned to review research, and localized feedback views, ready for production pipelines and AI agent automation.\nUses the caller's OpenAny gateway credentials. Charges and authorization are determined by the gateway.",
+      "examples": {
+        "items": [
+          {
+            "input": {
+              "body": {
+                "num": 3,
+                "place_id": 437641
+              }
+            },
+            "kind": "example",
+            "name": "Schema template (HTTP assumed)"
+          }
+        ],
+        "status": "available",
+        "supplier_verified": false,
+        "validation": "mcp_schema_and_http_encoding"
+      },
+      "input_guidance": "Read input_schema for conditional and cross-field constraints. Examples preserve public business parameters and pass the current MCP schema and HTTP encoder; upstream acceptance is not verified. Templates require replacement of placeholder_paths. An empty_request accepts input {} locally. supported_media_types describes service capabilities, not this API's guaranteed response format.",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "additionalProperties": false,
+            "description": "Get reviews for a Tripadvisor place.",
+            "examples": [
+              {
+                "num": 3,
+                "place_id": "437641"
+              }
+            ],
+            "properties": {
+              "locale": {
+                "default": "en-US",
+                "description": "Language or language-COUNTRY code.",
+                "title": "Locale",
+                "type": "string",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Locale",
+                  "placeholder": "en-US",
+                  "summary": "Language or language-COUNTRY code."
+                }
+              },
+              "num": {
+                "default": 10,
+                "description": "Review count from 1 through 50.",
+                "title": "Num",
+                "type": "integer",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "kind": "number",
+                  "label": "Review count",
+                  "placeholder": "10",
+                  "summary": "Review count from 1 through 50."
+                }
+              },
+              "place_id": {
+                "description": "Required positive Tripadvisor place identifier.",
+                "title": "Place Id",
+                "type": "integer",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Place ID",
+                  "placeholder": "437641",
+                  "summary": "Required positive Tripadvisor place identifier."
+                }
+              },
+              "sort_by": {
+                "default": "recent",
+                "description": "Chronological or machine-ranked ordering.",
+                "enum": [
+                  "recent",
+                  "relevance"
+                ],
+                "title": "Sort By",
+                "type": "string",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "kind": "select",
+                  "label": "Sort",
+                  "options": [
+                    {
+                      "label": "Recent",
+                      "value": "recent"
+                    },
+                    {
+                      "label": "Relevance",
+                      "value": "relevance"
+                    }
+                  ],
+                  "summary": "Chronological or machine-ranked ordering."
+                }
+              },
+              "start": {
+                "default": 0,
+                "description": "Review offset from 0 through 10,000.",
+                "title": "Start",
+                "type": "integer",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "kind": "number",
+                  "label": "Start offset",
+                  "placeholder": "0",
+                  "summary": "Review offset from 0 through 10,000."
+                }
+              },
+              "translate": {
+                "default": false,
+                "description": "Request Tripadvisor machine translation.",
+                "title": "Translate",
+                "type": "boolean",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "kind": "select",
+                  "label": "Translate",
+                  "options": [
+                    {
+                      "label": "Default (false)",
+                      "value": ""
+                    },
+                    {
+                      "label": "true",
+                      "value": "true"
+                    },
+                    {
+                      "label": "false",
+                      "value": "false"
+                    }
+                  ],
+                  "summary": "Request Tripadvisor machine translation."
+                }
+              },
+              "tripadvisor_domain": {
+                "default": "www.tripadvisor.com",
+                "description": "Supported localized Tripadvisor hostname.",
+                "title": "Tripadvisor Domain",
+                "type": "string",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Tripadvisor domain",
+                  "placeholder": "www.tripadvisor.com",
+                  "summary": "Supported localized Tripadvisor hostname."
+                }
+              }
+            },
+            "required": [
+              "place_id"
+            ],
+            "title": "Request",
+            "type": "object"
+          },
+          "timeout": {
+            "description": "Total request execution budget in seconds, greater than 0 and at most 90. Supply in the query string for GET or POST. page_timeout cannot extend this budget.",
+            "maximum": 90,
+            "type": "number"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "kind": "api",
+      "limitations": null,
+      "metadata_available": true,
+      "method": "POST",
+      "price_summary": {
+        "amount_usd": "0.00015",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.00015 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "150",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "provider": "litescrape",
+      "public_path": "/v1/agent-apis/litescrape/api/tripadvisor/reviews",
+      "required_inputs": [
+        {
+          "description": "Get reviews for a Tripadvisor place.",
+          "path": "/body",
+          "scope": "request",
+          "type": "object"
+        },
+        {
+          "description": "Required positive Tripadvisor place identifier.",
+          "path": "/body/place_id",
+          "scope": "if_parent_is_object",
+          "type": "integer"
+        }
+      ],
+      "response_hint": {
+        "authoritative": false,
+        "sample_http_status": 200,
+        "shape": {
+          "fields": [
+            "pagination",
+            "reviews",
+            "search_information",
+            "search_metadata",
+            "search_parameters",
+            "sort",
+            "submit_feedback_for_this_response_here"
+          ],
+          "items": null,
+          "type": "object"
+        },
+        "source": "public_sample_structure",
+        "status": "available",
+        "supported_media_types": [
+          "application/json",
+          "application/*+json",
+          "text/plain",
+          "text/markdown"
+        ]
+      },
+      "title": "Tripadvisor Reviews"
+    },
+    "primary_contract": {
+      "api": "anyapi_post_v1_run_tripadvisor_reviews",
+      "api_version": "8cd1d3a1a67f29197ade0ff7a5f271c29b98dd7f359da823ff7ba6af299ba66b",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "Idempotency-Key": {
+            "description": "Optional wallet idempotency key, scoped to this customer for 24 hours. When the gateway honors the key, this synchronous in-process execution can continue after the caller disconnects, bounded by its execution deadline. A completed replayable result charges normally exactly once and can be replayed without another provider run or charge. A pending duplicate returns 409 idempotency_in_progress; reuse with different request semantics returns 409 idempotency_conflict.",
+            "type": "string"
+          },
+          "allowFallbacks": {
+            "description": "Optional, default true. When false, only the sources listed in `source` may serve; the request is refused with no charge if none of them can. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+            "type": "boolean"
+          },
+          "fields": {
+            "description": "Optional. Comma-separated keys (dotted paths like `author.name` descend into nested objects) to keep on each result item: each row of the API's result list, or the `data` object itself for an API that returns one record. Keys are matched relative to that item, not against the top-level response envelope, so use `jq` to reshape the whole envelope. Shrinks the response without changing cost.",
+            "type": "string"
+          },
+          "ignoreSources": {
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves and the price is that of the dearest remaining source. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "jq": {
+            "description": "Optional. A jq expression applied to the result envelope; its output replaces `output` (multiple outputs collect into an array). Reshape freely, e.g. `jq=.data | {title, description, md: .markdown[:3500]}`. Runs sandboxed with a 250ms / 2MB budget; on failure the full result is returned with a `jqError`. Does not change cost.",
+            "type": "string"
+          },
+          "languages": {
+            "description": "Only return reviews in these ISO 639-1 languages (e.g. [\"en\", \"es\"]); omit for all languages.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "limit": {
+            "description": "Maximum number of results to return (1-20, default 20).",
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "max_cost_usd": {
+            "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price.",
+            "type": "string"
+          },
+          "max_items": {
+            "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "preferLatencyUnderMs": {
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "ratings": {
+            "description": "Only return reviews whose bubble rating is in this set (e.g. [\"5\", \"4\"] for 4 and 5 star reviews); omit for all ratings.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "since": {
+            "description": "Only return reviews newer than this date, YYYY-MM-DD or a relative window like '3 months' (e.g. 2026-01-01).",
+            "type": "string"
+          },
+          "source": {
+            "description": "Optional. Source ids to prefer, in order, taken from this endpoint's `lanes[].source.id` in /catalog or /apis. Omit it and the cheapest source serves, with automatic failover. Listed sources are tried first in the order given, then the others, unless `allowFallbacks` is false. A single source with `allowFallbacks` false is served only by that source at its price, quoted and charged exactly, with no failover. The price is that of the dearest source that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "summary": {
+            "description": "Optional. Return only a structural outline (top-level keys, item counts, and per-field byte sizes) instead of the full data. Does not change cost.",
+            "type": "boolean"
+          },
+          "url": {
+            "description": "Tripadvisor page URL of the hotel, restaurant, or attraction.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [
+            {
+              "default": [
+                "anonymous-ibex"
+              ],
+              "id": "selected_source",
+              "location": "body",
+              "pointer": "/source",
+              "required": false,
+              "type": "array"
+            },
+            {
+              "default": false,
+              "id": "allow_fallbacks",
+              "location": "body",
+              "pointer": "/allowFallbacks",
+              "required": false,
+              "type": "boolean"
+            }
+          ],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "3001",
+            "max_cost_micro_usd": "3000",
+            "quantities": [],
+            "rounding": "ceil",
+            "variants": [
+              {
+                "id": "selected_source_only",
+                "label": "指定来源且关闭回退时的原厂基础费",
+                "price_micro_usd": "3000",
+                "when": [
+                  {
+                    "op": "eq",
+                    "parameter": "selected_source",
+                    "value": [
+                      "anonymous-ibex"
+                    ]
+                  },
+                  {
+                    "op": "eq",
+                    "parameter": "allow_fallbacks",
+                    "value": false
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "incompatible_input": {
+      "url": "https://www.tripadvisor.com/Attraction_Review-g123-d12345-Reviews-Example.html",
+      "limit": 1,
+      "languages": [
+        "en"
+      ]
+    },
+    "provenance": "Public catalog contracts; synthetic business content for offline protocol tests. No real credentials or collected business content."
+  }
+]

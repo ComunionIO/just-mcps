@@ -1,6 +1,6 @@
 {
   "packageName": "@openanysi/tripadvisor-travel-research-mcp",
-  "instructions": "Tripadvisor Travel Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "instructions": "Tripadvisor Travel Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically. Compatible fallbacks are enabled by default where listed in get_tool_info. Inspect both quotes. Unknown execution or billing, parameter errors and successful empty/partial results never trigger another route. Preserve sample scope and source identities.",
   "bindings": [
     {
       "name": "search_places",
@@ -195,7 +195,7 @@
   "workflows": [
     {
       "id": "research",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": {
         "zh": "workflows/research.zh.md",
         "en": "workflows/research.en.md"
@@ -203,11 +203,213 @@
     },
     {
       "id": "evidence_brief",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": {
         "zh": "workflows/evidence-brief.zh.md",
         "en": "workflows/evidence-brief.en.md"
       }
     }
-  ]
+  ],
+  "fallbacks": {
+    "search_places": {
+      "adapter": "tripa_search",
+      "rows": "/data/search_results",
+      "fields": [
+        "place_id",
+        "title"
+      ],
+      "identity": null,
+      "scope": "First-page place search; only a single explicit place category or all categories, without currency-specific fields.",
+      "codes": null,
+      "binding": {
+        "name": "search_places_backup",
+        "api": "litescrape_post_api_tripadvisor_search",
+        "title": "Compatible read-only backup",
+        "description": "Internal alternative for the same research task.",
+        "readOnly": true,
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "body": {
+              "additionalProperties": false,
+              "description": "Search Tripadvisor hotels, restaurants and attractions.",
+              "properties": {
+                "geo_id": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Optional positive Tripadvisor geography identifier."
+                },
+                "lat": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Optional search-center latitude; requires lon."
+                },
+                "locale": {
+                  "description": "Language or language-COUNTRY code.",
+                  "type": "string"
+                },
+                "lon": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Optional search-center longitude; requires lat."
+                },
+                "num": {
+                  "description": "Result count from 1 through 30.",
+                  "type": "integer"
+                },
+                "page_token": {
+                  "description": "Use pagination.next_page_token with the next start offset and the same search settings to fetch the next page directly.\n\nFollow pagination.next to preserve all pagination parameters automatically. Some searches may require another lookup before a continuation token is available.",
+                  "maxLength": 16000,
+                  "type": "string"
+                },
+                "place_type": {
+                  "description": "Result entity type.",
+                  "enum": [
+                    "all",
+                    "accommodation",
+                    "attraction",
+                    "attraction_product",
+                    "eatery",
+                    "geo"
+                  ],
+                  "type": "string"
+                },
+                "q": {
+                  "description": "Required search text, up to 500 characters.",
+                  "type": "string"
+                },
+                "start": {
+                  "description": "Result offset from 0 through 10,000.",
+                  "type": "integer"
+                },
+                "tripadvisor_domain": {
+                  "description": "Supported localized Tripadvisor hostname.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "q"
+              ],
+              "type": "object"
+            },
+            "timeout": {
+              "description": "Total request execution budget in seconds, greater than 0 and at most 90. Supply in the query string for GET or POST. page_timeout cannot extend this budget.",
+              "maximum": 90,
+              "type": "number"
+            }
+          },
+          "required": [
+            "body"
+          ],
+          "type": "object"
+        },
+        "inputMapping": {
+          "body": "body",
+          "timeout": "timeout"
+        },
+        "resultHints": {
+          "itemsPath": "/data/search_results"
+        }
+      }
+    },
+    "get_place_reviews": {
+      "adapter": "tripa_reviews",
+      "rows": "/data/reviews",
+      "fields": [
+        "id",
+        "text"
+      ],
+      "identity": "tripa_reviews",
+      "scope": "First review sample for the same place URL; date/rating/language filters and cross-route cursors are not dropped.",
+      "codes": null,
+      "binding": {
+        "name": "get_place_reviews_backup",
+        "api": "litescrape_post_api_tripadvisor_reviews",
+        "title": "Compatible read-only backup",
+        "description": "Internal alternative for the same research task.",
+        "readOnly": true,
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "body": {
+              "additionalProperties": false,
+              "description": "Get reviews for a Tripadvisor place.",
+              "properties": {
+                "locale": {
+                  "description": "Language or language-COUNTRY code.",
+                  "type": "string"
+                },
+                "num": {
+                  "description": "Review count from 1 through 50.",
+                  "type": "integer"
+                },
+                "place_id": {
+                  "description": "Required positive Tripadvisor place identifier.",
+                  "type": "integer"
+                },
+                "sort_by": {
+                  "description": "Chronological or machine-ranked ordering.",
+                  "enum": [
+                    "recent",
+                    "relevance"
+                  ],
+                  "type": "string"
+                },
+                "start": {
+                  "description": "Review offset from 0 through 10,000.",
+                  "type": "integer"
+                },
+                "translate": {
+                  "description": "Request Tripadvisor machine translation.",
+                  "type": "boolean"
+                },
+                "tripadvisor_domain": {
+                  "description": "Supported localized Tripadvisor hostname.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "place_id"
+              ],
+              "type": "object"
+            },
+            "timeout": {
+              "description": "Total request execution budget in seconds, greater than 0 and at most 90. Supply in the query string for GET or POST. page_timeout cannot extend this budget.",
+              "maximum": 90,
+              "type": "number"
+            }
+          },
+          "required": [
+            "body"
+          ],
+          "type": "object"
+        },
+        "inputMapping": {
+          "body": "body",
+          "timeout": "timeout"
+        },
+        "resultHints": {
+          "itemsPath": "/data/reviews"
+        }
+      }
+    }
+  }
 }
