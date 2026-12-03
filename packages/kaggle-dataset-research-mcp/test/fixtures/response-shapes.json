@@ -1,0 +1,9 @@
+[
+  {
+    "tool": "search_datasets",
+    "hints": {
+      "itemsPath": "/data/datasets"
+    },
+    "evidence": "Pointer observed in authorized real response; test values are synthetic."
+  }
+]

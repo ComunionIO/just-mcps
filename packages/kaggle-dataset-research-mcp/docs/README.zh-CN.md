@@ -116,8 +116,8 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `search_datasets` | `file_type` (string, optional); values: `all`, `csv`, `json`, `sqlite`, `parquet`, `bigquery`; `license` (string, optional); values: `all`, `cc`, `gpl`, `odb`, `other`; `min_usability` (number, optional); `output` (string, optional); values: `json`; `page` (integer, optional); `query` (string, optional); `size` (string, optional); values: `all`, `small`, `medium`, `large`; `sort` (string, optional); values: `hottest`, `votes`, `updated`, `published`, `downloads`, `notebooks`, `usability`, `relevance`, `active`; `tag_ids` (string, optional); `user` (string, optional) | Search datasets | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `get_dataset` | `id` (string, required); `output` (string, optional); values: `json` | Get dataset | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `search_datasets` | `file_type` (string, optional); values: `all`, `csv`, `json`, `sqlite`, `parquet`, `bigquery`; `license` (string, optional); values: `all`, `cc`, `gpl`, `odb`, `other`; `min_usability` (number, optional); `output` (string, optional); values: `json`; `page` (integer, optional); `query` (string, optional); `size` (string, optional); values: `all`, `small`, `medium`, `large`; `sort` (string, optional); values: `hottest`, `votes`, `updated`, `published`, `downloads`, `notebooks`, `usability`, `relevance`, `active`; `tag_ids` (string, optional); `user` (string, optional) | Search datasets | `id`, `ref`, `title`, `license`, `url`, `size_bytes`；字段及完整性由来源决定。 |
+| `get_dataset` | `id` (string, required); `output` (string, optional); values: `json` | Get dataset | `id`, `ref`, `title`, `license`, `files`, `version`；字段及完整性由来源决定。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 

@@ -101,6 +101,9 @@
         "sort": "sort",
         "tag_ids": "tag_ids",
         "user": "user"
+      },
+      "resultHints": {
+        "itemsPath": "/data/datasets"
       }
     },
     {
