@@ -1,0 +1,232 @@
+[
+  {
+    "tool": "search_products",
+    "input": {
+      "site": "TW",
+      "query": "咖啡"
+    },
+    "contract": {
+      "api": "justoneapi_get_api_shopee_search_item_list_v1",
+      "api_version": "26c5b6f6acaf36e069283d86ff3829442a8b0a21eb73502f0957bf3b836a8ec4",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "keyword": {
+            "description": "Product search keyword.",
+            "type": "string"
+          },
+          "site": {
+            "description": "Shopee marketplace site.\n\nAvailable Values:\n- `TW`: Taiwan\n- `ID`: Indonesia\n- `TH`: Thailand",
+            "enum": [
+              "TW",
+              "ID",
+              "TH"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "site",
+          "keyword"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "30769",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.030769",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "description": "USD 0.030769 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "template_only"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  },
+  {
+    "tool": "get_product",
+    "input": {
+      "site": "TW",
+      "shop_id": 12345678,
+      "item_id": 1234567890
+    },
+    "contract": {
+      "api": "justoneapi_get_api_shopee_get_item_detail_v2",
+      "api_version": "f366721e638db2a19b9774fee9ae054d53f6cad42540c51edd9508205dc3ed8f",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "itemId": {
+            "description": "Shopee item ID.",
+            "type": "integer"
+          },
+          "shopId": {
+            "description": "Shopee shop ID.",
+            "type": "integer"
+          },
+          "site": {
+            "description": "Shopee marketplace site.\n\nAvailable Values:\n- `TW`: Taiwan\n- `ID`: Indonesia\n- `TH`: Thailand",
+            "enum": [
+              "TW",
+              "ID",
+              "TH"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "site",
+          "shopId",
+          "itemId"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "30769",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.030769",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "description": "USD 0.030769 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "no_safe_valid_sample"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  },
+  {
+    "tool": "get_product_reviews",
+    "input": {
+      "site": "TW",
+      "shop_id": 12345678,
+      "item_id": 1234567890
+    },
+    "contract": {
+      "api": "justoneapi_get_api_shopee_get_item_reviews_v1",
+      "api_version": "5e373a955700765991b0f85c2ff4bf324843c9c5be06c789494f2231357ff28f",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "itemId": {
+            "description": "Shopee item ID.",
+            "type": "integer"
+          },
+          "offset": {
+            "description": "Zero-based result offset.",
+            "type": "string"
+          },
+          "ratingType": {
+            "description": "Rating filter from 0 to 5, where 0 includes all ratings.",
+            "type": "string"
+          },
+          "shopId": {
+            "description": "Shopee shop ID.",
+            "type": "integer"
+          },
+          "site": {
+            "description": "Shopee marketplace site.\n\nAvailable Values:\n- `TW`: Taiwan\n- `ID`: Indonesia\n- `TH`: Thailand",
+            "enum": [
+              "TW",
+              "ID",
+              "TH"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "site",
+          "shopId",
+          "itemId"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "30769",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.030769",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "description": "USD 0.030769 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "no_safe_valid_sample"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  }
+]
