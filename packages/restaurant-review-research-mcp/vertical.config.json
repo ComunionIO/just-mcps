@@ -13,27 +13,27 @@
         "additionalProperties": false,
         "properties": {
           "limit": {
+            "description": "Maximum number of results to return (1 to 20, default 20).",
             "maximum": 20,
             "minimum": 1,
-            "type": "integer",
-            "description": "Maximum number of results to return (1 to 20, default 20)."
+            "type": "integer"
           },
           "location": {
-            "type": "string",
-            "description": "City and state defining the search area (e.g. San Francisco, CA)."
+            "description": "City and state defining the search area (e.g. San Francisco, CA).",
+            "type": "string"
           },
           "max_cost_usd": {
-            "type": "string",
-            "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price."
+            "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price.",
+            "type": "string"
           },
           "max_items": {
+            "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost.",
             "minimum": 0,
-            "type": "integer",
-            "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost."
+            "type": "integer"
           },
           "query": {
-            "type": "string",
-            "description": "Search term or category to look for (e.g. sushi)."
+            "description": "Search term or category to look for (e.g. sushi).",
+            "type": "string"
           }
         },
         "required": [
@@ -61,11 +61,14 @@
         "properties": {
           "request": {
             "additionalProperties": false,
+            "description": "Request object fields are listed in this schema; preserve exact identifiers and context.",
             "properties": {
               "hl": {
+                "description": "Review language such as en or fr-FR.",
                 "type": "string"
               },
               "not_recommended": {
+                "description": "Fetch reviews that Yelp does not recommend.",
                 "type": "boolean"
               },
               "not_recommended_start": {
@@ -76,12 +79,15 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "description": "Offset within not-recommended reviews. Requires not_recommended=true."
               },
               "num": {
+                "description": "Review count from 1 through 49.",
                 "type": "integer"
               },
               "place_id": {
+                "description": "Required encoded Yelp business identifier.",
                 "type": "string"
               },
               "q": {
@@ -92,7 +98,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "description": "Search review text for these terms."
               },
               "rating": {
                 "anyOf": [
@@ -102,9 +109,11 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "description": "Comma-separated ratings from 1 through 5."
               },
               "sortby": {
+                "description": "Yelp review ordering.",
                 "enum": [
                   "relevance_desc",
                   "date_desc",
@@ -116,17 +125,18 @@
                 "type": "string"
               },
               "start": {
+                "description": "Review offset from 0 through 10,000.",
                 "type": "integer"
               },
               "yelp_domain": {
+                "description": "Supported localized Yelp hostname.",
                 "type": "string"
               }
             },
             "required": [
               "place_id"
             ],
-            "type": "object",
-            "description": "Request object fields are listed in this schema; preserve exact identifiers and context."
+            "type": "object"
           }
         },
         "required": [
@@ -148,57 +158,58 @@
         "additionalProperties": false,
         "properties": {
           "awards": {
-            "type": "string",
-            "description": "Award ids from the `filters` list (e.g. `MICHELIN`), comma-separated."
+            "description": "Award ids from the `filters` list (e.g. `MICHELIN`), comma-separated.",
+            "type": "string"
           },
           "cuisines": {
-            "type": "string",
-            "description": "Cuisine ids from the `filters` list, comma-separated."
+            "description": "Cuisine ids from the `filters` list, comma-separated.",
+            "type": "string"
           },
           "date": {
-            "type": "string",
-            "description": "Reservation date (YYYY-MM-DD, default tomorrow)."
+            "description": "Reservation date (YYYY-MM-DD, default tomorrow).",
+            "type": "string"
           },
           "features": {
-            "type": "string",
-            "description": "Feature ids from the `filters` list (e.g. `Takeout`), comma-separated."
+            "description": "Feature ids from the `filters` list (e.g. `Takeout`), comma-separated.",
+            "type": "string"
           },
           "latitude": {
-            "type": "number",
-            "description": "Latitude to search around, e.g. `40.7128`."
+            "description": "Latitude to search around, e.g. `40.7128`.",
+            "type": "number"
           },
           "longitude": {
-            "type": "number",
-            "description": "Longitude to search around, e.g. `-74.006`."
+            "description": "Longitude to search around, e.g. `-74.006`.",
+            "type": "number"
           },
           "neighborhoods": {
-            "type": "string",
-            "description": "Neighborhood ids from the `filters` list, comma-separated."
+            "description": "Neighborhood ids from the `filters` list, comma-separated.",
+            "type": "string"
           },
           "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported.",
             "enum": [
               "json"
             ],
-            "type": "string",
-            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported."
+            "type": "string"
           },
           "page": {
-            "type": "integer",
-            "description": "Page number (`next_page` from the previous answer)."
+            "description": "Page number (`next_page` from the previous answer).",
+            "type": "integer"
           },
           "party_size": {
-            "type": "integer",
-            "description": "Party size (default 2)."
+            "description": "Party size (default 2).",
+            "type": "integer"
           },
           "price_bands": {
-            "type": "string",
-            "description": "Price bands, comma-separated: `2` ($30 and under), `3` ($31 to $50), `4` ($50 and over)."
+            "description": "Price bands, comma-separated: `2` ($30 and under), `3` ($31 to $50), `4` ($50 and over).",
+            "type": "string"
           },
           "seating": {
-            "type": "string",
-            "description": "Seating ids from the `filters` list (e.g. `bar`, `outdoor`), comma-separated."
+            "description": "Seating ids from the `filters` list (e.g. `bar`, `outdoor`), comma-separated.",
+            "type": "string"
           },
           "sort": {
+            "description": "Order (default featured).",
             "enum": [
               "featured",
               "rating",
@@ -206,20 +217,19 @@
               "name",
               "newest"
             ],
-            "type": "string",
-            "description": "Order (default featured)."
+            "type": "string"
           },
           "tags": {
-            "type": "string",
-            "description": "Tag ids from the `filters` list (e.g. `charming`), comma-separated."
+            "description": "Tag ids from the `filters` list (e.g. `charming`), comma-separated.",
+            "type": "string"
           },
           "term": {
-            "type": "string",
-            "description": "Place, cuisine or restaurant name, e.g. `Chicago`, `italian`, `sushi`. Give this, a position, or both."
+            "description": "Place, cuisine or restaurant name, e.g. `Chicago`, `italian`, `sushi`. Give this, a position, or both.",
+            "type": "string"
           },
           "time": {
-            "type": "string",
-            "description": "Reservation time, 24-hour HH:MM (default 19:00)."
+            "description": "Reservation time, 24-hour HH:MM (default 19:00).",
+            "type": "string"
           }
         },
         "required": []
@@ -241,6 +251,9 @@
         "tags": "tags",
         "term": "term",
         "time": "time"
+      },
+      "resultHints": {
+        "itemsPath": "/data/restaurants"
       }
     }
   ],
