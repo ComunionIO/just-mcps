@@ -1,0 +1,318 @@
+[
+  {
+    "tool": "scan_company_risk",
+    "input": {
+      "request": {
+        "searchKey": "企查查科技股份有限公司"
+      }
+    },
+    "contract": {
+      "api": "qcc_post_risk_get_company_risk_scan",
+      "api_version": "2146cea8e8d115ffb2f5779932cdd62c97f299fef6c7df2cf8258b6d1417cd9f",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "description": "Scan risk dimensions of the company itself and return record counts to identify which dimensions need detailed follow-up.",
+            "properties": {
+              "searchKey": {
+                "description": "Company full registered name or Unified Social Credit Code.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "searchKey"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "0",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api captured 2026-12-01; documentation input only, not supplier response evidence."
+  },
+  {
+    "tool": "get_business_exceptions",
+    "input": {
+      "request": {
+        "searchKey": "企查查科技股份有限公司"
+      }
+    },
+    "contract": {
+      "api": "qcc_post_risk_get_business_exception",
+      "api_version": "0adc61c8490bad150d85c318978561ab200ad21936175b289e368f094d8f0402",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "description": "Retrieve abnormal operations for a company identified by its full registered name or Unified Social Credit Code.",
+            "properties": {
+              "searchKey": {
+                "description": "Company full registered name or Unified Social Credit Code.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "searchKey"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "0",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api captured 2026-12-01; documentation input only, not supplier response evidence."
+  },
+  {
+    "tool": "get_administrative_penalties",
+    "input": {
+      "request": {
+        "searchKey": "企查查科技股份有限公司",
+        "date_from": "2023-12-01"
+      }
+    },
+    "contract": {
+      "api": "qcc_post_risk_get_administrative_penalty",
+      "api_version": "70d08dd2403ee67ef2a0ce844ce7beed8426d3f167a54fe06fc2c8874cea522e",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "description": "Retrieve administrative penalties for a company identified by its full registered name or Unified Social Credit Code.",
+            "properties": {
+              "date_from": {
+                "description": "Penalty date lower bound in YYYY-MM-DD format. For the last three years, use the current date minus three years; for since 2022, use 2022-01-01; for recent penalties, use the current date minus one year. Omit when no time restriction is specified.",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "type": "string"
+              },
+              "searchKey": {
+                "description": "Company full registered name or Unified Social Credit Code.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "searchKey"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "0",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api captured 2026-12-01; documentation input only, not supplier response evidence."
+  },
+  {
+    "tool": "get_case_filings",
+    "input": {
+      "request": {
+        "searchKey": "企查查科技股份有限公司",
+        "year": 2024,
+        "role": [
+          "原告",
+          "被告"
+        ]
+      }
+    },
+    "contract": {
+      "api": "qcc_post_risk_get_case_filing_info",
+      "api_version": "2455f16b687fe699e576c93fb7da0cd794b64ccc9a4ca5e2da987efa4edd6fda",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "description": "Retrieve case filings for a company identified by its full registered name or Unified Social Credit Code.",
+            "properties": {
+              "role": {
+                "description": "Party role filter; multiple selections are supported. Omit if no role is specified or the array is empty, to return all roles.",
+                "items": {
+                  "enum": [
+                    "原告",
+                    "被告",
+                    "上诉人",
+                    "被上诉人",
+                    "申请执行人",
+                    "申请人",
+                    "被执行人",
+                    "被申请人",
+                    "第三人",
+                    "其他"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "searchKey": {
+                "description": "Company full registered name or Unified Social Credit Code.",
+                "type": "string"
+              },
+              "year": {
+                "description": "Case filing year as four digits, e.g. 2024. Omit to retrieve all years in one request (the default). Supply only when one year is explicitly requested; do not loop over years to retrieve all records.",
+                "maximum": 2999,
+                "minimum": 1900,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "searchKey"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "0",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api captured 2026-12-01; documentation input only, not supplier response evidence."
+  }
+]

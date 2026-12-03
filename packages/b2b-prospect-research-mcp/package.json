@@ -1,0 +1,67 @@
+{
+  "name": "@openanysi/b2b-prospect-research-mcp",
+  "version": "0.2.1",
+  "description": "MCP server for B2B prospect research & lead generation: company discovery, domain enrichment, and decision-maker email finder, with bilingual guides. For Claude, Cursor, and other AI agents. Powered by OpenAny.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "Apache-2.0",
+  "bin": {
+    "b2b-prospect-research-mcp": "./bin/server.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "vertical.config.json",
+    "workflows",
+    "README.md",
+    "docs/README.zh-CN.md",
+    "CONTRIBUTING.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check.mjs",
+    "smoke:package": "node scripts/smoke-package.mjs",
+    "verify:catalog": "node scripts/verify-catalog.mjs",
+    "verify:fallbacks": "node scripts/verify-fallbacks.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "b2b",
+    "b2b-sales",
+    "lead-generation",
+    "prospect-research",
+    "sales-research",
+    "company-discovery",
+    "company-enrichment",
+    "domain-search",
+    "email-finder",
+    "ai-agents",
+    "claude",
+    "cursor",
+    "icp",
+    "business-email",
+    "企业线索",
+    "客户开发"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/openanysi/mcp-servers.git",
+    "directory": "packages/b2b-prospect-research-mcp"
+  },
+  "dependencies": {
+    "@openanysi/openany-core": "0.1.2"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0"
+  },
+  "homepage": "https://github.com/openanysi/mcp-servers/tree/main/packages/b2b-prospect-research-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/openanysi/mcp-servers/issues"
+  }
+}

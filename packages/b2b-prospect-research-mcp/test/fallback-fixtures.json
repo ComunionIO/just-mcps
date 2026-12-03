@@ -1,0 +1,387 @@
+{
+  "provenance": "Anonymous public OpenAny contracts read 2026-12-02. All business inputs and response records below are synthetic; not proof of live availability.",
+  "fixtures": [
+    {
+      "tool": "find_domain_emails",
+      "adapter": "identity",
+      "input": {
+        "domain": "example.com",
+        "limit": 2,
+        "type": "personal"
+      },
+      "expected_backup_input": {
+        "domain": "example.com",
+        "limit": 2,
+        "type": "personal"
+      },
+      "contract": {
+        "api": "hunter_post_v2_domain_search",
+        "api_id": "074dc856-a42c-4d05-aca9-a2c3df48152a",
+        "api_version": "c13815597aac3771b19773035cc13b4f239b0674387b8964bd9f859a87191824",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": false,
+          "properties": {
+            "aggregations": {
+              "description": "Set to\ntrue or false\n\nto include a breakdown of the domain's email addresses in\nmeta.aggregations: the number of personal email\naddresses per department, the number of decision makers, and the\nsplit between personal and generic addresses. The counts reflect the\nfilters applied to the search. Omitted by default.",
+              "type": "boolean"
+            },
+            "company": {
+              "description": "The company name from which you want to find the email\naddresses. For example, \"stripe\". Note that you'll get better\nresults by supplying the domain name as we won't have to find\nit. If you send a request with both the domain and the company\nname, we'll use the domain name. It doesn't need to be in\nlowercase.",
+              "type": "string"
+            },
+            "decision_maker": {
+              "description": "A boolean filter. Query-string clients may use the documented case-insensitive aliases. This execution profile accepts canonical true/false only; see the full native schema for other boolean aliases.",
+              "type": "boolean"
+            },
+            "department": {
+              "description": "Comma-separated department values from Hunter's live position taxonomy (not a frozen enum). `~` matches people with no department. Unknown values are ignored; a list with no remaining valid values returns 400 (`invalid_department`).\n",
+              "type": "string"
+            },
+            "domain": {
+              "description": "Domain name from which you want to find the email\naddresses. For example, \"stripe.com\".",
+              "type": "string"
+            },
+            "job_titles": {
+              "description": "Get only email addresses for people that have the selected job title(s).\nSeveral job titles can be selected (comma-delimited).\n\nCommon executive titles match their well-known equivalents, so you don\u2019t\nhave to list every spelling. For example, Chief Technology Officer,\nChief Technical Officer, and CTO match each other,\nand VP matches Vice President (covers CEO, CTO, CFO,\nCOO, CMO, CIO, CISO, CHRO, VP, and HR).\n\nTitles match on whole words and common word forms: CTO matches\n\u201cCo-founder & CTO\u201d but not \u201cDirector\u201d, and engineer also finds\n\u201cEngineering\u201d and \u201cEngineers\u201d.\n\nUse job_titles for a specific role wording. To target a whole\ntier of people (for example, all the leaders at a company), use the\nseniority, department, and decision_maker\nfilters.",
+              "type": "string"
+            },
+            "limit": {
+              "description": "Specifies the max number of email addresses to return. The default\nis 10.",
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "location": {
+              "description": "Get only email addresses for people with the selected location(s).\nYou can specify lists of locations in the include field to select on and/or in the exclude field to exclude.\n\nEach location can have either a\ncontinent or business_region or country, state\nand/or city.\n\ncontinent can be one of the following:\nAfrica, Antarctica, Asia, Europe, North America, Oceania or South America\n\nbusiness_region can be one of the following:\nAMER, EMEA, APAC or LATAM\n\ncountry must contain a valid ISO 3166-1 alpha-2 country code, for example \"US\" for the\nUnited States.\n\nstate must contain a valid US state code, for example \"CA\" for California. You can only use\nthis field when the country is set to \"US\".\n\ncity must contain a city name, for example \"San Francisco\".\nPlease note that when a city is provided, a country must also be specified:\n\n  \n{\n  \"location\": {\n    \"include\": [\n      { \"city\": \"Paris\", \"country\": \"FR\" }\n    ]\n  }\n}\n\nPlease note that using this filter requires to use a POST request.",
+              "type": "object"
+            },
+            "offset": {
+              "description": "Specifies the number of email addresses to skip. The default\nis 0.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "provenance": {
+              "description": "Keep only addresses with this provenance: found, inferred. Replaces `source_type`; when both are sent they must agree, otherwise the request returns 400 (`invalid_provenance`).",
+              "enum": [
+                "found",
+                "inferred"
+              ],
+              "type": "string"
+            },
+            "required_field": {
+              "description": "Get only email addresses for people that have the selected field(s).\nThe possible values are\nfull_name, position and phone_number.\n\nSeveral fields can be selected (comma-delimited).",
+              "type": "string"
+            },
+            "saved_leads": {
+              "type": "boolean"
+            },
+            "seniority": {
+              "description": "Comma-separated seniority values from Hunter's live position taxonomy (not a frozen enum). Unknown values are ignored; a list with no remaining valid values returns 400 (`invalid_seniority`).\n",
+              "type": "string"
+            },
+            "source_type": {
+              "description": "Deprecated, use `provenance`. \"generated\" is the old name for \"inferred\".",
+              "enum": [
+                "found",
+                "generated"
+              ],
+              "type": "string"
+            },
+            "type": {
+              "description": "Get only\npersonal or generic\n\nemail addresses.",
+              "enum": [
+                "personal",
+                "generic"
+              ],
+              "type": "string"
+            },
+            "verification_status": {
+              "description": "Get only email addresses that have the selected verification status(es).\nThe possible values are\nvalid, accept_all and unknown.\n\nSeveral statuses can be selected (comma-delimited).",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "limitations": null,
+        "pricing": {
+          "charge_condition": {
+            "op": "eq",
+            "pointer": null,
+            "source": "http_status",
+            "value": 200
+          },
+          "currency": "USD",
+          "mode": "rules",
+          "policy": {
+            "parameters": [],
+            "policy_version": 3,
+            "sale": {
+              "addons": [],
+              "base_price_micro_usd": "0",
+              "max_cost_micro_usd": "245000",
+              "quantities": [
+                {
+                  "id": "email_blocks",
+                  "label": "\u8fd4\u56de\u90ae\u7bb1\u8ba1\u8d39\u7ec4",
+                  "max_quantity": "100",
+                  "measure": "array_length",
+                  "pointer": "/data/emails",
+                  "price_micro_usd": "24500",
+                  "quantity_rounding": "ceil",
+                  "quantity_scale": 0,
+                  "source": "response",
+                  "unit": "returned_email_block_up_to_10_per_domain_or_company",
+                  "unit_quantity": "10",
+                  "when": []
+                }
+              ],
+              "rounding": "ceil",
+              "variants": []
+            }
+          },
+          "settlement": "gateway",
+          "status": "available"
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "request_id": "fixture-backup",
+        "data": {
+          "data": {
+            "domain": "example.com",
+            "emails": []
+          },
+          "meta": {}
+        }
+      },
+      "primary_contract": {
+        "api": "hunter_get_v2_domain_search",
+        "api_version": "d73107f4708b7cd5250f46e9f7ff5c08c8936a346ef1c9e96dab0d4627f83c69",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": false,
+          "properties": {
+            "aggregations": {
+              "description": "Set to\ntrue or false\n\nto include a breakdown of the domain's email addresses in\nmeta.aggregations: the number of personal email\naddresses per department, the number of decision makers, and the\nsplit between personal and generic addresses. The counts reflect the\nfilters applied to the search. Omitted by default.",
+              "type": "boolean"
+            },
+            "company": {
+              "description": "Company name to search when the domain is unknown.",
+              "type": "string"
+            },
+            "decision_maker": {
+              "description": "A boolean filter. Query-string clients may use the documented case-insensitive aliases. This execution profile accepts canonical true/false only; see the full native schema for other boolean aliases.",
+              "type": "boolean"
+            },
+            "department": {
+              "description": "Comma-separated department values from Hunter's live position taxonomy (not a frozen enum). `~` matches people with no department. Unknown values are ignored; a list with no remaining valid values returns 400 (`invalid_department`).\n",
+              "type": "string"
+            },
+            "domain": {
+              "description": "Domain name to search.",
+              "type": "string"
+            },
+            "job_titles": {
+              "description": "Get only email addresses for people that have the selected job title(s).\nSeveral job titles can be selected (comma-delimited).\n\nCommon executive titles match their well-known equivalents, so you don\u2019t\nhave to list every spelling. For example, Chief Technology Officer,\nChief Technical Officer, and CTO match each other,\nand VP matches Vice President (covers CEO, CTO, CFO,\nCOO, CMO, CIO, CISO, CHRO, VP, and HR).\n\nTitles match on whole words and common word forms: CTO matches\n\u201cCo-founder & CTO\u201d but not \u201cDirector\u201d, and engineer also finds\n\u201cEngineering\u201d and \u201cEngineers\u201d.\n\nUse job_titles for a specific role wording. To target a whole\ntier of people (for example, all the leaders at a company), use the\nseniority, department, and decision_maker\nfilters.",
+              "type": "string"
+            },
+            "limit": {
+              "description": "Specifies the max number of email addresses to return. The default\nis 10.",
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "offset": {
+              "description": "Specifies the number of email addresses to skip. The default\nis 0.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "provenance": {
+              "description": "Keep only addresses with this provenance: found, inferred. Replaces `source_type`; when both are sent they must agree, otherwise the request returns 400 (`invalid_provenance`).",
+              "enum": [
+                "found",
+                "inferred"
+              ],
+              "type": "string"
+            },
+            "required_field": {
+              "description": "Get only email addresses for people that have the selected field(s).\nThe possible values are\nfull_name, position and phone_number.\n\nSeveral fields can be selected (comma-delimited).",
+              "type": "string"
+            },
+            "saved_leads": {
+              "type": "boolean"
+            },
+            "seniority": {
+              "description": "Comma-separated seniority values from Hunter's live position taxonomy (not a frozen enum). Unknown values are ignored; a list with no remaining valid values returns 400 (`invalid_seniority`).\n",
+              "type": "string"
+            },
+            "source_type": {
+              "description": "Deprecated, use `provenance`. \"generated\" is the old name for \"inferred\".",
+              "enum": [
+                "found",
+                "generated"
+              ],
+              "type": "string"
+            },
+            "type": {
+              "description": "Get only\npersonal or generic\n\nemail addresses.",
+              "enum": [
+                "personal",
+                "generic"
+              ],
+              "type": "string"
+            },
+            "verification_status": {
+              "description": "Get only email addresses that have the selected verification status(es).\nThe possible values are\nvalid, accept_all and unknown.\n\nSeveral statuses can be selected (comma-delimited).",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "pricing": {
+          "charge_condition": {
+            "op": "eq",
+            "pointer": null,
+            "source": "http_status",
+            "value": 200
+          },
+          "currency": "USD",
+          "mode": "rules",
+          "policy": {
+            "parameters": [],
+            "policy_version": 3,
+            "sale": {
+              "addons": [],
+              "base_price_micro_usd": "0",
+              "max_cost_micro_usd": "245000",
+              "quantities": [
+                {
+                  "id": "email_blocks",
+                  "label": "\u8fd4\u56de\u90ae\u7bb1\u8ba1\u8d39\u7ec4",
+                  "max_quantity": "100",
+                  "measure": "array_length",
+                  "pointer": "/data/emails",
+                  "price_micro_usd": "24500",
+                  "quantity_rounding": "ceil",
+                  "quantity_scale": 0,
+                  "source": "response",
+                  "unit": "returned_email_block_up_to_10_per_domain_or_company",
+                  "unit_quantity": "10",
+                  "when": []
+                }
+              ],
+              "rounding": "ceil",
+              "variants": []
+            }
+          },
+          "settlement": "gateway",
+          "status": "available"
+        },
+        "limitations": null
+      }
+    },
+    {
+      "tool": "get_company",
+      "adapter": "company",
+      "input": {
+        "domain": "example.com"
+      },
+      "expected_backup_input": {
+        "domain": "example.com"
+      },
+      "incompatible_input": {
+        "domain": "https://example.com"
+      },
+      "contract": {
+        "api": "treg_get_call_companyenrich_companies_enrich",
+        "api_id": "5bac320b-bede-4405-b56d-9895031ae0f3",
+        "api_version": "7c01459412037fc4114fd2e21491ac79e7d92d54e30579e7585d7e6b41d96eec",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": false,
+          "properties": {
+            "domain": {
+              "description": "company domain, no protocol or www; max 1024 chars",
+              "type": "string"
+            }
+          },
+          "required": [
+            "domain"
+          ],
+          "type": "object"
+        },
+        "limitations": null,
+        "pricing": {
+          "charge_condition": {
+            "op": "eq",
+            "pointer": null,
+            "source": "http_status",
+            "value": 200
+          },
+          "currency": "USD",
+          "mode": "fixed",
+          "price_micro_usd": "12250",
+          "settlement": "gateway",
+          "status": "available",
+          "unit": "call"
+        }
+      },
+      "primary_contract": {
+        "api": "hunter_get_v2_companies_find",
+        "api_version": "c6b4a6a70a92b8bc86174725a8b4d1a442b94227c1eb268b3100620b73a54758",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": false,
+          "properties": {
+            "clearbit_format": {
+              "description": "When set to any non-empty value, return the Clearbit-compatible response shape.",
+              "type": "string"
+            },
+            "domain": {
+              "description": "The domain name for which you to find associated information.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "domain"
+          ],
+          "type": "object"
+        },
+        "pricing": {
+          "charge_condition": {
+            "op": "eq",
+            "pointer": null,
+            "source": "http_status",
+            "value": 200
+          },
+          "currency": "USD",
+          "mode": "rules",
+          "policy": {
+            "parameters": [],
+            "policy_version": 2,
+            "sale": {
+              "addons": [],
+              "base_price_micro_usd": "4900",
+              "max_cost_micro_usd": "4900",
+              "quantities": [],
+              "rounding": "ceil",
+              "variants": []
+            }
+          },
+          "settlement": "gateway",
+          "status": "available"
+        },
+        "limitations": null
+      },
+      "response": {
+        "http_status": 200,
+        "request_id": "fixture-company",
+        "data": {
+          "domain": "example.com",
+          "name": "Fixture Company"
+        }
+      }
+    }
+  ]
+}

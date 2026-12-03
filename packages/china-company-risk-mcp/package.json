@@ -1,0 +1,71 @@
+{
+  "name": "@openanysi/china-company-risk-mcp",
+  "version": "0.1.3",
+  "description": "MCP server for Chinese company due diligence & supplier screening: risk scans, business exceptions, administrative penalties, and case filings. For Claude, Cursor, and other AI agents. Powered by OpenAny.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "Apache-2.0",
+  "bin": {
+    "china-company-risk-mcp": "./bin/server.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "vertical.config.json",
+    "workflows",
+    "README.md",
+    "docs/README.zh-CN.md",
+    "CONTRIBUTING.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check.mjs",
+    "smoke:package": "node scripts/smoke-package.mjs",
+    "verify:mcp": "node scripts/verify-mcp.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "china",
+    "company-risk",
+    "due-diligence",
+    "supplier-verification",
+    "kyb",
+    "compliance",
+    "risk-assessment",
+    "administrative-penalties",
+    "business-exceptions",
+    "case-filings",
+    "ai-agents",
+    "claude",
+    "cursor",
+    "chinese-company",
+    "supplier-risk",
+    "企业风险",
+    "企业尽调"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/openanysi/mcp-servers.git",
+    "directory": "packages/china-company-risk-mcp"
+  },
+  "dependencies": {
+    "@openanysi/openany-core": "0.1.2"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0"
+  },
+  "homepage": "https://github.com/openanysi/mcp-servers/tree/main/packages/china-company-risk-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/openanysi/mcp-servers/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

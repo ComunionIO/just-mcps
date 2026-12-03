@@ -1,0 +1,323 @@
+{
+  "packageName": "@openanysi/b2b-prospect-research-mcp",
+  "instructions": "For B2B tasks, get_workflow accepts company_discovery, company_enrichment, and contact_research; load these task guides for account and business contact research. Research B2B companies and contacts with four atomic data tools. Load the relevant workflow on demand. Inspect each data tool with get_tool_info before execution and review its current price and constraints. The client decides every call, page, analysis, and export. Preserve facts, source evidence, unknown fields, inferred addresses, and verification states without inventing lead scores or contact details. Do not send email, update a CRM, automatically retry, switch APIs, or fetch further pages. Keep unclear requests and recovery information for reconciliation. Use search_openany_capabilities for unmet needs and offer https://mcp.openany.si/ with https://openany.si/setup.md without automatic execution or installation. Compatible fallbacks listed by get_tool_info are enabled by default, with at most one backup after a safe confirmed uncharged failure. Set allow_fallback=false to disable. The default per-call budget is the largest inspected route ceiling; max_total_cost_usd and any existing max_cost_usd can lower it. Preserve attempt records and source_payload; never cross route-specific cursors. Unknown outcomes require original-request inspection.",
+  "bindings": [
+    {
+      "name": "discover_companies",
+      "api": "hunter_post_v2_discover",
+      "title": "Discover target companies",
+      "description": "Discover companies matching a natural-language business brief. Request one page at a time, review matching evidence, and check current paging access before choosing another page. Fit assessment and report generation are handled by your client.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "description": "Natural-language description of the target companies.",
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "limit": {
+            "description": "Maximum records for this one page; start with an explicit limit of 10.",
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "offset": {
+            "description": "Number of records to skip; decide on each additional page separately.",
+            "maximum": 10000,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "inputMapping": {
+        "query": "query",
+        "limit": "limit",
+        "offset": "offset"
+      }
+    },
+    {
+      "name": "get_company",
+      "api": "hunter_get_v2_companies_find",
+      "title": "Get company information",
+      "description": "Retrieve available company information for a confirmed domain. Use returned facts to enrich an account shortlist or compare supplied companies. Preserve missing fields and source evidence; summaries and qualification judgments are handled by your client.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "description": "Confirmed company domain, for example example.com.",
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      },
+      "inputMapping": {
+        "domain": "domain"
+      }
+    },
+    {
+      "name": "find_domain_emails",
+      "api": "hunter_get_v2_domain_search",
+      "title": "Find domain-associated business emails",
+      "description": "Find business email records associated with a company domain using optional role, verification, and provenance filters. Each call retrieves one page. Preserve returned evidence and verification states, and inspect current returned-email group pricing before execution.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "description": "Confirmed company domain, for example example.com.",
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "limit": {
+            "description": "Maximum records for this one page; start with an explicit limit of 10.",
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "offset": {
+            "description": "Number of records to skip; decide on each additional page separately.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": {
+            "description": "Filter person-associated business addresses or generic mailboxes.",
+            "enum": [
+              "personal",
+              "generic"
+            ],
+            "type": "string"
+          },
+          "department": {
+            "description": "Comma-separated department values from the current live vocabulary.",
+            "type": "string"
+          },
+          "seniority": {
+            "description": "Comma-separated seniority values from the current live vocabulary.",
+            "type": "string"
+          },
+          "job_titles": {
+            "description": "Comma-separated job titles to match.",
+            "type": "string"
+          },
+          "decision_maker": {
+            "description": "Filter for decision makers using a canonical boolean.",
+            "type": "boolean"
+          },
+          "verification_status": {
+            "description": "Comma-separated verification states: valid, accept_all, unknown.",
+            "type": "string"
+          },
+          "provenance": {
+            "description": "Keep addresses that were found or inferred; preserve this distinction in reports.",
+            "enum": [
+              "found",
+              "inferred"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      },
+      "inputMapping": {
+        "domain": "domain",
+        "limit": "limit",
+        "offset": "offset",
+        "type": "type",
+        "department": "department",
+        "seniority": "seniority",
+        "job_titles": "job_titles",
+        "decision_maker": "decision_maker",
+        "verification_status": "verification_status",
+        "provenance": "provenance"
+      },
+      "resultHints": {
+        "itemsPath": "/data/data/emails"
+      }
+    },
+    {
+      "name": "find_person_email",
+      "api": "hunter_get_v2_email_finder",
+      "title": "Find a known person’s work email",
+      "description": "Look up an available work email for an already identified person using a company domain and full name. Check the returned identity and evidence before using the result. A match is not a guarantee of current employment or email delivery.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "description": "Confirmed company domain, for example example.com.",
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "full_name": {
+            "description": "Full name of the already identified person at this company.",
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "domain",
+          "full_name"
+        ]
+      },
+      "inputMapping": {
+        "domain": "domain",
+        "full_name": "full_name"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "company_discovery",
+      "version": "0.2.0",
+      "files": {
+        "zh": "workflows/company-discovery.zh.md",
+        "en": "workflows/company-discovery.en.md"
+      }
+    },
+    {
+      "id": "company_enrichment",
+      "version": "0.2.0",
+      "files": {
+        "zh": "workflows/company-enrichment.zh.md",
+        "en": "workflows/company-enrichment.en.md"
+      }
+    },
+    {
+      "id": "contact_research",
+      "version": "0.2.0",
+      "files": {
+        "zh": "workflows/contact-research.zh.md",
+        "en": "workflows/contact-research.en.md"
+      }
+    }
+  ],
+  "fallbacks": {
+    "find_domain_emails": {
+      "adapter": "identity",
+      "scope": "Same domain-email operation using POST; preserves filters and numeric offset. This shares the primary data service, so it is not independent outage coverage.",
+      "binding": {
+        "name": "find_domain_emails_backup",
+        "api": "hunter_post_v2_domain_search",
+        "readOnly": true,
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "domain": {
+              "description": "Domain name from which you want to find the email\naddresses. For example, \"stripe.com\".",
+              "type": "string"
+            },
+            "limit": {
+              "description": "Specifies the max number of email addresses to return. The default\nis 10.",
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "offset": {
+              "description": "Specifies the number of email addresses to skip. The default\nis 0.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": {
+              "description": "Get only\npersonal or generic\n\nemail addresses.",
+              "enum": [
+                "personal",
+                "generic"
+              ],
+              "type": "string"
+            },
+            "department": {
+              "description": "Comma-separated department values from Hunter's live position taxonomy (not a frozen enum). `~` matches people with no department. Unknown values are ignored; a list with no remaining valid values returns 400 (`invalid_department`).\n",
+              "type": "string"
+            },
+            "seniority": {
+              "description": "Comma-separated seniority values from Hunter's live position taxonomy (not a frozen enum). Unknown values are ignored; a list with no remaining valid values returns 400 (`invalid_seniority`).\n",
+              "type": "string"
+            },
+            "job_titles": {
+              "description": "Get only email addresses for people that have the selected job title(s).\nSeveral job titles can be selected (comma-delimited).\n\nCommon executive titles match their well-known equivalents, so you don’t\nhave to list every spelling. For example, Chief Technology Officer,\nChief Technical Officer, and CTO match each other,\nand VP matches Vice President (covers CEO, CTO, CFO,\nCOO, CMO, CIO, CISO, CHRO, VP, and HR).\n\nTitles match on whole words and common word forms: CTO matches\n“Co-founder & CTO” but not “Director”, and engineer also finds\n“Engineering” and “Engineers”.\n\nUse job_titles for a specific role wording. To target a whole\ntier of people (for example, all the leaders at a company), use the\nseniority, department, and decision_maker\nfilters.",
+              "type": "string"
+            },
+            "decision_maker": {
+              "description": "A boolean filter. Query-string clients may use the documented case-insensitive aliases. This execution profile accepts canonical true/false only; see the full native schema for other boolean aliases.",
+              "type": "boolean"
+            },
+            "verification_status": {
+              "description": "Get only email addresses that have the selected verification status(es).\nThe possible values are\nvalid, accept_all and unknown.\n\nSeveral statuses can be selected (comma-delimited).",
+              "type": "string"
+            },
+            "provenance": {
+              "description": "Keep only addresses with this provenance: found, inferred. Replaces `source_type`; when both are sent they must agree, otherwise the request returns 400 (`invalid_provenance`).",
+              "enum": [
+                "found",
+                "inferred"
+              ],
+              "type": "string"
+            }
+          },
+          "required": []
+        },
+        "inputMapping": {
+          "domain": "domain",
+          "limit": "limit",
+          "offset": "offset",
+          "type": "type",
+          "department": "department",
+          "seniority": "seniority",
+          "job_titles": "job_titles",
+          "decision_maker": "decision_maker",
+          "verification_status": "verification_status",
+          "provenance": "provenance"
+        }
+      }
+    },
+    "get_company": {
+      "adapter": "company",
+      "scope": "Same bare company domain without protocol, www prefix or path. Backup company fields may differ; the returned domain must match.",
+      "binding": {
+        "name": "get_company_backup",
+        "api": "treg_get_call_companyenrich_companies_enrich",
+        "readOnly": true,
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "domain": {
+              "description": "company domain, no protocol or www; max 1024 chars",
+              "type": "string"
+            }
+          },
+          "required": [
+            "domain"
+          ]
+        },
+        "inputMapping": {
+          "domain": "domain"
+        }
+      }
+    }
+  }
+}

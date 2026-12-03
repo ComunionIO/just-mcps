@@ -1,0 +1,416 @@
+[
+  {
+    "tool": "discover_companies",
+    "input": {
+      "query": "Software development companies in Europe",
+      "limit": 10,
+      "offset": 0
+    },
+    "contract": {
+      "api": "hunter_post_v2_discover",
+      "api_version": "186b13905547e63cbbf7fe1f5e17e470105dbbb509fb9d2ec311fb7f86bf62e8",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "company_type": {
+            "description": "Hunter company types to include or exclude.",
+            "type": "object"
+          },
+          "funding": {
+            "description": "You can provide a list of funding series in the series field to narrow down your selection\nof companies. The possible values are\npre_seed, seed, pre_series_a, series_a, pre_series_b, series_b, pre_series_c, series_c+ or other\n\nYou can also specify a range of funding amounts in the amount field, you can specify a\nfrom and/or to value\n\nFinally you can also specify a range of funding dates in the date field, here you can also\nspecify a from and/or to value in YYYY-MM-DD format.\nBoth dates are inclusive; omitting a bound leaves that side of the range open.\nApplied dates, including those resolved from a natural-language query, are returned in\nmeta.filters.funding.date and can be reused for pagination.\n\nThis filter is only available on a Premium plan.",
+            "type": "object"
+          },
+          "headcount": {
+            "description": "The company sizes you want to include in the results. The possible values are\n1-10, 11-50, 51-200, 201-500, 501-1000, 1001-5000, 5001-10000 or 10001+.\n\nThe company size is the range the company reports publicly. We raise it when our data clearly\nshows a larger company. The emails_count in the results counts the email addresses\nwe found for the domain. It is not the number of employees.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "headquarters_location": {
+            "description": "Locations of the headquarters of the companies you want to find.\nYou can specify lists of locations in the include field to select on and/or in the exclude field to exclude.\n\nEach location can have either a\ncontinent or business_region or country, state\nand/or city.\n\ncontinent can be one of the following:\nEurope, Asia, North America, Africa, Antarctica, South America or Oceania\n\nbusiness_region can be one of the following:\nAMER, EMEA, APAC or LATAM\n\ncountry must contain a valid ISO 3166-1 alpha-2 country code, for example \"US\" for the\nUnited States.\n\nstate must contain a valid US state code, for example \"CA\" for California. You can only use\nthis field when the country is set to \"US\".\n\ncity must contain a city name, for example \"San Francisco\".\nPlease note that when a city is provided, a country must also be specified:\n\n  \n{\n  \"headquarters_location\": {\n    \"include\": [\n      { \"city\": \"Paris\", \"country\": \"FR\" }\n    ]\n  }\n}",
+            "type": "object"
+          },
+          "industry": {
+            "description": "Industry names to include or exclude.",
+            "type": "object"
+          },
+          "job_openings": {
+            "description": "Filter companies by LinkedIn job openings. Department values come from the jobs-index vocabulary (not a frozen enum). Unknown departments return 400.\n",
+            "type": "object"
+          },
+          "keywords": {
+            "description": "Keywords to narrow down your selection of companies. You can specify a list of keywords in the\ninclude field to select on and/or a list in the exclude field to exclude\nfrom the results. You can specify to match on any or all keywords in the\nmatch field (the default value is all).",
+            "type": "object"
+          },
+          "limit": {
+            "description": "Number of companies to return. Every plan can request up to 100 companies.",
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "offset": {
+            "description": "Number of companies to skip. Only plans with Discover paging can set an offset above 0.",
+            "maximum": 10000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "organization": {
+            "description": "You can specify a list of domains in the domain field to select on and/or a list of\ncompany names in the name field to select on. When you supply both, the API will\ncombine the results into a set of domain names.",
+            "type": "object"
+          },
+          "query": {
+            "description": "Search query, in your natural language. For example, \"Companies in Europe in the Tech Industry\".",
+            "type": "string"
+          },
+          "similar_to": {
+            "description": "You can either specify a domain or a name of a company to find similar\ncompanies for. If you specify both then the domain will be used.\n\nThis filter is only available on a Premium plan.",
+            "type": "object"
+          },
+          "technology": {
+            "description": "Technology slugs to include or exclude.",
+            "type": "object"
+          },
+          "year_founded": {
+            "description": "The years in which the companies were founded, for example \"2010\". You can specify either multiple years\nto include and/or exclude or you can specify a range by giving a value for\nfrom and/or to.\n\nThis filter is only available on a Premium plan.",
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "0",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api at 2026-12-01T13:05:28.908Z; input example is non-sensitive synthetic test data, not a supplier-verified business result."
+  },
+  {
+    "tool": "get_company",
+    "input": {
+      "domain": "example.com"
+    },
+    "contract": {
+      "api": "hunter_get_v2_companies_find",
+      "api_version": "c6b4a6a70a92b8bc86174725a8b4d1a442b94227c1eb268b3100620b73a54758",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "clearbit_format": {
+            "description": "When set to any non-empty value, return the Clearbit-compatible response shape.",
+            "type": "string"
+          },
+          "domain": {
+            "description": "The domain name for which you to find associated information.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "4900",
+            "max_cost_micro_usd": "4900",
+            "quantities": [],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api at 2026-12-01T13:05:28.908Z; input example is non-sensitive synthetic test data, not a supplier-verified business result."
+  },
+  {
+    "tool": "find_domain_emails",
+    "input": {
+      "domain": "example.com",
+      "limit": 10,
+      "offset": 0
+    },
+    "contract": {
+      "api": "hunter_get_v2_domain_search",
+      "api_version": "d73107f4708b7cd5250f46e9f7ff5c08c8936a346ef1c9e96dab0d4627f83c69",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "aggregations": {
+            "description": "Set to\ntrue or false\n\nto include a breakdown of the domain's email addresses in\nmeta.aggregations: the number of personal email\naddresses per department, the number of decision makers, and the\nsplit between personal and generic addresses. The counts reflect the\nfilters applied to the search. Omitted by default.",
+            "type": "boolean"
+          },
+          "company": {
+            "description": "Company name to search when the domain is unknown.",
+            "type": "string"
+          },
+          "decision_maker": {
+            "description": "A boolean filter. Query-string clients may use the documented case-insensitive aliases. This execution profile accepts canonical true/false only; see the full native schema for other boolean aliases.",
+            "type": "boolean"
+          },
+          "department": {
+            "description": "Comma-separated department values from Hunter's live position taxonomy (not a frozen enum). `~` matches people with no department. Unknown values are ignored; a list with no remaining valid values returns 400 (`invalid_department`).\n",
+            "type": "string"
+          },
+          "domain": {
+            "description": "Domain name to search.",
+            "type": "string"
+          },
+          "job_titles": {
+            "description": "Get only email addresses for people that have the selected job title(s).\nSeveral job titles can be selected (comma-delimited).\n\nCommon executive titles match their well-known equivalents, so you don’t\nhave to list every spelling. For example, Chief Technology Officer,\nChief Technical Officer, and CTO match each other,\nand VP matches Vice President (covers CEO, CTO, CFO,\nCOO, CMO, CIO, CISO, CHRO, VP, and HR).\n\nTitles match on whole words and common word forms: CTO matches\n“Co-founder & CTO” but not “Director”, and engineer also finds\n“Engineering” and “Engineers”.\n\nUse job_titles for a specific role wording. To target a whole\ntier of people (for example, all the leaders at a company), use the\nseniority, department, and decision_maker\nfilters.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Specifies the max number of email addresses to return. The default\nis 10.",
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "offset": {
+            "description": "Specifies the number of email addresses to skip. The default\nis 0.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "provenance": {
+            "description": "Keep only addresses with this provenance: found, inferred. Replaces `source_type`; when both are sent they must agree, otherwise the request returns 400 (`invalid_provenance`).",
+            "enum": [
+              "found",
+              "inferred"
+            ],
+            "type": "string"
+          },
+          "required_field": {
+            "description": "Get only email addresses for people that have the selected field(s).\nThe possible values are\nfull_name, position and phone_number.\n\nSeveral fields can be selected (comma-delimited).",
+            "type": "string"
+          },
+          "saved_leads": {
+            "type": "boolean"
+          },
+          "seniority": {
+            "description": "Comma-separated seniority values from Hunter's live position taxonomy (not a frozen enum). Unknown values are ignored; a list with no remaining valid values returns 400 (`invalid_seniority`).\n",
+            "type": "string"
+          },
+          "source_type": {
+            "description": "Deprecated, use `provenance`. \"generated\" is the old name for \"inferred\".",
+            "enum": [
+              "found",
+              "generated"
+            ],
+            "type": "string"
+          },
+          "type": {
+            "description": "Get only\npersonal or generic\n\nemail addresses.",
+            "enum": [
+              "personal",
+              "generic"
+            ],
+            "type": "string"
+          },
+          "verification_status": {
+            "description": "Get only email addresses that have the selected verification status(es).\nThe possible values are\nvalid, accept_all and unknown.\n\nSeveral statuses can be selected (comma-delimited).",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 3,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "245000",
+            "quantities": [
+              {
+                "id": "email_blocks",
+                "label": "返回邮箱计费组",
+                "max_quantity": "100",
+                "measure": "array_length",
+                "pointer": "/data/emails",
+                "price_micro_usd": "24500",
+                "quantity_rounding": "ceil",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "returned_email_block_up_to_10_per_domain_or_company",
+                "unit_quantity": "10",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api at 2026-12-01T13:05:28.908Z; input example is non-sensitive synthetic test data, not a supplier-verified business result."
+  },
+  {
+    "tool": "find_person_email",
+    "input": {
+      "domain": "example.com",
+      "full_name": "Example Person"
+    },
+    "contract": {
+      "api": "hunter_get_v2_email_finder",
+      "api_version": "08c686e29dce16e4e116cc5fbb0aa41d6c72cf3fc83b47f82be090e717276290",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "company": {
+            "description": "The company name from which you want to find the email\naddresses. For example, \"stripe\". Note that providing the\ndomain name gives better results as it removes the\nconversion from the company name.\nIf you send a request with both the domain and the company\nname, the domain name will be used. The company name\ndoesn't need to be in lowercase.",
+            "type": "string"
+          },
+          "domain": {
+            "description": "Domain name of the company. A URL or a leading \"@\" is accepted and reduced to the domain name, so \"https://www.example.com/about\" and \"@example.com\" search example.com.",
+            "type": "string"
+          },
+          "first_name": {
+            "description": "The person's first name. It doesn't need to be\nin lowercase.",
+            "type": "string"
+          },
+          "full_name": {
+            "description": "The person's full name. Note that you'll get better results\nby supplying the person's first and last name if you can.\nIt doesn't need to be in lowercase.",
+            "type": "string"
+          },
+          "last_name": {
+            "description": "The person's last name. It doesn't need to be\nin lowercase.",
+            "type": "string"
+          },
+          "linkedin_handle": {
+            "description": "The handle of the LinkedIn profile for which you to find the email address.",
+            "type": "string"
+          },
+          "max_duration": {
+            "description": "The maximum duration of the request in seconds. Setting a\nlonger duration allows us to refine the results and provide\nmore accurate data. It must range between 3 and 20. The default\nis 10.",
+            "maximum": 20,
+            "minimum": 3,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "http_200_non_empty_string",
+          "pointer": "/data/email",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "24500",
+            "max_cost_micro_usd": "24500",
+            "quantities": [],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api at 2026-12-01T13:05:28.908Z; input example is non-sensitive synthetic test data, not a supplier-verified business result."
+  }
+]
