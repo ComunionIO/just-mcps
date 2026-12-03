@@ -1,0 +1,16 @@
+[
+  {
+    "tool": "search_remoteok_jobs",
+    "hints": {
+      "itemsPath": "/data/rows"
+    },
+    "evidence": "Pointer observed in authorized real response; test values are synthetic."
+  },
+  {
+    "tool": "search_weworkremotely_jobs",
+    "hints": {
+      "itemsPath": "/data/rows"
+    },
+    "evidence": "Pointer observed in authorized real response; test values are synthetic."
+  }
+]

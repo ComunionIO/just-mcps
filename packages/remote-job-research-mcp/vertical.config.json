@@ -39,6 +39,9 @@
       },
       "inputMapping": {
         "request": "body"
+      },
+      "resultHints": {
+        "itemsPath": "/data/rows"
       }
     },
     {
@@ -90,6 +93,9 @@
       },
       "inputMapping": {
         "request": "body"
+      },
+      "resultHints": {
+        "itemsPath": "/data/rows"
       }
     }
   ],

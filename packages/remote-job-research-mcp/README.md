@@ -114,8 +114,8 @@ The server exposes **5 tools**: 2 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `search_remoteok_jobs` | `request` (object, required): `keyword` optional, `limit` optional, `tag` optional | Search remoteok jobs | Original API response; business fields and completeness are provider-dependent. |
-| `search_weworkremotely_jobs` | `request` (object, required): `category` optional, `keyword` optional, `limit` optional | Search weworkremotely jobs | Original API response; business fields and completeness are provider-dependent. |
+| `search_remoteok_jobs` | `request` (object, required): `keyword` optional, `limit` optional, `tag` optional | Search remoteok jobs | `title`, `company`, `url`, `description`; provider-dependent. |
+| `search_weworkremotely_jobs` | `request` (object, required): `category` optional, `keyword` optional, `limit` optional | Search weworkremotely jobs | `title`, `company`, `url`, `description`; provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 
