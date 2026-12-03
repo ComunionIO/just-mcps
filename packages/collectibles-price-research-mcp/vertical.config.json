@@ -80,6 +80,9 @@
         "query": "q",
         "region": "region",
         "sort": "sort"
+      },
+      "resultHints": {
+        "itemsPath": "/data/results"
       }
     },
     {
@@ -271,6 +274,9 @@
         "page": "page",
         "query": "q",
         "unique": "unique"
+      },
+      "resultHints": {
+        "itemsPath": "/data/cards"
       }
     }
   ],
