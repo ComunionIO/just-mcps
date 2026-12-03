@@ -4,9 +4,9 @@
   "bindings": [
     {
       "name": "search_products",
-      "api": "justoneapi_get_api_taobao_search_item_list_v1",
+      "api": "justoneapi_get_api_taobao_search_item_list_v2",
       "title": "Search Taobao and Tmall products",
-      "description": "Search Taobao and Tmall products. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "description": "Search Taobao and Tmall products by keyword and page. Use returned item_id strings for product details and reviews. Sorting, price-range and Tmall-only filters are not supported. Inspect get_tool_info before this single request.",
       "readOnly": true,
       "inputSchema": {
         "type": "object",
@@ -14,33 +14,13 @@
         "properties": {
           "query": {
             "type": "string",
-            "description": "Query."
+            "description": "Product search keyword."
           },
           "page": {
             "type": "integer",
-            "description": "Page."
-          },
-          "sort": {
-            "enum": [
-              "_sale",
-              "_bid",
-              "bid",
-              "_coefp"
-            ],
-            "type": "string",
-            "description": "Sort."
-          },
-          "min_price": {
-            "type": "string",
-            "description": "Min price."
-          },
-          "max_price": {
-            "type": "string",
-            "description": "Max price."
-          },
-          "tmall": {
-            "type": "boolean",
-            "description": "Tmall."
+            "minimum": 1,
+            "maximum": 2147483647,
+            "description": "Page number starting at one."
           }
         },
         "required": [
@@ -49,11 +29,10 @@
       },
       "inputMapping": {
         "query": "keyword",
-        "page": "page",
-        "sort": "sort",
-        "min_price": "startPrice",
-        "max_price": "endPrice",
-        "tmall": "tmall"
+        "page": "page"
+      },
+      "resultHints": {
+        "itemsPath": "/data/data/itemsArray"
       }
     },
     {
@@ -114,6 +93,9 @@
         "item_id": "itemId",
         "page": "page",
         "order": "orderType"
+      },
+      "resultHints": {
+        "itemsPath": "/data/data/comments"
       }
     }
   ],
@@ -124,7 +106,7 @@
   "workflows": [
     {
       "id": "research",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": {
         "zh": "workflows/research.zh.md",
         "en": "workflows/research.en.md"
@@ -132,7 +114,7 @@
     },
     {
       "id": "evidence_brief",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": {
         "zh": "workflows/evidence-brief.zh.md",
         "en": "workflows/evidence-brief.en.md"

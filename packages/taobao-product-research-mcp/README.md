@@ -10,7 +10,7 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Research Taobao and Tmall products and available review samples. The server provides 3 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
+Research Taobao and Tmall products and available review samples. The server provides 3 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Search by keyword and page, then reuse exact item IDs for details and reviews; each data call remains independent.
 
 **Best For / Not For**
 
@@ -114,13 +114,13 @@ The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `search_products` | `query` (string, required); `page` (integer, optional); `sort` (string, optional; _sale, _bid, bid, _coefp); `min_price` (string, optional); `max_price` (string, optional); `tmall` (boolean, optional) | Search Taobao and Tmall products | Original API response; business fields and completeness are provider-dependent. |
-| `get_product` | `item_id` (string, required) | Read Taobao or Tmall product details | Original API response; business fields and completeness are provider-dependent. |
-| `get_product_reviews` | `item_id` (string, required); `page` (integer, optional); `order` (string, optional; feedbackdate, general) | Read Taobao or Tmall product reviews | Original API response; business fields and completeness are provider-dependent. |
+| `search_products` | `query` (string, required); `page` (integer, optional; 1–2147483647) | Search Taobao and Tmall products | `item_id`, `title`, `price`, `auctionURL`, `pic_path`, `nick`, `shopInfo`; provider-dependent. |
+| `get_product` | `item_id` (string, required) | Read Taobao or Tmall product details | `item_id`, `title`, `currency`, `price_info`, `main_imgs`, `shop_info`, `sku_props`, `skus`; provider-dependent. |
+| `get_product_reviews` | `item_id` (string, required); `page` (integer, optional); `order` (string, optional; feedbackdate, general) | Read Taobao or Tmall product reviews | `comments` (`content`, `date`, `rateId`, `auction`), `currentPageNum`, `hasNextPage`, `total`; provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 
-Keep product variants, price dates and marketplace context explicit. Review samples do not establish actual sales, return rates or product quality.
+Search accepts keyword and page only. Compare prices and variants within the returned sample; sorting, price-range and Tmall-only search filters are unavailable. Keep product variants, price dates and marketplace context explicit. Review samples do not establish actual sales, return rates or product quality.
 
 ### Utility Tools (Free, No API Key Required)
 
@@ -145,15 +145,16 @@ The [companion Skill](skills/taobao-product-research/SKILL.md) contains the same
 
 ## End-to-End Example
 
-**Prompt:** "Research my supplied taobao product research question using one small sample per relevant tool. Return a comparison table and an evidence brief."
+**Prompt:** "Research camping drinkware on Taobao and Tmall. Search one page, then inspect one returned item and its review sample after checking prices. Return a sourced comparison and evidence brief."
 
 **How the Agent Executes:**
 
 1. Load `research` with `language: "en"` and clarify the question, identifiers and budget.
 2. Inspect `get_tool_info` for each selected data tool.
-3. Make the approved individual calls. Reuse identifiers only after inspecting the actual returned records.
-4. Preserve sources and missing fields, then load `evidence_brief` to summarize observations and hypotheses.
-5. Write Markdown or CSV locally if the client provides file tools.
+3. Call `search_products` with a keyword in `query` and `page: 1`. Keep returned `item_id` values as strings.
+4. For one selected item, call `get_product` and `get_product_reviews` with that exact `item_id`. Compare the returned product and review identifiers before combining evidence.
+5. Preserve sources and missing fields, then load `evidence_brief` to summarize observations and hypotheses.
+6. Write Markdown or CSV locally if the client provides file tools.
 
 ## FAQ
 
@@ -176,6 +177,10 @@ Your client agent writes the report. `get_workflow` supplies instructions and a 
 ### Does it paginate or retry automatically?
 
 No. The client selects each subsequent page, and uncertain requests are not replayed automatically. Keep cursors within their original operation and query context.
+
+### Can I sort searches or filter by price or Tmall?
+
+Search supports `query` and `page` only. Compare or filter the collected sample in your client; this does not create a platform-wide ranking or a server-side filtered search. Unsupported arguments are rejected.
 
 ### What happens when collection fails?
 
@@ -200,7 +205,7 @@ Keep the request ID and check the original outcome before another call. A missin
 ## Scope, Data & Billing Notes
 
 - **Execution & Billing:** Each call is inspected and executed separately. Empty results may incur a charge when the selected rule applies.
-- **Sampling & Data Boundaries:** Keep product variants, price dates and marketplace context explicit. Review samples do not establish actual sales, return rates or product quality.
+- **Sampling & Data Boundaries:** Search accepts keyword and page only. Compare prices and variants within the returned sample; sorting, price-range and Tmall-only search filters are unavailable. Keep product variants, price dates and marketplace context explicit. Review samples do not establish actual sales, return rates or product quality.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
 

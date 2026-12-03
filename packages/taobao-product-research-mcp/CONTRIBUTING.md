@@ -48,3 +48,7 @@ From the monorepo root, publish only the approved package with `npm publish --wo
 ## Companion Skill
 
 Edit the canonical files in `workflows/`, then run `npm run sync:skill` in this workspace. `npm run check` verifies that the packaged companion references match those canonical files. Keep user keys and business verification records outside the package.
+
+## Verification input preflight
+
+From the repository root, run `npm run test:verification`. The repository-only `scripts/check-verification-inputs.mjs` checks private case files against the current tool schemas without calling APIs. Its shared helpers derive dependent inputs from collected responses, reject missing identifiers and unsafe numeric IDs, and distinguish a local input rejection from a business failure. See `scripts/README.md` at the repository root for usage; these maintenance scripts are not npm package assets.

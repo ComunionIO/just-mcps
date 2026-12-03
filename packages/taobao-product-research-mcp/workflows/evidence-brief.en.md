@@ -15,3 +15,7 @@ If drafting content, use confirmed product facts and write original material; sa
 ## Domain limits
 
 Keep product variants, price dates and marketplace context explicit. Review samples do not establish actual sales, return rates or product quality.
+
+## Search and identifier boundaries
+
+Search supports `query` and `page` only. Sorting, price-range and Tmall-only search filters are unavailable; reject those arguments rather than ignoring them. Your client may filter the collected sample, labeling it as sample analysis. Preserve string `item_id` values and source links. Do not substitute a fixture or another product ID when an identifier is missing.

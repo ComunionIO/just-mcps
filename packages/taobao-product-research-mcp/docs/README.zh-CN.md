@@ -10,7 +10,7 @@
 
 ## 概览
 
-本包包含 3 个只读数据工具和三个免费辅助工具。每个数据工具执行一个独立请求，采样、分页、标识衔接和下一步由客户端决定。
+本包包含 3 个只读数据工具和三个免费辅助工具。搜索按关键词和页码执行，再使用返回的准确商品 ID 读取详情和评论。每个数据工具执行一个独立请求，采样、分页、标识衔接和下一步由客户端决定。
 
 **适合 / 不适合**
 
@@ -116,13 +116,13 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `search_products` | `query` (string, required); `page` (integer, optional); `sort` (string, optional; _sale, _bid, bid, _coefp); `min_price` (string, optional); `max_price` (string, optional); `tmall` (boolean, optional) | Search Taobao and Tmall products | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `get_product` | `item_id` (string, required) | Read Taobao or Tmall product details | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `get_product_reviews` | `item_id` (string, required); `page` (integer, optional); `order` (string, optional; feedbackdate, general) | Read Taobao or Tmall product reviews | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `search_products` | `query` (string, required); `page` (integer, optional; 1–2147483647) | 按关键词和页码搜索淘宝、天猫商品 | `item_id`、`title`、`price`、`auctionURL`、`pic_path`、`nick`、`shopInfo`；字段取决于实际接口。 |
+| `get_product` | `item_id` (string, required) | 按商品 ID 读取详情 | `item_id`、`title`、`currency`、`price_info`、`main_imgs`、`shop_info`、`sku_props`、`skus`；字段取决于实际接口。 |
+| `get_product_reviews` | `item_id` (string, required); `page` (integer, optional); `order` (string, optional; feedbackdate, general) | 按相同商品 ID 读取评论样本 | `comments`（`content`、`date`、`rateId`、`auction`）、`currentPageNum`、`hasNextPage`、`total`；字段取决于实际接口。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 
-价格、变体与地区需同口径；不推算实际销量
+搜索仅接受关键词和页码，不提供排序、价格区间或仅天猫筛选。客户端可比较、筛选已采集样本，但不能据此推断全平台排名。价格、变体、日期与地区需同口径；评论样本不代表实际销量、退货率或商品质量。
 
 ### 免费辅助工具
 
@@ -147,13 +147,14 @@
 
 ## 完整示例
 
-**提示词：**“围绕我的淘宝与天猫商品调研问题，每个相关工具只采集一个小样本，输出比较表和证据简报。”
+**提示词：**“调研淘宝、天猫的露营饮具。先搜索一页，再查价并读取一个返回商品的详情和评论样本，输出带来源的比较表与证据简报。”
 
 1. 加载 `research`，明确问题、标识和预算。
 2. 通过 `get_tool_info` 检查每个目标数据工具。
-3. 执行已批准的独立请求，检查真实结果后再复用标识。
-4. 保留来源和未知字段，使用 `evidence_brief` 整理观察与假设。
-5. 客户端具备文件工具时再导出 Markdown 或 CSV。
+3. 使用 `query` 和 `page: 1` 调用 `search_products`，将返回的 `item_id` 保留为字符串。
+4. 对一个选中的商品，使用准确的 `item_id` 调用 `get_product` 和 `get_product_reviews`；核对商品及评论标识后再合并证据。
+5. 保留来源和未知字段，使用 `evidence_brief` 整理观察与假设。
+6. 客户端具备文件工具时再导出 Markdown 或 CSV。
 
 ## 常见问题
 
@@ -176,6 +177,10 @@ Apache-2.0 软件包免费，3 个辅助工具免费免 Key；3 个数据工具�
 ### 会自动分页或重试吗？
 
 不会。客户端选择每一页，执行不明的请求不会自动重放。游标必须与原工具和查询条件匹配。
+
+### 可以按销量排序、筛选价格或只搜索天猫吗？
+
+搜索仅支持 `query` 和 `page`。客户端可比较、筛选已采集样本，但这不是全平台排名或服务端筛选搜索；不支持的参数会被拒绝。
 
 ### 数据采集失败时会怎样？
 
@@ -200,7 +205,7 @@ Apache-2.0 软件包免费，3 个辅助工具免费免 Key；3 个数据工具�
 ## 范围、数据与计费
 
 - **执行和计费：**逐次检查并执行；空结果也可能按所选规则收费。
-- **采样边界：**价格、变体与地区需同口径；不推算实际销量
+- **采样边界：**搜索仅接受关键词和页码，不提供排序、价格区间或仅天猫筛选。客户端可比较、筛选已采集样本，但不能据此推断全平台排名。价格、变体、日期与地区需同口径；评论样本不代表实际销量、退货率或商品质量。
 - **报告规范：**区分原始数据、观察、假设与草稿；缺失事实标未知。
 - **网络和隐私：**服务在本地运行，目录查询和业务输入会发送到 OpenAny。
 

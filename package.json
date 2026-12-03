@@ -20,6 +20,10 @@
   ],
   "scripts": {
     "check": "npm run check --workspaces",
-    "test": "npm test --workspaces"
+    "test": "npm test --workspaces",
+    "test:verification": "node --test scripts/verification-inputs.test.mjs"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0"
   }
 }

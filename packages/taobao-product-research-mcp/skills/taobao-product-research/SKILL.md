@@ -17,9 +17,9 @@ The same guides are available through `get_workflow` with `workflow: "research"`
 
 ## Available data tools
 
-- `search_products`: Search Taobao and Tmall products.
-- `get_product`: Read Taobao or Tmall product details.
-- `get_product_reviews`: Read Taobao or Tmall product reviews.
+- `search_products`: Search Taobao and Tmall products using required `query` and optional `page` starting at 1; sorting, price-range and Tmall-only search filters are unavailable.
+- `get_product`: Read details with an exact returned `item_id` string.
+- `get_product_reviews`: Read reviews with the same `item_id`; optional `page` and `order` control review pagination and sorting.
 
 Inspect `get_tool_info` before each chosen call and follow its actual input schema. Do not invent filters, fields, IDs, cursors or account access. Client-side analysis and supported CSV/Markdown exports use the client's own model and file tools.
 

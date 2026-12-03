@@ -76,6 +76,25 @@ test('each inspected binding forwards exactly one request with its mapped fields
   }
 });
 
+test('search uses V2 and rejects removed filters or invalid pages before business dispatch', async t => {
+  const { agent, remote } = await connect(t);
+  const tools = (await agent.listTools()).tools;
+  assert.deepEqual(Object.keys(tools.find(x => x.name === 'search_products').inputSchema.properties).sort(), ['page', 'query']);
+  await agent.callTool({ name: 'get_tool_info', arguments: { tool_name: 'search_products' } });
+  const valid = await agent.callTool({ name: 'search_products', arguments: { query: 'synthetic product', page: 1 } });
+  assert.equal(valid.isError, false);
+  assert.equal(remote.runs.at(-1).api, 'justoneapi_get_api_taobao_search_item_list_v2');
+  assert.deepEqual(remote.runs.at(-1).input, { keyword: 'synthetic product', page: 1 });
+  for (const extra of [{ sort: '_sale' }, { min_price: '10' }, { max_price: '20' }, { tmall: true }, { page: 0 }, { page: 2147483648 }]) {
+    const before = remote.runs.length;
+    let rejected = false;
+    try { rejected = (await agent.callTool({ name: 'search_products', arguments: { query: 'synthetic product', ...extra } })).isError === true; }
+    catch { rejected = true; }
+    assert.equal(rejected, true, 'Invalid search arguments must be rejected, not silently ignored.');
+    assert.equal(remote.runs.length, before);
+  }
+});
+
 test('three utility tools work without a key and business requests remain blocked', async t => {
   const { agent, remote } = await connect(t, '');
   for (const fixture of fixtures) {

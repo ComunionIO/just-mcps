@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "tool": "search_products",
+    "hints": {
+      "itemsPath": "/data/data/itemsArray"
+    },
+    "evidence": "Collection shape confirmed by authorized 2026-12-03 verification; tests use synthetic values only."
+  },
+  {
+    "tool": "get_product_reviews",
+    "hints": {
+      "itemsPath": "/data/data/comments"
+    },
+    "evidence": "Collection shape confirmed by authorized 2026-12-03 verification; tests use synthetic values only."
+  }
+]
