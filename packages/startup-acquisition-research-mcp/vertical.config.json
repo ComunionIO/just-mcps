@@ -148,6 +148,9 @@
         "sale_method": "sale_method",
         "sort": "sort",
         "status": "status"
+      },
+      "resultHints": {
+        "itemsPath": "/data/results"
       }
     },
     {
