@@ -95,6 +95,7 @@
 | `@openanysi/tripadvisor-travel-research-mcp` | 6 | 目的地、景点与旅行评价研究 | [EN](../packages/tripadvisor-travel-research-mcp/README.md) · [中文](../packages/tripadvisor-travel-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/airbnb-listing-research-mcp` | 4 | Airbnb 房源搜索与入住条件比较 | [EN](../packages/airbnb-listing-research-mcp/README.md) · [中文](../packages/airbnb-listing-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/zillow-property-research-mcp` | 5 | 美国住宅挂牌与房源资料研究 | [EN](../packages/zillow-property-research-mcp/README.md) · [中文](../packages/zillow-property-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/flight-fare-research-mcp` | 4 | 指定航线与日期的 Google Flights 行程和报价调研 | [EN](../packages/flight-fare-research-mcp/README.md) · [中文](../packages/flight-fare-research-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 

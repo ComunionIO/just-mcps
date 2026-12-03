@@ -1,0 +1,171 @@
+{
+  "packageName": "@openanysi/flight-fare-research-mcp",
+  "instructions": "Flight Fare Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_flights",
+      "api": "apish_get_google_flights_v1_search",
+      "title": "Search flights",
+      "description": "Search flights. Inspect get_tool_info before this single read-only request. Search a supplied route and travel dates. Compare passenger counts, cabin, currency and taxes; displayed fares are observations and may not be bookable. No purchase or reservation is performed.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "adults": {
+            "type": "integer",
+            "description": "Adult passengers, 1-9 (default 1)."
+          },
+          "airlines": {
+            "type": "string",
+            "description": "Only these airlines: 2-character airline codes, comma separated (e.g. DL,AA), up to 10."
+          },
+          "alliance": {
+            "enum": [
+              "star_alliance",
+              "skyteam",
+              "oneworld"
+            ],
+            "type": "string",
+            "description": "Only airlines of this alliance."
+          },
+          "arrival_window": {
+            "type": "string",
+            "description": "Only results arriving between these hours, local time, as start-end (e.g. 14-22)."
+          },
+          "cabin": {
+            "enum": [
+              "economy",
+              "premium_economy",
+              "business",
+              "first"
+            ],
+            "type": "string",
+            "description": "Cabin class."
+          },
+          "children": {
+            "type": "integer",
+            "description": "Child passengers, 0-8."
+          },
+          "currency": {
+            "type": "string",
+            "description": "Price currency, e.g. USD."
+          },
+          "depart": {
+            "type": "string",
+            "description": "Departure date, `YYYY-MM-DD`."
+          },
+          "departure_window": {
+            "type": "string",
+            "description": "Only results departing between these hours, local time, as start-end (e.g. 6-12)."
+          },
+          "destination": {
+            "type": "string",
+            "description": "destination"
+          },
+          "infants_in_seat": {
+            "type": "integer",
+            "description": "Infants with their own seat, 0-8."
+          },
+          "infants_on_lap": {
+            "type": "integer",
+            "description": "Infants on an adult's lap, 0-8 (at most one per adult)."
+          },
+          "max_duration": {
+            "type": "number",
+            "description": "Only results with a total duration up to this many hours (e.g. 8 or 7.5)."
+          },
+          "max_price": {
+            "type": "integer",
+            "description": "Only results at or below this price (whole amount in the chosen currency)."
+          },
+          "origin": {
+            "type": "string",
+            "description": "origin"
+          },
+          "output": {
+            "enum": [
+              "json"
+            ],
+            "type": "string",
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported."
+          },
+          "return": {
+            "type": "string",
+            "description": "Return date (YYYY-MM-DD) for a round trip."
+          },
+          "sort": {
+            "enum": [
+              "best",
+              "price",
+              "duration",
+              "departure",
+              "arrival",
+              "emissions"
+            ],
+            "type": "string",
+            "description": "Order of results (best = the site's own order, the default)."
+          },
+          "stops": {
+            "enum": [
+              "any",
+              "nonstop",
+              "1",
+              "2"
+            ],
+            "type": "string",
+            "description": "any; nonstop; 1 = at most one stop; 2 = at most two stops."
+          }
+        },
+        "required": [
+          "origin",
+          "destination",
+          "depart"
+        ]
+      },
+      "inputMapping": {
+        "adults": "adults",
+        "airlines": "airlines",
+        "alliance": "alliance",
+        "arrival_window": "arrival_window",
+        "cabin": "cabin",
+        "children": "children",
+        "currency": "currency",
+        "depart": "depart",
+        "departure_window": "departure_window",
+        "destination": "destination",
+        "infants_in_seat": "infants_in_seat",
+        "infants_on_lap": "infants_on_lap",
+        "max_duration": "max_duration",
+        "max_price": "max_price",
+        "origin": "origin",
+        "output": "output",
+        "return": "return",
+        "sort": "sort",
+        "stops": "stops"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}
