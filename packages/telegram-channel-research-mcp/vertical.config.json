@@ -1,6 +1,6 @@
 {
   "packageName": "@openanysi/telegram-channel-research-mcp",
-  "instructions": "Telegram Channel Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "instructions": "Telegram Channel Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically. Compatible fallbacks are enabled by default where listed in get_tool_info. Inspect both quotes. Unknown execution or billing, parameter errors and successful empty/partial results never trigger another route. Preserve sample scope and source identities.",
   "bindings": [
     {
       "name": "get_channel",
@@ -87,7 +87,7 @@
   "workflows": [
     {
       "id": "research",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": {
         "zh": "workflows/research.zh.md",
         "en": "workflows/research.en.md"
@@ -95,11 +95,147 @@
     },
     {
       "id": "evidence_brief",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": {
         "zh": "workflows/evidence-brief.zh.md",
         "en": "workflows/evidence-brief.en.md"
       }
     }
-  ]
+  ],
+  "fallbacks": {
+    "get_channel": {
+      "adapter": "telegram_channel",
+      "rows": "/data/data",
+      "fields": [
+        "username",
+        "title"
+      ],
+      "identity": "telegram_channel",
+      "scope": "The same supplied public handle or public channel URL; private invite links are not supported.",
+      "codes": [
+        200
+      ],
+      "binding": {
+        "name": "get_channel_backup",
+        "api": "tikhub_get_api_v1_telegram_web_fetch_channel_info",
+        "title": "Compatible read-only backup",
+        "description": "Internal alternative for the same research task.",
+        "readOnly": true,
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "channel": {
+              "description": "频道用户名（不含 @）/Channel username",
+              "type": "string"
+            }
+          },
+          "required": [
+            "channel"
+          ],
+          "type": "object"
+        },
+        "inputMapping": {
+          "channel": "channel"
+        }
+      }
+    },
+    "list_channel_posts": {
+      "adapter": "telegram_posts",
+      "rows": "/data/data/messages",
+      "fields": [
+        "id",
+        "text"
+      ],
+      "identity": "telegram_posts",
+      "scope": "First-page public channel posts only; a source cursor is never converted into before/after IDs.",
+      "codes": [
+        200
+      ],
+      "binding": {
+        "name": "list_channel_posts_backup",
+        "api": "tikhub_get_api_v1_telegram_web_fetch_channel_posts",
+        "title": "Compatible read-only backup",
+        "description": "Internal alternative for the same research task.",
+        "readOnly": true,
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "description": "取更新：传上页 after_cursor/Newer than this id",
+              "type": "integer"
+            },
+            "before": {
+              "description": "取更老：传上页 before_cursor/Older than this id",
+              "type": "integer"
+            },
+            "channel": {
+              "description": "频道用户名/Channel username",
+              "type": "string"
+            },
+            "limit": {
+              "description": "返回条数/Number of posts",
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "channel"
+          ],
+          "type": "object"
+        },
+        "inputMapping": {
+          "after": "after",
+          "before": "before",
+          "channel": "channel",
+          "limit": "limit"
+        },
+        "resultHints": {
+          "itemsPath": "/data/data/messages"
+        }
+      }
+    },
+    "get_post": {
+      "adapter": "telegram_post",
+      "rows": "/data/data",
+      "fields": [
+        "id",
+        "text"
+      ],
+      "identity": "telegram_post",
+      "scope": "The exact public channel and safe integer post ID from the supplied post URL.",
+      "codes": [
+        200
+      ],
+      "binding": {
+        "name": "get_post_backup",
+        "api": "tikhub_get_api_v1_telegram_web_fetch_post_detail",
+        "title": "Compatible read-only backup",
+        "description": "Internal alternative for the same research task.",
+        "readOnly": true,
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "channel": {
+              "description": "频道用户名/Channel username",
+              "type": "string"
+            },
+            "post_id": {
+              "description": "消息ID/Post ID",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "channel",
+            "post_id"
+          ],
+          "type": "object"
+        },
+        "inputMapping": {
+          "channel": "channel",
+          "post_id": "post_id"
+        }
+      }
+    }
+  }
 }
