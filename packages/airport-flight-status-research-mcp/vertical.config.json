@@ -1,6 +1,6 @@
 {
   "packageName": "@openanysi/airport-flight-status-research-mcp",
-  "instructions": "Airport Flight Status Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "instructions": "Airport Flight Status Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically. Compatible fallbacks are enabled by default where listed in get_tool_info. Inspect both quotes. Unknown execution or billing, parameter errors and successful empty/partial results never trigger another route. Preserve sample scope and source identities.",
   "bindings": [
     {
       "name": "list_airline_airborne_flights",
@@ -130,7 +130,7 @@
   "workflows": [
     {
       "id": "research",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": {
         "zh": "workflows/research.zh.md",
         "en": "workflows/research.en.md"
@@ -138,11 +138,82 @@
     },
     {
       "id": "evidence_brief",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": {
         "zh": "workflows/evidence-brief.zh.md",
         "en": "workflows/evidence-brief.en.md"
       }
     }
-  ]
+  ],
+  "fallbacks": {
+    "get_airport_board": {
+      "adapter": "airport_board",
+      "rows": "/data/arrivals",
+      "fields": [
+        "ident",
+        "origin"
+      ],
+      "identity": "airport_code",
+      "scope": "Current first-page arrivals or departures for the same airport, without a supplied date; selected board is sampled locally and full source groups are preserved.",
+      "codes": null,
+      "binding": {
+        "name": "get_airport_board_backup",
+        "api": "apish_get_flightaware_v1_airport",
+        "title": "Compatible read-only backup",
+        "description": "Internal alternative for the same research task.",
+        "readOnly": true,
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "description": "ICAO or IATA airport code, e.g. `KSFO` or `SFO`.",
+              "type": "string"
+            },
+            "fields": {
+              "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+              "type": "string"
+            },
+            "fresh": {
+              "description": "1 skips the 24-hour cache and fetches live.",
+              "enum": [
+                "1"
+              ],
+              "type": "string"
+            },
+            "output": {
+              "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported.",
+              "enum": [
+                "json"
+              ],
+              "type": "string"
+            },
+            "raw": {
+              "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+              "enum": [
+                "0",
+                "1"
+              ],
+              "type": "string"
+            },
+            "records": {
+              "description": "With output=csv|ndjson: the top-level list to turn into rows (e.g. `reviews`), or `.` for the whole object as one row.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "code"
+          ],
+          "type": "object"
+        },
+        "inputMapping": {
+          "code": "code",
+          "fields": "fields",
+          "fresh": "fresh",
+          "output": "output",
+          "raw": "raw",
+          "records": "records"
+        }
+      }
+    }
+  }
 }
