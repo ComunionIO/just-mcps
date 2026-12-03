@@ -1,0 +1,9 @@
+[
+  {
+    "tool": "list_coin_markets",
+    "hints": {
+      "itemsPath": "/data"
+    },
+    "evidence": "Pointer observed in authorized real response; test values are synthetic."
+  }
+]

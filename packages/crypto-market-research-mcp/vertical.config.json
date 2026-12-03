@@ -158,6 +158,9 @@
         "sparkline": "sparkline",
         "symbols": "symbols",
         "vs_currency": "vs_currency"
+      },
+      "resultHints": {
+        "itemsPath": "/data"
       }
     },
     {
