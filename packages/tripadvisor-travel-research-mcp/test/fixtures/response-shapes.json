@@ -1,0 +1,16 @@
+[
+  {
+    "tool": "search_places",
+    "hints": {
+      "itemsPath": "/data/output/data/items"
+    },
+    "evidence": "Pointer observed in authorized real response; test values are synthetic."
+  },
+  {
+    "tool": "get_place_reviews",
+    "hints": {
+      "itemsPath": "/data/output/data/items"
+    },
+    "evidence": "Pointer observed in authorized real response; test values are synthetic."
+  }
+]

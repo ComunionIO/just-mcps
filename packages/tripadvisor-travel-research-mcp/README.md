@@ -114,9 +114,9 @@ The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `search_places` | `currency` (string, optional); `include_attractions` (boolean, optional); `include_hotels` (boolean, optional); `include_restaurants` (boolean, optional); `limit` (integer, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `query` (string, required) | Search places | Original API response; business fields and completeness are provider-dependent. |
-| `get_place` | `request` (object, required): `currency` optional, `geo_id` optional, `locale` optional, `place_id` required, `tripadvisor_domain` optional | Get place | Original API response; business fields and completeness are provider-dependent. |
-| `get_place_reviews` | `languages` (array, optional); `limit` (integer, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `ratings` (array, optional); `since` (string, optional); `url` (string, required) | Get place reviews | Original API response; business fields and completeness are provider-dependent. |
+| `search_places` | `currency` (string, optional); `include_attractions` (boolean, optional); `include_hotels` (boolean, optional); `include_restaurants` (boolean, optional); `limit` (integer, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `query` (string, required) | Search places | `id`, `title`, `url`, `category`, `rating`; provider-dependent. |
+| `get_place` | `request` (object, required): `currency` optional, `geo_id` optional, `locale` optional, `place_id` required, `tripadvisor_domain` optional | Get place | `place_id`, `title`, `link`, `location`, `rating`; provider-dependent. |
+| `get_place_reviews` | `languages` (array, optional); `limit` (integer, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `ratings` (array, optional); `since` (string, optional); `url` (string, required) | Get place reviews | `id`, `placeId`, `text`, `rating`, `createdUtc`; provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 

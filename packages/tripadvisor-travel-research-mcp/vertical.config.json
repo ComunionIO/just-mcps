@@ -13,39 +13,39 @@
         "additionalProperties": false,
         "properties": {
           "currency": {
-            "type": "string",
-            "description": "ISO currency code for prices (e.g. USD, EUR)."
+            "description": "ISO currency code for prices (e.g. USD, EUR).",
+            "type": "string"
           },
           "include_attractions": {
-            "type": "boolean",
-            "description": "Include attractions and things to do in the results; set false to exclude them (e.g. false). Defaults to true."
+            "description": "Include attractions and things to do in the results; set false to exclude them (e.g. false). Defaults to true.",
+            "type": "boolean"
           },
           "include_hotels": {
-            "type": "boolean",
-            "description": "Include hotels in the results; set false to exclude them (e.g. false). Defaults to true."
+            "description": "Include hotels in the results; set false to exclude them (e.g. false). Defaults to true.",
+            "type": "boolean"
           },
           "include_restaurants": {
-            "type": "boolean",
-            "description": "Include restaurants in the results; set false to exclude them (e.g. false). Defaults to true."
+            "description": "Include restaurants in the results; set false to exclude them (e.g. false). Defaults to true.",
+            "type": "boolean"
           },
           "limit": {
+            "description": "Maximum number of results to return (1-20, default 20).",
             "maximum": 20,
             "minimum": 1,
-            "type": "integer",
-            "description": "Maximum number of results to return (1-20, default 20)."
+            "type": "integer"
           },
           "max_cost_usd": {
-            "type": "string",
-            "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price."
+            "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price.",
+            "type": "string"
           },
           "max_items": {
+            "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost.",
             "minimum": 0,
-            "type": "integer",
-            "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost."
+            "type": "integer"
           },
           "query": {
-            "type": "string",
-            "description": "Destination or keyword to search for (e.g. Barcelona)."
+            "description": "Destination or keyword to search for (e.g. Barcelona).",
+            "type": "string"
           }
         },
         "required": [
@@ -61,6 +61,9 @@
         "max_cost_usd": "max_cost_usd",
         "max_items": "max_items",
         "query": "query"
+      },
+      "resultHints": {
+        "itemsPath": "/data/output/data/items"
       }
     },
     {
@@ -75,8 +78,10 @@
         "properties": {
           "request": {
             "additionalProperties": false,
+            "description": "Request object fields are listed in this schema; preserve exact identifiers and context.",
             "properties": {
               "currency": {
+                "description": "Three-letter ISO currency for price fields.",
                 "type": "string"
               },
               "geo_id": {
@@ -87,23 +92,26 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "description": "Optional positive parent geography identifier."
               },
               "locale": {
+                "description": "Language or language-COUNTRY code.",
                 "type": "string"
               },
               "place_id": {
+                "description": "Required positive Tripadvisor place identifier.",
                 "type": "integer"
               },
               "tripadvisor_domain": {
+                "description": "Supported localized Tripadvisor hostname.",
                 "type": "string"
               }
             },
             "required": [
               "place_id"
             ],
-            "type": "object",
-            "description": "Request object fields are listed in this schema; preserve exact identifiers and context."
+            "type": "object"
           }
         },
         "required": [
@@ -125,41 +133,41 @@
         "additionalProperties": false,
         "properties": {
           "languages": {
+            "description": "Only return reviews in these ISO 639-1 languages (e.g. [\"en\", \"es\"]); omit for all languages.",
             "items": {
               "type": "string"
             },
-            "type": "array",
-            "description": "Only return reviews in these ISO 639-1 languages (e.g. [\"en\", \"es\"]); omit for all languages."
+            "type": "array"
           },
           "limit": {
+            "description": "Maximum number of results to return (1-20, default 20).",
             "maximum": 20,
             "minimum": 1,
-            "type": "integer",
-            "description": "Maximum number of results to return (1-20, default 20)."
+            "type": "integer"
           },
           "max_cost_usd": {
-            "type": "string",
-            "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price."
+            "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price.",
+            "type": "string"
           },
           "max_items": {
+            "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost.",
             "minimum": 0,
-            "type": "integer",
-            "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost."
+            "type": "integer"
           },
           "ratings": {
+            "description": "Only return reviews whose bubble rating is in this set (e.g. [\"5\", \"4\"] for 4 and 5 star reviews); omit for all ratings.",
             "items": {
               "type": "string"
             },
-            "type": "array",
-            "description": "Only return reviews whose bubble rating is in this set (e.g. [\"5\", \"4\"] for 4 and 5 star reviews); omit for all ratings."
+            "type": "array"
           },
           "since": {
-            "type": "string",
-            "description": "Only return reviews newer than this date, YYYY-MM-DD or a relative window like '3 months' (e.g. 2026-01-01)."
+            "description": "Only return reviews newer than this date, YYYY-MM-DD or a relative window like '3 months' (e.g. 2026-01-01).",
+            "type": "string"
           },
           "url": {
-            "type": "string",
-            "description": "Tripadvisor page URL of the hotel, restaurant, or attraction."
+            "description": "Tripadvisor page URL of the hotel, restaurant, or attraction.",
+            "type": "string"
           }
         },
         "required": [
@@ -174,6 +182,9 @@
         "ratings": "ratings",
         "since": "since",
         "url": "url"
+      },
+      "resultHints": {
+        "itemsPath": "/data/output/data/items"
       }
     }
   ],
