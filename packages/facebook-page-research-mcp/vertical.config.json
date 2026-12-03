@@ -1,0 +1,140 @@
+{
+  "packageName": "@openanysi/facebook-page-research-mcp",
+  "instructions": "Facebook Page Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_pages",
+      "api": "litescrape_post_api_facebook_search_pages",
+      "title": "Search pages",
+      "description": "Search pages. Inspect get_tool_info before this single read-only request. Page-name suggestions, public page posts and post comments are separate operations. Country is a search preference, not proof of the page location; no private profiles or advertising operations are included.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request": {
+            "additionalProperties": false,
+            "properties": {
+              "ad_type": {
+                "enum": [
+                  "ALL",
+                  "POLITICAL_AND_ISSUE_ADS"
+                ],
+                "type": "string"
+              },
+              "country": {
+                "pattern": "^[A-Z]{2}$",
+                "type": "string"
+              },
+              "limit": {
+                "maximum": 15,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "query": {
+                "maxLength": 200,
+                "minLength": 1,
+                "pattern": "^\\S(?:.*\\S)?$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "type": "object",
+            "description": "Request object fields are listed in this schema; preserve exact identifiers and context."
+          }
+        },
+        "required": [
+          "request"
+        ]
+      },
+      "inputMapping": {
+        "request": "body"
+      }
+    },
+    {
+      "name": "list_page_posts",
+      "api": "litescrape_post_api_facebook_page_posts",
+      "title": "List page posts",
+      "description": "List page posts. Inspect get_tool_info before this single read-only request. Page-name suggestions, public page posts and post comments are separate operations. Country is a search preference, not proof of the page location; no private profiles or advertising operations are included.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request": {
+            "additionalProperties": false,
+            "properties": {
+              "handle": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "handle"
+            ],
+            "type": "object",
+            "description": "Request object fields are listed in this schema; preserve exact identifiers and context."
+          }
+        },
+        "required": [
+          "request"
+        ]
+      },
+      "inputMapping": {
+        "request": "body"
+      }
+    },
+    {
+      "name": "get_post_comments",
+      "api": "justoneapi_get_api_facebook_get_post_comments_v1",
+      "title": "Get post comments",
+      "description": "Get post comments. Inspect get_tool_info before this single read-only request. Page-name suggestions, public page posts and post comments are separate operations. Country is a search preference, not proof of the page location; no private profiles or advertising operations are included.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor for fetching the next set of comments."
+          },
+          "post_id": {
+            "type": "string",
+            "description": "The unique identifier of the Facebook post."
+          }
+        },
+        "required": [
+          "post_id"
+        ]
+      },
+      "inputMapping": {
+        "cursor": "cursor",
+        "post_id": "postId"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}

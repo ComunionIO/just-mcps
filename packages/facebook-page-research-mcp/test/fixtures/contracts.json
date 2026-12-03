@@ -1,0 +1,294 @@
+[
+  {
+    "tool": "search_pages",
+    "input": {
+      "request": {
+        "query": "NASA",
+        "limit": 1
+      }
+    },
+    "contract": {
+      "api": "litescrape_post_api_facebook_search_pages",
+      "api_version": "6b87454bdbcc82aa517bd554ed872ad49157808d593563cb4a7dc28df78904fd",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "additionalProperties": false,
+            "description": "Search public Facebook Pages by name.",
+            "examples": [
+              {
+                "ad_type": "ALL",
+                "country": "US",
+                "limit": 15,
+                "query": "NASA"
+              }
+            ],
+            "properties": {
+              "ad_type": {
+                "default": "ALL",
+                "description": "Ad category for Page suggestions: all ads or political and issue ads.",
+                "enum": [
+                  "ALL",
+                  "POLITICAL_AND_ISSUE_ADS"
+                ],
+                "title": "Ad Type",
+                "type": "string",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Ad category",
+                  "summary": "Ad category for Page suggestions: all ads or political and issue ads."
+                }
+              },
+              "country": {
+                "default": "US",
+                "description": "Two-letter country preference for Page suggestions, such as US, GB or CA. Does not restrict a Page's location.",
+                "pattern": "^[A-Z]{2}$",
+                "title": "Country",
+                "type": "string",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Country",
+                  "summary": "Two-letter country preference for Page suggestions, such as US, GB or CA. Does not restrict a Page's location."
+                }
+              },
+              "limit": {
+                "default": 15,
+                "description": "Maximum Page suggestions per response; fewer may be available.",
+                "maximum": 15,
+                "minimum": 1,
+                "title": "Limit",
+                "type": "integer",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Limit",
+                  "summary": "Maximum Page suggestions per response; fewer may be available."
+                }
+              },
+              "query": {
+                "description": "Page name or phrase to look up.",
+                "maxLength": 200,
+                "minLength": 1,
+                "pattern": "^\\S(?:.*\\S)?$",
+                "title": "Query",
+                "type": "string",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Query",
+                  "summary": "Page name or phrase to look up."
+                }
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "title": "Request",
+            "type": "object"
+          },
+          "timeout": {
+            "description": "Total request execution budget in seconds, greater than 0 and at most 90. Supply in the query string for GET or POST. page_timeout cannot extend this budget.",
+            "maximum": 90,
+            "type": "number"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "150",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.00015",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.00015 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api retrieved 2026-12-03. Fixture examples validate the input contract only and do not establish business availability."
+  },
+  {
+    "tool": "list_page_posts",
+    "input": {
+      "request": {
+        "handle": "NASA"
+      }
+    },
+    "contract": {
+      "api": "litescrape_post_api_facebook_page_posts",
+      "api_version": "bd5328abee311b4faf5b8c73c49202b28ac1aa222ff2de9149aa76126a7328d7",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "additionalProperties": false,
+            "description": "Get recent public posts from a Facebook Page.",
+            "examples": [
+              {
+                "handle": "NASA"
+              }
+            ],
+            "properties": {
+              "handle": {
+                "description": "Public page handle without a URL, such as NASA.",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$",
+                "title": "Handle",
+                "type": "string",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "label": "Page handle",
+                  "summary": "Public page handle without a URL, such as NASA."
+                }
+              }
+            },
+            "required": [
+              "handle"
+            ],
+            "title": "Request",
+            "type": "object"
+          },
+          "timeout": {
+            "description": "Total request execution budget in seconds, greater than 0 and at most 90. Supply in the query string for GET or POST. page_timeout cannot extend this budget.",
+            "maximum": 90,
+            "type": "number"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "150",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.00015",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.00015 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api retrieved 2026-12-03. Fixture examples validate the input contract only and do not establish business availability."
+  },
+  {
+    "tool": "get_post_comments",
+    "input": {
+      "post_id": "fixture-post-id"
+    },
+    "contract": {
+      "api": "justoneapi_get_api_facebook_get_post_comments_v1",
+      "api_version": "930e8a8f21c323ee9af8d6076b8e25e0ec741bd8347cbae024980844a70138d7",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "description": "Pagination cursor for fetching the next set of comments.",
+            "type": "string"
+          },
+          "postId": {
+            "description": "The unique identifier of the Facebook post.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "postId"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "30769",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.030769",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "description": "USD 0.030769 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "template_only"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api retrieved 2026-12-03. Fixture examples validate the input contract only and do not establish business availability."
+  }
+]

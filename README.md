@@ -85,6 +85,7 @@ English | [简体中文](docs/README.zh-CN.md)
 | `@openanysi/tiktok-content-research-mcp` | 5 | Search international TikTok videos and read available video-comment samples for content research. | [EN](packages/tiktok-content-research-mcp/README.md) · [中文](packages/tiktok-content-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/kuaishou-content-research-mcp` | 6 | Research Kuaishou videos and public creator data for content comparisons. | [EN](packages/kuaishou-content-research-mcp/README.md) · [中文](packages/kuaishou-content-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/pinterest-content-research-mcp` | 6 | Research Pinterest pins and boards for sourced visual content planning. | [EN](packages/pinterest-content-research-mcp/README.md) · [中文](packages/pinterest-content-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/facebook-page-research-mcp` | 6 | Research public Facebook pages, posts and available comment samples. | [EN](packages/facebook-page-research-mcp/README.md) · [中文](packages/facebook-page-research-mcp/docs/README.zh-CN.md) |
 
 ## Quick Start
 
