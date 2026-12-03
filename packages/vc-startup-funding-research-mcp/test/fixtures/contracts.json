@@ -1,0 +1,585 @@
+[
+  {
+    "tool": "get_company_funding",
+    "input": {
+      "domain": "openai.com",
+      "page_size": 1
+    },
+    "contract": {
+      "api": "fundable_get_api_v1_company_deals",
+      "api_version": "f5702fdba902f155443b1ba3cbd925bee7c8430e7d668e3e3edebf47b653f476",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "crunchbase": {
+            "description": "Crunchbase organization URL",
+            "type": "string"
+          },
+          "domain": {
+            "description": "Company domain or full URL (e.g., \"stripe.com\" or \"https://stripe.com\") — URLs are automatically parsed to extract the domain",
+            "type": "string"
+          },
+          "id": {
+            "description": "Company UUID",
+            "type": "string"
+          },
+          "linkedin": {
+            "description": "LinkedIn company URL",
+            "type": "string"
+          },
+          "page": {
+            "description": "Page number (0-based)",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "page_size": {
+            "description": "Number of results per page (1-500)",
+            "maximum": 500,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/success",
+          "source": "body",
+          "value": true
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [
+            {
+              "default": 10,
+              "id": "page_size",
+              "location": "query",
+              "name": "page_size",
+              "required": false,
+              "type": "integer"
+            }
+          ],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "30000000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual Fundable credits used",
+                "max_quantity": "500",
+                "measure": "value",
+                "pointer": "/meta/credits_used",
+                "price_micro_usd": "60000",
+                "quantity_scale": 1,
+                "reservation": {
+                  "measure": "value",
+                  "parameter": "page_size"
+                },
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api retrieved 2026-12-03. Fixture examples validate the input contract only and do not establish business availability."
+  },
+  {
+    "tool": "get_round_investors",
+    "input": {
+      "id": "550e8400-e29b-41d4-a716-446655440001"
+    },
+    "contract": {
+      "api": "fundable_get_api_v1_deals_id_investors",
+      "api_version": "bfc21d2a6bdcb76262a791f32abdb75a0d71b552692213ef7d5adddd9681040c",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "Unique identifier for the deal (UUID format)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/success",
+          "source": "body",
+          "value": true
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "60000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual Fundable credits used",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/meta/credits_used",
+                "price_micro_usd": "60000",
+                "quantity_scale": 1,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api retrieved 2026-12-03. Fixture examples validate the input contract only and do not establish business availability."
+  },
+  {
+    "tool": "search_funding_rounds",
+    "input": {
+      "request": {
+        "deal": {
+          "date_start": "2026-01-01"
+        },
+        "page_size": 1
+      }
+    },
+    "contract": {
+      "api": "fundable_post_api_v1_deals",
+      "api_version": "d4fa43553ddbe67d494e44dc5f4d1356e2a0a6cb3a27e4b2beaae62066bac8a7",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "description": "Use the Fundable Funding Round Search API to find funding rounds across complete company histories. Send round, company, investor, industry, location, and date filters to the original Fundable REST endpoint using the documented request contract. Use it for round analysis, sector monitoring, and investment research, connecting the returned records to the rest of your research or enrichment workflow. Review the detail page for supported parameters, request and response examples, identifier formats, and the configured per-request price. Examples describe the documented interface and should be checked against your own authorized upstream account before production use.",
+            "example": {
+              "page_size": 10
+            },
+            "properties": {
+              "company": {
+                "description": "Company attribute filters",
+                "properties": {
+                  "company_ids": {
+                    "description": "Company UUIDs - filter deals by specific companies",
+                    "example": [
+                      "550e8400-e29b-41d4-a716-446655440001"
+                    ],
+                    "items": {
+                      "format": "uuid",
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "employee_count": {
+                    "description": "Employee count ranges. Valid: 1-10, 11-50, 51-100, 101-250, 251-500, 501-1000, 1001-5000, 5001-10000, 10001+",
+                    "example": [
+                      "1-10",
+                      "11-50"
+                    ],
+                    "items": {
+                      "enum": [
+                        "1-10",
+                        "11-50",
+                        "51-100",
+                        "101-250",
+                        "251-500",
+                        "501-1000",
+                        "1001-5000",
+                        "5001-10000",
+                        "10001+"
+                      ],
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "industries": {
+                    "description": "Industry permalinks. Use /industry/search to find permalinks. A value that is not an exact permalink is silently ignored (returns zero results, no error).",
+                    "example": [
+                      "artificial-intelligence",
+                      "fintech-e067"
+                    ],
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "ipo_status": {
+                    "description": "IPO status filter. Valid: public, private",
+                    "example": [
+                      "private"
+                    ],
+                    "items": {
+                      "enum": [
+                        "public",
+                        "private"
+                      ],
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "locations": {
+                    "description": "Location permalinks. Use /location/search to find permalinks. A value that is not an exact permalink is silently ignored (returns zero results, no error).",
+                    "example": [
+                      "san-francisco-california",
+                      "california"
+                    ],
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "super_categories": {
+                    "description": "Super category permalinks (automatically includes related industries). Use /industry/search to find permalinks. A value that is not an exact permalink is silently ignored (returns zero results, no error).",
+                    "example": [
+                      "artificial-intelligence-e551"
+                    ],
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "total_raised_max": {
+                    "description": "Maximum total raised (USD)",
+                    "example": 500000000,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  "total_raised_min": {
+                    "description": "Minimum total raised (USD)",
+                    "example": 10000000,
+                    "minimum": 0,
+                    "type": "number"
+                  }
+                },
+                "type": "object"
+              },
+              "deal": {
+                "description": "Deal attribute filters",
+                "properties": {
+                  "created_end": {
+                    "description": "Filter deals added to the system before this date (ISO 8601)",
+                    "example": "2024-12-31",
+                    "format": "date",
+                    "type": "string"
+                  },
+                  "created_start": {
+                    "description": "Filter deals added to the system after this date (ISO 8601)",
+                    "example": "2024-01-01",
+                    "format": "date",
+                    "type": "string"
+                  },
+                  "date_end": {
+                    "description": "Filter deals announced before this date (ISO 8601)",
+                    "example": "2024-12-31",
+                    "format": "date",
+                    "type": "string"
+                  },
+                  "date_start": {
+                    "description": "Filter deals announced after this date (ISO 8601)",
+                    "example": "2024-01-01",
+                    "format": "date",
+                    "type": "string"
+                  },
+                  "financing_types": {
+                    "description": "Financing types with optional modifiers (pre, extension)",
+                    "example": [
+                      {
+                        "pre": true,
+                        "type": "SEED"
+                      },
+                      {
+                        "type": "SERIES_A"
+                      }
+                    ],
+                    "items": {
+                      "properties": {
+                        "extension": {
+                          "default": false,
+                          "description": "Extension round modifier",
+                          "type": "boolean"
+                        },
+                        "pre": {
+                          "default": false,
+                          "description": "Pre-round modifier (e.g., Pre-Seed, Pre-Series A)",
+                          "type": "boolean"
+                        },
+                        "type": {
+                          "enum": [
+                            "SERIES_A",
+                            "SERIES_B",
+                            "SERIES_C",
+                            "SERIES_D",
+                            "SERIES_E",
+                            "SERIES_F",
+                            "SERIES_G",
+                            "SERIES_H",
+                            "SERIES_I",
+                            "SERIES_J",
+                            "SERIES_K",
+                            "SERIES_L",
+                            "SERIES_M",
+                            "SEED",
+                            "SAFE",
+                            "CONVERTIBLE_NOTE",
+                            "EQUITY",
+                            "PREFERRED",
+                            "SECONDARY_MARKET",
+                            "DEBT_FINANCING",
+                            "GRANT",
+                            "NON_EQUITY_ASSISTANCE",
+                            "CROWDFUNDING",
+                            "INITIAL_COIN_OFFERING",
+                            "FUNDING_ROUND"
+                          ],
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "size_max": {
+                    "description": "Maximum deal size (USD)",
+                    "example": 100000000,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  "size_min": {
+                    "description": "Minimum deal size (USD)",
+                    "example": 1000000,
+                    "minimum": 0,
+                    "type": "number"
+                  }
+                },
+                "type": "object"
+              },
+              "identifiers": {
+                "description": "Look up specific deals by identifier",
+                "properties": {
+                  "deal_ids": {
+                    "description": "Deal UUIDs",
+                    "example": [
+                      "550e8400-e29b-41d4-a716-446655440000"
+                    ],
+                    "items": {
+                      "format": "uuid",
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object"
+              },
+              "investors": {
+                "description": "Filter by investor participation (firms or people)",
+                "properties": {
+                  "investor_ids": {
+                    "description": "Investor UUIDs (firms)",
+                    "example": [
+                      "c5a3f6ac-f6c9-4686-aa6e-12aeb7419b82"
+                    ],
+                    "items": {
+                      "format": "uuid",
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "people_ids": {
+                    "description": "Person UUIDs — matches deals where any of these people participated as an\n**angel investor** OR as a **lead partner** of an investing firm.\nResolve via `/people/{id}`.\n",
+                    "example": [
+                      "b3e9c7d1-2f4a-4d5e-9c1b-7a8f3e2d1c6a"
+                    ],
+                    "items": {
+                      "format": "uuid",
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object"
+              },
+              "page": {
+                "default": 0,
+                "description": "Page number (0-based)",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "page_size": {
+                "default": 10,
+                "description": "Number of results per page",
+                "maximum": 500,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "sort_by": {
+                "default": "most_recent_deal",
+                "description": "Sort order for results",
+                "enum": [
+                  "most_recent_deal",
+                  "oldest_deal",
+                  "largest_raise",
+                  "smallest_raise"
+                ],
+                "type": "string"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/success",
+          "source": "body",
+          "value": true
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [
+            {
+              "default": 10,
+              "id": "page_size",
+              "location": "body",
+              "pointer": "/page_size",
+              "required": false,
+              "type": "integer"
+            },
+            {
+              "id": "bulk_deal_ids",
+              "location": "body",
+              "pointer": "/identifiers/deal_ids",
+              "required": false,
+              "type": "array"
+            }
+          ],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "30000000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual Fundable credits used",
+                "max_quantity": "500",
+                "measure": "value",
+                "pointer": "/meta/credits_used",
+                "price_micro_usd": "60000",
+                "quantity_scale": 1,
+                "reservation": {
+                  "measure": "value",
+                  "parameter": "page_size"
+                },
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": [
+                  {
+                    "op": "exists",
+                    "parameter": "bulk_deal_ids",
+                    "value": false
+                  }
+                ]
+              },
+              {
+                "id": "bulk_deal_ids",
+                "label": "Conservative bulk-identifier credit guard",
+                "max_quantity": "500",
+                "measure": "value",
+                "pointer": "/meta/credits_used",
+                "price_micro_usd": "60000",
+                "quantity_scale": 1,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": [
+                  {
+                    "op": "exists",
+                    "parameter": "bulk_deal_ids",
+                    "value": true
+                  }
+                ]
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api retrieved 2026-12-03. Fixture examples validate the input contract only and do not establish business availability."
+  }
+]
