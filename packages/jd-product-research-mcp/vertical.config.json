@@ -13,12 +13,12 @@
         "additionalProperties": false,
         "properties": {
           "query": {
-            "type": "string",
-            "description": "Search keyword."
+            "description": "Search keyword.",
+            "type": "string"
           },
           "page": {
-            "type": "string",
-            "description": "Page number for pagination."
+            "description": "Page number for pagination.",
+            "type": "string"
           }
         },
         "required": [
@@ -41,8 +41,8 @@
         "additionalProperties": false,
         "properties": {
           "item_id": {
-            "type": "string",
-            "description": "A unique product identifier on JD.com (item ID)."
+            "description": "A unique product identifier on JD.com (item ID).",
+            "type": "string"
           }
         },
         "required": [
@@ -64,12 +64,12 @@
         "additionalProperties": false,
         "properties": {
           "item_id": {
-            "type": "string",
-            "description": "A unique product identifier on JD.com (item ID)."
+            "description": "A unique product identifier on JD.com (item ID).",
+            "type": "string"
           },
           "page": {
-            "type": "string",
-            "description": "Page number for paginated comments."
+            "description": "Page number for paginated comments.",
+            "type": "string"
           }
         },
         "required": [
