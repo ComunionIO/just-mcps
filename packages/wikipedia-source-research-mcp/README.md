@@ -114,9 +114,9 @@ The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `search_articles` | `limit` (integer, optional); `query` (string, required) | Search articles | Original API response; business fields and completeness are provider-dependent. |
-| `get_article` | `title` (string, required) | Get article | Original API response; business fields and completeness are provider-dependent. |
-| `get_external_links` | `action` (string, required; query); `continue` (string, optional); `elcontinue` (string, optional); `ellimit` (integer, required); `format` (string, required; json); `formatversion` (string, required; 2); `prop` (string, required; extlinks); `redirects` (string, required; 1); `titles` (string, required) | Get external links | Original API response; business fields and completeness are provider-dependent. |
+| `search_articles` | `limit` (integer, optional); `query` (string, required) | Search articles | `id`, `title`, `key`, `excerpt`; fields and completeness are provider-dependent. |
+| `get_article` | `title` (string, required) | Get article | `id`, `title`, `html`, `license`; fields and completeness are provider-dependent. |
+| `get_external_links` | `action` (string, required; query); `continue` (string, optional); `elcontinue` (string, optional); `ellimit` (integer, required); `format` (string, required; json); `formatversion` (string, required; 2); `prop` (string, required; extlinks); `redirects` (string, required; 1); `titles` (string, required) | Get external links | `url`; fields and completeness are provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 

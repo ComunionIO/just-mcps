@@ -30,6 +30,9 @@
       "inputMapping": {
         "limit": "limit",
         "query": "q"
+      },
+      "resultHints": {
+        "itemsPath": "/data/pages"
       }
     },
     {
@@ -139,6 +142,9 @@
         "prop": "prop",
         "redirects": "redirects",
         "titles": "titles"
+      },
+      "resultHints": {
+        "itemsPath": "/data/query/pages/0/extlinks"
       }
     }
   ],
