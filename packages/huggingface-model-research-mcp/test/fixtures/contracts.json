@@ -1,0 +1,411 @@
+[
+  {
+    "tool": "search_models",
+    "input": {
+      "limit": 1,
+      "output": "json",
+      "query": "llama",
+      "sort": "downloads",
+      "task": "text-generation"
+    },
+    "contract": {
+      "api": "apish_get_huggingface_v1_models",
+      "api_version": "5bd16c0963e3749f3ea7228802551ed3fa3a841a9b8560b332b9585f804f07d9",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "author": {
+            "description": "Only models of this user or organization, e.g. `meta-llama`.",
+            "type": "string"
+          },
+          "base_model": {
+            "description": "Derived from this model id (fine-tunes, quantizations, adapters).",
+            "type": "string"
+          },
+          "cursor": {
+            "description": "`next_cursor` from the previous page; null on the last page.",
+            "type": "string"
+          },
+          "dataset": {
+            "description": "Trained on this dataset id, e.g. `HuggingFaceFW/fineweb`.",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "gated": {
+            "description": "`true` or `false`: only gated or only open models.",
+            "enum": [
+              "true",
+              "false"
+            ],
+            "type": "string"
+          },
+          "inference": {
+            "description": "inference",
+            "enum": [
+              "warm"
+            ],
+            "type": "string"
+          },
+          "language": {
+            "description": "Language codes, comma-separated, e.g. `en,fr`.",
+            "type": "string"
+          },
+          "library": {
+            "description": "Library, e.g. `transformers`, `diffusers`, `gguf`, `mlx`, `sentence-transformers`.",
+            "type": "string"
+          },
+          "license": {
+            "description": "License ids, comma-separated, e.g. `apache-2.0`, `mit`.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Results per page (default 20, max 100).",
+            "type": "integer"
+          },
+          "max_params": {
+            "description": "Only models with at most this many parameters, e.g. `3B`, `70B`.",
+            "type": "string"
+          },
+          "min_params": {
+            "description": "Only models with at least this many parameters, e.g. `1B`, `500M`, `7.5B`.",
+            "type": "string"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "provider": {
+            "description": "Only models served by this inference provider, e.g. `together`, `groq`.",
+            "type": "string"
+          },
+          "q": {
+            "description": "Words in the model id, e.g. `llama`, `whisper`.",
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "Native CSV/NDJSON record selector; it has no effect on this JSON-only product.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Order: `trending` (default), `downloads`, `likes`, `created` or `modified` (newest first).",
+            "enum": [
+              "trending",
+              "downloads",
+              "likes",
+              "created",
+              "modified"
+            ],
+            "type": "string"
+          },
+          "tags": {
+            "description": "Any other Hub tags, comma-separated, e.g. `gguf,conversational`.",
+            "type": "string"
+          },
+          "task": {
+            "description": "Pipeline tag, e.g. `text-generation`, `text-to-image`, `automatic-speech-recognition`, `feature-extraction`. Also accepted as `pipeline_tag`.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  },
+  {
+    "tool": "get_model",
+    "input": {
+      "id": "meta-llama/Llama-3.1-8B-Instruct",
+      "output": "json"
+    },
+    "contract": {
+      "api": "apish_get_huggingface_v1_model",
+      "api_version": "5b177d37f620ee61a958716ccbf240a1ab19a2d6cf40d26d180c0daf473d9254",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "id": {
+            "description": "The model id (owner/name) or its huggingface.co link.",
+            "type": "string"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "Native CSV/NDJSON record selector; it has no effect on this JSON-only product.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  },
+  {
+    "tool": "get_dataset",
+    "input": {
+      "id": "rajpurkar/squad",
+      "output": "json"
+    },
+    "contract": {
+      "api": "apish_get_huggingface_v1_dataset",
+      "api_version": "6a212a8c9b191321c45fba00e6fe313f17b855e7854e7135c2ea9dcd0b704f63",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "id": {
+            "description": "The dataset id (owner/name) or its huggingface.co link.",
+            "type": "string"
+          },
+          "include": {
+            "description": "`splits`: also return `structure` (configs, splits, row counts, sizes and column features).",
+            "enum": [
+              "splits"
+            ],
+            "type": "string"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "Native CSV/NDJSON record selector; it has no effect on this JSON-only product.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  }
+]

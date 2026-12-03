@@ -1,0 +1,221 @@
+{
+  "packageName": "@openanysi/huggingface-model-research-mcp",
+  "instructions": "Huggingface Model Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_models",
+      "api": "apish_get_huggingface_v1_models",
+      "title": "Search models",
+      "description": "Search models. Inspect get_tool_info before this atomic read-only request. Model and dataset metadata use separate repository IDs. Preserve revision, license, gating and card context; metadata does not grant download access, establish commercial rights or benchmark performance.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "author": {
+            "description": "Author.",
+            "type": "string"
+          },
+          "base_model": {
+            "description": "Base model.",
+            "type": "string"
+          },
+          "cursor": {
+            "description": "Cursor.",
+            "type": "string"
+          },
+          "dataset": {
+            "description": "Dataset.",
+            "type": "string"
+          },
+          "gated": {
+            "description": "Gated.",
+            "enum": [
+              "true",
+              "false"
+            ],
+            "type": "string"
+          },
+          "inference": {
+            "description": "Inference.",
+            "enum": [
+              "warm"
+            ],
+            "type": "string"
+          },
+          "language": {
+            "description": "Language.",
+            "type": "string"
+          },
+          "library": {
+            "description": "Library.",
+            "type": "string"
+          },
+          "license": {
+            "description": "License.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Limit.",
+            "type": "integer"
+          },
+          "max_params": {
+            "description": "Max params.",
+            "type": "string"
+          },
+          "min_params": {
+            "description": "Min params.",
+            "type": "string"
+          },
+          "output": {
+            "description": "Output.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "provider": {
+            "description": "Provider.",
+            "type": "string"
+          },
+          "query": {
+            "description": "Query.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Sort.",
+            "enum": [
+              "trending",
+              "downloads",
+              "likes",
+              "created",
+              "modified"
+            ],
+            "type": "string"
+          },
+          "tags": {
+            "description": "Tags.",
+            "type": "string"
+          },
+          "task": {
+            "description": "Task.",
+            "type": "string"
+          }
+        },
+        "required": []
+      },
+      "inputMapping": {
+        "author": "author",
+        "base_model": "base_model",
+        "cursor": "cursor",
+        "dataset": "dataset",
+        "gated": "gated",
+        "inference": "inference",
+        "language": "language",
+        "library": "library",
+        "license": "license",
+        "limit": "limit",
+        "max_params": "max_params",
+        "min_params": "min_params",
+        "output": "output",
+        "provider": "provider",
+        "query": "q",
+        "sort": "sort",
+        "tags": "tags",
+        "task": "task"
+      }
+    },
+    {
+      "name": "get_model",
+      "api": "apish_get_huggingface_v1_model",
+      "title": "Get model",
+      "description": "Get model. Inspect get_tool_info before this atomic read-only request. Model and dataset metadata use separate repository IDs. Preserve revision, license, gating and card context; metadata does not grant download access, establish commercial rights or benchmark performance.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "Id.",
+            "type": "string"
+          },
+          "output": {
+            "description": "Output.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "inputMapping": {
+        "id": "id",
+        "output": "output"
+      }
+    },
+    {
+      "name": "get_dataset",
+      "api": "apish_get_huggingface_v1_dataset",
+      "title": "Get dataset",
+      "description": "Get dataset. Inspect get_tool_info before this atomic read-only request. Model and dataset metadata use separate repository IDs. Preserve revision, license, gating and card context; metadata does not grant download access, establish commercial rights or benchmark performance.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "Id.",
+            "type": "string"
+          },
+          "include": {
+            "description": "Include.",
+            "enum": [
+              "splits"
+            ],
+            "type": "string"
+          },
+          "output": {
+            "description": "Output.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "inputMapping": {
+        "id": "id",
+        "include": "include",
+        "output": "output"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}
