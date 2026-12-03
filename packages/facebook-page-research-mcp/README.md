@@ -116,7 +116,7 @@ The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
 | `search_pages` | `request` (object, required): `ad_type` optional, `country` optional, `limit` optional, `query` required | Search pages | `page_id`, `name`, `page_alias`, `category`, `likes`; provider-dependent. |
-| `list_page_posts` | `request` (object, required): `handle` required | List page posts | Original API response; business fields and completeness are provider-dependent. |
+| `list_page_posts` | `request` (object, required): `handle` required; `allow_fallback` (optional boolean, default `true`); `max_total_cost_usd` (optional positive USD string) | List page posts | Source-dependent; backup records may include `id`, `text`, `author`, `url`, `reactionCount`. |
 | `get_post_comments` | `cursor` (string, optional); `post_id` (string, required) | Get post comments | Original API response; business fields and completeness are provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
@@ -138,7 +138,7 @@ A compatible backup is enabled by default for `list_page_posts`. `get_tool_info`
 
 | Tool | Supported backup scope |
 | --- | --- |
-| `list_page_posts` | First-page public posts for a supplied page handle; preserve returned author and post identities. |
+| `list_page_posts` | Source-dependent; backup records may include `id`, `text`, `author`, `url`, `reactionCount`. |
 
 For these tools only, `allow_fallback` is an optional boolean (default `true`); `max_total_cost_usd` is an optional positive decimal USD string with at most six decimal places. The default total ceiling is the larger inspected route quote. An existing `max_cost_usd` remains a stricter cap. Set `allow_fallback: false` to use only the primary route.
 
@@ -189,7 +189,7 @@ Your client agent writes the report. `get_workflow` supplies instructions and a 
 
 ### Does it paginate or retry automatically?
 
-No. The client selects each subsequent page, and uncertain requests are not replayed automatically. Keep cursors within their original operation and query context.
+The client chooses subsequent pages. Eligible tools can use one compatible backup after a confirmed safe, uncharged failure; uncertain requests are never replayed. Keep cursors within their original route and query context.
 
 ### What if I need another capability?
 
