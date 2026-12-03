@@ -113,6 +113,7 @@
 | `@openanysi/spotify-podcast-research-mcp` | 6 | Spotify 搜索结果、已知播客节目与单集元数据调研 | [EN](../packages/spotify-podcast-research-mcp/README.md) · [中文](../packages/spotify-podcast-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/us-market-catalyst-research-mcp` | 7 | 美股评级变化、并购、FDA 事件与异动期权数据调研 | [EN](../packages/us-market-catalyst-research-mcp/README.md) · [中文](../packages/us-market-catalyst-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/hiring-signal-research-mcp` | 5 | 公司招聘与业务变化信号研究 | [EN](../packages/hiring-signal-research-mcp/README.md) · [中文](../packages/hiring-signal-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/threads-conversation-research-mcp` | 6 | Threads 帖子与讨论样本研究 | [EN](../packages/threads-conversation-research-mcp/README.md) · [中文](../packages/threads-conversation-research-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 

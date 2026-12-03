@@ -1,0 +1,117 @@
+{
+  "packageName": "@openanysi/threads-conversation-research-mcp",
+  "instructions": "Threads Conversation Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_posts",
+      "api": "scrapecreators_get_v1_threads_search",
+      "title": "Search posts",
+      "description": "Search posts. Inspect get_tool_info before this atomic read-only request. Research public Threads posts and known handles. Search dates constrain the sample; post URLs and profile handles are different identifiers. Do not publish, message or infer full conversation coverage.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "end_date": {
+            "description": "End date.",
+            "type": "string"
+          },
+          "query": {
+            "description": "Query.",
+            "type": "string"
+          },
+          "start_date": {
+            "description": "Start date.",
+            "type": "string"
+          },
+          "trim": {
+            "description": "Trim.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "inputMapping": {
+        "end_date": "end_date",
+        "query": "query",
+        "start_date": "start_date",
+        "trim": "trim"
+      }
+    },
+    {
+      "name": "get_post",
+      "api": "scrapecreators_get_v1_threads_post",
+      "title": "Get post",
+      "description": "Get post. Inspect get_tool_info before this atomic read-only request. Research public Threads posts and known handles. Search dates constrain the sample; post URLs and profile handles are different identifiers. Do not publish, message or infer full conversation coverage.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "trim": {
+            "description": "Trim.",
+            "type": "boolean"
+          },
+          "url": {
+            "description": "Url.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "inputMapping": {
+        "trim": "trim",
+        "url": "url"
+      }
+    },
+    {
+      "name": "get_profile",
+      "api": "scrapecreators_get_v1_threads_profile",
+      "title": "Get profile",
+      "description": "Get profile. Inspect get_tool_info before this atomic read-only request. Research public Threads posts and known handles. Search dates constrain the sample; post URLs and profile handles are different identifiers. Do not publish, message or infer full conversation coverage.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "handle": {
+            "description": "Handle.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "handle"
+        ]
+      },
+      "inputMapping": {
+        "handle": "handle"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}
