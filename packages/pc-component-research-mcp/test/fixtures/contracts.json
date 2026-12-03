@@ -1,0 +1,347 @@
+[
+  {
+    "tool": "search_components",
+    "input": {
+      "category": "cpu",
+      "output": "json"
+    },
+    "contract": {
+      "api": "apish_get_pcpartpicker_v1_products",
+      "api_version": "53cece22b3c193007d57691a719b1ee5fd8b912fd68e734f6d74c34c6e6b4b71",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "description": "Part category.",
+            "enum": [
+              "cpu",
+              "cpu-cooler",
+              "motherboard",
+              "memory",
+              "internal-hard-drive",
+              "video-card",
+              "case",
+              "power-supply",
+              "os",
+              "monitor",
+              "sound-card",
+              "wired-network-card",
+              "wireless-network-card",
+              "headphones",
+              "keyboard",
+              "mouse",
+              "speakers",
+              "webcam",
+              "case-accessory",
+              "case-fan",
+              "fan-controller",
+              "thermal-paste",
+              "external-hard-drive",
+              "optical-drive",
+              "ups"
+            ],
+            "type": "string"
+          },
+          "compatible_only": {
+            "description": "`false`: also list parts the site marks incompatible.",
+            "enum": [
+              "false"
+            ],
+            "type": "string"
+          },
+          "country": {
+            "description": "Regional site: us (pcpartpicker.com, default) or a country code such as uk, ca, au, de, fr; prices come from that country's shops in its currency. A regional link picks its site.",
+            "enum": [
+              "us",
+              "au",
+              "at",
+              "be",
+              "ca",
+              "cz",
+              "dk",
+              "fi",
+              "fr",
+              "de",
+              "hu",
+              "ie",
+              "it",
+              "nl",
+              "nz",
+              "no",
+              "pl",
+              "pt",
+              "ro",
+              "sa",
+              "sk",
+              "es",
+              "se",
+              "uk"
+            ],
+            "type": "string"
+          },
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "filter_m": {
+            "description": "Manufacturer ids from `filters` (the `filter_m` entry), comma separated. Every other filter of the category works the same way with its own `param` from `filters`.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "Page number. Pass `next_page` from the previous response; null on the last page.",
+            "type": "integer"
+          },
+          "price_max": {
+            "description": "Lowest price at most (in the regional site's currency; US dollars by default).",
+            "type": "string"
+          },
+          "price_min": {
+            "description": "Lowest price at least (in the regional site's currency; US dollars by default).",
+            "type": "string"
+          },
+          "q": {
+            "description": "Keywords, e.g. `ryzen`, `rtx 4070`.",
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "Native CSV/NDJSON record selector; it has no effect on this JSON-only product.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "A value from `sorts`, e.g. `price`, `-price`, `rating`, `-cores`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "category"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  },
+  {
+    "tool": "get_component",
+    "input": {
+      "id": "fPyH99",
+      "output": "json"
+    },
+    "contract": {
+      "api": "apish_get_pcpartpicker_v1_product",
+      "api_version": "218169b58b638f4309beca1fca76e5353678abc17a0d1ed4223916b17daa7113",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "country": {
+            "description": "Regional site: us (pcpartpicker.com, default) or a country code such as uk, ca, au, de, fr; prices come from that country's shops in its currency. A regional link picks its site.",
+            "enum": [
+              "us",
+              "au",
+              "at",
+              "be",
+              "ca",
+              "cz",
+              "dk",
+              "fi",
+              "fr",
+              "de",
+              "hu",
+              "ie",
+              "it",
+              "nl",
+              "nz",
+              "no",
+              "pl",
+              "pt",
+              "ro",
+              "sa",
+              "sk",
+              "es",
+              "se",
+              "uk"
+            ],
+            "type": "string"
+          },
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "history_days": {
+            "description": "Price history window in days.",
+            "enum": [
+              "30",
+              "90",
+              "180",
+              "365",
+              "730"
+            ],
+            "type": "string"
+          },
+          "id": {
+            "description": "Part id (`id` in products) or its pcpartpicker.com/product/... link.",
+            "type": "string"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "Native CSV/NDJSON record selector; it has no effect on this JSON-only product.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  }
+]

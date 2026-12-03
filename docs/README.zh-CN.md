@@ -143,6 +143,7 @@
 | `@openanysi/energy-data-research-mcp` | 6 | 电力需求、日前价格与碳强度研究 | [EN](../packages/energy-data-research-mcp/README.md) · [中文](../packages/energy-data-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/vehicle-research-mcp` | 8 | 二手车挂牌比较、VIN 识别与配件目录查询 | [EN](../packages/vehicle-research-mcp/README.md) · [中文](../packages/vehicle-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/consumer-electronics-research-mcp` | 5 | 手机规格、型号与配置比较 | [EN](../packages/consumer-electronics-research-mcp/README.md) · [中文](../packages/consumer-electronics-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/pc-component-research-mcp` | 5 | 电脑配件规格与公开组合比较 | [EN](../packages/pc-component-research-mcp/README.md) · [中文](../packages/pc-component-research-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 
