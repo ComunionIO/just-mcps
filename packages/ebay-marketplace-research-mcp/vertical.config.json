@@ -13,51 +13,52 @@
         "additionalProperties": false,
         "properties": {
           "condition": {
+            "description": "Filter by one or more item conditions; omit for all conditions (e.g. [\"new\", \"open_box\"]).",
             "items": {
               "type": "string"
             },
-            "type": "array",
-            "description": "Filter by one or more item conditions; omit for all conditions (e.g. [\"new\", \"open_box\"])."
+            "type": "array"
           },
           "limit": {
+            "description": "Maximum number of results to return (1 to 25, default 25).",
             "maximum": 25,
             "minimum": 1,
-            "type": "integer",
-            "description": "Maximum number of results to return (1 to 25, default 25)."
+            "type": "integer"
           },
           "listing_type": {
+            "description": "Restrict to a listing format; omit or use all for both (e.g. buy_it_now for fixed-price only).",
             "enum": [
               "all",
               "auction",
               "buy_it_now"
             ],
-            "type": "string",
-            "description": "Restrict to a listing format; omit or use all for both (e.g. buy_it_now for fixed-price only)."
+            "type": "string"
           },
           "max_price": {
+            "description": "Optional maximum item price in USD.",
             "minimum": 0,
-            "type": "integer",
-            "description": "Optional maximum item price in USD."
+            "type": "integer"
           },
           "max_cost_usd": {
-            "type": "string",
-            "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price."
+            "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price.",
+            "type": "string"
           },
           "max_items": {
+            "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost.",
             "minimum": 0,
-            "type": "integer",
-            "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost."
+            "type": "integer"
           },
           "min_price": {
+            "description": "Optional minimum item price in USD.",
             "minimum": 0,
-            "type": "integer",
-            "description": "Optional minimum item price in USD."
+            "type": "integer"
           },
           "query": {
-            "type": "string",
-            "description": "Search keywords, e.g. \"nintendo switch\" or \"vintage levis 501\"."
+            "description": "Search keywords, e.g. \"nintendo switch\" or \"vintage levis 501\".",
+            "type": "string"
           },
           "sort": {
+            "description": "Result sort order; omit for eBay's Best Match (e.g. price_low sorts by lowest price plus shipping first).",
             "enum": [
               "best_match",
               "ending_soonest",
@@ -65,8 +66,7 @@
               "price_low",
               "price_high"
             ],
-            "type": "string",
-            "description": "Result sort order; omit for eBay's Best Match (e.g. price_low sorts by lowest price plus shipping first)."
+            "type": "string"
           }
         },
         "required": [
@@ -83,6 +83,9 @@
         "min_price": "minPrice",
         "query": "query",
         "sort": "sort"
+      },
+      "resultHints": {
+        "itemsPath": "/data/output/data/items"
       }
     },
     {
@@ -96,17 +99,17 @@
         "additionalProperties": false,
         "properties": {
           "max_cost_usd": {
-            "type": "string",
-            "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price."
+            "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price.",
+            "type": "string"
           },
           "max_items": {
+            "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost.",
             "minimum": 0,
-            "type": "integer",
-            "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost."
+            "type": "integer"
           },
           "url": {
-            "type": "string",
-            "description": "Full eBay listing URL (e.g. https://www.ebay.com/itm/133576802017). The marketplace is taken from the host, so an ebay.co.uk or ebay.de URL returns that site's listing and currency. Item ids come back on every row of ebay.search and ebay.sold_listings."
+            "description": "Full eBay listing URL (e.g. https://www.ebay.com/itm/133576802017). The marketplace is taken from the host, so an ebay.co.uk or ebay.de URL returns that site's listing and currency. Item ids come back on every row of ebay.search and ebay.sold_listings.",
+            "type": "string"
           }
         },
         "required": [
@@ -117,6 +120,9 @@
         "max_cost_usd": "max_cost_usd",
         "max_items": "max_items",
         "url": "url"
+      },
+      "resultHints": {
+        "itemsPath": "/data/output/data/items"
       }
     },
     {
@@ -131,6 +137,7 @@
         "properties": {
           "request": {
             "additionalProperties": false,
+            "description": "Request object fields are listed in this schema; preserve exact identifiers and context.",
             "properties": {
               "LH_ItemCondition": {
                 "anyOf": [
@@ -142,9 +149,11 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "description": "Condition IDs joined with |: 3 new, 4 used, 10 unspecified."
               },
               "_ipg": {
+                "description": "Products per page.",
                 "enum": [
                   24,
                   48,
@@ -153,11 +162,13 @@
                 "type": "integer"
               },
               "_pgn": {
+                "description": "Result page, starting at 1.",
                 "maximum": 2147483647,
                 "minimum": 1,
                 "type": "integer"
               },
               "_sop": {
+                "description": "Sort: 12 best match, 1 ending soonest, 7 nearest, 10 newly listed, 15/16 total price ascending/descending.",
                 "enum": [
                   1,
                   7,
@@ -169,6 +180,7 @@
                 "type": "integer"
               },
               "buying_format": {
+                "description": "All listings (0), Buy It Now (1), or auctions (2).",
                 "enum": [
                   0,
                   1,
@@ -177,6 +189,7 @@
                 "type": "integer"
               },
               "ebay_domain": {
+                "description": "eBay marketplace hostname.",
                 "enum": [
                   "ebay.com",
                   "ebay.co.uk",
@@ -199,13 +212,16 @@
                 "type": "string"
               },
               "free_shipping": {
+                "description": "Only products with free shipping.",
                 "type": "boolean"
               },
               "seller_id": {
+                "description": "Seller username for type=user, or the store URL slug for type=store.",
                 "pattern": "^[A-Za-z0-9][A-Za-z0-9_.*-]{0,99}$",
                 "type": "string"
               },
               "type": {
+                "description": "Public seller profile type.",
                 "enum": [
                   "user",
                   "store"
@@ -217,8 +233,7 @@
               "seller_id",
               "type"
             ],
-            "type": "object",
-            "description": "Request object fields are listed in this schema; preserve exact identifiers and context."
+            "type": "object"
           }
         },
         "required": [

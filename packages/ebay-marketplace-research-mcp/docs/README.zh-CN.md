@@ -116,8 +116,8 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `search_products` | `condition` (array, optional); `limit` (integer, optional); `listing_type` (string, optional); values: `all`, `auction`, `buy_it_now`; `max_price` (integer, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `min_price` (integer, optional); `query` (string, required); `sort` (string, optional); values: `best_match`, `ending_soonest`, `newly_listed`, `price_low`, `price_high` | Search products | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `get_product` | `max_cost_usd` (string, optional); `max_items` (integer, optional); `url` (string, required) | Get product | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `search_products` | `condition` (array, optional); `limit` (integer, optional); `listing_type` (string, optional); values: `all`, `auction`, `buy_it_now`; `max_price` (integer, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `min_price` (integer, optional); `query` (string, required); `sort` (string, optional); values: `best_match`, `ending_soonest`, `newly_listed`, `price_low`, `price_high` | Search products | `itemId`, `title`, `url`, `price`, `currency`, `sellerName`；字段及完整性由来源决定。 |
+| `get_product` | `max_cost_usd` (string, optional); `max_items` (integer, optional); `url` (string, required) | Get product | `itemId`, `title`, `url`, `price`, `currency`, `sellerName`；字段及完整性由来源决定。 |
 | `get_seller` | `request` (object, required): `LH_ItemCondition` optional, `_ipg` optional, `_pgn` optional, `_sop` optional, `buying_format` optional, `ebay_domain` optional, `free_shipping` optional, `seller_id` required, `type` required | Get seller | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
