@@ -115,7 +115,7 @@ The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `get_company_funding` | `crunchbase` (string, optional); `domain` (string, optional); `id` (string, optional); `linkedin` (string, optional); `page` (integer, optional); `page_size` (integer, optional) | Get company funding | Original API response; business fields and completeness are provider-dependent. |
+| `get_company_funding` | `crunchbase` (string, optional); `domain` (string, optional); `id` (string, optional); `linkedin` (string, optional); `page` (integer, optional); `page_size` (integer, optional); `allow_fallback` (optional boolean, default `true`); `max_total_cost_usd` (optional positive USD string) | Get company funding | Source-dependent; backup records may include `amount`, `financing_type`, `effective_date`, `source_urls`. |
 | `get_round_investors` | `id` (string, required) | Get round investors | Original API response; business fields and completeness are provider-dependent. |
 | `search_funding_rounds` | `request` (object, required): `company` optional, `deal` optional, `identifiers` optional, `investors` optional, `page` optional, `page_size` optional, `sort_by` optional | Search funding rounds | Original API response; business fields and completeness are provider-dependent. |
 
@@ -140,7 +140,7 @@ A compatible backup is enabled by default for `get_company_funding`. `get_tool_i
 
 | Tool | Supported backup scope |
 | --- | --- |
-| `get_company_funding` | First-page domain-based funding history only, without a company UUID or social-profile identifier; returned company relationships are checked. |
+| `get_company_funding` | Source-dependent; backup records may include `amount`, `financing_type`, `effective_date`, `source_urls`. |
 
 For these tools only, `allow_fallback` is an optional boolean (default `true`); `max_total_cost_usd` is an optional positive decimal USD string with at most six decimal places. The default total ceiling is the larger inspected route quote. An existing `max_cost_usd` remains a stricter cap. Set `allow_fallback: false` to use only the primary route.
 
@@ -191,7 +191,7 @@ Your client agent writes the report. `get_workflow` supplies instructions and a 
 
 ### Does it paginate or retry automatically?
 
-No. The client selects each subsequent page, and uncertain requests are not replayed automatically. Keep cursors within their original operation and query context.
+The client chooses subsequent pages. Eligible tools can use one compatible backup after a confirmed safe, uncharged failure; uncertain requests are never replayed. Keep cursors within their original route and query context.
 
 ### What if I need another capability?
 
