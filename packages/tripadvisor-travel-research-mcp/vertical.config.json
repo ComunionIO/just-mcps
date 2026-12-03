@@ -1,0 +1,202 @@
+{
+  "packageName": "@openanysi/tripadvisor-travel-research-mcp",
+  "instructions": "Tripadvisor Travel Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_places",
+      "api": "anyapi_post_v1_run_tripadvisor_search",
+      "title": "Search places",
+      "description": "Search places. Inspect get_tool_info before this single read-only request. Place discovery, known-place details and review samples use matching place identities. Travel prices, hours and availability require current confirmation; no booking is performed.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "currency": {
+            "type": "string",
+            "description": "ISO currency code for prices (e.g. USD, EUR)."
+          },
+          "include_attractions": {
+            "type": "boolean",
+            "description": "Include attractions and things to do in the results; set false to exclude them (e.g. false). Defaults to true."
+          },
+          "include_hotels": {
+            "type": "boolean",
+            "description": "Include hotels in the results; set false to exclude them (e.g. false). Defaults to true."
+          },
+          "include_restaurants": {
+            "type": "boolean",
+            "description": "Include restaurants in the results; set false to exclude them (e.g. false). Defaults to true."
+          },
+          "limit": {
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Maximum number of results to return (1-20, default 20)."
+          },
+          "max_cost_usd": {
+            "type": "string",
+            "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price."
+          },
+          "max_items": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost."
+          },
+          "query": {
+            "type": "string",
+            "description": "Destination or keyword to search for (e.g. Barcelona)."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "inputMapping": {
+        "currency": "currency",
+        "include_attractions": "includeAttractions",
+        "include_hotels": "includeHotels",
+        "include_restaurants": "includeRestaurants",
+        "limit": "limit",
+        "max_cost_usd": "max_cost_usd",
+        "max_items": "max_items",
+        "query": "query"
+      }
+    },
+    {
+      "name": "get_place",
+      "api": "litescrape_post_api_tripadvisor_place",
+      "title": "Get place",
+      "description": "Get place. Inspect get_tool_info before this single read-only request. Place discovery, known-place details and review samples use matching place identities. Travel prices, hours and availability require current confirmation; no booking is performed.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request": {
+            "additionalProperties": false,
+            "properties": {
+              "currency": {
+                "type": "string"
+              },
+              "geo_id": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "locale": {
+                "type": "string"
+              },
+              "place_id": {
+                "type": "integer"
+              },
+              "tripadvisor_domain": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "place_id"
+            ],
+            "type": "object",
+            "description": "Request object fields are listed in this schema; preserve exact identifiers and context."
+          }
+        },
+        "required": [
+          "request"
+        ]
+      },
+      "inputMapping": {
+        "request": "body"
+      }
+    },
+    {
+      "name": "get_place_reviews",
+      "api": "anyapi_post_v1_run_tripadvisor_reviews",
+      "title": "Get place reviews",
+      "description": "Get place reviews. Inspect get_tool_info before this single read-only request. Place discovery, known-place details and review samples use matching place identities. Travel prices, hours and availability require current confirmation; no booking is performed.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "languages": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "description": "Only return reviews in these ISO 639-1 languages (e.g. [\"en\", \"es\"]); omit for all languages."
+          },
+          "limit": {
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Maximum number of results to return (1-20, default 20)."
+          },
+          "max_cost_usd": {
+            "type": "string",
+            "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price."
+          },
+          "max_items": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost."
+          },
+          "ratings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "description": "Only return reviews whose bubble rating is in this set (e.g. [\"5\", \"4\"] for 4 and 5 star reviews); omit for all ratings."
+          },
+          "since": {
+            "type": "string",
+            "description": "Only return reviews newer than this date, YYYY-MM-DD or a relative window like '3 months' (e.g. 2026-01-01)."
+          },
+          "url": {
+            "type": "string",
+            "description": "Tripadvisor page URL of the hotel, restaurant, or attraction."
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "inputMapping": {
+        "languages": "languages",
+        "limit": "limit",
+        "max_cost_usd": "max_cost_usd",
+        "max_items": "max_items",
+        "ratings": "ratings",
+        "since": "since",
+        "url": "url"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}

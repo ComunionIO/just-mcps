@@ -92,6 +92,7 @@ English | [简体中文](docs/README.zh-CN.md)
 | `@openanysi/walmart-product-research-mcp` | 5 | Research Walmart product search results and available product information. | [EN](packages/walmart-product-research-mcp/README.md) · [中文](packages/walmart-product-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/jd-product-research-mcp` | 6 | Research JD.com product information and available buyer feedback. | [EN](packages/jd-product-research-mcp/README.md) · [中文](packages/jd-product-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/restaurant-review-research-mcp` | 6 | Research restaurant listings and available review samples for dining comparisons. | [EN](packages/restaurant-review-research-mcp/README.md) · [中文](packages/restaurant-review-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/tripadvisor-travel-research-mcp` | 6 | Research Tripadvisor travel listings and available reviews for destination briefs. | [EN](packages/tripadvisor-travel-research-mcp/README.md) · [中文](packages/tripadvisor-travel-research-mcp/docs/README.zh-CN.md) |
 
 ## Quick Start
 

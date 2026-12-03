@@ -92,6 +92,7 @@
 | `@openanysi/walmart-product-research-mcp` | 5 | Walmart 商品搜索与商品资料比较 | [EN](../packages/walmart-product-research-mcp/README.md) · [中文](../packages/walmart-product-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/jd-product-research-mcp` | 6 | 京东商品与评论样本研究 | [EN](../packages/jd-product-research-mcp/README.md) · [中文](../packages/jd-product-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/restaurant-review-research-mcp` | 6 | 餐厅发现和评价样本研究 | [EN](../packages/restaurant-review-research-mcp/README.md) · [中文](../packages/restaurant-review-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/tripadvisor-travel-research-mcp` | 6 | 目的地、景点与旅行评价研究 | [EN](../packages/tripadvisor-travel-research-mcp/README.md) · [中文](../packages/tripadvisor-travel-research-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 
