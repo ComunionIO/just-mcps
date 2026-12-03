@@ -1,0 +1,9 @@
+[
+  {
+    "tool": "search_products",
+    "hints": {
+      "itemsPath": "/data/products"
+    },
+    "evidence": "Pointer observed in authorized real response; test values are synthetic."
+  }
+]
