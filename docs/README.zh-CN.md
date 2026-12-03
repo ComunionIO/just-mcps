@@ -99,6 +99,7 @@
 | `@openanysi/airport-flight-status-research-mcp` | 5 | 航空公司在飞航班与机场航班板信息调研 | [EN](../packages/airport-flight-status-research-mcp/README.md) · [中文](../packages/airport-flight-status-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/ev-charging-location-mcp` | 6 | 充电站发现与站点资料比较 | [EN](../packages/ev-charging-location-mcp/README.md) · [中文](../packages/ev-charging-location-mcp/docs/README.zh-CN.md) |
 | `@openanysi/event-conference-research-mcp` | 5 | 会议展会与活动发现研究 | [EN](../packages/event-conference-research-mcp/README.md) · [中文](../packages/event-conference-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/docker-image-research-mcp` | 6 | 容器镜像、标签与公开项目资料比较 | [EN](../packages/docker-image-research-mcp/README.md) · [中文](../packages/docker-image-research-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 

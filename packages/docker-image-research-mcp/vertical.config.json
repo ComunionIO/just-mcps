@@ -1,0 +1,219 @@
+{
+  "packageName": "@openanysi/docker-image-research-mcp",
+  "instructions": "Docker Image Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_images",
+      "api": "apish_get_dockerhub_v1_search",
+      "title": "Search images",
+      "description": "Search images. Inspect get_tool_info before this single read-only request. Search image metadata, inspect repository details and list tags. No image is pulled, run or scanned; tags and download counts do not establish security or immutable reproducibility.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "architecture": {
+            "description": "CPU architecture, e.g. `arm64`, `amd64`, `riscv64`.",
+            "type": "string"
+          },
+          "category": {
+            "description": "Category slug from /dockerhub/v1/categories, e.g. `databases-and-storage`.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Results per page (default 25, max 100).",
+            "type": "integer"
+          },
+          "official": {
+            "description": "`true`: Docker Official Images only.",
+            "enum": [
+              "true",
+              "false"
+            ],
+            "type": "string"
+          },
+          "open_source": {
+            "description": "`true`: sponsored open-source projects only.",
+            "enum": [
+              "true",
+              "false"
+            ],
+            "type": "string"
+          },
+          "os": {
+            "description": "Operating system.",
+            "enum": [
+              "linux",
+              "windows"
+            ],
+            "type": "string"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "Page number (default 1).",
+            "type": "integer"
+          },
+          "query": {
+            "description": "Search words.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "`best_match` (default), `pull_count` or `updated_at`.",
+            "enum": [
+              "best_match",
+              "pull_count",
+              "updated_at"
+            ],
+            "type": "string"
+          },
+          "type": {
+            "description": "Content type.",
+            "enum": [
+              "image",
+              "extension",
+              "plugin"
+            ],
+            "type": "string"
+          },
+          "verified": {
+            "description": "`true`: verified publishers only.",
+            "enum": [
+              "true",
+              "false"
+            ],
+            "type": "string"
+          }
+        },
+        "required": []
+      },
+      "inputMapping": {
+        "architecture": "architecture",
+        "category": "category",
+        "limit": "limit",
+        "official": "official",
+        "open_source": "open_source",
+        "os": "os",
+        "output": "output",
+        "page": "page",
+        "query": "q",
+        "sort": "sort",
+        "type": "type",
+        "verified": "verified"
+      }
+    },
+    {
+      "name": "list_image_tags",
+      "api": "apish_get_dockerhub_v1_tags",
+      "title": "List image tags",
+      "description": "List image tags. Inspect get_tool_info before this single read-only request. Search image metadata, inspect repository details and list tags. No image is pulled, run or scanned; tags and download counts do not establish security or immutable reproducibility.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "description": "Results per page (default 25, max 100).",
+            "type": "integer"
+          },
+          "name": {
+            "description": "Image name (`nginx` for an official image, or `namespace/name`) or a hub.docker.com link.",
+            "type": "string"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "Page number (default 1).",
+            "type": "integer"
+          },
+          "query": {
+            "description": "Only tags containing this text, e.g. `alpine`.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "`last_updated` (default) or `name`.",
+            "enum": [
+              "last_updated",
+              "name"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "inputMapping": {
+        "limit": "limit",
+        "name": "name",
+        "output": "output",
+        "page": "page",
+        "query": "q",
+        "sort": "sort"
+      }
+    },
+    {
+      "name": "get_repository",
+      "api": "apish_get_dockerhub_v1_repository",
+      "title": "Get repository",
+      "description": "Get repository. Inspect get_tool_info before this single read-only request. Search image metadata, inspect repository details and list tags. No image is pulled, run or scanned; tags and download counts do not establish security or immutable reproducibility.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "description": "Image name (`nginx` for an official image, or `namespace/name`) or a hub.docker.com link.",
+            "type": "string"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "inputMapping": {
+        "name": "name",
+        "output": "output"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}
