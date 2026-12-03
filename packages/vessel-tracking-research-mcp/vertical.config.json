@@ -127,6 +127,9 @@
         "page": "page",
         "query": "q",
         "type": "type"
+      },
+      "resultHints": {
+        "itemsPath": "/data/items"
       }
     },
     {
