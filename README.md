@@ -135,6 +135,7 @@ English | [简体中文](docs/README.zh-CN.md)
 | `@openanysi/course-catalog-research-mcp` | 6 | Research public course catalogues and available course details. | [EN](packages/course-catalog-research-mcp/README.md) · [中文](packages/course-catalog-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/book-metadata-research-mcp` | 6 | Research book metadata, editions and available public-domain catalogues. | [EN](packages/book-metadata-research-mcp/README.md) · [中文](packages/book-metadata-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/dex-liquidity-research-mcp` | 6 | Research DEX pairs, pools and available liquidity or volume data. | [EN](packages/dex-liquidity-research-mcp/README.md) · [中文](packages/dex-liquidity-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/solana-token-risk-research-mcp` | 5 | Research Solana token-security flags and available token risk reports. | [EN](packages/solana-token-risk-research-mcp/README.md) · [中文](packages/solana-token-risk-research-mcp/docs/README.zh-CN.md) |
 
 ## Quick Start
 

@@ -1,0 +1,79 @@
+{
+  "packageName": "@openanysi/solana-token-risk-research-mcp",
+  "instructions": "Solana Token Risk Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "get_token_security",
+      "api": "goplus_get_api_v1_solana_token_security",
+      "title": "Get token security",
+      "description": "Get token security. Inspect get_tool_info before this atomic read-only request. Solana token-address reports from two distinct methodologies remain separate tools. Absence of a flagged risk is not proof of safety; match the exact mint and report time. No wallet interaction or token transaction.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "contract_addresses": {
+            "description": "Contract addresses.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contract_addresses"
+        ]
+      },
+      "inputMapping": {
+        "contract_addresses": "contract_addresses"
+      }
+    },
+    {
+      "name": "get_token_report",
+      "api": "rugcheck_get_v1_tokens_id_report",
+      "title": "Get token report",
+      "description": "Get token report. Inspect get_tool_info before this atomic read-only request. Solana token-address reports from two distinct methodologies remain separate tools. Absence of a flagged risk is not proof of safety; match the exact mint and report time. No wallet interaction or token transaction.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "Id.",
+            "type": "string"
+          },
+          "refresh": {
+            "description": "Refresh.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "inputMapping": {
+        "id": "id",
+        "refresh": "refresh"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}
