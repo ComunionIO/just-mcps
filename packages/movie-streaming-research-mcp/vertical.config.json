@@ -1,0 +1,224 @@
+{
+  "packageName": "@openanysi/movie-streaming-research-mcp",
+  "instructions": "Movie Streaming Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "get_streaming_title",
+      "api": "apish_get_justwatch_v1_title",
+      "title": "Get streaming title",
+      "description": "Get streaming title. Inspect get_tool_info before this atomic read-only request. Read title availability for explicit regions, recent streaming offers and known IMDb title IDs. Availability, subscription/rental type and observation time may vary; no playback, downloads, subscription purchase or assumption that IDs match across sources.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "countries": {
+            "description": "Countries.",
+            "type": "string"
+          },
+          "id": {
+            "description": "Id.",
+            "type": "string"
+          },
+          "language": {
+            "description": "Language.",
+            "type": "string"
+          },
+          "output": {
+            "description": "Output.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "url": {
+            "description": "Url.",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "anyOf": [
+          {
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "description": "Id.",
+                "type": "string"
+              }
+            }
+          },
+          {
+            "required": [
+              "url"
+            ],
+            "properties": {
+              "url": {
+                "description": "Url.",
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "inputMapping": {
+        "countries": "countries",
+        "id": "id",
+        "language": "language",
+        "output": "output",
+        "url": "url"
+      }
+    },
+    {
+      "name": "list_new_offers",
+      "api": "apish_get_justwatch_v1_new",
+      "title": "List new offers",
+      "description": "List new offers. Inspect get_tool_info before this atomic read-only request. Read title availability for explicit regions, recent streaming offers and known IMDb title IDs. Availability, subscription/rental type and observation time may vary; no playback, downloads, subscription purchase or assumption that IDs match across sources.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "country": {
+            "description": "Country.",
+            "type": "string"
+          },
+          "cursor": {
+            "description": "Cursor.",
+            "type": "string"
+          },
+          "date": {
+            "description": "Date.",
+            "type": "string"
+          },
+          "genres": {
+            "description": "Genres.",
+            "type": "string"
+          },
+          "kind": {
+            "description": "Kind.",
+            "enum": [
+              "new",
+              "price_drop",
+              "upcoming"
+            ],
+            "type": "string"
+          },
+          "language": {
+            "description": "Language.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Limit.",
+            "type": "integer"
+          },
+          "monetization": {
+            "description": "Monetization.",
+            "type": "string"
+          },
+          "output": {
+            "description": "Output.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "providers": {
+            "description": "Providers.",
+            "type": "string"
+          },
+          "quality": {
+            "description": "Quality.",
+            "type": "string"
+          },
+          "type": {
+            "description": "Type.",
+            "enum": [
+              "movie",
+              "show"
+            ],
+            "type": "string"
+          }
+        },
+        "required": []
+      },
+      "inputMapping": {
+        "country": "country",
+        "cursor": "cursor",
+        "date": "date",
+        "genres": "genres",
+        "kind": "kind",
+        "language": "language",
+        "limit": "limit",
+        "monetization": "monetization",
+        "output": "output",
+        "providers": "providers",
+        "quality": "quality",
+        "type": "type"
+      }
+    },
+    {
+      "name": "get_imdb_title",
+      "api": "justoneapi_get_api_imdb_title_details_query_v1",
+      "title": "Get imdb title",
+      "description": "Get imdb title. Inspect get_tool_info before this atomic read-only request. Read title availability for explicit regions, recent streaming offers and known IMDb title IDs. Availability, subscription/rental type and observation time may vary; no playback, downloads, subscription purchase or assumption that IDs match across sources.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "Id.",
+            "type": "string"
+          },
+          "language_country": {
+            "description": "Language country.",
+            "enum": [
+              "en_US",
+              "fr_CA",
+              "fr_FR",
+              "de_DE",
+              "hi_IN",
+              "it_IT",
+              "pt_BR",
+              "es_ES",
+              "es_US",
+              "es_MX"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "inputMapping": {
+        "id": "id",
+        "language_country": "languageCountry"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}

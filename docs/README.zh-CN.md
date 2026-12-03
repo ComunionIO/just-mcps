@@ -146,6 +146,7 @@
 | `@openanysi/pc-component-research-mcp` | 5 | 电脑配件规格与公开组合比较 | [EN](../packages/pc-component-research-mcp/README.md) · [中文](../packages/pc-component-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/3d-print-model-research-mcp` | 6 | 3D 打印实物案例与已知模型元数据调研 | [EN](../packages/3d-print-model-research-mcp/README.md) · [中文](../packages/3d-print-model-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/game-critic-research-mcp` | 6 | 游戏资料、区域价格与专业媒体评测调研 | [EN](../packages/game-critic-research-mcp/README.md) · [中文](../packages/game-critic-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/movie-streaming-research-mcp` | 6 | 影视资料与地区播放平台研究 | [EN](../packages/movie-streaming-research-mcp/README.md) · [中文](../packages/movie-streaming-research-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 

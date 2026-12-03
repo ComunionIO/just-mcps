@@ -146,6 +146,7 @@ English | [简体中文](docs/README.zh-CN.md)
 | `@openanysi/pc-component-research-mcp` | 5 | Research PC component listings and available specification information. | [EN](packages/pc-component-research-mcp/README.md) · [中文](packages/pc-component-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/3d-print-model-research-mcp` | 6 | Research physical-print examples and available metadata for known 3D-print models. | [EN](packages/3d-print-model-research-mcp/README.md) · [中文](packages/3d-print-model-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/game-critic-research-mcp` | 6 | Research game metadata, regional prices and professional critic reviews. | [EN](packages/game-critic-research-mcp/README.md) · [中文](packages/game-critic-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/movie-streaming-research-mcp` | 6 | Research film metadata and available regional streaming listings. | [EN](packages/movie-streaming-research-mcp/README.md) · [中文](packages/movie-streaming-research-mcp/docs/README.zh-CN.md) |
 
 ## Quick Start
 

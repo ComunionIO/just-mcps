@@ -1,0 +1,349 @@
+[
+  {
+    "tool": "get_streaming_title",
+    "input": {
+      "countries": "US,GB,DE",
+      "id": "tm414170",
+      "output": "json"
+    },
+    "contract": {
+      "api": "apish_get_justwatch_v1_title",
+      "api_version": "ca6f31334a92a1d064685f25fb091a30c24fb76d154e2c7a70a6d5f4b096c397",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "countries": {
+            "description": "Comma-separated two-letter countries to list offers for (default US, max 20).",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "id": {
+            "description": "JustWatch id: tm… film, ts… series, tss… season, e.g. `tm414170` (Parasite).",
+            "type": "string"
+          },
+          "language": {
+            "description": "Language of titles, descriptions and genre names (default en), e.g. de, es, fr.",
+            "type": "string"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "Native CSV/NDJSON record selector; it has no effect on this JSON-only product.",
+            "type": "string"
+          },
+          "url": {
+            "description": "Or a justwatch.com title link (its country is the default country).",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  },
+  {
+    "tool": "list_new_offers",
+    "input": {
+      "output": "json",
+      "providers": "nfx"
+    },
+    "contract": {
+      "api": "apish_get_justwatch_v1_new",
+      "api_version": "9732703b22f2c779780147719773fff209a09a80fb9bd9a12897fe14a54d680c",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "country": {
+            "description": "Two-letter country (default US): offers, titles and services of that country.",
+            "type": "string"
+          },
+          "cursor": {
+            "description": "Pass `next_cursor` from the previous response; null on the last page.",
+            "type": "string"
+          },
+          "date": {
+            "description": "Day (YYYY-MM-DD, default yesterday).",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "genres": {
+            "description": "Comma-separated genre codes: act, ani, cmy, crm, doc, drm, eur, fml, fnt, hrr, hst, msc, rly, rma, scf, spt, trl, war, wsn.",
+            "type": "string"
+          },
+          "kind": {
+            "description": "new (default), price_drop or upcoming (announced arrivals).",
+            "enum": [
+              "new",
+              "price_drop",
+              "upcoming"
+            ],
+            "type": "string"
+          },
+          "language": {
+            "description": "Language of titles, descriptions and genre names (default en), e.g. de, es, fr.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Titles per page (default 20, max 40).",
+            "type": "integer"
+          },
+          "monetization": {
+            "description": "Comma-separated: FLATRATE (subscription), FREE, ADS, RENT, BUY, CINEMA, FAST.",
+            "type": "string"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "providers": {
+            "description": "Only titles on these services: comma-separated short codes, e.g. `nfx` (Netflix), `dnp` (Disney+), `amp` (Prime Video), `atp` (Apple TV+); see /justwatch/v1/providers.",
+            "type": "string"
+          },
+          "quality": {
+            "description": "Comma-separated offer quality: SD, HD, 4K.",
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "Native CSV/NDJSON record selector; it has no effect on this JSON-only product.",
+            "type": "string"
+          },
+          "type": {
+            "description": "Only films or only series.",
+            "enum": [
+              "movie",
+              "show"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  },
+  {
+    "tool": "get_imdb_title",
+    "input": {
+      "id": "tt1375666"
+    },
+    "contract": {
+      "api": "justoneapi_get_api_imdb_title_details_query_v1",
+      "api_version": "ac565f2bf0f2ea0a52d25579fae31e45249141679b83a1a8d4601ae1a676275b",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "The IMDb title identifier in tt<digits> format.",
+            "type": "string"
+          },
+          "languageCountry": {
+            "description": "Language and country preferences.\n\nAvailable Values:\n- `en_US`: English (US)\n- `fr_CA`: French (Canada)\n- `fr_FR`: French (France)\n- `de_DE`: German (Germany)\n- `hi_IN`: Hindi (India)\n- `it_IT`: Italian (Italy)\n- `pt_BR`: Portuguese (Brazil)\n- `es_ES`: Spanish (Spain)\n- `es_US`: Spanish (US)\n- `es_MX`: Spanish (Mexico)",
+            "enum": [
+              "en_US",
+              "fr_CA",
+              "fr_FR",
+              "de_DE",
+              "hi_IN",
+              "it_IT",
+              "pt_BR",
+              "es_ES",
+              "es_US",
+              "es_MX"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "7692",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.007692",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "description": "USD 0.007692 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "template_only"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  }
+]
