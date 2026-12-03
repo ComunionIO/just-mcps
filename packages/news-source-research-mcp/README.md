@@ -115,7 +115,7 @@ The server exposes **5 tools**: 2 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `search_news` | `request` (array, required) | Search news | `title`, `url`, `source`, `timestamp`; provider-dependent. |
+| `search_news` | `request` (array, required); `allow_fallback` (optional boolean, default `true`); `max_total_cost_usd` (optional positive USD string) | Search news | Source-dependent; backup records may include `title`, `url`, `source`, `snippet`, `createdUtc`. |
 | `read_feed` | `request` (object, required): `limit` optional, `url` required | Read feed | `title`, `link`, `author`, `published`, `summary`; provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
@@ -137,7 +137,7 @@ A compatible backup is enabled by default for `search_news`. `get_tool_info` ins
 
 | Tool | Supported backup scope |
 | --- | --- |
-| `search_news` | One English-US news task using location_name=United States, without location_code; results are a source-dependent news sample. |
+| `search_news` | Source-dependent; backup records may include `title`, `url`, `source`, `snippet`, `createdUtc`. |
 
 For these tools only, `allow_fallback` is an optional boolean (default `true`); `max_total_cost_usd` is an optional positive decimal USD string with at most six decimal places. The default total ceiling is the larger inspected route quote. An existing `max_cost_usd` remains a stricter cap. Set `allow_fallback: false` to use only the primary route.
 
@@ -188,7 +188,7 @@ Your client agent writes the report. `get_workflow` supplies instructions and a 
 
 ### Does it paginate or retry automatically?
 
-No. The client selects each subsequent page, and uncertain requests are not replayed automatically. Keep cursors within their original operation and query context.
+The client chooses subsequent pages. Eligible tools can use one compatible backup after a confirmed safe, uncharged failure; uncertain requests are never replayed. Keep cursors within their original route and query context.
 
 ### What if I need another capability?
 
