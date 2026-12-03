@@ -89,6 +89,7 @@
 | `@openanysi/aliexpress-product-research-mcp` | 5 | AliExpress 商品搜索与商品资料比较 | [EN](../packages/aliexpress-product-research-mcp/README.md) · [中文](../packages/aliexpress-product-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/ebay-marketplace-research-mcp` | 6 | eBay 商品、卖家与成交线索研究 | [EN](../packages/ebay-marketplace-research-mcp/README.md) · [中文](../packages/ebay-marketplace-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/etsy-product-research-mcp` | 5 | Etsy 商品搜索与详情比较 | [EN](../packages/etsy-product-research-mcp/README.md) · [中文](../packages/etsy-product-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/walmart-product-research-mcp` | 5 | Walmart 商品搜索与商品资料比较 | [EN](../packages/walmart-product-research-mcp/README.md) · [中文](../packages/walmart-product-research-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 
