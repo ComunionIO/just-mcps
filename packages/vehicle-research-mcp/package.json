@@ -1,0 +1,58 @@
+{
+  "name": "@openanysi/vehicle-research-mcp",
+  "version": "0.1.0",
+  "description": "Research used-car listings, decode VIN data and search auto-parts catalogues with separate evidence for each task. Powered by OpenAny.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "Apache-2.0",
+  "bin": {
+    "vehicle-research-mcp": "./bin/server.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "vertical.config.json",
+    "workflows",
+    "README.md",
+    "docs/README.zh-CN.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "skills"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check.mjs && node scripts/sync-skill.mjs --check",
+    "smoke:package": "node scripts/smoke-package.mjs",
+    "sync:skill": "node scripts/sync-skill.mjs"
+  },
+  "keywords": [
+    "vehicle-research",
+    "used-cars",
+    "car-listings",
+    "vin",
+    "vin-decoder",
+    "auto-parts",
+    "parts-catalog",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/siopenany/just-mcps.git",
+    "directory": "packages/vehicle-research-mcp"
+  },
+  "homepage": "https://github.com/siopenany/just-mcps/tree/main/packages/vehicle-research-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/siopenany/just-mcps/issues"
+  },
+  "dependencies": {
+    "@openanysi/openany-core": "0.1.2"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0"
+  }
+}

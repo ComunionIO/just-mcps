@@ -141,6 +141,7 @@ English | [简体中文](docs/README.zh-CN.md)
 | `@openanysi/nft-collection-research-mcp` | 6 | Research NFT metadata, collections and available owner records. | [EN](packages/nft-collection-research-mcp/README.md) · [中文](packages/nft-collection-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/hyperliquid-perps-research-mcp` | 6 | Research Hyperliquid perpetual-market metadata, candles and historical funding rates. | [EN](packages/hyperliquid-perps-research-mcp/README.md) · [中文](packages/hyperliquid-perps-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/energy-data-research-mcp` | 6 | Research regional electricity demand, day-ahead prices and carbon-intensity data. | [EN](packages/energy-data-research-mcp/README.md) · [中文](packages/energy-data-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/vehicle-research-mcp` | 8 | Research used-car listings, decode VIN data and search auto-parts catalogues with separate evidence for each task. | [EN](packages/vehicle-research-mcp/README.md) · [中文](packages/vehicle-research-mcp/docs/README.zh-CN.md) |
 
 ## Quick Start
 

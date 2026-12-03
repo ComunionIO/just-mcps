@@ -1,0 +1,610 @@
+[
+  {
+    "tool": "search_vehicles",
+    "input": {
+      "make": "Toyota",
+      "model": "CAMRY",
+      "output": "json",
+      "radius": "50",
+      "zip": "78701"
+    },
+    "contract": {
+      "api": "apish_get_autotrader_v1_search",
+      "api_version": "db6ae1f95325cc3ff059aa0e3fde67cb72eadb5fbf3692dd202bde7d0e03c8b4",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body_style": {
+            "description": "Comma-separated: convertible, coupe, hatchback, sedan, suv, truck, van, wagon (or a value from the body style group in `facets`).",
+            "type": "string"
+          },
+          "clean_title": {
+            "description": "true: clean-title cars only.",
+            "type": "boolean"
+          },
+          "condition": {
+            "description": "condition",
+            "enum": [
+              "used",
+              "new",
+              "certified"
+            ],
+            "type": "string"
+          },
+          "drive_type": {
+            "description": "Comma-separated: awd (AWD/4WD), fwd, rwd.",
+            "type": "string"
+          },
+          "exterior_color": {
+            "description": "Comma-separated colors, e.g. black, white, gray, silver, blue, red (values in `facets`).",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "fuel": {
+            "description": "Comma-separated: gasoline, diesel, electric, hybrid, plug_in_hybrid, hydrogen (or a value from `facets`).",
+            "type": "string"
+          },
+          "make": {
+            "description": "Make name (e.g. Toyota, Chevrolet, Mercedes-Benz) or Autotrader make code.",
+            "type": "string"
+          },
+          "max_mileage": {
+            "description": "max_mileage",
+            "type": "integer"
+          },
+          "max_price": {
+            "description": "max_price",
+            "type": "integer"
+          },
+          "max_year": {
+            "description": "max_year",
+            "type": "integer"
+          },
+          "min_price": {
+            "description": "min_price",
+            "type": "integer"
+          },
+          "min_year": {
+            "description": "min_year",
+            "type": "integer"
+          },
+          "model": {
+            "description": "Autotrader model code (see `model_code` in results), e.g. CAMRY, F150PICKUP.",
+            "type": "string"
+          },
+          "no_accidents": {
+            "description": "true: cars with no reported accidents only.",
+            "type": "boolean"
+          },
+          "one_owner": {
+            "description": "true: single-owner cars only.",
+            "type": "boolean"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "Page number. Pass `next_page` from the previous response; `next_page` is null on the last page.",
+            "type": "integer"
+          },
+          "radius": {
+            "description": "Miles from `zip`; 0 = any distance.",
+            "enum": [
+              "0",
+              "10",
+              "25",
+              "50",
+              "75",
+              "100",
+              "200",
+              "300",
+              "500"
+            ],
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "With output=csv|ndjson: the top-level list to turn into rows (e.g. `reviews`), or `.` for the whole object as one row.",
+            "type": "string"
+          },
+          "seller_type": {
+            "description": "Dealer or private seller listings.",
+            "enum": [
+              "dealer",
+              "private"
+            ],
+            "type": "string"
+          },
+          "sort": {
+            "description": "sort",
+            "enum": [
+              "relevance",
+              "price_asc",
+              "price_desc",
+              "mileage_asc",
+              "year_desc",
+              "year_asc",
+              "newest",
+              "distance"
+            ],
+            "type": "string"
+          },
+          "transmission": {
+            "description": "automatic or manual.",
+            "type": "string"
+          },
+          "zip": {
+            "description": "5-digit ZIP code.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  },
+  {
+    "tool": "get_vehicle",
+    "input": {
+      "latest": true,
+      "make": "toyota",
+      "output": "json",
+      "zip": "60601"
+    },
+    "contract": {
+      "api": "apish_get_carscom_v1_vehicle",
+      "api_version": "ed03aa09ab2bb90d64ef6fb84ffd6e58e7a198c64ae20fd402a01940679dd2ac",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "id": {
+            "description": "The listing id (the part after /vehicledetail/ in a cars.com link).",
+            "type": "string"
+          },
+          "latest": {
+            "description": "true: open the first listing of a search with the /carscom/v1/search params given alongside (make, model, zip...). Then id is not needed.",
+            "type": "boolean"
+          },
+          "make": {
+            "description": "With latest: the search's make.",
+            "type": "string"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "With output=csv|ndjson: the top-level list to turn into rows (e.g. `reviews`), or `.` for the whole object as one row.",
+            "type": "string"
+          },
+          "url": {
+            "description": "A cars.com/vehicledetail/<id>/ link instead.",
+            "type": "string"
+          },
+          "zip": {
+            "description": "With latest: the search's ZIP code.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  },
+  {
+    "tool": "decode_vin",
+    "input": {
+      "format": "json",
+      "modelyear": 2003,
+      "vin": "1HGCM82633A004352"
+    },
+    "contract": {
+      "api": "nhtsa_vpic_get_api_vehicles_decodevinextended_vin",
+      "api_version": "849e048101e305e705a4797dea3210664af4d12559e3a125c78d787b5d251d3a",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "format": {
+            "description": "Required output format for this OpenAny product. Use json; XML and CSV are not exposed by this configuration.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "modelyear": {
+            "description": "Recommended model year for the extended decode.",
+            "type": "integer"
+          },
+          "vin": {
+            "description": "A full or partial VIN, up to 17 characters. An asterisk may replace an unknown position. Partial VINs can return useful data with warnings.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "vin",
+          "format"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "1000",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.001",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.001 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  },
+  {
+    "tool": "list_vehicle_models",
+    "input": {
+      "format": "json",
+      "make_id": 474,
+      "modelyear": 2015,
+      "vehicle_type": "truck"
+    },
+    "contract": {
+      "api": "nhtsa_vpic_get_api_vehicles_getmodelsformakeidyear_makeid_makeid",
+      "api_version": "872958222aa00c9d42bfc3b3072bbb92083dd83b67c5390db949be68d3b6d70e",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "format": {
+            "description": "Required output format for this OpenAny product. Use json; XML and CSV are not exposed by this configuration.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "makeId": {
+            "description": "Exact numeric vPIC make ID. A specific positive ID avoids the expensive all-makes query.",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "modelyear": {
+            "description": "Model year for the model lookup. The documented filtered-model method accepts years greater than 1995.",
+            "minimum": 1996,
+            "type": "integer"
+          },
+          "vehicleType": {
+            "description": "Full or partial vehicle type name, such as car, truck or motorcycle.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "makeId",
+          "modelyear",
+          "vehicleType",
+          "format"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "1000",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.001",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.001 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  },
+  {
+    "tool": "search_parts",
+    "input": {
+      "output": "json",
+      "query": "brake pads"
+    },
+    "contract": {
+      "api": "apish_get_autozone_v1_search",
+      "api_version": "45c758adca504870f4e35f2224e2bbf03a846dd85bce45e48940ab26d9e43169",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "facet": {
+            "description": "One filter as name:value, copied from `facets[].values[].facet` (e.g. sub_brand_name_display_s:Duralast Gold).",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "q": {
+            "description": "Keyword or part number, e.g. brake pads, mobil 1 5w-30, DG1707.",
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "With output=csv|ndjson: the top-level list to turn into rows (e.g. `reviews`), or `.` for the whole object as one row.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "q"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "4000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "2",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  }
+]
