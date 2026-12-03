@@ -457,6 +457,9 @@
         "query": "query",
         "return_num": "return_num",
         "rewrite_flag": "rewrite_flag"
+      },
+      "resultHints": {
+        "itemsPath": "/data/extra/fatiao"
       }
     }
   ],

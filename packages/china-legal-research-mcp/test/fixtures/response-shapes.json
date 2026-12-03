@@ -1,0 +1,9 @@
+[
+  {
+    "tool": "search_laws",
+    "hints": {
+      "itemsPath": "/data/extra/fatiao"
+    },
+    "evidence": "Pointer observed in authorized real response; test values are synthetic."
+  }
+]

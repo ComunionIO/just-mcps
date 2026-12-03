@@ -118,7 +118,7 @@
 | --- | --- | --- | --- |
 | `search_similar_cases` | `request` (object, required): `case_grade` optional, `case_type` optional, `courthouse_name` optional, `courthouse_province` optional, `decision_date_end` optional, `decision_date_start` optional, `doc_type` optional, `size` optional, `text` required | Search similar cases | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
 | `search_case_keywords` | `request` (object, required): `accusation` optional, `caseClassName` optional, `caseFlag` optional, `caseGrade` optional, `category` optional, `court` optional, `courtLevel` optional, `cursor` optional, `documentAttr` optional, `endLastInstanceDate` optional, `finalResult` optional, `fulltext` optional, `gist` optional, `judge` optional, `pageSize` optional, `party` optional, `penalty` optional, `procedure` optional, `sort` optional, `startLastInstanceDate` optional, `subjectAmount` optional | Search case keywords | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `search_laws` | `fatiao_filter` (object, optional); `query` (string, required); `return_num` (integer, optional); `rewrite_flag` (boolean, optional) | Search laws | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `search_laws` | `fatiao_filter` (object, optional); `query` (string, required); `return_num` (integer, optional); `rewrite_flag` (boolean, optional) | Search laws | `fgtitle`, `content`, `ftid`, `url`, `effect1`, `location`；字段及完整性由来源决定。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 
