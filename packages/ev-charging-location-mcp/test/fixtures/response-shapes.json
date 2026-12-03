@@ -1,0 +1,16 @@
+[
+  {
+    "tool": "search_nearby_stations",
+    "hints": {
+      "itemsPath": "/data/locations"
+    },
+    "evidence": "Pointer observed in authorized real response; test values are synthetic."
+  },
+  {
+    "tool": "search_stations",
+    "hints": {
+      "itemsPath": "/data/locations"
+    },
+    "evidence": "Pointer observed in authorized real response; test values are synthetic."
+  }
+]

@@ -13,104 +13,104 @@
         "additionalProperties": false,
         "properties": {
           "amenities": {
-            "type": "string",
-            "description": "Amenity ids, comma-separated (1 Lodging, 2 Dining, 3 Restrooms, 4 EV Parking, 5 Valet Parking, 6 Park, 7 WiFi, 8 Shopping, 9 Grocery, 10 Hiking, 11 Camping)."
+            "description": "Amenity ids, comma-separated (1 Lodging, 2 Dining, 3 Restrooms, 4 EV Parking, 5 Valet Parking, 6 Park, 7 WiFi, 8 Shopping, 9 Grocery, 10 Hiking, 11 Camping).",
+            "type": "string"
           },
           "available_now": {
-            "type": "boolean",
-            "description": "Only locations with a station reported available now."
+            "description": "Only locations with a station reported available now.",
+            "type": "boolean"
           },
           "coming_soon": {
+            "description": "include (default), only, or exclude locations that are not open yet.",
             "enum": [
               "include",
               "only",
               "exclude"
             ],
-            "type": "string",
-            "description": "include (default), only, or exclude locations that are not open yet."
+            "type": "string"
           },
           "connectors": {
-            "type": "string",
-            "description": "Connector type ids, comma-separated (from /plugshare/v1/filters, e.g. 13 = CCS1, 26 = NACS (Tesla), 2 = J-1772, 3 = CHAdeMO)."
+            "description": "Connector type ids, comma-separated (from /plugshare/v1/filters, e.g. 13 = CCS1, 26 = NACS (Tesla), 2 = J-1772, 3 = CHAdeMO).",
+            "type": "string"
           },
           "exclude_dealerships": {
-            "type": "boolean",
-            "description": "Leave out car dealerships."
+            "description": "Leave out car dealerships.",
+            "type": "boolean"
           },
           "exclude_networks": {
-            "type": "string",
-            "description": "Leave out these network ids, comma-separated."
+            "description": "Leave out these network ids, comma-separated.",
+            "type": "string"
           },
           "exclude_places": {
-            "type": "string",
-            "description": "Leave out these place types, comma-separated."
+            "description": "Leave out these place types, comma-separated.",
+            "type": "string"
           },
           "exclude_rivian_only": {
-            "type": "boolean",
-            "description": "Leave out locations only Rivian drivers can use."
+            "description": "Leave out locations only Rivian drivers can use.",
+            "type": "boolean"
           },
           "exclude_tesla_only": {
-            "type": "boolean",
-            "description": "Leave out locations only Tesla drivers can use."
+            "description": "Leave out locations only Tesla drivers can use.",
+            "type": "boolean"
           },
           "free_only": {
-            "type": "boolean",
-            "description": "Only locations that are free to use."
+            "description": "Only locations that are free to use.",
+            "type": "boolean"
           },
           "include_restricted": {
-            "type": "boolean",
-            "description": "false: public locations only (default true: also locations restricted to customers, guests, residents...)."
+            "description": "false: public locations only (default true: also locations restricted to customers, guests, residents...).",
+            "type": "boolean"
           },
           "latitude": {
-            "type": "number",
-            "description": "Latitude of the point."
+            "description": "Latitude of the point.",
+            "type": "number"
           },
           "limit": {
-            "type": "integer",
-            "description": "Locations to return (1-100, default 20)."
+            "description": "Locations to return (1-100, default 20).",
+            "type": "integer"
           },
           "longitude": {
-            "type": "number",
-            "description": "Longitude of the point."
+            "description": "Longitude of the point.",
+            "type": "number"
           },
           "max_power": {
-            "type": "integer",
-            "description": "Maximum charging power in kW."
+            "description": "Maximum charging power in kW.",
+            "type": "integer"
           },
           "min_plugscore": {
-            "type": "integer",
-            "description": "Minimum PlugScore (1-10)."
+            "description": "Minimum PlugScore (1-10).",
+            "type": "integer"
           },
           "min_power": {
-            "type": "integer",
-            "description": "Minimum charging power in kW."
+            "description": "Minimum charging power in kW.",
+            "type": "integer"
           },
           "min_stations": {
-            "type": "integer",
-            "description": "At least this many stations at the location."
+            "description": "At least this many stations at the location.",
+            "type": "integer"
           },
           "networks": {
-            "type": "string",
-            "description": "Only these network ids, comma-separated (from /plugshare/v1/networks)."
+            "description": "Only these network ids, comma-separated (from /plugshare/v1/networks).",
+            "type": "string"
           },
           "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported.",
             "enum": [
               "json"
             ],
-            "type": "string",
-            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported."
+            "type": "string"
           },
           "parking": {
-            "type": "string",
-            "description": "Parking attribute ids, comma-separated (e.g. COVERED, GARAGE, PULL_IN, PULL_THROUGH; see /plugshare/v1/filters)."
+            "description": "Parking attribute ids, comma-separated (e.g. COVERED, GARAGE, PULL_IN, PULL_THROUGH; see /plugshare/v1/filters).",
+            "type": "string"
           },
           "places": {
-            "type": "string",
-            "description": "Only these place types, comma-separated (e.g. HOTEL, AIRPORT, GROCERY_STORE; see /plugshare/v1/filters)."
+            "description": "Only these place types, comma-separated (e.g. HOTEL, AIRPORT, GROCERY_STORE; see /plugshare/v1/filters).",
+            "type": "string"
           },
           "radius_m": {
-            "type": "integer",
-            "description": "Only locations within this many metres."
+            "description": "Only locations within this many metres.",
+            "type": "integer"
           }
         },
         "required": [
@@ -142,6 +142,9 @@
         "parking": "parking",
         "places": "places",
         "radius_m": "radius_m"
+      },
+      "resultHints": {
+        "itemsPath": "/data/locations"
       }
     },
     {
@@ -155,15 +158,15 @@
         "additionalProperties": false,
         "properties": {
           "id": {
-            "type": "string",
-            "description": "PlugShare location id or a plugshare.com/location/<id> link."
+            "description": "PlugShare location id or a plugshare.com/location/<id> link.",
+            "type": "string"
           },
           "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported.",
             "enum": [
               "json"
             ],
-            "type": "string",
-            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported."
+            "type": "string"
           }
         },
         "required": [
@@ -186,104 +189,104 @@
         "additionalProperties": false,
         "properties": {
           "amenities": {
-            "type": "string",
-            "description": "Amenity ids, comma-separated (1 Lodging, 2 Dining, 3 Restrooms, 4 EV Parking, 5 Valet Parking, 6 Park, 7 WiFi, 8 Shopping, 9 Grocery, 10 Hiking, 11 Camping)."
+            "description": "Amenity ids, comma-separated (1 Lodging, 2 Dining, 3 Restrooms, 4 EV Parking, 5 Valet Parking, 6 Park, 7 WiFi, 8 Shopping, 9 Grocery, 10 Hiking, 11 Camping).",
+            "type": "string"
           },
           "available_now": {
-            "type": "boolean",
-            "description": "Only locations with a station reported available now."
+            "description": "Only locations with a station reported available now.",
+            "type": "boolean"
           },
           "coming_soon": {
+            "description": "include (default), only, or exclude locations that are not open yet.",
             "enum": [
               "include",
               "only",
               "exclude"
             ],
-            "type": "string",
-            "description": "include (default), only, or exclude locations that are not open yet."
+            "type": "string"
           },
           "connectors": {
-            "type": "string",
-            "description": "Connector type ids, comma-separated (from /plugshare/v1/filters, e.g. 13 = CCS1, 26 = NACS (Tesla), 2 = J-1772, 3 = CHAdeMO)."
+            "description": "Connector type ids, comma-separated (from /plugshare/v1/filters, e.g. 13 = CCS1, 26 = NACS (Tesla), 2 = J-1772, 3 = CHAdeMO).",
+            "type": "string"
           },
           "exclude_dealerships": {
-            "type": "boolean",
-            "description": "Leave out car dealerships."
+            "description": "Leave out car dealerships.",
+            "type": "boolean"
           },
           "exclude_networks": {
-            "type": "string",
-            "description": "Leave out these network ids, comma-separated."
+            "description": "Leave out these network ids, comma-separated.",
+            "type": "string"
           },
           "exclude_places": {
-            "type": "string",
-            "description": "Leave out these place types, comma-separated."
+            "description": "Leave out these place types, comma-separated.",
+            "type": "string"
           },
           "exclude_rivian_only": {
-            "type": "boolean",
-            "description": "Leave out locations only Rivian drivers can use."
+            "description": "Leave out locations only Rivian drivers can use.",
+            "type": "boolean"
           },
           "exclude_tesla_only": {
-            "type": "boolean",
-            "description": "Leave out locations only Tesla drivers can use."
+            "description": "Leave out locations only Tesla drivers can use.",
+            "type": "boolean"
           },
           "free_only": {
-            "type": "boolean",
-            "description": "Only locations that are free to use."
+            "description": "Only locations that are free to use.",
+            "type": "boolean"
           },
           "include_restricted": {
-            "type": "boolean",
-            "description": "false: public locations only (default true: also locations restricted to customers, guests, residents...)."
+            "description": "false: public locations only (default true: also locations restricted to customers, guests, residents...).",
+            "type": "boolean"
           },
           "latitude": {
-            "type": "number",
-            "description": "Latitude to rank results from."
+            "description": "Latitude to rank results from.",
+            "type": "number"
           },
           "limit": {
-            "type": "integer",
-            "description": "Locations to return (1-50, default 20)."
+            "description": "Locations to return (1-50, default 20).",
+            "type": "integer"
           },
           "longitude": {
-            "type": "number",
-            "description": "Longitude to rank results from."
+            "description": "Longitude to rank results from.",
+            "type": "number"
           },
           "max_power": {
-            "type": "integer",
-            "description": "Maximum charging power in kW."
+            "description": "Maximum charging power in kW.",
+            "type": "integer"
           },
           "min_plugscore": {
-            "type": "integer",
-            "description": "Minimum PlugScore (1-10)."
+            "description": "Minimum PlugScore (1-10).",
+            "type": "integer"
           },
           "min_power": {
-            "type": "integer",
-            "description": "Minimum charging power in kW."
+            "description": "Minimum charging power in kW.",
+            "type": "integer"
           },
           "min_stations": {
-            "type": "integer",
-            "description": "At least this many stations at the location."
+            "description": "At least this many stations at the location.",
+            "type": "integer"
           },
           "networks": {
-            "type": "string",
-            "description": "Only these network ids, comma-separated (from /plugshare/v1/networks)."
+            "description": "Only these network ids, comma-separated (from /plugshare/v1/networks).",
+            "type": "string"
           },
           "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported.",
             "enum": [
               "json"
             ],
-            "type": "string",
-            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported."
+            "type": "string"
           },
           "parking": {
-            "type": "string",
-            "description": "Parking attribute ids, comma-separated (e.g. COVERED, GARAGE, PULL_IN, PULL_THROUGH; see /plugshare/v1/filters)."
+            "description": "Parking attribute ids, comma-separated (e.g. COVERED, GARAGE, PULL_IN, PULL_THROUGH; see /plugshare/v1/filters).",
+            "type": "string"
           },
           "places": {
-            "type": "string",
-            "description": "Only these place types, comma-separated (e.g. HOTEL, AIRPORT, GROCERY_STORE; see /plugshare/v1/filters)."
+            "description": "Only these place types, comma-separated (e.g. HOTEL, AIRPORT, GROCERY_STORE; see /plugshare/v1/filters).",
+            "type": "string"
           },
           "query": {
-            "type": "string",
-            "description": "Keywords, e.g. a business or network name."
+            "description": "Keywords, e.g. a business or network name.",
+            "type": "string"
           }
         },
         "required": [
@@ -314,6 +317,9 @@
         "parking": "parking",
         "places": "places",
         "query": "query"
+      },
+      "resultHints": {
+        "itemsPath": "/data/locations"
       }
     }
   ],
