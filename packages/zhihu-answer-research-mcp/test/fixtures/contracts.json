@@ -1,0 +1,235 @@
+[
+  {
+    "tool": "search_answers",
+    "input": {
+      "query": "咖啡",
+      "vertical": "answer"
+    },
+    "contract": {
+      "api": "justoneapi_get_api_zhihu_search_v1",
+      "api_version": "288396bd83b606b6bb9390b99dbd630a23d82a1b9e522b641d5677bdc612255d",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "keyword": {
+            "description": "Search keywords.",
+            "type": "string"
+          },
+          "offset": {
+            "description": "Start offset, begins with 0.",
+            "maximum": 2147483647,
+            "minimum": -2147483648,
+            "type": "integer"
+          },
+          "showAllTopics": {
+            "description": "Whether to show all topics.\n\nAvailable Values:\n- `FALSE`: Do not show topics.\n- `TRUE`: Show all topics.",
+            "enum": [
+              "FALSE",
+              "TRUE"
+            ],
+            "type": "string"
+          },
+          "sort": {
+            "description": "Sorting criteria.\n\nAvailable Values:\n- `upvoted_count`: Most upvoted.\n- `created_time`: Latest published.",
+            "enum": [
+              "upvoted_count",
+              "created_time"
+            ],
+            "type": "string"
+          },
+          "timeInterval": {
+            "description": "Publish time interval filter.\n\nAvailable Values:\n- `a_day`: Within one day.\n- `a_week`: Within one week.\n- `a_month`: Within one month.\n- `three_months`: Within three months.\n- `half_a_year`: Within half a year.\n- `a_year`: Within one year.",
+            "enum": [
+              "a_day",
+              "a_week",
+              "a_month",
+              "three_months",
+              "half_a_year",
+              "a_year"
+            ],
+            "type": "string"
+          },
+          "vertical": {
+            "description": "Result type filter.\n\nAvailable Values:\n- `answer`: Answers only.\n- `article`: Articles only.\n- `zvideo`: Videos only.",
+            "enum": [
+              "answer",
+              "article",
+              "zvideo"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "keyword"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "30769",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.030769",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "description": "USD 0.030769 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  },
+  {
+    "tool": "get_answer",
+    "input": {
+      "answer_id": "1234567890"
+    },
+    "contract": {
+      "api": "tikhub_get_api_v1_zhihu_web_fetch_answer_detail",
+      "api_version": "b3bfe2c28595959089009c97e99b28d0c63a67c8be929c4a44988ac303d7b994",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "answer_id": {
+            "description": "回答ID/Answer ID",
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer_id"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "1000",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.001",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.001 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  },
+  {
+    "tool": "get_answer_comments",
+    "input": {
+      "answer_id": "1234567890"
+    },
+    "contract": {
+      "api": "justoneapi_get_api_zhihu_get_answer_comments_v1",
+      "api_version": "dfa3d631125d9c0c1d68a9d66c2f4df361af6fec602699f95c00b84d3b996e13",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "answerId": {
+            "description": "Answer ID",
+            "type": "string"
+          },
+          "offset": {
+            "description": "Pagination offset from the previous result.",
+            "type": "string"
+          },
+          "orderBy": {
+            "description": "Sorting order for comments.\n\nAvailable Values:\n- `score`: Sort by highest score.\n- `ts`: Sort by latest time.",
+            "enum": [
+              "score",
+              "ts"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "answerId"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "15385",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.015385",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "description": "USD 0.015385 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "template_only"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  }
+]

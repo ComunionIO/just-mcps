@@ -1,0 +1,139 @@
+{
+  "packageName": "@openanysi/zhihu-answer-research-mcp",
+  "instructions": "Zhihu Answer Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_answers",
+      "api": "justoneapi_get_api_zhihu_search_v1",
+      "title": "Search Zhihu answers",
+      "description": "Search Zhihu answers. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Query."
+          },
+          "offset": {
+            "maximum": 2147483647,
+            "minimum": -2147483648,
+            "type": "integer",
+            "description": "Offset."
+          },
+          "sort": {
+            "enum": [
+              "upvoted_count",
+              "created_time"
+            ],
+            "type": "string",
+            "description": "Sort."
+          },
+          "vertical": {
+            "enum": [
+              "answer"
+            ],
+            "type": "string",
+            "description": "Vertical."
+          }
+        },
+        "required": [
+          "query",
+          "vertical"
+        ]
+      },
+      "inputMapping": {
+        "query": "keyword",
+        "offset": "offset",
+        "sort": "sort",
+        "vertical": "vertical"
+      }
+    },
+    {
+      "name": "get_answer",
+      "api": "tikhub_get_api_v1_zhihu_web_fetch_answer_detail",
+      "title": "Read a Zhihu answer",
+      "description": "Read a Zhihu answer. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "answer_id": {
+            "type": "string",
+            "description": "Answer id."
+          }
+        },
+        "required": [
+          "answer_id"
+        ]
+      },
+      "inputMapping": {
+        "answer_id": "answer_id"
+      }
+    },
+    {
+      "name": "get_answer_comments",
+      "api": "justoneapi_get_api_zhihu_get_answer_comments_v1",
+      "title": "Read Zhihu answer comments",
+      "description": "Read Zhihu answer comments. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "answer_id": {
+            "type": "string",
+            "description": "Answer id."
+          },
+          "offset": {
+            "type": "string",
+            "description": "Offset."
+          },
+          "order": {
+            "enum": [
+              "score",
+              "ts"
+            ],
+            "type": "string",
+            "description": "Order."
+          }
+        },
+        "required": [
+          "answer_id"
+        ]
+      },
+      "inputMapping": {
+        "answer_id": "answerId",
+        "offset": "offset",
+        "order": "orderBy"
+      },
+      "resultHints": {
+        "itemsPath": "/data/data/data"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}

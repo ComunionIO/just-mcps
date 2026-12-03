@@ -69,6 +69,7 @@
 | `@openanysi/instagram-content-research-mcp` | 6 | Instagram 账号、帖子与 Reels 研究 | [EN](../packages/instagram-content-research-mcp/README.md) · [中文](../packages/instagram-content-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/x-social-research-mcp` | 6 | X 话题、帖子与公开账号研究 | [EN](../packages/x-social-research-mcp/README.md) · [中文](../packages/x-social-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/weibo-topic-research-mcp` | 6 | 微博话题与评论样本研究 | [EN](../packages/weibo-topic-research-mcp/README.md) · [中文](../packages/weibo-topic-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/zhihu-answer-research-mcp` | 6 | 知乎问题、回答与用户诉求研究 | [EN](../packages/zhihu-answer-research-mcp/README.md) · [中文](../packages/zhihu-answer-research-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 
