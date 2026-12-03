@@ -1,6 +1,6 @@
 {
   "packageName": "@openanysi/bluesky-community-research-mcp",
-  "instructions": "Bluesky Community Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "instructions": "Bluesky Community Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically. Compatible backups listed by get_tool_info are enabled by default, with at most one backup after a confirmed safe uncharged failure. Unknown execution/billing, timeouts and successful empty or partial results never switch routes.",
   "bindings": [
     {
       "name": "get_profile",
@@ -68,6 +68,9 @@
         "handle": "handle",
         "max_cost_usd": "max_cost_usd",
         "max_items": "max_items"
+      },
+      "resultHints": {
+        "itemsPath": "/data/output/data/posts"
       }
     },
     {
@@ -112,7 +115,7 @@
   "workflows": [
     {
       "id": "research",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": {
         "zh": "workflows/research.zh.md",
         "en": "workflows/research.en.md"
@@ -120,11 +123,118 @@
     },
     {
       "id": "evidence_brief",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": {
         "zh": "workflows/evidence-brief.zh.md",
         "en": "workflows/evidence-brief.en.md"
       }
     }
-  ]
+  ],
+  "fallbacks": {
+    "get_profile": {
+      "adapter": "bluesky_get_profile",
+      "scope": "Public handle or canonical post URL; first-page sample only. An explicit max_items is not supported by this backup.",
+      "rows": "/data",
+      "fields": [
+        "did",
+        "handle",
+        "displayName",
+        "followersCount"
+      ],
+      "identity": "bluesky_profile",
+      "binding": {
+        "name": "get_profile_backup",
+        "api": "scrapecreators_get_v1_bluesky_profile",
+        "title": "Compatible backup",
+        "description": "Internal same-task read-only backup.",
+        "readOnly": true,
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "handle": {
+              "description": "Bluesky handle",
+              "type": "string"
+            }
+          },
+          "required": [
+            "handle"
+          ],
+          "type": "object"
+        },
+        "inputMapping": {
+          "handle": "handle"
+        }
+      }
+    },
+    "list_user_posts": {
+      "adapter": "bluesky_list_user_posts",
+      "scope": "Public handle or canonical post URL; first-page sample only. An explicit max_items is not supported by this backup.",
+      "rows": "/data/feed",
+      "fields": [
+        "uri",
+        "author/handle",
+        "record/text"
+      ],
+      "identity": null,
+      "binding": {
+        "name": "list_user_posts_backup",
+        "api": "scrapecreators_get_v1_bluesky_user_posts",
+        "title": "Compatible backup",
+        "description": "Internal same-task read-only backup.",
+        "readOnly": true,
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "handle": {
+              "description": "Bluesky handle",
+              "type": "string"
+            },
+            "user_id": {
+              "description": "Bluesky 'did'. (For some reason Bluesky calls their user ids, 'did' for whatever reason)",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "inputMapping": {
+          "handle": "handle",
+          "user_id": "user_id"
+        }
+      }
+    },
+    "get_post": {
+      "adapter": "bluesky_get_post",
+      "scope": "Public handle or canonical post URL; first-page sample only. An explicit max_items is not supported by this backup.",
+      "rows": "/data/post",
+      "fields": [
+        "uri",
+        "author/handle",
+        "record/text"
+      ],
+      "identity": "bluesky_post",
+      "binding": {
+        "name": "get_post_backup",
+        "api": "scrapecreators_get_v1_bluesky_post",
+        "title": "Compatible backup",
+        "description": "Internal same-task read-only backup.",
+        "readOnly": true,
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "url": {
+              "description": "Bluesky post URL",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        },
+        "inputMapping": {
+          "url": "url"
+        }
+      }
+    }
+  }
 }

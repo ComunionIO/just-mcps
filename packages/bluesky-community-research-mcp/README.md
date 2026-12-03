@@ -28,6 +28,7 @@ Research known Bluesky profiles and their public posts for community analysis. T
 - [Why bluesky-community-research-mcp?](#why-bluesky-community-research-mcp)
 - [What You Can Build & Deliver](#what-you-can-build--deliver)
 - [Tools Reference](#tools-reference)
+- [Compatible Fallbacks](#compatible-fallbacks)
 - [Built-in Workflow Guides](#built-in-workflow-guides)
 - [End-to-End Example](#end-to-end-example)
 - [FAQ](#faq)
@@ -108,15 +109,15 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 ## Tools Reference
 
-The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each data tool maps to one request. The client decides subsequent calls and pages.
+The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each data tool makes one primary request; listed tools can make one compatible backup request after a safe uncharged failure. The client decides subsequent calls and pages.
 
 ### Data Tools
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `get_profile` | `handle` (string, required); `max_cost_usd` (string, optional); `max_items` (integer, optional) | Get profile | Original API response; business fields and completeness are provider-dependent. |
-| `list_user_posts` | `handle` (string, required); `max_cost_usd` (string, optional); `max_items` (integer, optional) | List user posts | Original API response; business fields and completeness are provider-dependent. |
-| `get_post` | `max_cost_usd` (string, optional); `max_items` (integer, optional); `url` (string, required) | Get post | Original API response; business fields and completeness are provider-dependent. |
+| `get_profile` | `handle` (string, required); `max_cost_usd` (string, optional); `max_items` (integer, optional) | Get profile | `handle`, `displayName`, `followers`; fields and completeness are provider-dependent. |
+| `list_user_posts` | `handle` (string, required); `max_cost_usd` (string, optional); `max_items` (integer, optional) | List user posts | `id`, `authorHandle`, `text`, `createdUtc`; fields and completeness are provider-dependent. |
+| `get_post` | `max_cost_usd` (string, optional); `max_items` (integer, optional); `url` (string, required) | Get post | `id`, `authorHandle`, `text`; fields and completeness are provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 
@@ -129,6 +130,19 @@ Known Bluesky handles and exact post URLs only; there is no platform-wide discov
 | `get_tool_info` | Required `tool_name` from the data-tool names above | Read current parameters, pricing and limits |
 | `get_workflow` | Required `workflow`; optional `language` (`zh` or `en`, default `zh`) | Return a guide; use `language: "en"` for English |
 | `search_openany_capabilities` | Required `query` (1-256 characters); optional `limit` (1-10, default 5) | Search related capabilities without executing them |
+
+
+## Compatible Fallbacks
+
+The following tools have a compatible backup enabled by default. Inspect `get_tool_info` for both current quotes. A request uses at most two physical attempts; a backup requires a confirmed safe, uncharged failure. Unknown execution or billing, timeouts, authentication/input errors, and successful empty or partial results do not switch routes.
+
+| Tool | Backup scope |
+| --- | --- |
+| `get_profile` | Public handle or canonical post URL; first-page sample only. An explicit max_items is not supported by this backup. |
+| `list_user_posts` | Public handle or canonical post URL; first-page sample only. An explicit max_items is not supported by this backup. |
+| `get_post` | Public handle or canonical post URL; first-page sample only. An explicit max_items is not supported by this backup. |
+
+Only these tools accept `allow_fallback` (optional boolean, default `true`) and `max_total_cost_usd` (optional positive decimal USD string, up to six decimal places). The default total ceiling is the larger inspected route quote. Existing `max_cost_usd` remains a stricter cap. Set `allow_fallback: false` for the primary route only. Backup layouts and coverage may differ; preserve the returned source payload and sample labels, and keep cursors within their original route.
 
 ## Built-in Workflow Guides
 
