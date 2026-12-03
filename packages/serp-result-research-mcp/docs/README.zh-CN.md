@@ -116,8 +116,8 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `search_video_results` | `autocorrect` (boolean, optional); `gl` (string, optional); `hl` (string, optional); `location` (string, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `query` (string, required); `timeframe` (string, optional; 1h, 1d, 7d, 1y, all) | Search video results | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `search_organic_results` | `request` (array, required) | Search organic results | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `search_video_results` | `autocorrect` (boolean, optional); `gl` (string, optional); `hl` (string, optional); `location` (string, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `query` (string, required); `timeframe` (string, optional; 1h, 1d, 7d, 1y, all) | Search video results | `title`, `link`, `snippet`；字段与完整性取决于实际来源。 |
+| `search_organic_results` | `request` (array, required) | Search organic results | `type`, `title`, `url`；字段与完整性取决于实际来源。 |
 | `search_brave_results` | `request` (object, required) | Search brave results | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。

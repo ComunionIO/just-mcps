@@ -114,8 +114,8 @@ The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `search_video_results` | `autocorrect` (boolean, optional); `gl` (string, optional); `hl` (string, optional); `location` (string, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `query` (string, required); `timeframe` (string, optional; 1h, 1d, 7d, 1y, all) | Search video results | Original API response; business fields and completeness are provider-dependent. |
-| `search_organic_results` | `request` (array, required) | Search organic results | Original API response; business fields and completeness are provider-dependent. |
+| `search_video_results` | `autocorrect` (boolean, optional); `gl` (string, optional); `hl` (string, optional); `location` (string, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `query` (string, required); `timeframe` (string, optional; 1h, 1d, 7d, 1y, all) | Search video results | `title`, `link`, `snippet`; fields and completeness are provider-dependent. |
+| `search_organic_results` | `request` (array, required) | Search organic results | `type`, `title`, `url`; fields and completeness are provider-dependent. |
 | `search_brave_results` | `request` (object, required) | Search brave results | Original API response; business fields and completeness are provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
