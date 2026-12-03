@@ -1,0 +1,16 @@
+[
+  {
+    "tool": "list_airline_airborne_flights",
+    "hints": {
+      "itemsPath": "/data/flights"
+    },
+    "evidence": "Pointer observed in authorized real response; test values are synthetic."
+  },
+  {
+    "tool": "get_airport_board",
+    "hints": {
+      "itemsPath": "/data/flights"
+    },
+    "evidence": "Pointer observed in authorized real response; test values are synthetic."
+  }
+]

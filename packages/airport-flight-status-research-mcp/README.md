@@ -114,8 +114,8 @@ The server exposes **5 tools**: 2 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `list_airline_airborne_flights` | `code` (string, required); `offset` (integer, optional); `order` (string, optional); values: `asc`, `desc`; `output` (string, optional); values: `json`; `sort` (string, optional); values: `ident`, `type`, `origin`, `destination`, `departure`, `arrival` | List airline airborne flights | Original API response; business fields and completeness are provider-dependent. |
-| `get_airport_board` | `code` (string, required); `date` (string, optional); `limit` (integer, optional); `mode` (string, optional); values: `arrivals`, `departures`, `ground`; `output` (string, optional); values: `json`; `page` (integer, optional) | Get airport board | Original API response; business fields and completeness are provider-dependent. |
+| `list_airline_airborne_flights` | `code` (string, required); `offset` (integer, optional); `order` (string, optional); values: `asc`, `desc`; `output` (string, optional); values: `json`; `sort` (string, optional); values: `ident`, `type`, `origin`, `destination`, `departure`, `arrival` | List airline airborne flights | `flight_id`, `ident`, `origin`, `destination`, `departure`; provider-dependent. |
+| `get_airport_board` | `code` (string, required); `date` (string, optional); `limit` (integer, optional); `mode` (string, optional); values: `arrivals`, `departures`, `ground`; `output` (string, optional); values: `json`; `page` (integer, optional) | Get airport board | `id`, `flight_number`, `callsign`, `origin`, `destination`; provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 

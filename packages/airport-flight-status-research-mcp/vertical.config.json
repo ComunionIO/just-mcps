@@ -13,29 +13,30 @@
         "additionalProperties": false,
         "properties": {
           "code": {
-            "type": "string",
-            "description": "Airline ICAO code, e.g. `UAL`, `BAW`, `DAL`."
+            "description": "Airline ICAO code, e.g. `UAL`, `BAW`, `DAL`.",
+            "type": "string"
           },
           "offset": {
-            "type": "integer",
-            "description": "Row offset, a multiple of 20."
+            "description": "Row offset, a multiple of 20.",
+            "type": "integer"
           },
           "order": {
+            "description": "Sort direction.",
             "enum": [
               "asc",
               "desc"
             ],
-            "type": "string",
-            "description": "Sort direction."
+            "type": "string"
           },
           "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported.",
             "enum": [
               "json"
             ],
-            "type": "string",
-            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported."
+            "type": "string"
           },
           "sort": {
+            "description": "Sort column.",
             "enum": [
               "ident",
               "type",
@@ -44,8 +45,7 @@
               "departure",
               "arrival"
             ],
-            "type": "string",
-            "description": "Sort column."
+            "type": "string"
           }
         },
         "required": [
@@ -58,6 +58,9 @@
         "order": "order",
         "output": "output",
         "sort": "sort"
+      },
+      "resultHints": {
+        "itemsPath": "/data/flights"
       }
     },
     {
@@ -71,36 +74,36 @@
         "additionalProperties": false,
         "properties": {
           "code": {
-            "type": "string",
-            "description": "IATA or ICAO airport code, e.g. `JFK` or `KJFK`."
+            "description": "IATA or ICAO airport code, e.g. `JFK` or `KJFK`.",
+            "type": "string"
           },
           "date": {
-            "type": "string",
-            "description": "Show the board from this time: ISO date or date-time (UTC), or a Unix timestamp, e.g. `2026-11-02T08:00:00Z`. Default: now."
+            "description": "Show the board from this time: ISO date or date-time (UTC), or a Unix timestamp, e.g. `2026-11-02T08:00:00Z`. Default: now.",
+            "type": "string"
           },
           "limit": {
-            "type": "integer",
-            "description": "Flights per page, 1-100 (default 100)."
+            "description": "Flights per page, 1-100 (default 100).",
+            "type": "integer"
           },
           "mode": {
+            "description": "Board: arrivals (default), departures or ground.",
             "enum": [
               "arrivals",
               "departures",
               "ground"
             ],
-            "type": "string",
-            "description": "Board: arrivals (default), departures or ground."
+            "type": "string"
           },
           "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported.",
             "enum": [
               "json"
             ],
-            "type": "string",
-            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported."
+            "type": "string"
           },
           "page": {
-            "type": "integer",
-            "description": "Page, from 1."
+            "description": "Page, from 1.",
+            "type": "integer"
           }
         },
         "required": [
@@ -114,6 +117,9 @@
         "mode": "mode",
         "output": "output",
         "page": "page"
+      },
+      "resultHints": {
+        "itemsPath": "/data/flights"
       }
     }
   ],
