@@ -151,6 +151,7 @@ English | [简体中文](docs/README.zh-CN.md)
 | `@openanysi/recipe-search-mcp` | 5 | Research recipe listings, ingredients and available cooking instructions. | [EN](packages/recipe-search-mcp/README.md) · [中文](packages/recipe-search-mcp/docs/README.zh-CN.md) |
 | `@openanysi/football-match-research-mcp` | 5 | Research football fixtures and available team or match statistics. | [EN](packages/football-match-research-mcp/README.md) · [中文](packages/football-match-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/chess-game-research-mcp` | 6 | Research chess player records and available games with PGN data. | [EN](packages/chess-game-research-mcp/README.md) · [中文](packages/chess-game-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/collectibles-price-research-mcp` | 6 | Research collectible and trading-card metadata with available price observations. | [EN](packages/collectibles-price-research-mcp/README.md) · [中文](packages/collectibles-price-research-mcp/docs/README.zh-CN.md) |
 
 ## Quick Start
 
