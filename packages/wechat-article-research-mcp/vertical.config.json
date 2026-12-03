@@ -1,0 +1,139 @@
+{
+  "packageName": "@openanysi/wechat-article-research-mcp",
+  "instructions": "WeChat Article Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_public_content",
+      "api": "tikhub_post_api_v1_wechat_search_v2_fetch_search",
+      "title": "Search WeChat public articles or accounts",
+      "description": "Search WeChat public articles or accounts. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Query."
+          },
+          "scope": {
+            "enum": [
+              "article",
+              "account"
+            ],
+            "type": "string",
+            "description": "Scope."
+          },
+          "cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Cursor."
+          },
+          "offset": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "Offset."
+          }
+        },
+        "required": [
+          "query",
+          "scope"
+        ]
+      },
+      "inputMapping": {
+        "query": "keyword",
+        "scope": "business_type",
+        "cursor": "cursor",
+        "offset": "offset"
+      },
+      "resultHints": {
+        "itemsPath": "/data/data/results/data/1/items"
+      }
+    },
+    {
+      "name": "get_article",
+      "api": "tikhub_post_api_v1_wechat_mp_v2_fetch_article_detail_h5",
+      "title": "Read a WeChat public article",
+      "description": "Read a WeChat public article. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Url."
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "inputMapping": {
+        "url": "url"
+      }
+    },
+    {
+      "name": "list_account_articles",
+      "api": "tikhub_post_api_v1_wechat_mp_v2_fetch_account_articles",
+      "title": "List articles for a known WeChat account",
+      "description": "List articles for a known WeChat account. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "username": {
+            "type": "string",
+            "description": "Username."
+          },
+          "offset": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Offset."
+          },
+          "page_size": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Page size."
+          }
+        },
+        "required": [
+          "username"
+        ]
+      },
+      "inputMapping": {
+        "username": "username",
+        "offset": "offset",
+        "page_size": "page_size"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}

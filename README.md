@@ -70,6 +70,7 @@ English | [简体中文](docs/README.zh-CN.md)
 | `@openanysi/x-social-research-mcp` | 6 | Research X posts and public profiles for sourced conversation analysis. | [EN](packages/x-social-research-mcp/README.md) · [中文](packages/x-social-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/weibo-topic-research-mcp` | 6 | Research Weibo posts, topics and comment samples with preserved sources. | [EN](packages/weibo-topic-research-mcp/README.md) · [中文](packages/weibo-topic-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/zhihu-answer-research-mcp` | 6 | Research Zhihu questions, answers and available comments for sourced insight briefs. | [EN](packages/zhihu-answer-research-mcp/README.md) · [中文](packages/zhihu-answer-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/wechat-article-research-mcp` | 6 | Research WeChat public-account articles and available account information. | [EN](packages/wechat-article-research-mcp/README.md) · [中文](packages/wechat-article-research-mcp/docs/README.zh-CN.md) |
 
 ## Quick Start
 
