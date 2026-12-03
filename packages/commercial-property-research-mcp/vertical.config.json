@@ -165,6 +165,9 @@
         "tenant_credit": "tenant_credit",
         "type": "type",
         "zip": "zip"
+      },
+      "resultHints": {
+        "itemsPath": "/data/results"
       }
     },
     {
