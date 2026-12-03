@@ -1,0 +1,219 @@
+[
+  {
+    "tool": "search_products",
+    "input": {
+      "query": "咖啡杯",
+      "page": 1
+    },
+    "contract": {
+      "api": "justoneapi_get_api_taobao_search_item_list_v1",
+      "api_version": "5d3a57d2d963fbd4344c0104119b066b98e09e11b9f5d1a096e6751b676f0765",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "endPrice": {
+            "description": "Maximum price filter (inclusive).",
+            "type": "string"
+          },
+          "keyword": {
+            "description": "Search keyword.",
+            "type": "string"
+          },
+          "page": {
+            "description": "Page number for pagination.",
+            "type": "integer"
+          },
+          "sort": {
+            "description": "Sort order for the result set.\n\nAvailable Values:\n- `_sale`: Sales\n- `_bid`: Price: High to Low\n- `bid`: Price: Low to High\n- `_coefp`: General",
+            "enum": [
+              "_sale",
+              "_bid",
+              "bid",
+              "_coefp"
+            ],
+            "type": "string"
+          },
+          "startPrice": {
+            "description": "Minimum price filter (inclusive).",
+            "type": "string"
+          },
+          "tmall": {
+            "description": "Whether to filter results to Tmall only.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "keyword"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "30769",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.030769",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "description": "USD 0.030769 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "template_only"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  },
+  {
+    "tool": "get_product",
+    "input": {
+      "item_id": "123456789012"
+    },
+    "contract": {
+      "api": "justoneapi_get_api_taobao_get_item_detail_v2",
+      "api_version": "aa2793a8e173b2cf1df26d24b24cce1fe86ac368edf52047f7dec586eaff887f",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "itemId": {
+            "description": "Unique product identifier on Taobao/Tmall (item ID).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "itemId"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "23077",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.023077",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "description": "USD 0.023077 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  },
+  {
+    "tool": "get_product_reviews",
+    "input": {
+      "item_id": "123456789012",
+      "page": 1
+    },
+    "contract": {
+      "api": "justoneapi_get_api_taobao_get_item_comment_v3",
+      "api_version": "fc87ff618b384a54f7beddda2b2058947907ec747e2686d8af2950d4df394319",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "itemId": {
+            "description": "Unique product identifier on Taobao/Tmall (item ID).",
+            "type": "string"
+          },
+          "orderType": {
+            "description": "Sort order for the result set.\n\nAvailable Values:\n- `feedbackdate`: Sort by feedback date\n- `general`: General sorting",
+            "enum": [
+              "feedbackdate",
+              "general"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "Page number for pagination.",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "itemId"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "30769",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.030769",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/code",
+          "source": "body",
+          "value": 0
+        },
+        "description": "USD 0.030769 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "template_only"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  }
+]

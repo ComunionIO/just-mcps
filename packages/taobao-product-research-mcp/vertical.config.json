@@ -1,0 +1,142 @@
+{
+  "packageName": "@openanysi/taobao-product-research-mcp",
+  "instructions": "Taobao Product Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_products",
+      "api": "justoneapi_get_api_taobao_search_item_list_v1",
+      "title": "Search Taobao and Tmall products",
+      "description": "Search Taobao and Tmall products. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Query."
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page."
+          },
+          "sort": {
+            "enum": [
+              "_sale",
+              "_bid",
+              "bid",
+              "_coefp"
+            ],
+            "type": "string",
+            "description": "Sort."
+          },
+          "min_price": {
+            "type": "string",
+            "description": "Min price."
+          },
+          "max_price": {
+            "type": "string",
+            "description": "Max price."
+          },
+          "tmall": {
+            "type": "boolean",
+            "description": "Tmall."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "inputMapping": {
+        "query": "keyword",
+        "page": "page",
+        "sort": "sort",
+        "min_price": "startPrice",
+        "max_price": "endPrice",
+        "tmall": "tmall"
+      }
+    },
+    {
+      "name": "get_product",
+      "api": "justoneapi_get_api_taobao_get_item_detail_v2",
+      "title": "Read Taobao or Tmall product details",
+      "description": "Read Taobao or Tmall product details. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "description": "Item id."
+          }
+        },
+        "required": [
+          "item_id"
+        ]
+      },
+      "inputMapping": {
+        "item_id": "itemId"
+      }
+    },
+    {
+      "name": "get_product_reviews",
+      "api": "justoneapi_get_api_taobao_get_item_comment_v3",
+      "title": "Read Taobao or Tmall product reviews",
+      "description": "Read Taobao or Tmall product reviews. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "description": "Item id."
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page."
+          },
+          "order": {
+            "enum": [
+              "feedbackdate",
+              "general"
+            ],
+            "type": "string",
+            "description": "Order."
+          }
+        },
+        "required": [
+          "item_id"
+        ]
+      },
+      "inputMapping": {
+        "item_id": "itemId",
+        "page": "page",
+        "order": "orderType"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}

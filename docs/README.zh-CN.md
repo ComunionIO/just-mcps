@@ -72,6 +72,7 @@
 | `@openanysi/zhihu-answer-research-mcp` | 6 | 知乎问题、回答与用户诉求研究 | [EN](../packages/zhihu-answer-research-mcp/README.md) · [中文](../packages/zhihu-answer-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/wechat-article-research-mcp` | 6 | 公众号文章与议题研究 | [EN](../packages/wechat-article-research-mcp/README.md) · [中文](../packages/wechat-article-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/1688-sourcing-research-mcp` | 6 | 1688 商品、工厂和采购线索比较 | [EN](../packages/1688-sourcing-research-mcp/README.md) · [中文](../packages/1688-sourcing-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/taobao-product-research-mcp` | 6 | 淘宝天猫商品与评论研究 | [EN](../packages/taobao-product-research-mcp/README.md) · [中文](../packages/taobao-product-research-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 
