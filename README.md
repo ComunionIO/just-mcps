@@ -82,6 +82,7 @@ English | [简体中文](docs/README.zh-CN.md)
 | `@openanysi/stock-fundamentals-research-mcp` | 9 | Research company facts, financial statements and disclosed institutional holdings for sourced stock research. | [EN](packages/stock-fundamentals-research-mcp/README.md) · [中文](packages/stock-fundamentals-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/macro-economic-research-mcp` | 6 | Research economic series, observations and vintage metadata with date and unit context. | [EN](packages/macro-economic-research-mcp/README.md) · [中文](packages/macro-economic-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/linkedin-research-mcp` | 6 | Search LinkedIn companies and research public company profiles and posts for sourced business briefs. | [EN](packages/linkedin-research-mcp/README.md) · [中文](packages/linkedin-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/tiktok-content-research-mcp` | 5 | Search international TikTok videos and read available video-comment samples for content research. | [EN](packages/tiktok-content-research-mcp/README.md) · [中文](packages/tiktok-content-research-mcp/docs/README.zh-CN.md) |
 
 ## Quick Start
 

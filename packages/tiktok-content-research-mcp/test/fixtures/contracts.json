@@ -1,0 +1,150 @@
+[
+  {
+    "tool": "get_video_comments",
+    "input": {
+      "video_id": "1234567890123456789",
+      "count": 1
+    },
+    "contract": {
+      "api": "tikhub_get_api_v1_tiktok_web_fetch_post_comment",
+      "api_version": "cf09b082bc311a1e76e240d1c0a9506511fe7ee0ac31d545b65fa343473d2356",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "aweme_id": {
+            "description": "作品id/Video id",
+            "type": "string"
+          },
+          "count": {
+            "description": "每页数量/Number per page",
+            "type": "integer"
+          },
+          "current_region": {
+            "description": "当前地区/Current region",
+            "type": "string"
+          },
+          "cursor": {
+            "description": "翻页游标/Page cursor",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "aweme_id"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "1000",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.001",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.001 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  },
+  {
+    "tool": "search_videos",
+    "input": {
+      "query": "coffee",
+      "count": 1
+    },
+    "contract": {
+      "api": "tikhub_get_api_v1_tiktok_web_fetch_search_video",
+      "api_version": "587abc727ca8832c862b59353f7e64b62c342b9c1a6e2a1bd685bc7c76a2907b",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "cookie": {
+            "description": "用户cookie(按需提供)/User cookie(if needed)",
+            "type": "string"
+          },
+          "count": {
+            "description": "每页数量/Number per page",
+            "type": "integer"
+          },
+          "keyword": {
+            "description": "搜索关键词/Search keyword",
+            "type": "string"
+          },
+          "offset": {
+            "description": "翻页游标/Page cursor",
+            "type": "integer"
+          },
+          "search_id": {
+            "description": "搜索id，翻页时需要提供/Search id, need to provide when paging",
+            "type": "string"
+          }
+        },
+        "required": [
+          "keyword"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "1000",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.001",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.001 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  }
+]

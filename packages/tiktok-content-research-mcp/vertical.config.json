@@ -1,0 +1,104 @@
+{
+  "packageName": "@openanysi/tiktok-content-research-mcp",
+  "instructions": "TikTok Content Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "get_video_comments",
+      "api": "tikhub_get_api_v1_tiktok_web_fetch_post_comment",
+      "title": "Read international TikTok video comments",
+      "description": "Read international TikTok video comments. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "video_id": {
+            "type": "string",
+            "description": "Video id."
+          },
+          "count": {
+            "type": "integer",
+            "description": "Count."
+          },
+          "cursor": {
+            "type": "integer",
+            "description": "Cursor."
+          },
+          "current_region": {
+            "type": "string",
+            "description": "Current region."
+          }
+        },
+        "required": [
+          "video_id"
+        ]
+      },
+      "inputMapping": {
+        "video_id": "aweme_id",
+        "count": "count",
+        "cursor": "cursor",
+        "current_region": "current_region"
+      }
+    },
+    {
+      "name": "search_videos",
+      "api": "tikhub_get_api_v1_tiktok_web_fetch_search_video",
+      "title": "Search international TikTok videos",
+      "description": "Search international TikTok videos. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Query."
+          },
+          "count": {
+            "type": "integer",
+            "description": "Count."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Offset."
+          },
+          "search_id": {
+            "type": "string",
+            "description": "Search id."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "inputMapping": {
+        "query": "keyword",
+        "count": "count",
+        "offset": "offset",
+        "search_id": "search_id"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}
