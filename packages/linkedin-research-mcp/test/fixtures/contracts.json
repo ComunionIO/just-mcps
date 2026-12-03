@@ -1,0 +1,470 @@
+[
+  {
+    "tool": "list_company_posts",
+    "input": {
+      "url": "https://www.linkedin.com/company/microsoft/",
+      "page": 1
+    },
+    "contract": {
+      "api": "anyapi_post_v1_run_linkedin_company_posts_thin",
+      "api_version": "06398c047984b5d32ec76e1b575ca9a1b9d7ddc5c8aebfb71d99f42cebaf99be",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "Idempotency-Key": {
+            "description": "Optional wallet idempotency key, scoped to this customer for 24 hours. When the gateway honors the key, this synchronous in-process execution can continue after the caller disconnects, bounded by its execution deadline. A completed replayable result charges normally exactly once and can be replayed without another provider run or charge. A pending duplicate returns 409 idempotency_in_progress; reuse with different request semantics returns 409 idempotency_conflict.",
+            "type": "string"
+          },
+          "allowFallbacks": {
+            "description": "Optional, default true. When false, only the sources listed in `source` may serve; the request is refused with no charge if none of them can. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+            "type": "boolean"
+          },
+          "fields": {
+            "description": "Optional. Comma-separated keys (dotted paths like `author.name` descend into nested objects) to keep on each result item: each row of the API's result list, or the `data` object itself for an API that returns one record. Keys are matched relative to that item, not against the top-level response envelope, so use `jq` to reshape the whole envelope. Shrinks the response without changing cost.",
+            "type": "string"
+          },
+          "ignoreSources": {
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves and the price is that of the dearest remaining source. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "jq": {
+            "description": "Optional. A jq expression applied to the result envelope; its output replaces `output` (multiple outputs collect into an array). Reshape freely, e.g. `jq=.data | {title, description, md: .markdown[:3500]}`. Runs sandboxed with a 250ms / 2MB budget; on failure the full result is returned with a `jqError`. Does not change cost.",
+            "type": "string"
+          },
+          "max_cost_usd": {
+            "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price.",
+            "type": "string"
+          },
+          "max_items": {
+            "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "page": {
+            "description": "Page number for pagination.",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "preferLatencyUnderMs": {
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "source": {
+            "description": "Optional. Source ids to prefer, in order, taken from this endpoint's `lanes[].source.id` in /catalog or /apis. Omit it and the cheapest source serves, with automatic failover. Listed sources are tried first in the order given, then the others, unless `allowFallbacks` is false. A single source with `allowFallbacks` false is served only by that source at its price, quoted and charged exactly, with no failover. The price is that of the dearest source that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "summary": {
+            "description": "Optional. Return only a structural outline (top-level keys, item counts, and per-field byte sizes) instead of the full data. Does not change cost.",
+            "type": "boolean"
+          },
+          "url": {
+            "description": "Full LinkedIn company page URL.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [
+            {
+              "default": [
+                "anonymous-giraffe"
+              ],
+              "id": "selected_source",
+              "location": "body",
+              "pointer": "/source",
+              "required": false,
+              "type": "array"
+            },
+            {
+              "default": false,
+              "id": "allow_fallbacks",
+              "location": "body",
+              "pointer": "/allowFallbacks",
+              "required": false,
+              "type": "boolean"
+            }
+          ],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "1201",
+            "max_cost_micro_usd": "1200",
+            "quantities": [],
+            "rounding": "ceil",
+            "variants": [
+              {
+                "id": "selected_source_only",
+                "label": "指定来源且关闭回退时的原厂基础费",
+                "price_micro_usd": "1200",
+                "when": [
+                  {
+                    "op": "eq",
+                    "parameter": "selected_source",
+                    "value": [
+                      "anonymous-giraffe"
+                    ]
+                  },
+                  {
+                    "op": "eq",
+                    "parameter": "allow_fallbacks",
+                    "value": false
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  },
+  {
+    "tool": "get_company",
+    "input": {
+      "url": "https://www.linkedin.com/company/microsoft/"
+    },
+    "contract": {
+      "api": "anyapi_post_v1_run_linkedin_company_thin",
+      "api_version": "8b9398ca7841ef666e5c03ce9ed717abc0cf43ee9f929b6a09772b09627d3944",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "Idempotency-Key": {
+            "description": "Optional wallet idempotency key, scoped to this customer for 24 hours. When the gateway honors the key, this synchronous in-process execution can continue after the caller disconnects, bounded by its execution deadline. A completed replayable result charges normally exactly once and can be replayed without another provider run or charge. A pending duplicate returns 409 idempotency_in_progress; reuse with different request semantics returns 409 idempotency_conflict.",
+            "type": "string"
+          },
+          "allowFallbacks": {
+            "description": "Optional, default true. When false, only the sources listed in `source` may serve; the request is refused with no charge if none of them can. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+            "type": "boolean"
+          },
+          "fields": {
+            "description": "Optional. Comma-separated keys (dotted paths like `author.name` descend into nested objects) to keep on each result item: each row of the API's result list, or the `data` object itself for an API that returns one record. Keys are matched relative to that item, not against the top-level response envelope, so use `jq` to reshape the whole envelope. Shrinks the response without changing cost.",
+            "type": "string"
+          },
+          "ignoreSources": {
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves and the price is that of the dearest remaining source. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "jq": {
+            "description": "Optional. A jq expression applied to the result envelope; its output replaces `output` (multiple outputs collect into an array). Reshape freely, e.g. `jq=.data | {title, description, md: .markdown[:3500]}`. Runs sandboxed with a 250ms / 2MB budget; on failure the full result is returned with a `jqError`. Does not change cost.",
+            "type": "string"
+          },
+          "max_cost_usd": {
+            "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price.",
+            "type": "string"
+          },
+          "max_items": {
+            "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "preferLatencyUnderMs": {
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "requireFields": {
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `companyType` or `coverImage`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a company page that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "source": {
+            "description": "Optional. Source ids to prefer, in order, taken from this endpoint's `lanes[].source.id` in /catalog or /apis. Omit it and the cheapest source serves, with automatic failover. Listed sources are tried first in the order given, then the others, unless `allowFallbacks` is false. A single source with `allowFallbacks` false is served only by that source at its price, quoted and charged exactly, with no failover. The price is that of the dearest source that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "summary": {
+            "description": "Optional. Return only a structural outline (top-level keys, item counts, and per-field byte sizes) instead of the full data. Does not change cost.",
+            "type": "boolean"
+          },
+          "url": {
+            "description": "Full LinkedIn company page URL.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [
+            {
+              "default": [
+                "anonymous-badger-464a3e49"
+              ],
+              "id": "selected_source",
+              "location": "body",
+              "pointer": "/source",
+              "required": false,
+              "type": "array"
+            },
+            {
+              "default": false,
+              "id": "allow_fallbacks",
+              "location": "body",
+              "pointer": "/allowFallbacks",
+              "required": false,
+              "type": "boolean"
+            }
+          ],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "1001",
+            "max_cost_micro_usd": "1000",
+            "quantities": [],
+            "rounding": "ceil",
+            "variants": [
+              {
+                "id": "selected_source_only",
+                "label": "指定来源且关闭回退时的原厂基础费",
+                "price_micro_usd": "1000",
+                "when": [
+                  {
+                    "op": "eq",
+                    "parameter": "selected_source",
+                    "value": [
+                      "anonymous-badger-464a3e49"
+                    ]
+                  },
+                  {
+                    "op": "eq",
+                    "parameter": "allow_fallbacks",
+                    "value": false
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  },
+  {
+    "tool": "search_companies",
+    "input": {
+      "query": "Microsoft",
+      "limit": 1
+    },
+    "contract": {
+      "api": "anyapi_post_v1_run_linkedin_search_companies",
+      "api_version": "2f4da2dbe24676e51fae215e5aafe64c1b326739f0618ab6c5b349f7c563faa6",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "Idempotency-Key": {
+            "description": "Optional wallet idempotency key, scoped to this customer for 24 hours. When the gateway honors the key, this synchronous in-process execution can continue after the caller disconnects, bounded by its execution deadline. A completed replayable result charges normally exactly once and can be replayed without another provider run or charge. A pending duplicate returns 409 idempotency_in_progress; reuse with different request semantics returns 409 idempotency_conflict.",
+            "type": "string"
+          },
+          "allowFallbacks": {
+            "description": "Optional, default true. When false, only the sources listed in `source` may serve; the request is refused with no charge if none of them can. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+            "type": "boolean"
+          },
+          "fields": {
+            "description": "Optional. Comma-separated keys (dotted paths like `author.name` descend into nested objects) to keep on each result item: each row of the API's result list, or the `data` object itself for an API that returns one record. Keys are matched relative to that item, not against the top-level response envelope, so use `jq` to reshape the whole envelope. Shrinks the response without changing cost.",
+            "type": "string"
+          },
+          "ignoreSources": {
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves and the price is that of the dearest remaining source. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "jq": {
+            "description": "Optional. A jq expression applied to the result envelope; its output replaces `output` (multiple outputs collect into an array). Reshape freely, e.g. `jq=.data | {title, description, md: .markdown[:3500]}`. Runs sandboxed with a 250ms / 2MB budget; on failure the full result is returned with a `jqError`. Does not change cost.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Maximum number of results to return (1-20, default 20).",
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "location": {
+            "description": "Optional location filter, written out in full (e.g. United Kingdom or San Francisco).",
+            "type": "string"
+          },
+          "max_cost_usd": {
+            "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price.",
+            "type": "string"
+          },
+          "max_items": {
+            "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "preferLatencyUnderMs": {
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "query": {
+            "description": "Keyword to search LinkedIn companies for (e.g. marketing agency).",
+            "type": "string"
+          },
+          "source": {
+            "description": "Optional. Source ids to prefer, in order, taken from this endpoint's `lanes[].source.id` in /catalog or /apis. Omit it and the cheapest source serves, with automatic failover. Listed sources are tried first in the order given, then the others, unless `allowFallbacks` is false. A single source with `allowFallbacks` false is served only by that source at its price, quoted and charged exactly, with no failover. The price is that of the dearest source that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "summary": {
+            "description": "Optional. Return only a structural outline (top-level keys, item counts, and per-field byte sizes) instead of the full data. Does not change cost.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [
+            {
+              "default": [
+                "anonymous-hedgehog-338ce087"
+              ],
+              "id": "selected_source",
+              "location": "body",
+              "pointer": "/source",
+              "required": false,
+              "type": "array"
+            },
+            {
+              "default": false,
+              "id": "allow_fallbacks",
+              "location": "body",
+              "pointer": "/allowFallbacks",
+              "required": false,
+              "type": "boolean"
+            }
+          ],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "5001",
+            "max_cost_micro_usd": "5000",
+            "quantities": [],
+            "rounding": "ceil",
+            "variants": [
+              {
+                "id": "selected_source_only",
+                "label": "指定来源且关闭回退时的原厂基础费",
+                "price_micro_usd": "5000",
+                "when": [
+                  {
+                    "op": "eq",
+                    "parameter": "selected_source",
+                    "value": [
+                      "anonymous-hedgehog-338ce087"
+                    ]
+                  },
+                  {
+                    "op": "eq",
+                    "parameter": "allow_fallbacks",
+                    "value": false
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  }
+]

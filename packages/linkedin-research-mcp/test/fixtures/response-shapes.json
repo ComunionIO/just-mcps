@@ -1,0 +1,23 @@
+[
+  {
+    "tool": "list_company_posts",
+    "hints": {
+      "itemsPath": "/data/output/data/items"
+    },
+    "evidence": "Shape derived from the authorized 2026-12-03 response; test values are synthetic."
+  },
+  {
+    "tool": "get_company",
+    "hints": {
+      "foundPath": "/data/output/found"
+    },
+    "evidence": "Shape derived from the authorized 2026-12-03 response; test values are synthetic."
+  },
+  {
+    "tool": "search_companies",
+    "hints": {
+      "itemsPath": "/data/output/data/items"
+    },
+    "evidence": "Shape derived from the authorized 2026-12-03 response; test values are synthetic."
+  }
+]

@@ -1,0 +1,139 @@
+{
+  "packageName": "@openanysi/linkedin-research-mcp",
+  "instructions": "LinkedIn Company Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "list_company_posts",
+      "api": "anyapi_post_v1_run_linkedin_company_posts_thin",
+      "title": "Read public LinkedIn company posts",
+      "description": "Read public LinkedIn company posts. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Url."
+          },
+          "page": {
+            "minimum": 1,
+            "type": "integer",
+            "description": "Page."
+          },
+          "max_cost_usd": {
+            "type": "string",
+            "description": "Optional spending cap for this physical request, expressed in USD."
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "inputMapping": {
+        "url": "url",
+        "page": "page",
+        "max_cost_usd": "max_cost_usd"
+      },
+      "resultHints": {
+        "itemsPath": "/data/output/data/items"
+      }
+    },
+    {
+      "name": "get_company",
+      "api": "anyapi_post_v1_run_linkedin_company_thin",
+      "title": "Read public LinkedIn company details",
+      "description": "Read public LinkedIn company details. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Url."
+          },
+          "max_cost_usd": {
+            "type": "string",
+            "description": "Optional spending cap for this physical request, expressed in USD."
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "inputMapping": {
+        "url": "url",
+        "max_cost_usd": "max_cost_usd"
+      },
+      "resultHints": {
+        "foundPath": "/data/output/found"
+      }
+    },
+    {
+      "name": "search_companies",
+      "api": "anyapi_post_v1_run_linkedin_search_companies",
+      "title": "Search LinkedIn companies",
+      "description": "Search LinkedIn companies. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Query."
+          },
+          "location": {
+            "type": "string",
+            "description": "Location."
+          },
+          "limit": {
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Limit."
+          },
+          "max_cost_usd": {
+            "type": "string",
+            "description": "Optional spending cap for this physical request, expressed in USD."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "inputMapping": {
+        "query": "query",
+        "location": "location",
+        "limit": "limit",
+        "max_cost_usd": "max_cost_usd"
+      },
+      "resultHints": {
+        "itemsPath": "/data/output/data/items"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}
