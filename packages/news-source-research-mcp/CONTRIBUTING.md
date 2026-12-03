@@ -48,3 +48,7 @@ From the monorepo root, publish only the approved package with `npm publish --wo
 ## Companion Skill
 
 Edit the canonical files in `workflows/`, then run `npm run sync:skill` in this workspace. `npm run check` verifies that the packaged companion references match those canonical files. Keep user keys and business verification records outside the package.
+
+## Fallback maintenance
+
+Keep adapters in this vertical package. A backup must have a current contract and positive business evidence. Update synthetic protocol fixtures, scope notes, workflow versions and companion references together. Never dispatch another route for an uncertain, charged, empty or partial result.
