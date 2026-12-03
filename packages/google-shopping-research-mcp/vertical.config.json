@@ -1,6 +1,6 @@
 {
   "packageName": "@openanysi/google-shopping-research-mcp",
-  "instructions": "Google Shopping Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "instructions": "Google Shopping Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically. Compatible backups listed by get_tool_info are enabled by default, with at most one backup after a confirmed safe uncharged failure. Unknown execution/billing, timeouts and successful empty or partial results never switch routes.",
   "bindings": [
     {
       "name": "search_shopping",
@@ -46,6 +46,9 @@
         "num": "num",
         "page": "page",
         "query": "q"
+      },
+      "resultHints": {
+        "itemsPath": "/data/shopping"
       }
     }
   ],
@@ -56,7 +59,7 @@
   "workflows": [
     {
       "id": "research",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": {
         "zh": "workflows/research.zh.md",
         "en": "workflows/research.en.md"
@@ -64,11 +67,209 @@
     },
     {
       "id": "evidence_brief",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": {
         "zh": "workflows/evidence-brief.zh.md",
         "en": "workflows/evidence-brief.en.md"
       }
     }
-  ]
+  ],
+  "fallbacks": {
+    "search_shopping": {
+      "adapter": "shopping",
+      "scope": "First page of shopping results with matching query, language, country and requested count. Later pages do not switch routes.",
+      "rows": "/data/shopping_results",
+      "fields": [
+        "title",
+        "price",
+        "product_id"
+      ],
+      "identity": null,
+      "binding": {
+        "name": "search_shopping_backup",
+        "api": "litescrape_post_api_google_shopping",
+        "title": "Compatible backup",
+        "description": "Internal same-task read-only backup.",
+        "readOnly": true,
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "body": {
+              "additionalProperties": false,
+              "description": "Search Google Shopping products.",
+              "properties": {
+                "device": {
+                  "description": "Google returns its real layout for the selected device.",
+                  "enum": [
+                    "desktop",
+                    "tablet",
+                    "mobile"
+                  ],
+                  "type": "string"
+                },
+                "free_shipping": {
+                  "description": "Only products with free shipping. Excludes the other refinements.",
+                  "type": "boolean"
+                },
+                "gl": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Two-letter country code, normalized to lowercase."
+                },
+                "google_domain": {
+                  "description": "Validated first-party Google domain.",
+                  "type": "string"
+                },
+                "hl": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Language code such as en, en-GB, or de."
+                },
+                "location": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Named search origin, up to 512 characters and 63 UTF-8 bytes once encoded. Conflicts with uule."
+                },
+                "max_price": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Upper price bound, at or above min_price. Excludes the other refinements."
+                },
+                "min_price": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Lower price bound, 0 through 1,000,000,000. Excludes the other refinements."
+                },
+                "num": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "1 through 100. Responses are capped to this count and transparently consume Google’s fixed 40-product pages when needed."
+                },
+                "on_sale": {
+                  "description": "Only products Google marks as on sale. Excludes the other refinements.",
+                  "type": "boolean"
+                },
+                "q": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Product query, up to 2,048 characters with no controls. Optional when a shoprs token is supplied."
+                },
+                "shoprs": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Google refinement token from a previous response, up to 4,096 characters. An explicit refinement replaces the one it carries."
+                },
+                "small_business": {
+                  "description": "Only products from small businesses. Excludes the other refinements.",
+                  "type": "boolean"
+                },
+                "sort_by": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "",
+                        "1",
+                        "2",
+                        "3",
+                        "4"
+                      ],
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Price low to high, price high to low, rating high to low, or Google’s default relevance. Combines with one refinement."
+                },
+                "start": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Result offset from 0 through 1,000."
+                },
+                "uule": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Canonical Google location token, up to 2,048 characters. Conflicts with location."
+                }
+              },
+              "type": "object"
+            },
+            "timeout": {
+              "description": "Total request execution budget in seconds, greater than 0 and at most 90. Supply in the query string for GET or POST. page_timeout cannot extend this budget.",
+              "maximum": 90,
+              "type": "number"
+            }
+          },
+          "required": [
+            "body"
+          ],
+          "type": "object"
+        },
+        "inputMapping": {
+          "body": "body",
+          "timeout": "timeout"
+        }
+      }
+    }
+  }
 }

@@ -1,0 +1,724 @@
+[
+  {
+    "tool": "search_shopping",
+    "input": {
+      "query": "synthetic research",
+      "num": 40,
+      "gl": "us",
+      "hl": "en"
+    },
+    "backup_input": {
+      "body": {
+        "q": "synthetic research",
+        "num": 40,
+        "start": 0,
+        "gl": "us",
+        "hl": "en"
+      }
+    },
+    "response": {
+      "http_status": 200,
+      "request_id": "synthetic-backup",
+      "data": {
+        "openany_cost": 0,
+        "shopping_results": [
+          {
+            "title": "Synthetic record",
+            "price": "Synthetic record",
+            "product_id": "Synthetic record"
+          }
+        ]
+      }
+    },
+    "contract": {
+      "api": "litescrape_post_api_google_shopping",
+      "api_id": "b08de6ff-e5b4-4d03-94d5-18f436c3e275",
+      "api_version": "9c9603a1d860a201203c1f62b3a8623cbafc9e63bc5581b90d41169d42152ad0",
+      "benefits": {
+        "applicability": "OpenAny account benefits are subject to eligibility and are separate from API and model prices.",
+        "checkAccount": {
+          "tool": "get_account",
+          "url": "https://openany.si/dashboard/?page=api-keys"
+        },
+        "publicPolicy": {
+          "version": 1,
+          "policyRevision": "5b6d032b07585f5e229468dda4e94017fe3103db1a3c4fa49601aee7a7499789",
+          "status": "available",
+          "asOf": "2026-12-03T14:35:17.211Z",
+          "lang": "en",
+          "summary": "Eligible Agent newcomers automatically receive trial credit after registration. Referral rewards use each invited user's cumulative qualifying top-ups and marginal tiers, and are automatically credited to the inviter's OpenAny balance. See the current rules.",
+          "links": {
+            "account": "https://openany.si/dashboard/?page=api-keys",
+            "register": "https://openany.si/dashboard/?page=api-keys",
+            "topUp": "https://openany.si/dashboard/?page=credits",
+            "setup": "https://openany.si/setup.md",
+            "referralRules": "https://openany.si/dashboard/?page=rewards&rewardsTab=referral",
+            "publicPolicy": "https://openany.si/api/v1/agent-onboarding"
+          },
+          "signupCredit": {
+            "automatic": true,
+            "status": "enabled",
+            "amountMicroUsd": "100000",
+            "currency": "USD",
+            "eligibleChannels": [
+              "agent_wallet",
+              "cli_email"
+            ],
+            "rulesUrl": "https://openany.si/api/v1/agent-onboarding"
+          },
+          "referralReward": {
+            "automatic": true,
+            "recipient": "inviter",
+            "rulesUrl": "https://openany.si/dashboard/?page=rewards&rewardsTab=referral",
+            "tiers": [
+              {
+                "fromMicroUsd": "10000000",
+                "toMicroUsd": "499000000",
+                "displayFromMicroUsd": "10000000",
+                "displayToMicroUsd": "499000000",
+                "rateBps": 500
+              },
+              {
+                "fromMicroUsd": "500000000",
+                "toMicroUsd": "1000000000",
+                "displayFromMicroUsd": "500000000",
+                "displayToMicroUsd": "999000000",
+                "rateBps": 450
+              },
+              {
+                "fromMicroUsd": "1000000000",
+                "toMicroUsd": "5000000000",
+                "displayFromMicroUsd": "1000000000",
+                "displayToMicroUsd": "4999000000",
+                "rateBps": 400
+              },
+              {
+                "fromMicroUsd": "5000000000",
+                "toMicroUsd": "10000000000",
+                "displayFromMicroUsd": "5000000000",
+                "displayToMicroUsd": "10000000000",
+                "rateBps": 350
+              }
+            ],
+            "minimumTopupMicroUsd": "10000000",
+            "minimumIsExclusive": true,
+            "capMicroUsd": "10000000000",
+            "capAppliesTo": "cumulative_topups_per_invited_user",
+            "calculation": "marginal_tiers"
+          }
+        },
+        "rulesUrl": "https://openany.si/api/v1/agent-onboarding"
+      },
+      "capability": {
+        "id": "2a11a7a2-ad0c-40fe-98b4-528d5f5ed4c6",
+        "key": "openany-google-shopping",
+        "name": "Google Shopping API",
+        "description": "Get Google Shopping data via REST or OpenAny MCP\u2014with pay-per-use pricing, no subscription, and no proxies required. Compare 4 implementations (LiteScrape and Serper), pass parameters such as gpcid, q, and retrieve structured data including returned carousel filters value, categorized shopping resul"
+      },
+      "categories": [
+        "search-research",
+        "seo-aeo",
+        "scrapers"
+      ],
+      "data_platform": "Google",
+      "data_product": "shopping",
+      "description": "Get Google Shopping data via REST or OpenAny MCP\u2014with pay-per-use pricing, no subscription, and no proxies required. Powered by LiteScrape, pass parameters such as gl, hl, num, and retrieve structured data including returned carousel filters value, categorized shopping results, returned filters value, returned offers value, and returned product result value to search interfaces and source review, and integration reference.\nUses the caller's OpenAny gateway credentials. Charges and authorization are determined by the gateway.",
+      "examples": {
+        "items": [
+          {
+            "input": {
+              "body": {
+                "gl": "us",
+                "hl": "en",
+                "num": 3,
+                "q": "coffee maker"
+              }
+            },
+            "kind": "example",
+            "name": "Schema template (HTTP assumed)"
+          }
+        ],
+        "status": "available",
+        "supplier_verified": false,
+        "validation": "mcp_schema_and_http_encoding"
+      },
+      "input_guidance": "Read input_schema for conditional and cross-field constraints. Examples preserve public business parameters and pass the current MCP schema and HTTP encoder; upstream acceptance is not verified. Templates require replacement of placeholder_paths. An empty_request accepts input {} locally. supported_media_types describes service capabilities, not this API's guaranteed response format.",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "additionalProperties": false,
+            "description": "Search Google Shopping products.",
+            "examples": [
+              {
+                "gl": "us",
+                "hl": "en",
+                "num": 3,
+                "q": "coffee maker"
+              }
+            ],
+            "properties": {
+              "device": {
+                "default": "desktop",
+                "description": "Google returns its real layout for the selected device.",
+                "enum": [
+                  "desktop",
+                  "tablet",
+                  "mobile"
+                ],
+                "title": "Device",
+                "type": "string",
+                "x-litescrape": {
+                  "formGroup": 3,
+                  "group": 2,
+                  "id": "google-shopping-geography-device",
+                  "kind": "select",
+                  "label": "Device",
+                  "options": [
+                    {
+                      "label": "desktop",
+                      "value": "desktop"
+                    },
+                    {
+                      "label": "tablet",
+                      "value": "tablet"
+                    },
+                    {
+                      "label": "mobile",
+                      "value": "mobile"
+                    }
+                  ],
+                  "summary": "Google returns its real layout for the selected device."
+                }
+              },
+              "free_shipping": {
+                "default": false,
+                "description": "Only products with free shipping. Excludes the other refinements.",
+                "title": "Free Shipping",
+                "type": "boolean",
+                "x-litescrape": {
+                  "formGroup": 1,
+                  "group": 1,
+                  "id": "google-shopping-refinements-free_shipping",
+                  "kind": "select",
+                  "label": "Free shipping",
+                  "options": [
+                    {
+                      "label": "Default (false)",
+                      "value": ""
+                    },
+                    {
+                      "label": "true",
+                      "value": "true"
+                    },
+                    {
+                      "label": "false",
+                      "value": "false"
+                    }
+                  ],
+                  "summary": "Only products with free shipping. Excludes the other refinements."
+                }
+              },
+              "gl": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Two-letter country code, normalized to lowercase.",
+                "title": "Gl",
+                "x-litescrape": {
+                  "formGroup": 3,
+                  "group": 2,
+                  "id": "google-shopping-geography-gl",
+                  "label": "Country",
+                  "placeholder": "us",
+                  "summary": "Two-letter country code, normalized to lowercase."
+                }
+              },
+              "google_domain": {
+                "default": "google.com",
+                "description": "Validated first-party Google domain.",
+                "title": "Google Domain",
+                "type": "string",
+                "x-litescrape": {
+                  "formGroup": 3,
+                  "group": 2,
+                  "id": "google-shopping-geography-google_domain",
+                  "label": "Google domain",
+                  "placeholder": "google.com",
+                  "summary": "Validated first-party Google domain."
+                }
+              },
+              "hl": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Language code such as en, en-GB, or de.",
+                "title": "Hl",
+                "x-litescrape": {
+                  "formGroup": 3,
+                  "group": 2,
+                  "id": "google-shopping-geography-hl",
+                  "label": "Language",
+                  "placeholder": "en",
+                  "summary": "Language code such as en, en-GB, or de."
+                }
+              },
+              "location": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Named search origin, up to 512 characters and 63 UTF-8 bytes once encoded. Conflicts with uule.",
+                "title": "Location",
+                "x-litescrape": {
+                  "formGroup": 2,
+                  "group": 2,
+                  "id": "google-shopping-geography-location",
+                  "label": "Location",
+                  "placeholder": "Austin, Texas",
+                  "summary": "Named search origin, up to 512 characters and 63 UTF-8 bytes once encoded. Conflicts with uule."
+                }
+              },
+              "max_price": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Upper price bound, at or above min_price. Excludes the other refinements.",
+                "title": "Max Price",
+                "x-litescrape": {
+                  "formGroup": 1,
+                  "group": 1,
+                  "id": "google-shopping-refinements-max_price",
+                  "kind": "number",
+                  "label": "Max price",
+                  "placeholder": "100",
+                  "summary": "Upper price bound, at or above min_price. Excludes the other refinements."
+                }
+              },
+              "min_price": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Lower price bound, 0 through 1,000,000,000. Excludes the other refinements.",
+                "title": "Min Price",
+                "x-litescrape": {
+                  "formGroup": 1,
+                  "group": 1,
+                  "id": "google-shopping-refinements-min_price",
+                  "kind": "number",
+                  "label": "Min price",
+                  "placeholder": "50",
+                  "summary": "Lower price bound, 0 through 1,000,000,000. Excludes the other refinements."
+                }
+              },
+              "num": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "1 through 100. Responses are capped to this count and transparently consume Google\u2019s fixed 40-product pages when needed.",
+                "title": "Num",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "id": "google-shopping-query-num",
+                  "kind": "number",
+                  "label": "Results requested",
+                  "placeholder": "60",
+                  "summary": "1 through 100. Responses are capped to this count and transparently consume Google\u2019s fixed 40-product pages when needed."
+                }
+              },
+              "on_sale": {
+                "default": false,
+                "description": "Only products Google marks as on sale. Excludes the other refinements.",
+                "title": "On Sale",
+                "type": "boolean",
+                "x-litescrape": {
+                  "formGroup": 1,
+                  "group": 1,
+                  "id": "google-shopping-refinements-on_sale",
+                  "kind": "select",
+                  "label": "On sale",
+                  "options": [
+                    {
+                      "label": "Default (false)",
+                      "value": ""
+                    },
+                    {
+                      "label": "true",
+                      "value": "true"
+                    },
+                    {
+                      "label": "false",
+                      "value": "false"
+                    }
+                  ],
+                  "summary": "Only products Google marks as on sale. Excludes the other refinements."
+                }
+              },
+              "q": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Product query, up to 2,048 characters with no controls. Optional when a shoprs token is supplied.",
+                "title": "Q",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "id": "google-shopping-query-q",
+                  "label": "Query",
+                  "placeholder": "coffee maker",
+                  "summary": "Product query, up to 2,048 characters with no controls. Optional when a shoprs token is supplied."
+                }
+              },
+              "shoprs": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Google refinement token from a previous response, up to 4,096 characters. An explicit refinement replaces the one it carries.",
+                "title": "Shoprs",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "id": "google-shopping-query-shoprs",
+                  "kind": "textarea",
+                  "label": "Filter token",
+                  "placeholder": "CAESBEoCGAEYBioM\u2026",
+                  "summary": "Google refinement token from a previous response, up to 4,096 characters. An explicit refinement replaces the one it carries."
+                }
+              },
+              "small_business": {
+                "default": false,
+                "description": "Only products from small businesses. Excludes the other refinements.",
+                "title": "Small Business",
+                "type": "boolean",
+                "x-litescrape": {
+                  "formGroup": 1,
+                  "group": 1,
+                  "id": "google-shopping-refinements-small_business",
+                  "kind": "select",
+                  "label": "Small business",
+                  "options": [
+                    {
+                      "label": "Default (false)",
+                      "value": ""
+                    },
+                    {
+                      "label": "true",
+                      "value": "true"
+                    },
+                    {
+                      "label": "false",
+                      "value": "false"
+                    }
+                  ],
+                  "summary": "Only products from small businesses. Excludes the other refinements."
+                }
+              },
+              "sort_by": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "",
+                      "1",
+                      "2",
+                      "3",
+                      "4"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Price low to high, price high to low, rating high to low, or Google\u2019s default relevance. Combines with one refinement.",
+                "title": "Sort By",
+                "x-litescrape": {
+                  "formGroup": 1,
+                  "group": 1,
+                  "id": "google-shopping-refinements-sort_by",
+                  "kind": "select",
+                  "label": "Sort by",
+                  "options": [
+                    {
+                      "label": "Relevance (default)",
+                      "value": ""
+                    },
+                    {
+                      "label": "Price: low to high",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Price: high to low",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Rating: high to low",
+                      "value": "3"
+                    }
+                  ],
+                  "summary": "Price low to high, price high to low, rating high to low, or Google\u2019s default relevance. Combines with one refinement."
+                }
+              },
+              "start": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Result offset from 0 through 1,000.",
+                "title": "Start",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "id": "google-shopping-query-start",
+                  "kind": "number",
+                  "label": "Result offset",
+                  "placeholder": "0",
+                  "summary": "Result offset from 0 through 1,000."
+                }
+              },
+              "uule": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Canonical Google location token, up to 2,048 characters. Conflicts with location.",
+                "title": "Uule",
+                "x-litescrape": {
+                  "formGroup": 2,
+                  "group": 2,
+                  "id": "google-shopping-geography-uule",
+                  "kind": "textarea",
+                  "label": "UULE",
+                  "placeholder": "w+CAIQICI\u2026",
+                  "summary": "Canonical Google location token, up to 2,048 characters. Conflicts with location."
+                }
+              }
+            },
+            "title": "Request",
+            "type": "object"
+          },
+          "timeout": {
+            "description": "Total request execution budget in seconds, greater than 0 and at most 90. Supply in the query string for GET or POST. page_timeout cannot extend this budget.",
+            "maximum": 90,
+            "type": "number"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "kind": "api",
+      "limitations": null,
+      "metadata_available": true,
+      "method": "POST",
+      "price_summary": {
+        "amount_usd": "0.00015",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.00015 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "150",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "provider": "litescrape",
+      "public_path": "/v1/agent-apis/litescrape/api/google/shopping",
+      "required_inputs": [
+        {
+          "description": "Search Google Shopping products.",
+          "path": "/body",
+          "scope": "request",
+          "type": "object"
+        }
+      ],
+      "response_hint": {
+        "authoritative": false,
+        "sample_http_status": 200,
+        "shape": {
+          "fields": [
+            "carousel_filters",
+            "categorized_shopping_results",
+            "filters",
+            "inline_shopping_results",
+            "offers",
+            "product_result",
+            "product_reviews",
+            "related_products",
+            "search_information",
+            "search_metadata",
+            "search_parameters",
+            "shopping_results"
+          ],
+          "items": null,
+          "type": "object"
+        },
+        "source": "public_sample_structure",
+        "status": "available",
+        "supported_media_types": [
+          "application/json",
+          "application/*+json",
+          "text/plain",
+          "text/markdown"
+        ]
+      },
+      "title": "Google Shopping"
+    },
+    "primary_contract": {
+      "api": "serper_post_shopping",
+      "api_version": "b22268eb37d41991997d3534e1f260110aec710c27779a52604cfdf8d1c89bd2",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "gl": {
+            "description": "Country code from the official selector. The UI initially selects us; server default is not verified.",
+            "type": "string"
+          },
+          "hl": {
+            "description": "Language code from the official selector. The UI initially selects en; server default is not verified.",
+            "type": "string"
+          },
+          "num": {
+            "description": "Result count. Images offers 10 or 100 with different prices; Shopping/Patents emit 40 in official generated code.",
+            "enum": [
+              40
+            ],
+            "type": "integer"
+          },
+          "page": {
+            "description": "Results page. UI starts at 1; each page is a separate single-query request. Server bounds are not published here.",
+            "type": "integer"
+          },
+          "q": {
+            "description": "Text query for this search. Supply a non-empty query for keyword search modes.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "q"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "2000",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.002",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.002 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "incompatible_input": {
+      "query": "synthetic research",
+      "num": 40,
+      "gl": "us",
+      "hl": "en",
+      "page": 2
+    },
+    "provenance": "Public contract and synthetic offline data. No collected business records."
+  }
+]

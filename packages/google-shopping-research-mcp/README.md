@@ -28,6 +28,7 @@ Research Google Shopping product offers for sourced shopping comparisons. The se
 - [Why google-shopping-research-mcp?](#why-google-shopping-research-mcp)
 - [What You Can Build & Deliver](#what-you-can-build--deliver)
 - [Tools Reference](#tools-reference)
+- [Compatible Fallbacks](#compatible-fallbacks)
 - [Built-in Workflow Guides](#built-in-workflow-guides)
 - [End-to-End Example](#end-to-end-example)
 - [FAQ](#faq)
@@ -108,13 +109,13 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 ## Tools Reference
 
-The server exposes **4 tools**: 1 data tools and 3 free keyless utilities. Each data tool maps to one request. The client decides subsequent calls and pages.
+The server exposes **4 tools**: 1 data tools and 3 free keyless utilities. Each data tool makes one primary request; listed tools can make one compatible backup request after a safe uncharged failure. The client decides subsequent calls and pages.
 
 ### Data Tools
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `search_shopping` | `gl` (string, optional); `hl` (string, optional); `num` (integer, optional; 40); `page` (integer, optional); `query` (string, required) | Search shopping | Original API response; business fields and completeness are provider-dependent. |
+| `search_shopping` | `gl` (string, optional); `hl` (string, optional); `num` (integer, optional; 40); `page` (integer, optional); `query` (string, required) | Search shopping | `title`, `price`, `link`, `productId`; fields and completeness are provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 
@@ -127,6 +128,17 @@ Read Google Shopping result samples with explicit country and language where sup
 | `get_tool_info` | Required `tool_name` from the data-tool names above | Read current parameters, pricing and limits |
 | `get_workflow` | Required `workflow`; optional `language` (`zh` or `en`, default `zh`) | Return a guide; use `language: "en"` for English |
 | `search_openany_capabilities` | Required `query` (1-256 characters); optional `limit` (1-10, default 5) | Search related capabilities without executing them |
+
+
+## Compatible Fallbacks
+
+The following tools have a compatible backup enabled by default. Inspect `get_tool_info` for both current quotes. A request uses at most two physical attempts; a backup requires a confirmed safe, uncharged failure. Unknown execution or billing, timeouts, authentication/input errors, and successful empty or partial results do not switch routes.
+
+| Tool | Backup scope |
+| --- | --- |
+| `search_shopping` | First page of shopping results with matching query, language, country and requested count. Later pages do not switch routes. |
+
+Only these tools accept `allow_fallback` (optional boolean, default `true`) and `max_total_cost_usd` (optional positive decimal USD string, up to six decimal places). The default total ceiling is the larger inspected route quote. Existing `max_cost_usd` remains a stricter cap. Set `allow_fallback: false` for the primary route only. Backup layouts and coverage may differ; preserve the returned source payload and sample labels, and keep cursors within their original route.
 
 ## Built-in Workflow Guides
 
