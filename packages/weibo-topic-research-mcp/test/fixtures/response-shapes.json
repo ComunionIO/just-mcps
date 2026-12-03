@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "tool": "get_post_comments",
+    "hints": {
+      "itemsPath": "/data/data/data"
+    },
+    "evidence": "Confirmed response shape from authorized 2026-12-03 verification; test values are synthetic."
+  }
+]

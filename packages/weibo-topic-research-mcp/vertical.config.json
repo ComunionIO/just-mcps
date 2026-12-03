@@ -129,6 +129,9 @@
         "id": "id",
         "count": "count",
         "cursor": "max_id"
+      },
+      "resultHints": {
+        "itemsPath": "/data/data/data"
       }
     }
   ],
