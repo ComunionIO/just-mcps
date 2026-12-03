@@ -1,0 +1,261 @@
+{
+  "packageName": "@openanysi/macro-economic-research-mcp",
+  "instructions": "Macroeconomic Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_series",
+      "api": "fred_get_fred_series_search",
+      "title": "Search economic time series",
+      "description": "Search economic time series. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Query."
+          },
+          "format": {
+            "enum": [
+              "json"
+            ],
+            "type": "string",
+            "description": "Format."
+          },
+          "limit": {
+            "maximum": 1000,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Limit."
+          },
+          "offset": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "Offset."
+          },
+          "order_by": {
+            "enum": [
+              "search_rank",
+              "series_id",
+              "title",
+              "units",
+              "frequency",
+              "seasonal_adjustment",
+              "realtime_start",
+              "realtime_end",
+              "last_updated",
+              "observation_start",
+              "observation_end",
+              "popularity",
+              "group_popularity"
+            ],
+            "type": "string",
+            "description": "Order by."
+          },
+          "sort_order": {
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "type": "string",
+            "description": "Sort order."
+          }
+        },
+        "required": [
+          "format",
+          "query"
+        ]
+      },
+      "inputMapping": {
+        "query": "search_text",
+        "format": "file_type",
+        "limit": "limit",
+        "offset": "offset",
+        "order_by": "order_by",
+        "sort_order": "sort_order"
+      },
+      "resultHints": {
+        "itemsPath": "/data/seriess"
+      }
+    },
+    {
+      "name": "get_observations",
+      "api": "fred_get_fred_series_observations",
+      "title": "Read economic series observations",
+      "description": "Read economic series observations. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "series_id": {
+            "type": "string",
+            "description": "Series id."
+          },
+          "format": {
+            "enum": [
+              "json"
+            ],
+            "type": "string",
+            "description": "Format."
+          },
+          "limit": {
+            "maximum": 100000,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Limit."
+          },
+          "offset": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "Offset."
+          },
+          "observation_start": {
+            "type": "string",
+            "description": "Observation start."
+          },
+          "observation_end": {
+            "type": "string",
+            "description": "Observation end."
+          },
+          "units": {
+            "enum": [
+              "lin",
+              "chg",
+              "ch1",
+              "pch",
+              "pc1",
+              "pca",
+              "cch",
+              "cca",
+              "log"
+            ],
+            "type": "string",
+            "description": "Units."
+          },
+          "frequency": {
+            "enum": [
+              "d",
+              "w",
+              "bw",
+              "m",
+              "q",
+              "sa",
+              "a",
+              "wef",
+              "weth",
+              "wew",
+              "wetu",
+              "wem",
+              "wesu",
+              "wesa",
+              "bwew",
+              "bwem"
+            ],
+            "type": "string",
+            "description": "Frequency."
+          },
+          "vintage_dates": {
+            "type": "string",
+            "description": "Vintage dates."
+          }
+        },
+        "required": [
+          "format",
+          "series_id"
+        ]
+      },
+      "inputMapping": {
+        "series_id": "series_id",
+        "format": "file_type",
+        "limit": "limit",
+        "offset": "offset",
+        "observation_start": "observation_start",
+        "observation_end": "observation_end",
+        "units": "units",
+        "frequency": "frequency",
+        "vintage_dates": "vintage_dates"
+      },
+      "resultHints": {
+        "itemsPath": "/data/observations"
+      }
+    },
+    {
+      "name": "get_vintage_dates",
+      "api": "fred_get_fred_series_vintagedates",
+      "title": "Read economic series vintage dates",
+      "description": "Read economic series vintage dates. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "series_id": {
+            "type": "string",
+            "description": "Series id."
+          },
+          "format": {
+            "enum": [
+              "json"
+            ],
+            "type": "string",
+            "description": "Format."
+          },
+          "limit": {
+            "maximum": 10000,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Limit."
+          },
+          "offset": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "Offset."
+          },
+          "sort_order": {
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "type": "string",
+            "description": "Sort order."
+          }
+        },
+        "required": [
+          "format",
+          "series_id"
+        ]
+      },
+      "inputMapping": {
+        "series_id": "series_id",
+        "format": "file_type",
+        "limit": "limit",
+        "offset": "offset",
+        "sort_order": "sort_order"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}

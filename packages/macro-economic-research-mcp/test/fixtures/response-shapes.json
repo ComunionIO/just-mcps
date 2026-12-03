@@ -1,0 +1,16 @@
+[
+  {
+    "tool": "search_series",
+    "hints": {
+      "itemsPath": "/data/seriess"
+    },
+    "evidence": "Shape derived from the authorized 2026-12-03 response; test values are synthetic."
+  },
+  {
+    "tool": "get_observations",
+    "hints": {
+      "itemsPath": "/data/observations"
+    },
+    "evidence": "Shape derived from the authorized 2026-12-03 response; test values are synthetic."
+  }
+]

@@ -80,6 +80,7 @@
 | `@openanysi/dependency-risk-research-mcp` | 8 | 软件包元数据、版本与已知漏洞记录调研 | [EN](../packages/dependency-risk-research-mcp/README.md) · [中文](../packages/dependency-risk-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/academic-paper-research-mcp` | 12 | 论文发现、引用关系、公开审稿及研究数据与 DOI 元数据调研 | [EN](../packages/academic-paper-research-mcp/README.md) · [中文](../packages/academic-paper-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/stock-fundamentals-research-mcp` | 9 | 股票公司基本面、财务报表与机构披露持仓调研 | [EN](../packages/stock-fundamentals-research-mcp/README.md) · [中文](../packages/stock-fundamentals-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/macro-economic-research-mcp` | 6 | 宏观序列发现、观测值与数据版本比较 | [EN](../packages/macro-economic-research-mcp/README.md) · [中文](../packages/macro-economic-research-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 

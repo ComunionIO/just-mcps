@@ -80,6 +80,7 @@ English | [简体中文](docs/README.zh-CN.md)
 | `@openanysi/dependency-risk-research-mcp` | 8 | Research package metadata, releases and known vulnerability records for dependency risk reviews. | [EN](packages/dependency-risk-research-mcp/README.md) · [中文](packages/dependency-risk-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/academic-paper-research-mcp` | 12 | Research scholarly paper metadata, references, public peer reviews and research-data records for sourced literature briefs. | [EN](packages/academic-paper-research-mcp/README.md) · [中文](packages/academic-paper-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/stock-fundamentals-research-mcp` | 9 | Research company facts, financial statements and disclosed institutional holdings for sourced stock research. | [EN](packages/stock-fundamentals-research-mcp/README.md) · [中文](packages/stock-fundamentals-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/macro-economic-research-mcp` | 6 | Research economic series, observations and vintage metadata with date and unit context. | [EN](packages/macro-economic-research-mcp/README.md) · [中文](packages/macro-economic-research-mcp/docs/README.zh-CN.md) |
 
 ## Quick Start
 
