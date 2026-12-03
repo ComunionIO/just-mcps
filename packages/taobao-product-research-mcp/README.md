@@ -177,6 +177,10 @@ Your client agent writes the report. `get_workflow` supplies instructions and a 
 
 No. The client selects each subsequent page, and uncertain requests are not replayed automatically. Keep cursors within their original operation and query context.
 
+### What happens when collection fails?
+
+The tool returns an error while preserving the original request information. A failed collection is separate from an empty sample; inspect the outcome before deciding on another call.
+
 ### What if I need another capability?
 
 Use `search_openany_capabilities` or connect the general [OpenAny MCP](https://mcp.openany.si/). Discovery does not automatically execute or install another service.
