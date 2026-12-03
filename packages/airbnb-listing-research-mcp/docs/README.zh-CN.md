@@ -117,7 +117,7 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `search_stays` | `request` (object, required): `accessibility_features` optional, `adults` optional, `airbnb_domain` optional, `amenities` optional, `bathrooms` optional, `bedrooms` optional, `beds` optional, `check_in_date` optional, `check_out_date` optional, `children` optional, `currency` optional, `guest_favorite` optional, `host_languages` optional, `infants` optional, `instant_book` optional, `luxe` optional, `map_bounds` optional, `max_price` optional, `min_price` optional, `page` optional, `pets` optional, `property_types` optional, `q` optional, `room_type` optional, `self_check_in` optional | Search stays | `property_id`, `name`, `link`, `price`, `rating`；字段及完整性由来源决定。 |
+| `search_stays` | `request` (object, required): `accessibility_features` optional, `adults` optional, `airbnb_domain` optional, `amenities` optional, `bathrooms` optional, `bedrooms` optional, `beds` optional, `check_in_date` optional, `check_out_date` optional, `children` optional, `currency` optional, `guest_favorite` optional, `host_languages` optional, `infants` optional, `instant_book` optional, `luxe` optional, `map_bounds` optional, `max_price` optional, `min_price` optional, `page` optional, `pets` optional, `property_types` optional, `q` optional, `room_type` optional, `self_check_in` optional；`allow_fallback`（可选布尔值，默认 true）；`max_total_cost_usd`（可选正十进制 USD 字符串） | Search stays | 字段随路径变化；备用记录可能包含 `id`, `title`, `url`, `latitude`, `longitude`, `personCapacity`。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 
@@ -140,7 +140,7 @@
 
 | 工具 | 备用支持范围 |
 | --- | --- |
-| `search_stays` | 目的地首屏房源及兼容的入住人数、日期、币种；存在地图范围、设施或不支持筛选时不切换。 |
+| `search_stays` | 字段随路径变化；备用记录可能包含 `id`, `title`, `url`, `latitude`, `longitude`, `personCapacity`。 |
 
 仅上述工具提供 `allow_fallback`（可选布尔值，默认 `true`）与 `max_total_cost_usd`（可选正十进制 USD 字符串，最多六位小数）。默认总额上限取已检查的主备报价较大值；已有 `max_cost_usd` 仍作为更严格限制。设置 `allow_fallback: false` 仅使用主路径。
 
@@ -189,7 +189,7 @@ Apache-2.0 软件包免费，3 个辅助工具免费免 Key；1 个数据工具�
 
 ### 会自动分页或重试吗？
 
-不会。客户端选择每一页，执行不明的请求不会自动重放。游标必须与原工具和查询条件匹配。
+客户端选择后续页面。符合条件的工具可在明确安全、未收费的失败后使用一次兼容备用；执行不明的请求不重放。游标只用于原路径及原查询条件。
 
 ### 缺少能力怎么办？
 

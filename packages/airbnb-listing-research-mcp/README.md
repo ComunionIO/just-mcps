@@ -115,7 +115,7 @@ The server exposes **4 tools**: 1 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `search_stays` | `request` (object, required): `accessibility_features` optional, `adults` optional, `airbnb_domain` optional, `amenities` optional, `bathrooms` optional, `bedrooms` optional, `beds` optional, `check_in_date` optional, `check_out_date` optional, `children` optional, `currency` optional, `guest_favorite` optional, `host_languages` optional, `infants` optional, `instant_book` optional, `luxe` optional, `map_bounds` optional, `max_price` optional, `min_price` optional, `page` optional, `pets` optional, `property_types` optional, `q` optional, `room_type` optional, `self_check_in` optional | Search stays | `property_id`, `name`, `link`, `price`, `rating`; provider-dependent. |
+| `search_stays` | `request` (object, required): `accessibility_features` optional, `adults` optional, `airbnb_domain` optional, `amenities` optional, `bathrooms` optional, `bedrooms` optional, `beds` optional, `check_in_date` optional, `check_out_date` optional, `children` optional, `currency` optional, `guest_favorite` optional, `host_languages` optional, `infants` optional, `instant_book` optional, `luxe` optional, `map_bounds` optional, `max_price` optional, `min_price` optional, `page` optional, `pets` optional, `property_types` optional, `q` optional, `room_type` optional, `self_check_in` optional; `allow_fallback` (optional boolean, default `true`); `max_total_cost_usd` (optional positive USD string) | Search stays | Source-dependent; backup records may include `id`, `title`, `url`, `latitude`, `longitude`, `personCapacity`. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 
@@ -138,7 +138,7 @@ A compatible backup is enabled by default for `search_stays`. `get_tool_info` in
 
 | Tool | Supported backup scope |
 | --- | --- |
-| `search_stays` | Destination-based first-page stays with compatible guest/date/currency fields; map bounds, amenities and unsupported filters prevent fallback. |
+| `search_stays` | Source-dependent; backup records may include `id`, `title`, `url`, `latitude`, `longitude`, `personCapacity`. |
 
 For these tools only, `allow_fallback` is an optional boolean (default `true`); `max_total_cost_usd` is an optional positive decimal USD string with at most six decimal places. The default total ceiling is the larger inspected route quote. An existing `max_cost_usd` remains a stricter cap. Set `allow_fallback: false` to use only the primary route.
 
@@ -189,7 +189,7 @@ Your client agent writes the report. `get_workflow` supplies instructions and a 
 
 ### Does it paginate or retry automatically?
 
-No. The client selects each subsequent page, and uncertain requests are not replayed automatically. Keep cursors within their original operation and query context.
+The client chooses subsequent pages. Eligible tools can use one compatible backup after a confirmed safe, uncharged failure; uncertain requests are never replayed. Keep cursors within their original route and query context.
 
 ### What if I need another capability?
 
