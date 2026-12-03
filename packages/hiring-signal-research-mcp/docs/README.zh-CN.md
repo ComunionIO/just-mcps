@@ -116,8 +116,8 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `search_jobs` | `company_id` (string, optional); `easy_apply` (string, optional); `employment_type` (string, optional); `experience_level` (string, optional); `function_id` (string, optional); `geo_id` (string, optional); `industry_id` (string, optional); `location` (string, optional); `page` (integer, optional); `posted_limit` (string, optional); `salary` (string, optional); `search` (string, optional); `sort_by` (string, optional); `under10_applicants` (string, optional); `workplace_type` (string, optional) | Search jobs | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `get_company_events` | `categories` (string, optional); `company_id_or_domain` (string, required); `found_at_from` (string, optional); `found_at_until` (string, optional); `limit` (integer, optional); `location` (string, optional); `page` (integer, optional) | Get company events | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `search_jobs` | `company_id` (string, optional); `easy_apply` (string, optional); `employment_type` (string, optional); `experience_level` (string, optional); `function_id` (string, optional); `geo_id` (string, optional); `industry_id` (string, optional); `location` (string, optional); `page` (integer, optional); `posted_limit` (string, optional); `salary` (string, optional); `search` (string, optional); `sort_by` (string, optional); `under10_applicants` (string, optional); `workplace_type` (string, optional) | Search jobs | `id`, `title`, `url`, `company`, `location`；字段与完整性取决于实际来源。 |
+| `get_company_events` | `categories` (string, optional); `company_id_or_domain` (string, required); `found_at_from` (string, optional); `found_at_until` (string, optional); `limit` (integer, optional); `location` (string, optional); `page` (integer, optional) | Get company events | `id`, `attributes`, `relationships`；字段与完整性取决于实际来源。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 

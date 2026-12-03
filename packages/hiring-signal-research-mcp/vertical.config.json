@@ -91,6 +91,9 @@
         "sort_by": "sortBy",
         "under10_applicants": "under10Applicants",
         "workplace_type": "workplaceType"
+      },
+      "resultHints": {
+        "itemsPath": "/data/elements"
       }
     },
     {
@@ -147,6 +150,9 @@
         "limit": "limit",
         "location": "location",
         "page": "page"
+      },
+      "resultHints": {
+        "itemsPath": "/data/data"
       }
     }
   ],
