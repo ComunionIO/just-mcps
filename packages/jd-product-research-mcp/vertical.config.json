@@ -1,0 +1,107 @@
+{
+  "packageName": "@openanysi/jd-product-research-mcp",
+  "instructions": "Jd Product Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_products",
+      "api": "justoneapi_get_api_jd_search_item_list_v1",
+      "title": "Search products",
+      "description": "Search products. Inspect get_tool_info before this single read-only request. Product search, details and review samples require exact product IDs. Prices, variants, first-party offers and third-party sellers must be distinguished; sample comments are not total sales.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search keyword."
+          },
+          "page": {
+            "type": "string",
+            "description": "Page number for pagination."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "inputMapping": {
+        "query": "keyword",
+        "page": "page"
+      }
+    },
+    {
+      "name": "get_product",
+      "api": "justoneapi_get_api_jd_get_item_detail_v1",
+      "title": "Get product",
+      "description": "Get product. Inspect get_tool_info before this single read-only request. Product search, details and review samples require exact product IDs. Prices, variants, first-party offers and third-party sellers must be distinguished; sample comments are not total sales.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "description": "A unique product identifier on JD.com (item ID)."
+          }
+        },
+        "required": [
+          "item_id"
+        ]
+      },
+      "inputMapping": {
+        "item_id": "itemId"
+      }
+    },
+    {
+      "name": "get_product_reviews",
+      "api": "justoneapi_get_api_jd_get_item_comments_v1",
+      "title": "Get product reviews",
+      "description": "Get product reviews. Inspect get_tool_info before this single read-only request. Product search, details and review samples require exact product IDs. Prices, variants, first-party offers and third-party sellers must be distinguished; sample comments are not total sales.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "description": "A unique product identifier on JD.com (item ID)."
+          },
+          "page": {
+            "type": "string",
+            "description": "Page number for paginated comments."
+          }
+        },
+        "required": [
+          "item_id"
+        ]
+      },
+      "inputMapping": {
+        "item_id": "itemId",
+        "page": "page"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}
