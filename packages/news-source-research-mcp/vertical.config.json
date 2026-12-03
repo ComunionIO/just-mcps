@@ -63,6 +63,9 @@
       },
       "inputMapping": {
         "request": "body"
+      },
+      "resultHints": {
+        "itemsPath": "/data/tasks/0/result/0/items"
       }
     },
     {
@@ -103,6 +106,9 @@
       },
       "inputMapping": {
         "request": "body"
+      },
+      "resultHints": {
+        "itemsPath": "/data/rows"
       }
     }
   ],

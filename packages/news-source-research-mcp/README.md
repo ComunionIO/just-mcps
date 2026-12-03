@@ -114,8 +114,8 @@ The server exposes **5 tools**: 2 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `search_news` | `request` (array, required) | Search news | Original API response; business fields and completeness are provider-dependent. |
-| `read_feed` | `request` (object, required): `limit` optional, `url` required | Read feed | Original API response; business fields and completeness are provider-dependent. |
+| `search_news` | `request` (array, required) | Search news | `title`, `url`, `source`, `timestamp`; provider-dependent. |
+| `read_feed` | `request` (object, required): `limit` optional, `url` required | Read feed | `title`, `link`, `author`, `published`, `summary`; provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 
