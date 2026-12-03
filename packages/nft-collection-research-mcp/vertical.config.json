@@ -1,0 +1,148 @@
+{
+  "packageName": "@openanysi/nft-collection-research-mcp",
+  "instructions": "Nft Collection Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "get_nft_metadata",
+      "api": "alchemy_get_nft_v3_getnftmetadata",
+      "title": "Get nft metadata",
+      "description": "Get nft metadata. Inspect get_tool_info before this atomic read-only request. Read NFT token metadata, a contract's token sample and ownership records on the configured network. Match contract, token, chain context and page tokens. Metadata/ownership do not grant media rights or establish trading activity; no minting or transfers.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "contract_address": {
+            "description": "Contract address.",
+            "type": "string"
+          },
+          "refresh_cache": {
+            "description": "Refresh cache.",
+            "type": "boolean"
+          },
+          "token_id": {
+            "description": "Token id.",
+            "type": "string"
+          },
+          "token_type": {
+            "description": "Token type.",
+            "type": "string"
+          },
+          "token_uri_timeout_in_ms": {
+            "description": "Token uri timeout in ms.",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "contract_address",
+          "token_id"
+        ]
+      },
+      "inputMapping": {
+        "contract_address": "contractAddress",
+        "refresh_cache": "refreshCache",
+        "token_id": "tokenId",
+        "token_type": "tokenType",
+        "token_uri_timeout_in_ms": "tokenUriTimeoutInMs"
+      }
+    },
+    {
+      "name": "list_contract_nfts",
+      "api": "alchemy_get_nft_v3_getnftsforcontract",
+      "title": "List contract nfts",
+      "description": "List contract nfts. Inspect get_tool_info before this atomic read-only request. Read NFT token metadata, a contract's token sample and ownership records on the configured network. Match contract, token, chain context and page tokens. Metadata/ownership do not grant media rights or establish trading activity; no minting or transfers.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "contract_address": {
+            "description": "Contract address.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Limit.",
+            "type": "integer"
+          },
+          "start_token": {
+            "description": "Start token.",
+            "type": "string"
+          },
+          "token_uri_timeout_in_ms": {
+            "description": "Token uri timeout in ms.",
+            "type": "integer"
+          },
+          "with_metadata": {
+            "description": "With metadata.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "contract_address"
+        ]
+      },
+      "inputMapping": {
+        "contract_address": "contractAddress",
+        "limit": "limit",
+        "start_token": "startToken",
+        "token_uri_timeout_in_ms": "tokenUriTimeoutInMs",
+        "with_metadata": "withMetadata"
+      }
+    },
+    {
+      "name": "get_collection_owners",
+      "api": "alchemy_get_nft_v3_getownersforcontract",
+      "title": "Get collection owners",
+      "description": "Get collection owners. Inspect get_tool_info before this atomic read-only request. Read NFT token metadata, a contract's token sample and ownership records on the configured network. Match contract, token, chain context and page tokens. Metadata/ownership do not grant media rights or establish trading activity; no minting or transfers.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "contract_address": {
+            "description": "Contract address.",
+            "type": "string"
+          },
+          "page_key": {
+            "description": "Page key.",
+            "type": "string"
+          },
+          "with_token_balances": {
+            "description": "With token balances.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "contract_address"
+        ]
+      },
+      "inputMapping": {
+        "contract_address": "contractAddress",
+        "page_key": "pageKey",
+        "with_token_balances": "withTokenBalances"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}

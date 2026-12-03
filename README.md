@@ -138,6 +138,7 @@ English | [简体中文](docs/README.zh-CN.md)
 | `@openanysi/solana-token-risk-research-mcp` | 5 | Research Solana token-security flags and available token risk reports. | [EN](packages/solana-token-risk-research-mcp/README.md) · [中文](packages/solana-token-risk-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/blockchain-address-research-mcp` | 6 | Research blockchain addresses and available transaction or contract records. | [EN](packages/blockchain-address-research-mcp/README.md) · [中文](packages/blockchain-address-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/prediction-market-research-mcp` | 6 | Research prediction-market events, prices and available order-book data. | [EN](packages/prediction-market-research-mcp/README.md) · [中文](packages/prediction-market-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/nft-collection-research-mcp` | 6 | Research NFT metadata, collections and available owner records. | [EN](packages/nft-collection-research-mcp/README.md) · [中文](packages/nft-collection-research-mcp/docs/README.zh-CN.md) |
 
 ## Quick Start
 

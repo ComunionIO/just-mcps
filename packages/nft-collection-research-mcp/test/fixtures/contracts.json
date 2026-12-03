@@ -1,0 +1,223 @@
+[
+  {
+    "tool": "get_nft_metadata",
+    "input": {
+      "contract_address": "0xe785E82358879F061BC3dcAC6f0444462D4b5330",
+      "token_id": "44"
+    },
+    "contract": {
+      "api": "alchemy_get_nft_v3_getnftmetadata",
+      "api_version": "c5feac4b3e17cfe0ff895944aa7a3e2a3337c1751cd9ac4455542b513dee80cf",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "contractAddress": {
+            "description": "String - Contract address for the NFT contract (ERC721 and ERC1155 supported).",
+            "type": "string"
+          },
+          "refreshCache": {
+            "description": "Defaults to false for faster response times.  If true will refresh metadata for given token. If false will check the cache and use it or refresh if cache doesn't exist.",
+            "type": "boolean"
+          },
+          "tokenId": {
+            "description": "String - The ID of the token. Can be in hex or decimal format.",
+            "type": "string"
+          },
+          "tokenType": {
+            "description": "String - 'ERC721' or 'ERC1155'; specifies type of token to query for. API requests will perform faster if this is specified.",
+            "type": "string"
+          },
+          "tokenUriTimeoutInMs": {
+            "description": "No set timeout by default - When metadata is requested, this parameter is the timeout (in milliseconds) for the website hosting the metadata to respond. If you want to _only_ access the cache and not live fetch any metadata for cache misses then set this value to 0.",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "contractAddress",
+          "tokenId"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "0",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  },
+  {
+    "tool": "list_contract_nfts",
+    "input": {
+      "contract_address": "0xe785E82358879F061BC3dcAC6f0444462D4b5330",
+      "limit": 1,
+      "with_metadata": true
+    },
+    "contract": {
+      "api": "alchemy_get_nft_v3_getnftsforcontract",
+      "api_version": "7c72c88c11a401d612e4770cc125db046dd41586ee39fe09f741c75536a2b1b1",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "contractAddress": {
+            "description": "String - Contract address for the NFT contract (ERC721 and ERC1155 supported).",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Integer - Sets the total number of NFTs returned in the response. Defaults to 100.",
+            "type": "integer"
+          },
+          "startToken": {
+            "description": "String - A tokenID offset used for pagination. Can be a hex string, or a decimal. Users can specify the offset themselves to start from a custom offset, or to fetch multiple token ranges in parallel.",
+            "type": "string"
+          },
+          "tokenUriTimeoutInMs": {
+            "description": "No set timeout by default - When metadata is requested, this parameter is the timeout (in milliseconds) for the website hosting the metadata to respond. If you want to _only_ access the cache and not live fetch any metadata for cache misses then set this value to 0.",
+            "type": "integer"
+          },
+          "withMetadata": {
+            "description": "Boolean - if set to `true`, returns NFT metadata. Setting this to false will reduce payload size and may result in a faster API call. Defaults to `true`.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "contractAddress"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "0",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  },
+  {
+    "tool": "get_collection_owners",
+    "input": {
+      "contract_address": "0x495f947276749ce646f68ac8c248420045cb7b5e"
+    },
+    "contract": {
+      "api": "alchemy_get_nft_v3_getownersforcontract",
+      "api_version": "a42bbf6f1dbde443c01a18ebd6a81ccaadd91cc8717105ed6c7c0d2ef095af05",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "contractAddress": {
+            "description": "String - Contract address for the NFT contract (ERC721 and ERC1155 supported).",
+            "type": "string"
+          },
+          "pageKey": {
+            "description": "String - used for contracts with >50,000 owners. `pageKey` field can be passed back as request parameter to get the next page of results.",
+            "type": "string"
+          },
+          "withTokenBalances": {
+            "description": "Boolean - If set to `true` the query will include the token balances per token id for each owner. `false` by default.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "contractAddress"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "0",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  }
+]
