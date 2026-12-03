@@ -120,6 +120,7 @@
 | `@openanysi/home-improvement-product-research-mcp` | 5 | 家装和家具商品规格比较 | [EN](../packages/home-improvement-product-research-mcp/README.md) · [中文](../packages/home-improvement-product-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/commercial-property-research-mcp` | 5 | 商业地产挂牌筛选与物业比较 | [EN](../packages/commercial-property-research-mcp/README.md) · [中文](../packages/commercial-property-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/eurostar-fare-research-mcp` | 4 | Eurostar 指定行程的列车与可用票价调研 | [EN](../packages/eurostar-fare-research-mcp/README.md) · [中文](../packages/eurostar-fare-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/vessel-tracking-research-mcp` | 6 | 船舶、港口与航迹样本研究 | [EN](../packages/vessel-tracking-research-mcp/README.md) · [中文](../packages/vessel-tracking-research-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 

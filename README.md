@@ -120,6 +120,7 @@ English | [简体中文](docs/README.zh-CN.md)
 | `@openanysi/home-improvement-product-research-mcp` | 5 | Research home-improvement and furniture product listings for specification comparisons. | [EN](packages/home-improvement-product-research-mcp/README.md) · [中文](packages/home-improvement-product-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/commercial-property-research-mcp` | 5 | Research commercial property listings and available details for supplied criteria. | [EN](packages/commercial-property-research-mcp/README.md) · [中文](packages/commercial-property-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/eurostar-fare-research-mcp` | 4 | Research Eurostar journeys and available fare quotes for supplied travel criteria. | [EN](packages/eurostar-fare-research-mcp/README.md) · [中文](packages/eurostar-fare-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/vessel-tracking-research-mcp` | 6 | Research vessel profiles, positions and available port information. | [EN](packages/vessel-tracking-research-mcp/README.md) · [中文](packages/vessel-tracking-research-mcp/docs/README.zh-CN.md) |
 
 ## Quick Start
 
