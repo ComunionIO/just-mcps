@@ -1,0 +1,218 @@
+{
+  "packageName": "@openanysi/app-review-research-mcp",
+  "instructions": "App Review Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_apps",
+      "api": "litescrape_post_api_apple_app_store_search",
+      "title": "Search Apple App Store apps",
+      "description": "Search Apple App Store apps. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request": {
+            "additionalProperties": false,
+            "properties": {
+              "category_id": {
+                "anyOf": [
+                  {
+                    "maximum": 2147483647,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "country": {
+                "pattern": "^[a-zA-Z]{2}$",
+                "type": "string"
+              },
+              "device": {
+                "enum": [
+                  "mobile",
+                  "tablet",
+                  "desktop"
+                ],
+                "type": "string"
+              },
+              "disallow_explicit": {
+                "type": "boolean"
+              },
+              "lang": {
+                "pattern": "^[a-zA-Z]{2,3}-[a-zA-Z]{2}$",
+                "type": "string"
+              },
+              "num": {
+                "maximum": 200,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "property": {
+                "anyOf": [
+                  {
+                    "const": "developer",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "term": {
+                "maxLength": 2048,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "term"
+            ],
+            "type": "object",
+            "description": "Request fields for this operation; use the object or array structure shown in the example."
+          }
+        },
+        "required": [
+          "request"
+        ]
+      },
+      "inputMapping": {
+        "request": "body"
+      }
+    },
+    {
+      "name": "get_app_store_reviews",
+      "api": "anyapi_post_v1_run_appstore_reviews",
+      "title": "Read Apple App Store review samples",
+      "description": "Read Apple App Store review samples. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "app_id": {
+            "type": "string",
+            "description": "App id."
+          },
+          "country": {
+            "type": "string",
+            "description": "Country."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Cursor."
+          },
+          "limit": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Limit."
+          },
+          "max_cost_usd": {
+            "type": "string",
+            "description": "Optional spending cap for this physical request, expressed in USD."
+          }
+        },
+        "required": [
+          "app_id"
+        ]
+      },
+      "inputMapping": {
+        "app_id": "appId",
+        "country": "country",
+        "cursor": "cursor",
+        "limit": "limit",
+        "max_cost_usd": "max_cost_usd"
+      }
+    },
+    {
+      "name": "get_google_play_reviews",
+      "api": "anyapi_post_v1_run_playstore_reviews",
+      "title": "Read Google Play review samples",
+      "description": "Read Google Play review samples. Returns the selected API response; completeness and fields vary. Inspect get_tool_info before this single request.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "app_id": {
+            "type": "string",
+            "description": "App id."
+          },
+          "limit": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Limit."
+          },
+          "rating": {
+            "type": "integer",
+            "description": "Rating."
+          },
+          "sort_by": {
+            "type": "string",
+            "description": "Sort by."
+          },
+          "languages": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "description": "Languages."
+          },
+          "keywords": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "description": "Keywords."
+          },
+          "max_cost_usd": {
+            "type": "string",
+            "description": "Optional spending cap for this physical request, expressed in USD."
+          }
+        },
+        "required": [
+          "app_id"
+        ]
+      },
+      "inputMapping": {
+        "app_id": "appId",
+        "limit": "limit",
+        "rating": "rating",
+        "sort_by": "sortBy",
+        "languages": "languages",
+        "keywords": "keywords",
+        "max_cost_usd": "max_cost_usd"
+      },
+      "resultHints": {
+        "itemsPath": "/data/output/data/items"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}

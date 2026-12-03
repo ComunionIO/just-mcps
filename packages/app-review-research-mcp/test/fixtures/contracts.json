@@ -1,0 +1,655 @@
+[
+  {
+    "tool": "search_apps",
+    "input": {
+      "request": {
+        "term": "coffee",
+        "num": 1,
+        "country": "us"
+      }
+    },
+    "contract": {
+      "api": "litescrape_post_api_apple_app_store_search",
+      "api_version": "fd7fa00c6e20e95996610c483011c735df6d606b8994745c1dd1e2e4ea2e9f09",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "additionalProperties": false,
+            "description": "Search the App Store for iPhone, iPad and Mac apps.",
+            "examples": [
+              {
+                "num": 3,
+                "term": "coffee"
+              }
+            ],
+            "properties": {
+              "category_id": {
+                "anyOf": [
+                  {
+                    "maximum": 2147483647,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Filter results by a native genre identifier, from 1 through 2,147,483,647.",
+                "title": "Category Id",
+                "x-litescrape": {
+                  "formGroup": 1,
+                  "group": 1,
+                  "kind": "number",
+                  "label": "Category ID",
+                  "summary": "Filter results by a native genre identifier, from 1 through 2,147,483,647."
+                }
+              },
+              "country": {
+                "default": "us",
+                "description": "Two-letter Apple storefront country. UK is accepted as an alias for GB.",
+                "examples": [
+                  "us",
+                  "gb"
+                ],
+                "pattern": "^[a-zA-Z]{2}$",
+                "title": "Country",
+                "type": "string",
+                "x-litescrape": {
+                  "formGroup": 2,
+                  "group": 2,
+                  "kind": "text",
+                  "label": "Country",
+                  "placeholder": "us",
+                  "summary": "Two-letter Apple storefront country. UK is accepted as an alias for GB."
+                }
+              },
+              "device": {
+                "default": "mobile",
+                "description": "mobile for iPhone apps, tablet for iPad apps, or desktop for Mac apps.",
+                "enum": [
+                  "mobile",
+                  "tablet",
+                  "desktop"
+                ],
+                "title": "Device",
+                "type": "string",
+                "x-litescrape": {
+                  "formGroup": 1,
+                  "group": 1,
+                  "kind": "select",
+                  "label": "App platform",
+                  "options": [
+                    {
+                      "label": "Default (mobile)",
+                      "value": ""
+                    },
+                    {
+                      "label": "mobile",
+                      "value": "mobile"
+                    },
+                    {
+                      "label": "tablet",
+                      "value": "tablet"
+                    },
+                    {
+                      "label": "desktop",
+                      "value": "desktop"
+                    }
+                  ],
+                  "placeholder": "mobile",
+                  "summary": "mobile for iPhone apps, tablet for iPad apps, or desktop for Mac apps."
+                }
+              },
+              "disallow_explicit": {
+                "default": false,
+                "description": "Exclude explicit results when true.",
+                "title": "Disallow Explicit",
+                "type": "boolean",
+                "x-litescrape": {
+                  "formGroup": 1,
+                  "group": 1,
+                  "kind": "select",
+                  "label": "Exclude explicit apps",
+                  "options": [
+                    {
+                      "label": "Default (false)",
+                      "value": ""
+                    },
+                    {
+                      "label": "true",
+                      "value": "true"
+                    },
+                    {
+                      "label": "false",
+                      "value": "false"
+                    }
+                  ],
+                  "placeholder": "false",
+                  "summary": "Exclude explicit results when true."
+                }
+              },
+              "lang": {
+                "default": "en-us",
+                "description": "Language-region code, such as en-us or fr-fr.",
+                "examples": [
+                  "en-us",
+                  "fr-fr"
+                ],
+                "pattern": "^[a-zA-Z]{2,3}-[a-zA-Z]{2}$",
+                "title": "Lang",
+                "type": "string",
+                "x-litescrape": {
+                  "formGroup": 2,
+                  "group": 2,
+                  "kind": "text",
+                  "label": "Language",
+                  "placeholder": "en-us",
+                  "summary": "Language-region code, such as en-us or fr-fr."
+                }
+              },
+              "num": {
+                "default": 10,
+                "description": "Maximum results after filtering, from 1 through 200.",
+                "maximum": 200,
+                "minimum": 1,
+                "title": "Num",
+                "type": "integer",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "kind": "number",
+                  "label": "Result count",
+                  "placeholder": "10",
+                  "summary": "Maximum results after filtering, from 1 through 200."
+                }
+              },
+              "property": {
+                "anyOf": [
+                  {
+                    "const": "developer",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Use developer to match developer names, ignoring case.",
+                "title": "Property",
+                "x-litescrape": {
+                  "formGroup": 1,
+                  "group": 1,
+                  "kind": "select",
+                  "label": "Search property",
+                  "options": [
+                    {
+                      "label": "Omit",
+                      "value": ""
+                    },
+                    {
+                      "label": "developer",
+                      "value": "developer"
+                    }
+                  ],
+                  "summary": "Use developer to match developer names, ignoring case."
+                }
+              },
+              "term": {
+                "description": "Search term with 1 to 2,048 UTF-8 bytes of printable text, and at most 4,096 bytes after URL encoding.",
+                "examples": [
+                  "coffee"
+                ],
+                "maxLength": 2048,
+                "minLength": 1,
+                "title": "Term",
+                "type": "string",
+                "x-litescrape": {
+                  "formGroup": 0,
+                  "group": 0,
+                  "kind": "text",
+                  "label": "Search term",
+                  "placeholder": "coffee",
+                  "summary": "Search term with 1 to 2,048 UTF-8 bytes of printable text, and at most 4,096 bytes after URL encoding."
+                },
+                "x-max-url-encoded-bytes": 4096,
+                "x-max-utf8-bytes": 2048
+              }
+            },
+            "required": [
+              "term"
+            ],
+            "title": "AppleSearchRequest",
+            "type": "object"
+          },
+          "timeout": {
+            "description": "Total request execution budget in seconds, greater than 0 and at most 90. Supply in the query string for GET or POST. page_timeout cannot extend this budget.",
+            "maximum": 90,
+            "type": "number"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "150",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.00015",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.00015 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  },
+  {
+    "tool": "get_app_store_reviews",
+    "input": {
+      "app_id": "310633997",
+      "country": "us",
+      "limit": 1
+    },
+    "contract": {
+      "api": "anyapi_post_v1_run_appstore_reviews",
+      "api_version": "b456c5bbe97f7fd045f975a4a8c0561633aaecee4becb64bc040d3176cdccb34",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "Idempotency-Key": {
+            "description": "Optional wallet idempotency key, scoped to this customer for 24 hours. When the gateway honors the key, this synchronous in-process execution can continue after the caller disconnects, bounded by its execution deadline. A completed replayable result charges normally exactly once and can be replayed without another provider run or charge. A pending duplicate returns 409 idempotency_in_progress; reuse with different request semantics returns 409 idempotency_conflict.",
+            "type": "string"
+          },
+          "allowFallbacks": {
+            "description": "Optional, default true. When false, only the sources listed in `source` may serve; the request is refused with no charge if none of them can. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+            "type": "boolean"
+          },
+          "appId": {
+            "description": "Numeric App Store app ID, the digits at the end of the app's store URL without the 'id' prefix (e.g. 310633997).",
+            "type": "string"
+          },
+          "country": {
+            "description": "Two-letter App Store storefront country code to read reviews from.",
+            "type": "string"
+          },
+          "cursor": {
+            "description": "Opaque pagination cursor from a previous response's nextCursor. Omit for the first page; pass it to fetch the next page of reviews.",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Optional. Comma-separated keys (dotted paths like `author.name` descend into nested objects) to keep on each result item: each row of the API's result list, or the `data` object itself for an API that returns one record. Keys are matched relative to that item, not against the top-level response envelope, so use `jq` to reshape the whole envelope. Shrinks the response without changing cost.",
+            "type": "string"
+          },
+          "ignoreSources": {
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves and the price is that of the dearest remaining source. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "jq": {
+            "description": "Optional. A jq expression applied to the result envelope; its output replaces `output` (multiple outputs collect into an array). Reshape freely, e.g. `jq=.data | {title, description, md: .markdown[:3500]}`. Runs sandboxed with a 250ms / 2MB budget; on failure the full result is returned with a `jqError`. Does not change cost.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Maximum number of results to return (1-100, default 100).",
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "max_cost_usd": {
+            "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price.",
+            "type": "string"
+          },
+          "max_items": {
+            "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "preferLatencyUnderMs": {
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "requireFields": {
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `helpfulVotes` or `version`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a review that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge. On a paginated walk it applies to the first page only; later pages stay with the source that page chose, at the price it was quoted.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "source": {
+            "description": "Optional. Source ids to prefer, in order, taken from this endpoint's `lanes[].source.id` in /catalog or /apis. Omit it and the cheapest source serves, with automatic failover. Listed sources are tried first in the order given, then the others, unless `allowFallbacks` is false. A single source with `allowFallbacks` false is served only by that source at its price, quoted and charged exactly, with no failover. The price is that of the dearest source that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "summary": {
+            "description": "Optional. Return only a structural outline (top-level keys, item counts, and per-field byte sizes) instead of the full data. Does not change cost.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "appId"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [
+            {
+              "default": [
+                "anonymous-chameleon-ee237f60"
+              ],
+              "id": "selected_source",
+              "location": "body",
+              "pointer": "/source",
+              "required": false,
+              "type": "array"
+            },
+            {
+              "default": false,
+              "id": "allow_fallbacks",
+              "location": "body",
+              "pointer": "/allowFallbacks",
+              "required": false,
+              "type": "boolean"
+            }
+          ],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "901",
+            "max_cost_micro_usd": "900",
+            "quantities": [],
+            "rounding": "ceil",
+            "variants": [
+              {
+                "id": "selected_source_only",
+                "label": "指定来源且关闭回退时的原厂基础费",
+                "price_micro_usd": "900",
+                "when": [
+                  {
+                    "op": "eq",
+                    "parameter": "selected_source",
+                    "value": [
+                      "anonymous-chameleon-ee237f60"
+                    ]
+                  },
+                  {
+                    "op": "eq",
+                    "parameter": "allow_fallbacks",
+                    "value": false
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  },
+  {
+    "tool": "get_google_play_reviews",
+    "input": {
+      "app_id": "com.spotify.music",
+      "limit": 1
+    },
+    "contract": {
+      "api": "anyapi_post_v1_run_playstore_reviews",
+      "api_version": "8cd8c150767303661e551cc533118592a0bf8ad482aa8a131fe4b1eca43c3948",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "Idempotency-Key": {
+            "description": "Optional wallet idempotency key, scoped to this customer for 24 hours. When the gateway honors the key, this synchronous in-process execution can continue after the caller disconnects, bounded by its execution deadline. A completed replayable result charges normally exactly once and can be replayed without another provider run or charge. A pending duplicate returns 409 idempotency_in_progress; reuse with different request semantics returns 409 idempotency_conflict.",
+            "type": "string"
+          },
+          "allowFallbacks": {
+            "description": "Optional, default true. When false, only the sources listed in `source` may serve; the request is refused with no charge if none of them can. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+            "type": "boolean"
+          },
+          "appId": {
+            "description": "Android app package name or full Google Play store URL (e.g. com.supercell.brawlstars).",
+            "type": "string"
+          },
+          "appVersion": {
+            "description": "Only return reviews left on these app versions (e.g. [\"2.24.1\", \"2.24.2\"]).",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "deviceType": {
+            "description": "Only return reviews from this device type (e.g. \"tablet\"); omit for the provider default.",
+            "enum": [
+              "mobile",
+              "tablet",
+              "chromebook"
+            ],
+            "type": "string"
+          },
+          "endDate": {
+            "description": "Only return reviews on or before this date, inclusive, in YYYY-MM-DD format (e.g. 2026-06-30).",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Optional. Comma-separated keys (dotted paths like `author.name` descend into nested objects) to keep on each result item: each row of the API's result list, or the `data` object itself for an API that returns one record. Keys are matched relative to that item, not against the top-level response envelope, so use `jq` to reshape the whole envelope. Shrinks the response without changing cost.",
+            "type": "string"
+          },
+          "ignoreSources": {
+            "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves and the price is that of the dearest remaining source. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "jq": {
+            "description": "Optional. A jq expression applied to the result envelope; its output replaces `output` (multiple outputs collect into an array). Reshape freely, e.g. `jq=.data | {title, description, md: .markdown[:3500]}`. Runs sandboxed with a 250ms / 2MB budget; on failure the full result is returned with a `jqError`. Does not change cost.",
+            "type": "string"
+          },
+          "keywords": {
+            "description": "Only return reviews whose text contains one of these keywords (e.g. [\"crash\", \"login\"]).",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "languages": {
+            "description": "Only return reviews in these ISO 639-1 languages (e.g. [\"en\", \"es\"]).",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "limit": {
+            "description": "Maximum number of results to return (1-100, default 100).",
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "max_cost_usd": {
+            "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price.",
+            "type": "string"
+          },
+          "max_items": {
+            "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "preferLatencyUnderMs": {
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "rating": {
+            "description": "Only return reviews with this exact star rating from 1 to 5 (e.g. 1); omit for all ratings.",
+            "type": "integer"
+          },
+          "recentDays": {
+            "description": "Only return reviews from the last N days (e.g. 30); omit for no time limit.",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "requireFields": {
+            "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `title` or `appId`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a review that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "sortBy": {
+            "description": "Review ordering: mostRelevant, newest, or rating (e.g. newest).",
+            "type": "string"
+          },
+          "source": {
+            "description": "Optional. Source ids to prefer, in order, taken from this endpoint's `lanes[].source.id` in /catalog or /apis. Omit it and the cheapest source serves, with automatic failover. Listed sources are tried first in the order given, then the others, unless `allowFallbacks` is false. A single source with `allowFallbacks` false is served only by that source at its price, quoted and charged exactly, with no failover. The price is that of the dearest source that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "summary": {
+            "description": "Optional. Return only a structural outline (top-level keys, item counts, and per-field byte sizes) instead of the full data. Does not change cost.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "appId"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [
+            {
+              "default": [
+                "anonymous-chameleon-ee237f60"
+              ],
+              "id": "selected_source",
+              "location": "body",
+              "pointer": "/source",
+              "required": false,
+              "type": "array"
+            },
+            {
+              "default": false,
+              "id": "allow_fallbacks",
+              "location": "body",
+              "pointer": "/allowFallbacks",
+              "required": false,
+              "type": "boolean"
+            }
+          ],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "901",
+            "max_cost_micro_usd": "900",
+            "quantities": [],
+            "rounding": "ceil",
+            "variants": [
+              {
+                "id": "selected_source_only",
+                "label": "指定来源且关闭回退时的原厂基础费",
+                "price_micro_usd": "900",
+                "when": [
+                  {
+                    "op": "eq",
+                    "parameter": "selected_source",
+                    "value": [
+                      "anonymous-chameleon-ee237f60"
+                    ]
+                  },
+                  {
+                    "op": "eq",
+                    "parameter": "allow_fallbacks",
+                    "value": false
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api; retrieved 2026-12-03. Example inputs validate the request contract; fixtures do not establish real data availability."
+  }
+]

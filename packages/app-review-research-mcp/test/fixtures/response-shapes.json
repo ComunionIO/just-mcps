@@ -1,0 +1,9 @@
+[
+  {
+    "tool": "get_google_play_reviews",
+    "hints": {
+      "itemsPath": "/data/output/data/items"
+    },
+    "evidence": "Shape derived from the authorized 2026-12-03 response; test values are synthetic."
+  }
+]
