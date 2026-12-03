@@ -105,6 +105,7 @@
 | `@openanysi/kaggle-dataset-research-mcp` | 5 | 数据集发现、数据卡与可用性研究 | [EN](../packages/kaggle-dataset-research-mcp/README.md) · [中文](../packages/kaggle-dataset-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/china-legal-research-mcp` | 6 | 中国法律条文与公开案例证据检索 | [EN](../packages/china-legal-research-mcp/README.md) · [中文](../packages/china-legal-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/crypto-market-research-mcp` | 6 | 加密资产行情与市场数据比较 | [EN](../packages/crypto-market-research-mcp/README.md) · [中文](../packages/crypto-market-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/defi-protocol-research-mcp` | 5 | DeFi 协议与 TVL 资料研究 | [EN](../packages/defi-protocol-research-mcp/README.md) · [中文](../packages/defi-protocol-research-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 

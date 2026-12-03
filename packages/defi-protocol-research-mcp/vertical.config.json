@@ -1,0 +1,65 @@
+{
+  "packageName": "@openanysi/defi-protocol-research-mcp",
+  "instructions": "Defi Protocol Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "list_protocols",
+      "api": "defillama_get_protocols",
+      "title": "List protocols",
+      "description": "List protocols. Inspect get_tool_info before this single read-only request. Protocol summaries and historical TVL retain chain/token context and observation times. TVL is not revenue, net inflows or evidence of fund safety. No transactions are submitted.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+      },
+      "inputMapping": {}
+    },
+    {
+      "name": "get_protocol_tvl",
+      "api": "defillama_get_protocol_protocol",
+      "title": "Get protocol tvl",
+      "description": "Get protocol tvl. Inspect get_tool_info before this single read-only request. Protocol summaries and historical TVL retain chain/token context and observation times. TVL is not revenue, net inflows or evidence of fund safety. No transactions are submitted.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "protocol": {
+            "description": "protocol slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "protocol"
+        ]
+      },
+      "inputMapping": {
+        "protocol": "protocol"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}
