@@ -136,6 +136,7 @@
 | `@openanysi/book-metadata-research-mcp` | 6 | 图书、版本和作者资料研究 | [EN](../packages/book-metadata-research-mcp/README.md) · [中文](../packages/book-metadata-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/dex-liquidity-research-mcp` | 6 | DEX 交易对、池子与流动性比较 | [EN](../packages/dex-liquidity-research-mcp/README.md) · [中文](../packages/dex-liquidity-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/solana-token-risk-research-mcp` | 5 | Solana 代币公开风险指标与报告核查 | [EN](../packages/solana-token-risk-research-mcp/README.md) · [中文](../packages/solana-token-risk-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/blockchain-address-research-mcp` | 6 | 地址、交易与合约公开数据研究 | [EN](../packages/blockchain-address-research-mcp/README.md) · [中文](../packages/blockchain-address-research-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 

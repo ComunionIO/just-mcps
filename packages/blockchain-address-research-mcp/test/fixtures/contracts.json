@@ -1,0 +1,251 @@
+[
+  {
+    "tool": "get_address",
+    "input": {
+      "chain_id": "1",
+      "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
+    },
+    "contract": {
+      "api": "blockscout_get_chain_id_api_v2_addresses_address_hash_param",
+      "api_version": "015b73993d0b925dc24d9683f804e2d34e2c8a7c247b6bab37723f9ccc6c4896",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "address_hash_param": {
+            "description": "Address hash in the path",
+            "type": "string"
+          },
+          "chain_id": {
+            "description": "The ID of the blockchain",
+            "type": "string"
+          }
+        },
+        "required": [
+          "address_hash_param",
+          "chain_id"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "0",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "template_only"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  },
+  {
+    "tool": "list_transactions",
+    "input": {
+      "chain_id": "1",
+      "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
+    },
+    "contract": {
+      "api": "blockscout_get_chain_id_api_v2_addresses_address_hash_param_tran",
+      "api_version": "c7e7bb77a9925c046288a89a9d6b087a435918db8d82f41fb206b1ec5e0740ac",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "address_hash_param": {
+            "description": "Address hash in the path",
+            "type": "string"
+          },
+          "block_number": {
+            "description": "Block number for paging Import profile accepts the integer branch only; other union branches are not exposed.",
+            "type": "integer"
+          },
+          "chain_id": {
+            "description": "The ID of the blockchain",
+            "type": "string"
+          },
+          "fee": {
+            "description": "Transaction fee for paging",
+            "type": "string"
+          },
+          "filter": {
+            "description": "Filter transactions by direction:\n* to - Only show transactions sent to this address\n* from - Only show transactions sent from this address\nIf omitted, all transactions involving the address are returned.",
+            "enum": [
+              "to",
+              "from"
+            ],
+            "type": "string"
+          },
+          "hash": {
+            "description": "Transaction hash for paging",
+            "type": "string"
+          },
+          "index": {
+            "description": "Transaction index for paging Import profile accepts the integer branch only; other union branches are not exposed.",
+            "type": "integer"
+          },
+          "inserted_at": {
+            "description": "Inserted at timestamp for paging (ISO8601)",
+            "type": "string"
+          },
+          "items_count": {
+            "description": "Number of items per page",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "order": {
+            "description": "Sort order:\n* asc - Ascending order\n* desc - Descending order\nShould be used together with `sort` parameter.",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "type": "string"
+          },
+          "sort": {
+            "description": "Sort results by:\n* block_number - Sort by block number\n* value - Sort by transaction value\n* fee - Sort by transaction fee\nShould be used together with `order` parameter.",
+            "enum": [
+              "block_number",
+              "value",
+              "fee"
+            ],
+            "type": "string"
+          },
+          "value": {
+            "description": "Transaction value for paging Import profile accepts the string branch only; other union branches are not exposed.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "address_hash_param",
+          "chain_id"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "0",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "template_only"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  },
+  {
+    "tool": "get_token_balances",
+    "input": {
+      "chain_id": "1",
+      "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
+    },
+    "contract": {
+      "api": "blockscout_get_chain_id_api_v2_addresses_address_hash_param_to_2",
+      "api_version": "94c9f5b46809d29ba7027bc171ee79cdc5d139808a914a406195dcd68ea021db",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "address_hash_param": {
+            "description": "Address hash in the path",
+            "type": "string"
+          },
+          "chain_id": {
+            "description": "The ID of the blockchain",
+            "type": "string"
+          }
+        },
+        "required": [
+          "address_hash_param",
+          "chain_id"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "0",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "template_only"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  }
+]
