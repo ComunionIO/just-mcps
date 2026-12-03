@@ -116,9 +116,9 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `get_nft_metadata` | `contract_address` (string, required); `refresh_cache` (boolean, optional); `token_id` (string, required); `token_type` (string, optional); `token_uri_timeout_in_ms` (integer, optional) | Get nft metadata | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `list_contract_nfts` | `contract_address` (string, required); `limit` (integer, optional); `start_token` (string, optional); `token_uri_timeout_in_ms` (integer, optional); `with_metadata` (boolean, optional) | List contract nfts | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `get_collection_owners` | `contract_address` (string, required); `page_key` (string, optional); `with_token_balances` (boolean, optional) | Get collection owners | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `get_nft_metadata` | `contract_address` (string, required); `refresh_cache` (boolean, optional); `token_id` (string, required); `token_type` (string, optional); `token_uri_timeout_in_ms` (integer, optional) | Get nft metadata | `tokenId`, `contract`, `name`, `image`；字段与完整性取决于实际来源。 |
+| `list_contract_nfts` | `contract_address` (string, required); `limit` (integer, optional); `start_token` (string, optional); `token_uri_timeout_in_ms` (integer, optional); `with_metadata` (boolean, optional) | List contract nfts | `tokenId`, `contract`, `name`, `image`；字段与完整性取决于实际来源。 |
+| `get_collection_owners` | `contract_address` (string, required); `page_key` (string, optional); `with_token_balances` (boolean, optional) | Get collection owners | `owner address strings`；字段与完整性取决于实际来源。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 

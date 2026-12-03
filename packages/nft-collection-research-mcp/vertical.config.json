@@ -87,6 +87,9 @@
         "start_token": "startToken",
         "token_uri_timeout_in_ms": "tokenUriTimeoutInMs",
         "with_metadata": "withMetadata"
+      },
+      "resultHints": {
+        "itemsPath": "/data/nfts"
       }
     },
     {
@@ -120,6 +123,9 @@
         "contract_address": "contractAddress",
         "page_key": "pageKey",
         "with_token_balances": "withTokenBalances"
+      },
+      "resultHints": {
+        "itemsPath": "/data/owners"
       }
     }
   ],

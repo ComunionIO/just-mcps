@@ -114,9 +114,9 @@ The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `get_nft_metadata` | `contract_address` (string, required); `refresh_cache` (boolean, optional); `token_id` (string, required); `token_type` (string, optional); `token_uri_timeout_in_ms` (integer, optional) | Get nft metadata | Original API response; business fields and completeness are provider-dependent. |
-| `list_contract_nfts` | `contract_address` (string, required); `limit` (integer, optional); `start_token` (string, optional); `token_uri_timeout_in_ms` (integer, optional); `with_metadata` (boolean, optional) | List contract nfts | Original API response; business fields and completeness are provider-dependent. |
-| `get_collection_owners` | `contract_address` (string, required); `page_key` (string, optional); `with_token_balances` (boolean, optional) | Get collection owners | Original API response; business fields and completeness are provider-dependent. |
+| `get_nft_metadata` | `contract_address` (string, required); `refresh_cache` (boolean, optional); `token_id` (string, required); `token_type` (string, optional); `token_uri_timeout_in_ms` (integer, optional) | Get nft metadata | `tokenId`, `contract`, `name`, `image`; fields and completeness are provider-dependent. |
+| `list_contract_nfts` | `contract_address` (string, required); `limit` (integer, optional); `start_token` (string, optional); `token_uri_timeout_in_ms` (integer, optional); `with_metadata` (boolean, optional) | List contract nfts | `tokenId`, `contract`, `name`, `image`; fields and completeness are provider-dependent. |
+| `get_collection_owners` | `contract_address` (string, required); `page_key` (string, optional); `with_token_balances` (boolean, optional) | Get collection owners | `owner address strings`; fields and completeness are provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 
