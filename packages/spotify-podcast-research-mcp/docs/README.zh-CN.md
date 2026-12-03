@@ -117,9 +117,9 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `get_podcast` | `id` (string, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `url` (string, optional) | Get podcast | `id`, `name`, `uri`, `url`, `publisher`, `description`；字段及完整性由来源决定。 |
-| `list_podcast_episodes` | `cursor` (string, optional); `id` (string, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `url` (string, optional) | List podcast episodes | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `search_spotify` | `max_cost_usd` (string, optional); `max_items` (integer, optional); `query` (string, required) | Search spotify | `id`, `name`, `uri`, `publisher`；字段及完整性由来源决定。 |
+| `get_podcast` | `id` (string, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `url` (string, optional)；`allow_fallback`（可选布尔值，默认 true）；`max_total_cost_usd`（可选正十进制 USD 字符串） | Get podcast | 字段随路径变化；备用记录可能包含 `id`, `name`, `uri`, `description`, `publisher`。 |
+| `list_podcast_episodes` | `cursor` (string, optional); `id` (string, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `url` (string, optional)；`allow_fallback`（可选布尔值，默认 true）；`max_total_cost_usd`（可选正十进制 USD 字符串） | List podcast episodes | 字段随路径变化；备用记录可能包含 `id`, `name`, `uri`, `duration`, `releaseDate`。 |
+| `search_spotify` | `max_cost_usd` (string, optional); `max_items` (integer, optional); `query` (string, required)；`allow_fallback`（可选布尔值，默认 true）；`max_total_cost_usd`（可选正十进制 USD 字符串） | Search spotify | 字段随路径变化；备用记录可能包含 `id`, `name`, `uri`, `publisher`。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 
@@ -142,9 +142,9 @@
 
 | 工具 | 备用支持范围 |
 | --- | --- |
-| `search_spotify` | 同一 Spotify 查询；原始媒体分组及覆盖可能不同。 |
-| `get_podcast` | 同一 Spotify 节目 ID 或对应节目 URL；不混用单集、专辑、艺人标识。 |
-| `list_podcast_episodes` | 同一节目的首屏单集；不互换不透明字符串与数值游标。 |
+| `search_spotify` | 字段随路径变化；备用记录可能包含 `id`, `name`, `uri`, `publisher`。 |
+| `get_podcast` | 字段随路径变化；备用记录可能包含 `id`, `name`, `uri`, `description`, `publisher`。 |
+| `list_podcast_episodes` | 字段随路径变化；备用记录可能包含 `id`, `name`, `uri`, `duration`, `releaseDate`。 |
 
 仅上述工具提供 `allow_fallback`（可选布尔值，默认 `true`）与 `max_total_cost_usd`（可选正十进制 USD 字符串，最多六位小数）。默认总额上限取已检查的主备报价较大值；已有 `max_cost_usd` 仍作为更严格限制。设置 `allow_fallback: false` 仅使用主路径。
 
@@ -193,7 +193,7 @@ Apache-2.0 软件包免费，3 个辅助工具免费免 Key；3 个数据工具�
 
 ### 会自动分页或重试吗？
 
-不会。客户端选择每一页，执行不明的请求不会自动重放。游标必须与原工具和查询条件匹配。
+客户端选择后续页面。符合条件的工具可在明确安全、未收费的失败后使用一次兼容备用；执行不明的请求不重放。游标只用于原路径及原查询条件。
 
 ### 缺少能力怎么办？
 

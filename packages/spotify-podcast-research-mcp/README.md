@@ -115,9 +115,9 @@ The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `get_podcast` | `id` (string, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `url` (string, optional) | Get podcast | `id`, `name`, `uri`, `url`, `publisher`, `description`; provider-dependent. |
-| `list_podcast_episodes` | `cursor` (string, optional); `id` (string, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `url` (string, optional) | List podcast episodes | Original API response; business fields and completeness are provider-dependent. |
-| `search_spotify` | `max_cost_usd` (string, optional); `max_items` (integer, optional); `query` (string, required) | Search spotify | `id`, `name`, `uri`, `publisher`; provider-dependent. |
+| `get_podcast` | `id` (string, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `url` (string, optional); `allow_fallback` (optional boolean, default `true`); `max_total_cost_usd` (optional positive USD string) | Get podcast | Source-dependent; backup records may include `id`, `name`, `uri`, `description`, `publisher`. |
+| `list_podcast_episodes` | `cursor` (string, optional); `id` (string, optional); `max_cost_usd` (string, optional); `max_items` (integer, optional); `url` (string, optional); `allow_fallback` (optional boolean, default `true`); `max_total_cost_usd` (optional positive USD string) | List podcast episodes | Source-dependent; backup records may include `id`, `name`, `uri`, `duration`, `releaseDate`. |
+| `search_spotify` | `max_cost_usd` (string, optional); `max_items` (integer, optional); `query` (string, required); `allow_fallback` (optional boolean, default `true`); `max_total_cost_usd` (optional positive USD string) | Search spotify | Source-dependent; backup records may include `id`, `name`, `uri`, `publisher`. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 
@@ -140,9 +140,9 @@ A compatible backup is enabled by default for `search_spotify`, `get_podcast`, `
 
 | Tool | Supported backup scope |
 | --- | --- |
-| `search_spotify` | The same Spotify search query; raw grouped media metadata and coverage may differ. |
-| `get_podcast` | The exact Spotify show ID or matching show URL; episode, album and artist IDs are not interchangeable. |
-| `list_podcast_episodes` | First-page episodes for the exact show; opaque string and numeric cursors are never exchanged. |
+| `search_spotify` | Source-dependent; backup records may include `id`, `name`, `uri`, `publisher`. |
+| `get_podcast` | Source-dependent; backup records may include `id`, `name`, `uri`, `description`, `publisher`. |
+| `list_podcast_episodes` | Source-dependent; backup records may include `id`, `name`, `uri`, `duration`, `releaseDate`. |
 
 For these tools only, `allow_fallback` is an optional boolean (default `true`); `max_total_cost_usd` is an optional positive decimal USD string with at most six decimal places. The default total ceiling is the larger inspected route quote. An existing `max_cost_usd` remains a stricter cap. Set `allow_fallback: false` to use only the primary route.
 
@@ -193,7 +193,7 @@ Your client agent writes the report. `get_workflow` supplies instructions and a 
 
 ### Does it paginate or retry automatically?
 
-No. The client selects each subsequent page, and uncertain requests are not replayed automatically. Keep cursors within their original operation and query context.
+The client chooses subsequent pages. Eligible tools can use one compatible backup after a confirmed safe, uncharged failure; uncertain requests are never replayed. Keep cursors within their original route and query context.
 
 ### What if I need another capability?
 
