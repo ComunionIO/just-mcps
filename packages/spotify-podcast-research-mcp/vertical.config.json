@@ -1,6 +1,6 @@
 {
   "packageName": "@openanysi/spotify-podcast-research-mcp",
-  "instructions": "Spotify Podcast Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "instructions": "Spotify Podcast Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically. Compatible fallbacks are enabled by default where listed in get_tool_info. Inspect both quotes. Unknown execution or billing, parameter errors and successful empty/partial results never trigger another route. Preserve sample scope and source identities.",
   "bindings": [
     {
       "name": "get_podcast",
@@ -174,7 +174,7 @@
   "workflows": [
     {
       "id": "research",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": {
         "zh": "workflows/research.zh.md",
         "en": "workflows/research.en.md"
@@ -182,11 +182,127 @@
     },
     {
       "id": "evidence_brief",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "files": {
         "zh": "workflows/evidence-brief.zh.md",
         "en": "workflows/evidence-brief.en.md"
       }
     }
-  ]
+  ],
+  "fallbacks": {
+    "search_spotify": {
+      "adapter": "spotify_search",
+      "rows": "/data/podcasts",
+      "fields": [
+        "id",
+        "name"
+      ],
+      "identity": null,
+      "scope": "The same Spotify search query; raw grouped media metadata and coverage may differ.",
+      "codes": null,
+      "binding": {
+        "name": "search_spotify_backup",
+        "api": "scrapecreators_get_v1_spotify_search",
+        "title": "Compatible read-only backup",
+        "description": "Internal alternative for the same research task.",
+        "readOnly": true,
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "query": {
+              "description": "Search query",
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "type": "object"
+        },
+        "inputMapping": {
+          "query": "query"
+        }
+      }
+    },
+    "get_podcast": {
+      "adapter": "spotify_show",
+      "rows": "/data",
+      "fields": [
+        "id",
+        "name"
+      ],
+      "identity": "spotify_show",
+      "scope": "The exact Spotify show ID or matching show URL; episode, album and artist IDs are not interchangeable.",
+      "codes": null,
+      "binding": {
+        "name": "get_podcast_backup",
+        "api": "scrapecreators_get_v1_spotify_podcast",
+        "title": "Compatible read-only backup",
+        "description": "Internal alternative for the same research task.",
+        "readOnly": true,
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "description": "Spotify podcast id. If you'd prefer to use the URL instead, you can use the url parameter instead.",
+              "type": "string"
+            },
+            "url": {
+              "description": "Spotify podcast URL. If you'd prefer to use the id instead, you can use the id parameter instead.",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "inputMapping": {
+          "id": "id",
+          "url": "url"
+        }
+      }
+    },
+    "list_podcast_episodes": {
+      "adapter": "spotify_episodes",
+      "rows": "/data/episodes",
+      "fields": [
+        "id",
+        "name"
+      ],
+      "identity": "spotify_episodes",
+      "scope": "First-page episodes for the exact show; opaque string and numeric cursors are never exchanged.",
+      "codes": null,
+      "binding": {
+        "name": "list_podcast_episodes_backup",
+        "api": "scrapecreators_get_v1_spotify_podcast_episodes",
+        "title": "Compatible read-only backup",
+        "description": "Internal alternative for the same research task.",
+        "readOnly": true,
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "cursor": {
+              "description": "Cursor returned by the previous response. Omit for the first page.",
+              "type": "number"
+            },
+            "id": {
+              "description": "Spotify podcast id. If you'd prefer to use the URL instead, you can use the url parameter instead.",
+              "type": "string"
+            },
+            "url": {
+              "description": "Spotify podcast URL. If you'd prefer to use the id instead, you can use the id parameter instead.",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "inputMapping": {
+          "cursor": "cursor",
+          "id": "id",
+          "url": "url"
+        },
+        "resultHints": {
+          "itemsPath": "/data/episodes"
+        }
+      }
+    }
+  }
 }

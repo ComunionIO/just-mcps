@@ -28,6 +28,7 @@ Search Spotify and research known podcast shows and episode metadata for content
 - [Why spotify-podcast-research-mcp?](#why-spotify-podcast-research-mcp)
 - [What You Can Build & Deliver](#what-you-can-build--deliver)
 - [Tools Reference](#tools-reference)
+- [Compatible Fallbacks](#compatible-fallbacks)
 - [Built-in Workflow Guides](#built-in-workflow-guides)
 - [End-to-End Example](#end-to-end-example)
 - [FAQ](#faq)
@@ -108,7 +109,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 ## Tools Reference
 
-The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each data tool maps to one request. The client decides subsequent calls and pages.
+The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each data tool makes one primary request; tools listed in Compatible Fallbacks can make one additional compatible request after a safe uncharged failure. The client decides other calls and pages.
 
 ### Data Tools
 
@@ -120,7 +121,7 @@ The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each 
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 
-Search results contain separate album, artist, podcast and track groups; max_items does not guarantee a per-group limit. Results may mix Spotify content types; use a verified show ID or show URL for podcast and episode metadata. No audio, transcripts, listening counts or playback/redistribution rights are included.
+Search results contain separate album, artist, podcast and track groups; max_items does not guarantee a per-group limit. Results may mix Spotify content types; use a verified show ID or show URL for podcast and episode metadata. No audio downloads, transcript retrieval, listening counts or playback/redistribution rights are provided. Media URLs in source metadata do not grant reuse rights.
 
 Both podcast lookup tools require at least one non-empty `id` or `url`; a search record with a `spotify:show:` URI supplies the show identity.
 
@@ -131,6 +132,21 @@ Both podcast lookup tools require at least one non-empty `id` or `url`; a search
 | `get_tool_info` | Required `tool_name` from the data-tool names above | Read current parameters, pricing and limits |
 | `get_workflow` | Required `workflow`; optional `language` (`zh` or `en`, default `zh`) | Return a guide; use `language: "en"` for English |
 | `search_openany_capabilities` | Required `query` (1-256 characters); optional `limit` (1-10, default 5) | Search related capabilities without executing them |
+
+
+## Compatible Fallbacks
+
+A compatible backup is enabled by default for `search_spotify`, `get_podcast`, `list_podcast_episodes`. `get_tool_info` inspects both current contracts and prices. A request makes at most two physical attempts, and switches only after a confirmed safe, uncharged failure. Unknown execution or billing, timeouts, input/authentication errors, and successful empty or partial responses do not switch routes.
+
+| Tool | Supported backup scope |
+| --- | --- |
+| `search_spotify` | The same Spotify search query; raw grouped media metadata and coverage may differ. |
+| `get_podcast` | The exact Spotify show ID or matching show URL; episode, album and artist IDs are not interchangeable. |
+| `list_podcast_episodes` | First-page episodes for the exact show; opaque string and numeric cursors are never exchanged. |
+
+For these tools only, `allow_fallback` is an optional boolean (default `true`); `max_total_cost_usd` is an optional positive decimal USD string with at most six decimal places. The default total ceiling is the larger inspected route quote. An existing `max_cost_usd` remains a stricter cap. Set `allow_fallback: false` to use only the primary route.
+
+Backup payload layouts and sampling may differ. The response preserves the original source payload and labels the backup sample. Use the presented sample and its stated scope; do not move cursors between routes or treat a different page as equivalent coverage.
 
 ## Built-in Workflow Guides
 
@@ -198,7 +214,7 @@ Keep the request ID and check the original outcome before another call. A missin
 ## Scope, Data & Billing Notes
 
 - **Execution & Billing:** Each call is inspected and executed separately. Empty results may incur a charge when the selected rule applies.
-- **Sampling & Data Boundaries:** Search results contain separate album, artist, podcast and track groups; max_items does not guarantee a per-group limit. Results may mix Spotify content types; use a verified show ID or show URL for podcast and episode metadata. No audio, transcripts, listening counts or playback/redistribution rights are included.
+- **Sampling & Data Boundaries:** Search results contain separate album, artist, podcast and track groups; max_items does not guarantee a per-group limit. Results may mix Spotify content types; use a verified show ID or show URL for podcast and episode metadata. No audio downloads, transcript retrieval, listening counts or playback/redistribution rights are provided. Media URLs in source metadata do not grant reuse rights.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
 
