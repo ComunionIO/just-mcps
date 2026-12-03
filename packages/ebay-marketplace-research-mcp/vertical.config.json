@@ -1,0 +1,255 @@
+{
+  "packageName": "@openanysi/ebay-marketplace-research-mcp",
+  "instructions": "Ebay Marketplace Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_products",
+      "api": "anyapi_post_v1_run_ebay_search",
+      "title": "Search products",
+      "description": "Search products. Inspect get_tool_info before this single read-only request. Listing search, product details and supplied-seller research are distinct operations. Asking prices are not completed-sale prices; seller IDs and store slugs must match the selected seller type.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "condition": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "description": "Filter by one or more item conditions; omit for all conditions (e.g. [\"new\", \"open_box\"])."
+          },
+          "limit": {
+            "maximum": 25,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Maximum number of results to return (1 to 25, default 25)."
+          },
+          "listing_type": {
+            "enum": [
+              "all",
+              "auction",
+              "buy_it_now"
+            ],
+            "type": "string",
+            "description": "Restrict to a listing format; omit or use all for both (e.g. buy_it_now for fixed-price only)."
+          },
+          "max_price": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "Optional maximum item price in USD."
+          },
+          "max_cost_usd": {
+            "type": "string",
+            "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price."
+          },
+          "max_items": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost."
+          },
+          "min_price": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "Optional minimum item price in USD."
+          },
+          "query": {
+            "type": "string",
+            "description": "Search keywords, e.g. \"nintendo switch\" or \"vintage levis 501\"."
+          },
+          "sort": {
+            "enum": [
+              "best_match",
+              "ending_soonest",
+              "newly_listed",
+              "price_low",
+              "price_high"
+            ],
+            "type": "string",
+            "description": "Result sort order; omit for eBay's Best Match (e.g. price_low sorts by lowest price plus shipping first)."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "inputMapping": {
+        "condition": "condition",
+        "limit": "limit",
+        "listing_type": "listingType",
+        "max_price": "maxPrice",
+        "max_cost_usd": "max_cost_usd",
+        "max_items": "max_items",
+        "min_price": "minPrice",
+        "query": "query",
+        "sort": "sort"
+      }
+    },
+    {
+      "name": "get_product",
+      "api": "anyapi_post_v1_run_ebay_product",
+      "title": "Get product",
+      "description": "Get product. Inspect get_tool_info before this single read-only request. Listing search, product details and supplied-seller research are distinct operations. Asking prices are not completed-sale prices; seller IDs and store slugs must match the selected seller type.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "max_cost_usd": {
+            "type": "string",
+            "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price."
+          },
+          "max_items": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost."
+          },
+          "url": {
+            "type": "string",
+            "description": "Full eBay listing URL (e.g. https://www.ebay.com/itm/133576802017). The marketplace is taken from the host, so an ebay.co.uk or ebay.de URL returns that site's listing and currency. Item ids come back on every row of ebay.search and ebay.sold_listings."
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "inputMapping": {
+        "max_cost_usd": "max_cost_usd",
+        "max_items": "max_items",
+        "url": "url"
+      }
+    },
+    {
+      "name": "get_seller",
+      "api": "litescrape_post_api_ebay_seller",
+      "title": "Get seller",
+      "description": "Get seller. Inspect get_tool_info before this single read-only request. Listing search, product details and supplied-seller research are distinct operations. Asking prices are not completed-sale prices; seller IDs and store slugs must match the selected seller type.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request": {
+            "additionalProperties": false,
+            "properties": {
+              "LH_ItemCondition": {
+                "anyOf": [
+                  {
+                    "maxLength": 20,
+                    "pattern": "^(?:3|4|10)(?:\\|(?:3|4|10))*$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "_ipg": {
+                "enum": [
+                  24,
+                  48,
+                  72
+                ],
+                "type": "integer"
+              },
+              "_pgn": {
+                "maximum": 2147483647,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "_sop": {
+                "enum": [
+                  1,
+                  7,
+                  10,
+                  12,
+                  15,
+                  16
+                ],
+                "type": "integer"
+              },
+              "buying_format": {
+                "enum": [
+                  0,
+                  1,
+                  2
+                ],
+                "type": "integer"
+              },
+              "ebay_domain": {
+                "enum": [
+                  "ebay.com",
+                  "ebay.co.uk",
+                  "ebay.ca",
+                  "ebay.com.au",
+                  "ebay.de",
+                  "ebay.fr",
+                  "ebay.it",
+                  "ebay.es",
+                  "ebay.at",
+                  "ebay.be",
+                  "ebay.ch",
+                  "ebay.ie",
+                  "ebay.nl",
+                  "ebay.com.hk",
+                  "ebay.com.my",
+                  "ebay.pl",
+                  "ebay.com.sg"
+                ],
+                "type": "string"
+              },
+              "free_shipping": {
+                "type": "boolean"
+              },
+              "seller_id": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.*-]{0,99}$",
+                "type": "string"
+              },
+              "type": {
+                "enum": [
+                  "user",
+                  "store"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "seller_id",
+              "type"
+            ],
+            "type": "object",
+            "description": "Request object fields are listed in this schema; preserve exact identifiers and context."
+          }
+        },
+        "required": [
+          "request"
+        ]
+      },
+      "inputMapping": {
+        "request": "body"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}
