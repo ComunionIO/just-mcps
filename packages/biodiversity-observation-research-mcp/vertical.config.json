@@ -1,0 +1,294 @@
+{
+  "packageName": "@openanysi/biodiversity-observation-research-mcp",
+  "instructions": "Biodiversity Observation Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_occurrences",
+      "api": "apish_get_gbif_v1_occurrences",
+      "title": "Search occurrences",
+      "description": "Search occurrences. Inspect get_tool_info before this atomic read-only request. Occurrence samples, species media and an individual observation are separate records. Preserve taxon, coordinates, date, license and geographic uncertainty. An observation is not proof of absence elsewhere or unrestricted media reuse.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "basis_of_record": {
+            "description": "Basis of record.",
+            "type": "string"
+          },
+          "catalog_number": {
+            "description": "Catalog number.",
+            "type": "string"
+          },
+          "continent": {
+            "description": "Continent.",
+            "type": "string"
+          },
+          "coordinate_uncertainty": {
+            "description": "Coordinate uncertainty.",
+            "type": "string"
+          },
+          "country": {
+            "description": "Country.",
+            "type": "string"
+          },
+          "dataset_key": {
+            "description": "Dataset key.",
+            "type": "string"
+          },
+          "depth": {
+            "description": "Depth.",
+            "type": "string"
+          },
+          "elevation": {
+            "description": "Elevation.",
+            "type": "string"
+          },
+          "establishment_means": {
+            "description": "Establishment means.",
+            "type": "string"
+          },
+          "event_date": {
+            "description": "Event date.",
+            "type": "string"
+          },
+          "facet": {
+            "description": "Facet.",
+            "type": "string"
+          },
+          "facet_limit": {
+            "description": "Facet limit.",
+            "type": "integer"
+          },
+          "gadm_gid": {
+            "description": "Gadm gid.",
+            "type": "string"
+          },
+          "geometry": {
+            "description": "Geometry.",
+            "type": "string"
+          },
+          "has_coordinate": {
+            "description": "Has coordinate.",
+            "type": "boolean"
+          },
+          "has_geospatial_issue": {
+            "description": "Has geospatial issue.",
+            "type": "boolean"
+          },
+          "institution_code": {
+            "description": "Institution code.",
+            "type": "string"
+          },
+          "iucn_category": {
+            "description": "Iucn category.",
+            "type": "string"
+          },
+          "lat": {
+            "description": "Lat.",
+            "type": "number"
+          },
+          "license": {
+            "description": "License.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Limit.",
+            "type": "integer"
+          },
+          "lon": {
+            "description": "Lon.",
+            "type": "number"
+          },
+          "media_type": {
+            "description": "Media type.",
+            "type": "string"
+          },
+          "month": {
+            "description": "Month.",
+            "type": "string"
+          },
+          "occurrence_status": {
+            "description": "Occurrence status.",
+            "type": "string"
+          },
+          "offset": {
+            "description": "Offset.",
+            "type": "integer"
+          },
+          "output": {
+            "description": "Output.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "publishing_country": {
+            "description": "Publishing country.",
+            "type": "string"
+          },
+          "publishing_org": {
+            "description": "Publishing org.",
+            "type": "string"
+          },
+          "query": {
+            "description": "Query.",
+            "type": "string"
+          },
+          "radius_km": {
+            "description": "Radius km.",
+            "type": "number"
+          },
+          "scientific_name": {
+            "description": "Scientific name.",
+            "type": "string"
+          },
+          "state_province": {
+            "description": "State province.",
+            "type": "string"
+          },
+          "taxon_key": {
+            "description": "Taxon key.",
+            "type": "string"
+          },
+          "year": {
+            "description": "Year.",
+            "type": "string"
+          }
+        },
+        "required": []
+      },
+      "inputMapping": {
+        "basis_of_record": "basis_of_record",
+        "catalog_number": "catalog_number",
+        "continent": "continent",
+        "coordinate_uncertainty": "coordinate_uncertainty",
+        "country": "country",
+        "dataset_key": "dataset_key",
+        "depth": "depth",
+        "elevation": "elevation",
+        "establishment_means": "establishment_means",
+        "event_date": "event_date",
+        "facet": "facet",
+        "facet_limit": "facet_limit",
+        "gadm_gid": "gadm_gid",
+        "geometry": "geometry",
+        "has_coordinate": "has_coordinate",
+        "has_geospatial_issue": "has_geospatial_issue",
+        "institution_code": "institution_code",
+        "iucn_category": "iucn_category",
+        "lat": "lat",
+        "license": "license",
+        "limit": "limit",
+        "lon": "lon",
+        "media_type": "media_type",
+        "month": "month",
+        "occurrence_status": "occurrence_status",
+        "offset": "offset",
+        "output": "output",
+        "publishing_country": "publishing_country",
+        "publishing_org": "publishing_org",
+        "query": "q",
+        "radius_km": "radius_km",
+        "scientific_name": "scientific_name",
+        "state_province": "state_province",
+        "taxon_key": "taxon_key",
+        "year": "year"
+      }
+    },
+    {
+      "name": "get_species_media",
+      "api": "apish_get_gbif_v1_species_media",
+      "title": "Get species media",
+      "description": "Get species media. Inspect get_tool_info before this atomic read-only request. Occurrence samples, species media and an individual observation are separate records. Preserve taxon, coordinates, date, license and geographic uncertainty. An observation is not proof of absence elsewhere or unrestricted media reuse.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "description": "Key.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Limit.",
+            "type": "integer"
+          },
+          "offset": {
+            "description": "Offset.",
+            "type": "integer"
+          },
+          "output": {
+            "description": "Output.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "key"
+        ]
+      },
+      "inputMapping": {
+        "key": "key",
+        "limit": "limit",
+        "offset": "offset",
+        "output": "output"
+      }
+    },
+    {
+      "name": "get_observation",
+      "api": "apish_get_inaturalist_v1_observation",
+      "title": "Get observation",
+      "description": "Get observation. Inspect get_tool_info before this atomic read-only request. Occurrence samples, species media and an individual observation are separate records. Preserve taxon, coordinates, date, license and geographic uncertainty. An observation is not proof of absence elsewhere or unrestricted media reuse.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "Id.",
+            "type": "string"
+          },
+          "output": {
+            "description": "Output.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "inputMapping": {
+        "id": "id",
+        "output": "output"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}

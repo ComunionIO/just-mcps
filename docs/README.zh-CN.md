@@ -130,6 +130,7 @@
 | `@openanysi/stackoverflow-question-research-mcp` | 4 | 按标签搜索 Stack Overflow 问题并整理问题线索 | [EN](../packages/stackoverflow-question-research-mcp/README.md) · [中文](../packages/stackoverflow-question-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/web-content-extraction-mcp` | 6 | URL 正文和结构化网页信息读取 | [EN](../packages/web-content-extraction-mcp/README.md) · [中文](../packages/web-content-extraction-mcp/docs/README.zh-CN.md) |
 | `@openanysi/wikipedia-source-research-mcp` | 6 | 百科条目、引用关系与背景研究 | [EN](../packages/wikipedia-source-research-mcp/README.md) · [中文](../packages/wikipedia-source-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/biodiversity-observation-research-mcp` | 6 | 物种与生物多样性观察数据研究 | [EN](../packages/biodiversity-observation-research-mcp/README.md) · [中文](../packages/biodiversity-observation-research-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 

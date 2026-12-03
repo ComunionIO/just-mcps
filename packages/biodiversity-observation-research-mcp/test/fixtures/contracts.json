@@ -1,0 +1,466 @@
+[
+  {
+    "tool": "search_occurrences",
+    "input": {
+      "country": "US",
+      "limit": 1,
+      "output": "json",
+      "scientific_name": "Puma concolor"
+    },
+    "contract": {
+      "api": "apish_get_gbif_v1_occurrences",
+      "api_version": "cb658218d63698ce536e1de0cab7f38b6bd06ee316fcb752d108dee8f91237ff",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "basis_of_record": {
+            "description": "preserved_specimen, fossil_specimen, living_specimen, observation, human_observation, machine_observation, material_sample, material_citation, occurrence.",
+            "type": "string"
+          },
+          "catalog_number": {
+            "description": "Catalogue number(s).",
+            "type": "string"
+          },
+          "continent": {
+            "description": "Continent(s): africa, antarctica, asia, oceania, europe, north_america, south_america.",
+            "type": "string"
+          },
+          "coordinate_uncertainty": {
+            "description": "Coordinate uncertainty in m or range.",
+            "type": "string"
+          },
+          "country": {
+            "description": "Country code(s) where recorded (ISO 2-letter).",
+            "type": "string"
+          },
+          "dataset_key": {
+            "description": "Dataset key(s).",
+            "type": "string"
+          },
+          "depth": {
+            "description": "Depth in m or range.",
+            "type": "string"
+          },
+          "elevation": {
+            "description": "Elevation in m or range.",
+            "type": "string"
+          },
+          "establishment_means": {
+            "description": "native, introduced, vagrant, uncertain...",
+            "type": "string"
+          },
+          "event_date": {
+            "description": "Date or range, YYYY[-MM[-DD]][,YYYY...].",
+            "type": "string"
+          },
+          "facet": {
+            "description": "Count by field(s): basisOfRecord, country, publishingCountry, continent, datasetKey, publishingOrg, institutionCode, year, month, kingdomKey ... speciesKey, taxonKey, iucnRedListCategory, establishmentMeans, license, mediaType, issue, stateProvince, occurrenceStatus, protocol.",
+            "type": "string"
+          },
+          "facet_limit": {
+            "description": "Values per facet, 1-200 (default 20).",
+            "type": "integer"
+          },
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "gadm_gid": {
+            "description": "GADM area id(s), e.g. USA.5_1.",
+            "type": "string"
+          },
+          "geometry": {
+            "description": "WKT POLYGON (counter-clockwise).",
+            "type": "string"
+          },
+          "has_coordinate": {
+            "description": "Has coordinates.",
+            "type": "boolean"
+          },
+          "has_geospatial_issue": {
+            "description": "Has (or has no) coordinate issues.",
+            "type": "boolean"
+          },
+          "institution_code": {
+            "description": "Institution code(s).",
+            "type": "string"
+          },
+          "iucn_category": {
+            "description": "IUCN category code(s): EX, EW, CR, EN, VU, NT, LC, DD, NE.",
+            "type": "string"
+          },
+          "lat": {
+            "description": "Centre latitude (with lon and radius_km).",
+            "type": "number"
+          },
+          "license": {
+            "description": "cc0_1_0, cc_by_4_0, cc_by_nc_4_0.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Records per page, 0-20 (default 10; 0 for counts and facets only).",
+            "type": "integer"
+          },
+          "lon": {
+            "description": "Centre longitude.",
+            "type": "number"
+          },
+          "media_type": {
+            "description": "Has media: stillimage, movingimage, sound.",
+            "type": "string"
+          },
+          "month": {
+            "description": "Month or range.",
+            "type": "string"
+          },
+          "occurrence_status": {
+            "description": "present or absent.",
+            "type": "string"
+          },
+          "offset": {
+            "description": "Records to skip.",
+            "type": "integer"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "publishing_country": {
+            "description": "Publisher's country code(s).",
+            "type": "string"
+          },
+          "publishing_org": {
+            "description": "Publisher key(s).",
+            "type": "string"
+          },
+          "q": {
+            "description": "Free text.",
+            "type": "string"
+          },
+          "radius_km": {
+            "description": "Radius in km, up to 1000 (default 10).",
+            "type": "number"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "With output=csv|ndjson: the top-level list to turn into rows (e.g. `reviews`), or `.` for the whole object as one row.",
+            "type": "string"
+          },
+          "scientific_name": {
+            "description": "Scientific name.",
+            "type": "string"
+          },
+          "state_province": {
+            "description": "State or province name(s).",
+            "type": "string"
+          },
+          "taxon_key": {
+            "description": "GBIF taxon key(s).",
+            "type": "string"
+          },
+          "year": {
+            "description": "Year or range, e.g. 2020 or 2000,2020.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  },
+  {
+    "tool": "get_species_media",
+    "input": {
+      "key": "2435099",
+      "limit": 1,
+      "output": "json"
+    },
+    "contract": {
+      "api": "apish_get_gbif_v1_species_media",
+      "api_version": "3988154bb2c0c1f89fbb4b9e9f7c654d6467893aa544a1d038d31d79e13720f8",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "key": {
+            "description": "GBIF species key or link.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Results per page, 1-500 (default 50).",
+            "type": "integer"
+          },
+          "offset": {
+            "description": "Results to skip.",
+            "type": "integer"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "With output=csv|ndjson: the top-level list to turn into rows (e.g. `reviews`), or `.` for the whole object as one row.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  },
+  {
+    "tool": "get_observation",
+    "input": {
+      "id": "100000000",
+      "output": "json"
+    },
+    "contract": {
+      "api": "apish_get_inaturalist_v1_observation",
+      "api_version": "a81e82fb883565755e0edc7b6973924feaedcb0ab144082c21372f411d38f173",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "id": {
+            "description": "Observation id or an inaturalist.org/observations link.",
+            "type": "string"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON are not supported.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "With output=csv|ndjson: the top-level list to turn into rows (e.g. `reviews`), or `.` for the whole object as one row.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  }
+]
