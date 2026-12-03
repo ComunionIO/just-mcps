@@ -114,8 +114,8 @@ The server exposes **5 tools**: 2 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `get_forecast` | `current` (string, optional); `daily` (string, optional); `end_date` (string, optional); `forecast_days` (integer, optional); `hourly` (string, optional); `latitude` (string, required); `longitude` (string, required); `past_days` (integer, optional); `precipitation_unit` (string, optional; mm, inch); `start_date` (string, optional); `temperature_unit` (string, optional; celsius, fahrenheit); `timezone` (string, optional); `wind_speed_unit` (string, optional; kmh, ms, mph, kn) | Get forecast | Original API response; business fields and completeness are provider-dependent. |
-| `get_us_hourly_forecast` | `grid` (string, required); `office` (string, required) | Get us hourly forecast | Original API response; business fields and completeness are provider-dependent. |
+| `get_forecast` | `current` (string, optional); `daily` (string, optional); `end_date` (string, optional); `forecast_days` (integer, optional); `hourly` (string, optional); `latitude` (string, required); `longitude` (string, required); `past_days` (integer, optional); `precipitation_unit` (string, optional; mm, inch); `start_date` (string, optional); `temperature_unit` (string, optional; celsius, fahrenheit); `timezone` (string, optional); `wind_speed_unit` (string, optional; kmh, ms, mph, kn) | Get forecast | `latitude`, `longitude`, `current`, `current_units`, `timezone`; fields and completeness are provider-dependent. |
+| `get_us_hourly_forecast` | `grid` (string, required); `office` (string, required) | Get us hourly forecast | `startTime`, `endTime`, `temperature`, `windSpeed`; fields and completeness are provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 

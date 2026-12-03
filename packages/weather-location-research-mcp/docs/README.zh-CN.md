@@ -116,8 +116,8 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `get_forecast` | `current` (string, optional); `daily` (string, optional); `end_date` (string, optional); `forecast_days` (integer, optional); `hourly` (string, optional); `latitude` (string, required); `longitude` (string, required); `past_days` (integer, optional); `precipitation_unit` (string, optional; mm, inch); `start_date` (string, optional); `temperature_unit` (string, optional; celsius, fahrenheit); `timezone` (string, optional); `wind_speed_unit` (string, optional; kmh, ms, mph, kn) | Get forecast | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `get_us_hourly_forecast` | `grid` (string, required); `office` (string, required) | Get us hourly forecast | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `get_forecast` | `current` (string, optional); `daily` (string, optional); `end_date` (string, optional); `forecast_days` (integer, optional); `hourly` (string, optional); `latitude` (string, required); `longitude` (string, required); `past_days` (integer, optional); `precipitation_unit` (string, optional; mm, inch); `start_date` (string, optional); `temperature_unit` (string, optional; celsius, fahrenheit); `timezone` (string, optional); `wind_speed_unit` (string, optional; kmh, ms, mph, kn) | Get forecast | `latitude`, `longitude`, `current`, `current_units`, `timezone`；字段与完整性取决于实际来源。 |
+| `get_us_hourly_forecast` | `grid` (string, required); `office` (string, required) | Get us hourly forecast | `startTime`, `endTime`, `temperature`, `windSpeed`；字段与完整性取决于实际来源。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 

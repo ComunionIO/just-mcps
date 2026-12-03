@@ -131,6 +131,9 @@
       "inputMapping": {
         "grid": "grid",
         "office": "office"
+      },
+      "resultHints": {
+        "itemsPath": "/data/properties/periods"
       }
     }
   ],
