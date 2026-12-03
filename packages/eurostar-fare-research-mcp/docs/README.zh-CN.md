@@ -116,7 +116,7 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `search_trains` | `adults` (integer, optional); `child_ages` (string, optional); `children` (integer, optional); `travel_class` (string, optional); `currency` (string, optional; GBP, EUR, USD); `date` (string, optional); `days_ahead` (integer, optional); `from` (string, required); `infants` (integer, optional); `max_changes` (integer, optional); `output` (string, optional; json); `return_date` (string, optional); `return_days_ahead` (integer, optional); `senior_ages` (string, optional); `seniors` (integer, optional); `to` (string, required); `youth_ages` (string, optional); `youths` (integer, optional) | Search trains | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `search_trains` | `adults` (integer, optional); `child_ages` (string, optional); `children` (integer, optional); `travel_class` (string, optional); `currency` (string, optional; GBP, EUR, USD); `date` (string, optional); `days_ahead` (integer, optional); `from` (string, required); `infants` (integer, optional); `max_changes` (integer, optional); `output` (string, optional; json); `return_date` (string, optional); `return_days_ahead` (integer, optional); `senior_ages` (string, optional); `seniors` (integer, optional); `to` (string, required); `youth_ages` (string, optional); `youths` (integer, optional) | Search trains | `departure_time`, `arrival_time`, `currency`, `trains`；字段与完整性取决于实际来源。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 
