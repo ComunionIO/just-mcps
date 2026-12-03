@@ -1,0 +1,319 @@
+[
+  {
+    "tool": "search_businesses",
+    "input": {
+      "category": "saas",
+      "output": "json",
+      "page": 1,
+      "sort": "relevance"
+    },
+    "contract": {
+      "api": "apish_get_flippa_v1_search",
+      "api_version": "a5c0675916bbc9803a545d13bef5fea41bd6118c9f2b3ce86fcf12fd40a263be",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "age_max": {
+            "description": "Maximum age (years).",
+            "type": "number"
+          },
+          "age_min": {
+            "description": "Minimum age (years).",
+            "type": "number"
+          },
+          "category": {
+            "description": "Categories, comma-separated: ai-apps-and-tools, amazon-fba, amazon-kdp, android-apps, content, crypto-and-blockchain, digital-agencies, domain, ecommerce, ios-apps, marketplaces, newsletters, other, plugins-and-extensions, projects-and-concepts, saas, services, social-media-accounts, youtube-channels.",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "industry": {
+            "description": "Industries, comma-separated: automotive, business, design-and-style, education, electronics, entertainment, food-and-drink, general-knowledge, health-and-beauty, hobbies-and-games, home-and-garden, internet, lifestyle, sports-and-outdoor, travel.",
+            "type": "string"
+          },
+          "managed_by": {
+            "description": "flippa_broker, partner_broker or owner (comma-separated).",
+            "type": "string"
+          },
+          "monthly_downloads_min": {
+            "description": "Minimum monthly downloads (apps).",
+            "type": "number"
+          },
+          "monthly_page_views_min": {
+            "description": "Minimum monthly page views.",
+            "type": "number"
+          },
+          "monthly_profit_max": {
+            "description": "Maximum monthly profit.",
+            "type": "number"
+          },
+          "monthly_profit_min": {
+            "description": "Minimum monthly profit.",
+            "type": "number"
+          },
+          "monthly_revenue_max": {
+            "description": "Maximum monthly revenue.",
+            "type": "number"
+          },
+          "monthly_revenue_min": {
+            "description": "Minimum monthly revenue.",
+            "type": "number"
+          },
+          "monthly_uniques_min": {
+            "description": "Minimum monthly unique visitors.",
+            "type": "number"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "Page number, starting at 1. Pass `next_page` back as `page`; it is null on the last page.",
+            "type": "integer"
+          },
+          "price_max": {
+            "description": "Maximum price (USD).",
+            "type": "number"
+          },
+          "price_min": {
+            "description": "Minimum price (USD).",
+            "type": "number"
+          },
+          "profit_multiple_max": {
+            "description": "Maximum profit multiple.",
+            "type": "number"
+          },
+          "profit_multiple_min": {
+            "description": "Minimum profit multiple.",
+            "type": "number"
+          },
+          "q": {
+            "description": "Keyword.",
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "Native CSV/NDJSON record selector; it has no effect on this JSON-only product.",
+            "type": "string"
+          },
+          "revenue_multiple_max": {
+            "description": "Maximum revenue multiple.",
+            "type": "number"
+          },
+          "revenue_multiple_min": {
+            "description": "Minimum revenue multiple.",
+            "type": "number"
+          },
+          "sale_method": {
+            "description": "auction or classified (comma-separated).",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Sort order.",
+            "enum": [
+              "relevance",
+              "newest",
+              "lowest_price",
+              "highest_price",
+              "most_profitable",
+              "most_active",
+              "ending_soonest"
+            ],
+            "type": "string"
+          },
+          "status": {
+            "description": "open (default) or won (sold).",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  },
+  {
+    "tool": "get_acquisition_listing",
+    "input": {
+      "output": "json",
+      "url": "https://app.acquire.com/public/g2kofdjbud-all-in-one-cloud-erp-pos-for-brazilian-smbs-with-native-mercado-livre-fiscal-automation"
+    },
+    "contract": {
+      "api": "apish_get_acquire_v1_listing",
+      "api_version": "b10a11221d3ee0b77965f16218ff21c92c7161a2d4e22e319905359e8bcdc9d1",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "fields": {
+            "description": "Comma-separated fields to return, e.g. `posts.id,posts.title`. Call metadata is always included.",
+            "type": "string"
+          },
+          "fresh": {
+            "description": "1 skips the 24-hour cache and fetches live.",
+            "enum": [
+              "1"
+            ],
+            "type": "string"
+          },
+          "id": {
+            "description": "Listing id (the part before the first dash in the link).",
+            "type": "string"
+          },
+          "latest": {
+            "description": "`true`: the most recently updated public listing.",
+            "type": "boolean"
+          },
+          "output": {
+            "description": "JSON only for this OpenAny product. Omit output or use json; CSV and NDJSON exports are not exposed.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "raw": {
+            "description": "0 leaves out the bulky `raw` source blocks (often 10-30x smaller).",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "type": "string"
+          },
+          "records": {
+            "description": "Native CSV/NDJSON record selector; it has no effect on this JSON-only product.",
+            "type": "string"
+          },
+          "url": {
+            "description": "Listing link, e.g. `https://app.acquire.com/public/<id-title>`. Give `url`, `id` or `latest`.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "exists",
+          "pointer": "/credits_used",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "0",
+            "max_cost_micro_usd": "2000",
+            "quantities": [
+              {
+                "id": "upstream_credits",
+                "label": "Actual API.SH credits consumed",
+                "max_quantity": "1",
+                "measure": "value",
+                "pointer": "/credits_used",
+                "price_micro_usd": "2000",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "credit",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-03. Inputs are documented examples or explicitly identified public references; offline fixtures do not establish business success."
+  }
+]

@@ -1,0 +1,251 @@
+{
+  "packageName": "@openanysi/startup-acquisition-research-mcp",
+  "instructions": "Startup Acquisition Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_businesses",
+      "api": "apish_get_flippa_v1_search",
+      "title": "Search businesses",
+      "description": "Search businesses. Inspect get_tool_info before this atomic read-only request. Research website and company-for-sale listings. Separate asking price, reported revenue, profit, period and seller claims. Discovery and exact/explicitly latest acquisition listings are separate tools; no valuation certification, negotiation or purchase.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "age_max": {
+            "description": "Age max.",
+            "type": "number"
+          },
+          "age_min": {
+            "description": "Age min.",
+            "type": "number"
+          },
+          "category": {
+            "description": "Category.",
+            "type": "string"
+          },
+          "industry": {
+            "description": "Industry.",
+            "type": "string"
+          },
+          "managed_by": {
+            "description": "Managed by.",
+            "type": "string"
+          },
+          "monthly_downloads_min": {
+            "description": "Monthly downloads min.",
+            "type": "number"
+          },
+          "monthly_page_views_min": {
+            "description": "Monthly page views min.",
+            "type": "number"
+          },
+          "monthly_profit_max": {
+            "description": "Monthly profit max.",
+            "type": "number"
+          },
+          "monthly_profit_min": {
+            "description": "Monthly profit min.",
+            "type": "number"
+          },
+          "monthly_revenue_max": {
+            "description": "Monthly revenue max.",
+            "type": "number"
+          },
+          "monthly_revenue_min": {
+            "description": "Monthly revenue min.",
+            "type": "number"
+          },
+          "monthly_uniques_min": {
+            "description": "Monthly uniques min.",
+            "type": "number"
+          },
+          "output": {
+            "description": "Output.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "description": "Page.",
+            "type": "integer"
+          },
+          "price_max": {
+            "description": "Price max.",
+            "type": "number"
+          },
+          "price_min": {
+            "description": "Price min.",
+            "type": "number"
+          },
+          "profit_multiple_max": {
+            "description": "Profit multiple max.",
+            "type": "number"
+          },
+          "profit_multiple_min": {
+            "description": "Profit multiple min.",
+            "type": "number"
+          },
+          "query": {
+            "description": "Query.",
+            "type": "string"
+          },
+          "revenue_multiple_max": {
+            "description": "Revenue multiple max.",
+            "type": "number"
+          },
+          "revenue_multiple_min": {
+            "description": "Revenue multiple min.",
+            "type": "number"
+          },
+          "sale_method": {
+            "description": "Sale method.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Sort.",
+            "enum": [
+              "relevance",
+              "newest",
+              "lowest_price",
+              "highest_price",
+              "most_profitable",
+              "most_active",
+              "ending_soonest"
+            ],
+            "type": "string"
+          },
+          "status": {
+            "description": "Status.",
+            "type": "string"
+          }
+        },
+        "required": []
+      },
+      "inputMapping": {
+        "age_max": "age_max",
+        "age_min": "age_min",
+        "category": "category",
+        "industry": "industry",
+        "managed_by": "managed_by",
+        "monthly_downloads_min": "monthly_downloads_min",
+        "monthly_page_views_min": "monthly_page_views_min",
+        "monthly_profit_max": "monthly_profit_max",
+        "monthly_profit_min": "monthly_profit_min",
+        "monthly_revenue_max": "monthly_revenue_max",
+        "monthly_revenue_min": "monthly_revenue_min",
+        "monthly_uniques_min": "monthly_uniques_min",
+        "output": "output",
+        "page": "page",
+        "price_max": "price_max",
+        "price_min": "price_min",
+        "profit_multiple_max": "profit_multiple_max",
+        "profit_multiple_min": "profit_multiple_min",
+        "query": "q",
+        "revenue_multiple_max": "revenue_multiple_max",
+        "revenue_multiple_min": "revenue_multiple_min",
+        "sale_method": "sale_method",
+        "sort": "sort",
+        "status": "status"
+      }
+    },
+    {
+      "name": "get_acquisition_listing",
+      "api": "apish_get_acquire_v1_listing",
+      "title": "Get acquisition listing",
+      "description": "Get acquisition listing. Inspect get_tool_info before this atomic read-only request. Research website and company-for-sale listings. Separate asking price, reported revenue, profit, period and seller claims. Discovery and exact/explicitly latest acquisition listings are separate tools; no valuation certification, negotiation or purchase.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "Id.",
+            "type": "string"
+          },
+          "latest": {
+            "description": "Latest.",
+            "type": "boolean"
+          },
+          "output": {
+            "description": "Output.",
+            "enum": [
+              "json"
+            ],
+            "type": "string"
+          },
+          "url": {
+            "description": "Url.",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "anyOf": [
+          {
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "description": "Id.",
+                "type": "string"
+              }
+            }
+          },
+          {
+            "required": [
+              "url"
+            ],
+            "properties": {
+              "url": {
+                "description": "Url.",
+                "type": "string"
+              }
+            }
+          },
+          {
+            "required": [
+              "latest"
+            ],
+            "properties": {
+              "latest": {
+                "description": "Latest.",
+                "type": "boolean",
+                "const": true
+              }
+            }
+          }
+        ]
+      },
+      "inputMapping": {
+        "id": "id",
+        "latest": "latest",
+        "output": "output",
+        "url": "url"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}
