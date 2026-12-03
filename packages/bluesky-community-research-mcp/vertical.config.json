@@ -1,0 +1,130 @@
+{
+  "packageName": "@openanysi/bluesky-community-research-mcp",
+  "instructions": "Bluesky Community Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "get_profile",
+      "api": "anyapi_post_v1_run_bluesky_profile",
+      "title": "Get profile",
+      "description": "Get profile. Inspect get_tool_info before this atomic read-only request. Known Bluesky handles and exact post URLs only; there is no platform-wide discovery tool. Keep author DID, handle and post URI distinct. No posting, private feeds or account automation.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "handle": {
+            "description": "Handle.",
+            "type": "string"
+          },
+          "max_cost_usd": {
+            "description": "Max cost usd.",
+            "type": "string"
+          },
+          "max_items": {
+            "description": "Max items.",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "handle"
+        ]
+      },
+      "inputMapping": {
+        "handle": "handle",
+        "max_cost_usd": "max_cost_usd",
+        "max_items": "max_items"
+      }
+    },
+    {
+      "name": "list_user_posts",
+      "api": "anyapi_post_v1_run_bluesky_user_posts",
+      "title": "List user posts",
+      "description": "List user posts. Inspect get_tool_info before this atomic read-only request. Known Bluesky handles and exact post URLs only; there is no platform-wide discovery tool. Keep author DID, handle and post URI distinct. No posting, private feeds or account automation.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "handle": {
+            "description": "Handle.",
+            "type": "string"
+          },
+          "max_cost_usd": {
+            "description": "Max cost usd.",
+            "type": "string"
+          },
+          "max_items": {
+            "description": "Max items.",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "handle"
+        ]
+      },
+      "inputMapping": {
+        "handle": "handle",
+        "max_cost_usd": "max_cost_usd",
+        "max_items": "max_items"
+      }
+    },
+    {
+      "name": "get_post",
+      "api": "anyapi_post_v1_run_bluesky_post",
+      "title": "Get post",
+      "description": "Get post. Inspect get_tool_info before this atomic read-only request. Known Bluesky handles and exact post URLs only; there is no platform-wide discovery tool. Keep author DID, handle and post URI distinct. No posting, private feeds or account automation.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "max_cost_usd": {
+            "description": "Max cost usd.",
+            "type": "string"
+          },
+          "max_items": {
+            "description": "Max items.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "url": {
+            "description": "Url.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "inputMapping": {
+        "max_cost_usd": "max_cost_usd",
+        "max_items": "max_items",
+        "url": "url"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}

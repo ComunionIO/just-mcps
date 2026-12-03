@@ -114,6 +114,7 @@ English | [简体中文](docs/README.zh-CN.md)
 | `@openanysi/us-market-catalyst-research-mcp` | 7 | Research US stock analyst rating changes, M&A and FDA calendars, and unusual options activity. | [EN](packages/us-market-catalyst-research-mcp/README.md) · [中文](packages/us-market-catalyst-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/hiring-signal-research-mcp` | 5 | Research company hiring signals and available public business changes. | [EN](packages/hiring-signal-research-mcp/README.md) · [中文](packages/hiring-signal-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/threads-conversation-research-mcp` | 6 | Research Threads posts and public profiles for conversation briefs. | [EN](packages/threads-conversation-research-mcp/README.md) · [中文](packages/threads-conversation-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/bluesky-community-research-mcp` | 6 | Research known Bluesky profiles and their public posts for community analysis. | [EN](packages/bluesky-community-research-mcp/README.md) · [中文](packages/bluesky-community-research-mcp/docs/README.zh-CN.md) |
 
 ## Quick Start
 
