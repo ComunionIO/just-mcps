@@ -106,6 +106,7 @@ English | [简体中文](docs/README.zh-CN.md)
 | `@openanysi/china-legal-research-mcp` | 6 | Research Chinese legal provisions and available case records with jurisdiction and source context. | [EN](packages/china-legal-research-mcp/README.md) · [中文](packages/china-legal-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/crypto-market-research-mcp` | 6 | Research cryptocurrency market metadata and available historical observations. | [EN](packages/crypto-market-research-mcp/README.md) · [中文](packages/crypto-market-research-mcp/docs/README.zh-CN.md) |
 | `@openanysi/defi-protocol-research-mcp` | 5 | Research DeFi protocol metadata and available TVL observations. | [EN](packages/defi-protocol-research-mcp/README.md) · [中文](packages/defi-protocol-research-mcp/docs/README.zh-CN.md) |
+| `@openanysi/remote-job-research-mcp` | 5 | Research public remote-job listings for supplied role and location criteria. | [EN](packages/remote-job-research-mcp/README.md) · [中文](packages/remote-job-research-mcp/docs/README.zh-CN.md) |
 
 ## Quick Start
 

@@ -1,0 +1,118 @@
+{
+  "packageName": "@openanysi/remote-job-research-mcp",
+  "instructions": "Remote Job Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_remoteok_jobs",
+      "api": "treg_post_call_crawl4ai_remoteok_search_jobs",
+      "title": "Search remoteok jobs",
+      "description": "Search remoteok jobs. Inspect get_tool_info before this single read-only request. Two independent public job sources provide bounded listing samples. Keep source and application links, geography and publication date. Listings may have closed; no application or employer outreach is performed.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request": {
+            "additionalProperties": false,
+            "description": "Request object fields are listed in this schema; preserve exact identifiers and context.",
+            "properties": {
+              "keyword": {
+                "description": "default ",
+                "type": "string"
+              },
+              "limit": {
+                "description": "default 25",
+                "type": "integer"
+              },
+              "tag": {
+                "description": "default ",
+                "type": "string"
+              }
+            },
+            "required": [],
+            "type": "object"
+          }
+        },
+        "required": [
+          "request"
+        ]
+      },
+      "inputMapping": {
+        "request": "body"
+      }
+    },
+    {
+      "name": "search_weworkremotely_jobs",
+      "api": "treg_post_call_crawl4ai_weworkremotely_search_jobs",
+      "title": "Search weworkremotely jobs",
+      "description": "Search weworkremotely jobs. Inspect get_tool_info before this single read-only request. Two independent public job sources provide bounded listing samples. Keep source and application links, geography and publication date. Listings may have closed; no application or employer outreach is performed.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request": {
+            "additionalProperties": false,
+            "description": "Request object fields are listed in this schema; preserve exact identifiers and context.",
+            "properties": {
+              "category": {
+                "description": "default programming",
+                "enum": [
+                  "programming",
+                  "design",
+                  "devops",
+                  "support",
+                  "sales",
+                  "product",
+                  "management",
+                  "all"
+                ],
+                "type": "string"
+              },
+              "keyword": {
+                "description": "default ",
+                "type": "string"
+              },
+              "limit": {
+                "description": "default 25",
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "required": [],
+            "type": "object"
+          }
+        },
+        "required": [
+          "request"
+        ]
+      },
+      "inputMapping": {
+        "request": "body"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}

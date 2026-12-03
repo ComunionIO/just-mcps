@@ -1,0 +1,182 @@
+[
+  {
+    "tool": "search_remoteok_jobs",
+    "input": {
+      "request": {
+        "limit": 1
+      }
+    },
+    "contract": {
+      "api": "treg_post_call_crawl4ai_remoteok_search_jobs",
+      "api_version": "de6e4b357101fe93761132cfe9ad7fdbcc9e1dc92f39cc64c5a3d1cf7093fd88",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "additionalProperties": false,
+            "description": "The remote jobs listed on Remote OK right now, from its public API: title, company, tags, location, salary range, date, the job's Remote OK link, the apply link and the first 300 characters of the description. `tag` keeps jobs with that tag (rust, design, …), `keyword` keeps jobs whose title, company or tags mention it; `limit` caps the rows. Source: Remote OK.\nUsage limits: Query-time public job listings with source and application links. Descriptions are limited to 300 characters; availability can change.\nDraft retail price: USD 0.000150/successful call, equal to the TREG catalog rate; no markup.",
+            "properties": {
+              "keyword": {
+                "description": "default ",
+                "example": "senior",
+                "type": "string"
+              },
+              "limit": {
+                "description": "default 25",
+                "type": "integer"
+              },
+              "tag": {
+                "description": "default ",
+                "example": "rust",
+                "type": "string"
+              }
+            },
+            "required": [],
+            "type": "object"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "http_200_non_empty_string",
+          "pointer": "/rows/0/title",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "150",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.00015",
+        "charge_condition": {
+          "op": "http_200_non_empty_string",
+          "pointer": "/rows/0/title",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "description": "USD 0.00015 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api retrieved 2026-12-03. Fixture examples validate the input contract only and do not establish business availability."
+  },
+  {
+    "tool": "search_weworkremotely_jobs",
+    "input": {
+      "request": {
+        "category": "programming",
+        "limit": 1
+      }
+    },
+    "contract": {
+      "api": "treg_post_call_crawl4ai_weworkremotely_search_jobs",
+      "api_version": "6cb21964f566b0d7afff99129edb4f2c32d04af1dc514d643d90d282a10cdcb2",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "additionalProperties": false,
+            "description": "The newest jobs in one We Work Remotely category feed: job title, company, the job's page, region, the feed's category, the job type (Full-Time or Contract; the programming feed carries none), publication time and the first 300 characters of the description. `category` picks the feed: programming, design, devops, support, sales, product, management, other or all (`other` sits behind a Cloudflare challenge today: no rows, no charge). `keyword` keeps jobs whose title or company mentions it. `limit` caps the rows (up to 100). One fetch per run.\nUsage limits: Up to 100 feed items. The currently blocked other category is excluded. Keep source/job links; programming feeds may omit job type.\nDraft retail price: USD 0.000150/successful call, equal to the TREG catalog rate; no markup.",
+            "properties": {
+              "category": {
+                "description": "default programming",
+                "enum": [
+                  "programming",
+                  "design",
+                  "devops",
+                  "support",
+                  "sales",
+                  "product",
+                  "management",
+                  "all"
+                ],
+                "example": "programming",
+                "type": "string"
+              },
+              "keyword": {
+                "description": "default ",
+                "example": "rust",
+                "type": "string"
+              },
+              "limit": {
+                "description": "default 25",
+                "example": 10,
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "required": [],
+            "type": "object"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "http_200_non_empty_string",
+          "pointer": "/rows/0/title",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "150",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.00015",
+        "charge_condition": {
+          "op": "http_200_non_empty_string",
+          "pointer": "/rows/0/title",
+          "source": "body",
+          "value": [
+            null
+          ]
+        },
+        "description": "USD 0.00015 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api retrieved 2026-12-03. Fixture examples validate the input contract only and do not establish business availability."
+  }
+]
