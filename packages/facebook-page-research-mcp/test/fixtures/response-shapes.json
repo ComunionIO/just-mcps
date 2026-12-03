@@ -1,0 +1,9 @@
+[
+  {
+    "tool": "search_pages",
+    "hints": {
+      "itemsPath": "/data/pages"
+    },
+    "evidence": "Pointer observed in authorized real response; test values are synthetic."
+  }
+]

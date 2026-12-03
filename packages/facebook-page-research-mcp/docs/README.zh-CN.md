@@ -116,7 +116,7 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `search_pages` | `request` (object, required): `ad_type` optional, `country` optional, `limit` optional, `query` required | Search pages | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `search_pages` | `request` (object, required): `ad_type` optional, `country` optional, `limit` optional, `query` required | Search pages | `page_id`, `name`, `page_alias`, `category`, `likes`；字段及完整性由来源决定。 |
 | `list_page_posts` | `request` (object, required): `handle` required | List page posts | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
 | `get_post_comments` | `cursor` (string, optional); `post_id` (string, required) | Get post comments | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
 

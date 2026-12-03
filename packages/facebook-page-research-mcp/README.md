@@ -114,7 +114,7 @@ The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `search_pages` | `request` (object, required): `ad_type` optional, `country` optional, `limit` optional, `query` required | Search pages | Original API response; business fields and completeness are provider-dependent. |
+| `search_pages` | `request` (object, required): `ad_type` optional, `country` optional, `limit` optional, `query` required | Search pages | `page_id`, `name`, `page_alias`, `category`, `likes`; provider-dependent. |
 | `list_page_posts` | `request` (object, required): `handle` required | List page posts | Original API response; business fields and completeness are provider-dependent. |
 | `get_post_comments` | `cursor` (string, optional); `post_id` (string, required) | Get post comments | Original API response; business fields and completeness are provider-dependent. |
 

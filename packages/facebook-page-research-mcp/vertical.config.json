@@ -14,8 +14,10 @@
         "properties": {
           "request": {
             "additionalProperties": false,
+            "description": "Request object fields are listed in this schema; preserve exact identifiers and context.",
             "properties": {
               "ad_type": {
+                "description": "Ad category for Page suggestions: all ads or political and issue ads.",
                 "enum": [
                   "ALL",
                   "POLITICAL_AND_ISSUE_ADS"
@@ -23,15 +25,18 @@
                 "type": "string"
               },
               "country": {
+                "description": "Two-letter country preference for Page suggestions, such as US, GB or CA. Does not restrict a Page's location.",
                 "pattern": "^[A-Z]{2}$",
                 "type": "string"
               },
               "limit": {
+                "description": "Maximum Page suggestions per response; fewer may be available.",
                 "maximum": 15,
                 "minimum": 1,
                 "type": "integer"
               },
               "query": {
+                "description": "Page name or phrase to look up.",
                 "maxLength": 200,
                 "minLength": 1,
                 "pattern": "^\\S(?:.*\\S)?$",
@@ -41,8 +46,7 @@
             "required": [
               "query"
             ],
-            "type": "object",
-            "description": "Request object fields are listed in this schema; preserve exact identifiers and context."
+            "type": "object"
           }
         },
         "required": [
@@ -51,6 +55,9 @@
       },
       "inputMapping": {
         "request": "body"
+      },
+      "resultHints": {
+        "itemsPath": "/data/pages"
       }
     },
     {
@@ -65,8 +72,10 @@
         "properties": {
           "request": {
             "additionalProperties": false,
+            "description": "Request object fields are listed in this schema; preserve exact identifiers and context.",
             "properties": {
               "handle": {
+                "description": "Public page handle without a URL, such as NASA.",
                 "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$",
                 "type": "string"
               }
@@ -74,8 +83,7 @@
             "required": [
               "handle"
             ],
-            "type": "object",
-            "description": "Request object fields are listed in this schema; preserve exact identifiers and context."
+            "type": "object"
           }
         },
         "required": [
@@ -97,12 +105,12 @@
         "additionalProperties": false,
         "properties": {
           "cursor": {
-            "type": "string",
-            "description": "Pagination cursor for fetching the next set of comments."
+            "description": "Pagination cursor for fetching the next set of comments.",
+            "type": "string"
           },
           "post_id": {
-            "type": "string",
-            "description": "The unique identifier of the Facebook post."
+            "description": "The unique identifier of the Facebook post.",
+            "type": "string"
           }
         },
         "required": [
