@@ -41,6 +41,9 @@
       },
       "inputMapping": {
         "request": "body"
+      },
+      "resultHints": {
+        "itemsPath": "/data/universe"
       }
     },
     {
@@ -120,6 +123,9 @@
       },
       "inputMapping": {
         "request": "body"
+      },
+      "resultHints": {
+        "itemsPath": "/data"
       }
     },
     {
@@ -171,6 +177,9 @@
       },
       "inputMapping": {
         "request": "body"
+      },
+      "resultHints": {
+        "itemsPath": "/data"
       }
     }
   ],

@@ -114,9 +114,9 @@ The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `get_perpetual_metadata` | `request` (object, required) | Get perpetual metadata | Original API response; business fields and completeness are provider-dependent. |
-| `get_candles` | `request` (object, required) | Get candles | Original API response; business fields and completeness are provider-dependent. |
-| `get_funding_history` | `request` (object, required) | Get funding history | Original API response; business fields and completeness are provider-dependent. |
+| `get_perpetual_metadata` | `request` (object, required) | Get perpetual metadata | `name`, `maxLeverage`, `szDecimals`; fields and completeness are provider-dependent. |
+| `get_candles` | `request` (object, required) | Get candles | `s`, `t`, `T`, `o`, `h`, `l`, `c`, `v`; fields and completeness are provider-dependent. |
+| `get_funding_history` | `request` (object, required) | Get funding history | `coin`, `fundingRate`, `time`; fields and completeness are provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 

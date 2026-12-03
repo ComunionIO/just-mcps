@@ -116,9 +116,9 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `get_perpetual_metadata` | `request` (object, required) | Get perpetual metadata | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `get_candles` | `request` (object, required) | Get candles | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `get_funding_history` | `request` (object, required) | Get funding history | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `get_perpetual_metadata` | `request` (object, required) | Get perpetual metadata | `name`, `maxLeverage`, `szDecimals`；字段与完整性取决于实际来源。 |
+| `get_candles` | `request` (object, required) | Get candles | `s`, `t`, `T`, `o`, `h`, `l`, `c`, `v`；字段与完整性取决于实际来源。 |
+| `get_funding_history` | `request` (object, required) | Get funding history | `coin`, `fundingRate`, `time`；字段与完整性取决于实际来源。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 
