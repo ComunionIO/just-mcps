@@ -116,8 +116,8 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `search_projects` | `category_id` (integer, optional); `goal` (integer, optional); `location_id` (integer, optional); `output` (string, optional; json); `page` (integer, optional); `pledged` (integer, optional); `query` (string, optional); `raised` (integer, optional); `seed` (integer, optional); `sort` (string, optional; magic, popularity, newest, end_date, most_funded, most_backed); `staff_picks` (boolean, optional); `state` (string, optional) | Search projects | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `list_project_updates` | `cursor` (string, optional); `id` (string, required); `limit` (integer, optional); `output` (string, optional; json) | List project updates | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `search_projects` | `category_id` (integer, optional); `goal` (integer, optional); `location_id` (integer, optional); `output` (string, optional; json); `page` (integer, optional); `pledged` (integer, optional); `query` (string, optional); `raised` (integer, optional); `seed` (integer, optional); `sort` (string, optional; magic, popularity, newest, end_date, most_funded, most_backed); `staff_picks` (boolean, optional); `state` (string, optional) | Search projects | `id`, `name`, `url`, `goal`, `pledged`, `currency`；字段与完整性取决于实际来源。 |
+| `list_project_updates` | `cursor` (string, optional); `id` (string, required); `limit` (integer, optional); `output` (string, optional; json) | List project updates | `id`, `title`, `url`, `published_at`；字段与完整性取决于实际来源。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 

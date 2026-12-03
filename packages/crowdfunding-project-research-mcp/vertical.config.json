@@ -87,6 +87,9 @@
         "sort": "sort",
         "staff_picks": "staff_picks",
         "state": "state"
+      },
+      "resultHints": {
+        "itemsPath": "/data/projects"
       }
     },
     {
@@ -128,6 +131,9 @@
         "id": "id",
         "limit": "limit",
         "output": "output"
+      },
+      "resultHints": {
+        "itemsPath": "/data/updates"
       }
     }
   ],

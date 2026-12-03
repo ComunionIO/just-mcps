@@ -114,8 +114,8 @@ The server exposes **5 tools**: 2 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `search_projects` | `category_id` (integer, optional); `goal` (integer, optional); `location_id` (integer, optional); `output` (string, optional; json); `page` (integer, optional); `pledged` (integer, optional); `query` (string, optional); `raised` (integer, optional); `seed` (integer, optional); `sort` (string, optional; magic, popularity, newest, end_date, most_funded, most_backed); `staff_picks` (boolean, optional); `state` (string, optional) | Search projects | Original API response; business fields and completeness are provider-dependent. |
-| `list_project_updates` | `cursor` (string, optional); `id` (string, required); `limit` (integer, optional); `output` (string, optional; json) | List project updates | Original API response; business fields and completeness are provider-dependent. |
+| `search_projects` | `category_id` (integer, optional); `goal` (integer, optional); `location_id` (integer, optional); `output` (string, optional; json); `page` (integer, optional); `pledged` (integer, optional); `query` (string, optional); `raised` (integer, optional); `seed` (integer, optional); `sort` (string, optional; magic, popularity, newest, end_date, most_funded, most_backed); `staff_picks` (boolean, optional); `state` (string, optional) | Search projects | `id`, `name`, `url`, `goal`, `pledged`, `currency`; fields and completeness are provider-dependent. |
+| `list_project_updates` | `cursor` (string, optional); `id` (string, required); `limit` (integer, optional); `output` (string, optional; json) | List project updates | `id`, `title`, `url`, `published_at`; fields and completeness are provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 
