@@ -32,6 +32,6 @@ export async function loadDefinition(root = new URL('../', import.meta.url)) {
     }
     workflows.push({ id: item.id, version: item.version, instructions });
   }
-  return { bindings: config.bindings, workflows, commonRules, instructions: config.instructions,
+  return { bindings: config.bindings, fallbacks: config.fallbacks, workflows, commonRules, instructions: config.instructions,
     serverInfo: { name: manifest.name, version: manifest.version } };
 }

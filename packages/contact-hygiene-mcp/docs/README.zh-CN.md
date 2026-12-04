@@ -10,7 +10,7 @@
 
 ## 概览
 
-本包包含 3 个只读数据工具和三个免费辅助工具。每个数据工具执行一个独立请求，采样、分页、标识衔接和下一步由客户端决定。
+本包包含 3 个只读数据工具和三个免费辅助工具。邮箱验证在确认安全且未收费的失败后最多回退一次，其他工具执行单次请求；采样、分页、标识衔接和下一步由客户端决定。
 
 **适合 / 不适合**
 
@@ -84,7 +84,7 @@
 
 ## 示例提示词
 
-- “先加载调研指南，围绕我的问题制定带来源的采样方案，调用前查价。”
+- “核验我提供的邮箱及一次性邮箱标记；用不带+的国际号码数字校验电话，保留未知和catch-all结果。”
 - “比较相关工具返回的记录，保留标识、日期和缺失字段。”
 - “将已有样本整理成证据简报，区分观察和假设。”
 - “仅使用我提供的结果，不新增数据调用，输出比较表。”
@@ -116,13 +116,15 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `verify_email` | `email` (string, required); `max_cost_usd` (string, optional) | Verify an email address | `output`；公共目录样本，字段取决于实际接口（provider-dependent）。 |
-| `check_disposable_email` | `email` (string, required) | Check disposable email | `is_disposable_email`, `is_free_email`；公共目录样本，字段取决于实际接口（provider-dependent）。 |
-| `validate_phone_format` | `request` (object, required) | Validate phone formatting | `results`；公共目录样本，字段取决于实际接口（provider-dependent）。 |
+| `verify_email` | `email` (string, required); `max_cost_usd` (string, optional); `allow_fallback` (boolean, optional, default true); `max_total_cost_usd` (positive USD decimal string, optional) | Verify an email address | `email`, `status`, `catchAll`, `disposable`, `domain`, `score`, `certainty`；字段取决于接口，部分字段可能缺失。 |
+| `check_disposable_email` | `email` (string, required) | Check disposable email | `is_disposable_email`, `is_free_email`；字段取决于接口，部分字段可能缺失。 |
+| `validate_phone_format` | `request` (object, required) | Validate phone formatting | `detected_telephone_number`, `formatted_telephone_number`, `telephone_number_type`, `original_network_details`；字段取决于接口，部分字段可能缺失。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 
 只核验用户提供的联系方式，不发现联系人或发消息。一次性邮箱标记与可投递性分开，电话格式与实时可达性分开；未知和catch-all保持未确定。
+
+validate_phone_format的request.telephone_number仅接受不带+的数字；国内格式需request.input_format指定ISO3国家码，request.output_format可为E164、PLUS_E164、NATIONAL或ISO3国家格式。verify_email可传max_cost_usd，运行时还提供allow_fallback（布尔，默认true）和max_total_cost_usd（正USD十进制字符串，最多6位小数）。get_tool_info同时检查主备报价。仅确认安全且未收费的失败可回退一次；超时、状态未知或成功空结果均不切换。主备字段与状态词可能不同。
 
 ### 免费辅助工具
 
@@ -147,7 +149,7 @@
 
 ## 完整示例
 
-**提示词：**“围绕我的邮箱与电话数据质量校验问题，每个相关工具只采集一个小样本，输出比较表和证据简报。”
+**提示词：**“核验我提供的邮箱及一次性邮箱标记；用不带+的国际号码数字校验电话，保留未知和catch-all结果。”
 
 1. 加载 `research`，明确问题、标识和预算。
 2. 通过 `get_tool_info` 检查每个目标数据工具。
@@ -175,7 +177,7 @@ Apache-2.0 软件包免费，3 个辅助工具免费免 Key；3 个数据工具�
 
 ### 会自动分页或重试吗？
 
-不会。客户端选择每一页，执行不明的请求不会自动重放。游标必须与原工具和查询条件匹配。
+分页由客户端控制；邮箱验证可在确认安全且未收费的失败后最多回退一次。成功、空结果及执行或收费不明都不触发备用。
 
 ### 缺少能力怎么办？
 

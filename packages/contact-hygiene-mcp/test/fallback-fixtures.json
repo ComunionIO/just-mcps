@@ -1,0 +1,367 @@
+{
+  "source": "Synthetic offline payload with a shape observed in an authorized response; not business verification.",
+  "fixtures": [
+    {
+      "tool": "verify_email",
+      "adapter": "email",
+      "input": {
+        "email": "fixture@example.org"
+      },
+      "expected_backup_input": {
+        "email": "fixture@example.org",
+        "max_cost_usd": "0.0066"
+      },
+      "contract": {
+        "api": "anyapi_post_v1_run_email_verification_icypeas",
+        "api_id": "404a9338-8694-4610-8330-ce472aa0707c",
+        "api_version": "ca5908bf7173aca656cda1f9aa892f23175904e5a1a8c511757a53ea857b7949",
+        "benefits": {
+          "applicability": "OpenAny account benefits are subject to eligibility and are separate from API and model prices.",
+          "checkAccount": {
+            "tool": "get_account",
+            "url": "https://openany.si/dashboard/?page=api-keys"
+          },
+          "publicPolicy": {
+            "version": 1,
+            "policyRevision": "5b6d032b07585f5e229468dda4e94017fe3103db1a3c4fa49601aee7a7499789",
+            "status": "available",
+            "asOf": "2026-12-04T00:57:17.221Z",
+            "lang": "en",
+            "summary": "Eligible Agent newcomers automatically receive trial credit after registration. Referral rewards use each invited user's cumulative qualifying top-ups and marginal tiers, and are automatically credited to the inviter's OpenAny balance. See the current rules.",
+            "links": {
+              "account": "https://openany.si/dashboard/?page=api-keys",
+              "register": "https://openany.si/dashboard/?page=api-keys",
+              "topUp": "https://openany.si/dashboard/?page=credits",
+              "setup": "https://openany.si/setup.md",
+              "referralRules": "https://openany.si/dashboard/?page=rewards&rewardsTab=referral",
+              "publicPolicy": "https://openany.si/api/v1/agent-onboarding"
+            },
+            "signupCredit": {
+              "automatic": true,
+              "status": "enabled",
+              "amountMicroUsd": "100000",
+              "currency": "USD",
+              "eligibleChannels": [
+                "agent_wallet",
+                "cli_email"
+              ],
+              "rulesUrl": "https://openany.si/api/v1/agent-onboarding"
+            },
+            "referralReward": {
+              "automatic": true,
+              "recipient": "inviter",
+              "rulesUrl": "https://openany.si/dashboard/?page=rewards&rewardsTab=referral",
+              "tiers": [
+                {
+                  "fromMicroUsd": "10000000",
+                  "toMicroUsd": "499000000",
+                  "displayFromMicroUsd": "10000000",
+                  "displayToMicroUsd": "499000000",
+                  "rateBps": 500
+                },
+                {
+                  "fromMicroUsd": "500000000",
+                  "toMicroUsd": "1000000000",
+                  "displayFromMicroUsd": "500000000",
+                  "displayToMicroUsd": "999000000",
+                  "rateBps": 450
+                },
+                {
+                  "fromMicroUsd": "1000000000",
+                  "toMicroUsd": "5000000000",
+                  "displayFromMicroUsd": "1000000000",
+                  "displayToMicroUsd": "4999000000",
+                  "rateBps": 400
+                },
+                {
+                  "fromMicroUsd": "5000000000",
+                  "toMicroUsd": "10000000000",
+                  "displayFromMicroUsd": "5000000000",
+                  "displayToMicroUsd": "10000000000",
+                  "rateBps": 350
+                }
+              ],
+              "minimumTopupMicroUsd": "10000000",
+              "minimumIsExclusive": true,
+              "capMicroUsd": "10000000000",
+              "capAppliesTo": "cumulative_topups_per_invited_user",
+              "calculation": "marginal_tiers"
+            }
+          },
+          "rulesUrl": "https://openany.si/api/v1/agent-onboarding"
+        },
+        "capability": {
+          "id": "4efc6c22-656b-48f8-98ec-c3d045ae7126",
+          "key": "openany-email-verification",
+          "name": "Email Verification API",
+          "description": "Get Email Verification data via REST or OpenAny MCP\u2014with pay-per-use pricing and no subscription. Powered by anyapi, pass parameters such as email, and retrieve structured data including returned email field, returned has activity field, and returned found field for application integration and resul"
+        },
+        "categories": [
+          "email-communication"
+        ],
+        "data_platform": "email",
+        "data_product": "email-verification",
+        "description": "Get Email Verification data via REST or OpenAny MCP\u2014with pay-per-use pricing and no subscription. Powered by anyapi, pass parameters such as email, and retrieve structured data including reported status, returned certainty field, returned created utc field, returned email field, and returned modified utc field for application integration and result review, and integration reference.\nUses the caller's OpenAny gateway credentials. Charges and authorization are determined by the gateway.",
+        "examples": {
+          "items": [
+            {
+              "input": {
+                "email": "support@stripe.com"
+              },
+              "kind": "example",
+              "name": "Official example (output fragment; HTTP assumed)"
+            }
+          ],
+          "status": "available",
+          "supplier_verified": false,
+          "validation": "mcp_schema_and_http_encoding"
+        },
+        "input_guidance": "Read input_schema for conditional and cross-field constraints. Examples preserve public business parameters and pass the current MCP schema and HTTP encoder; upstream acceptance is not verified. Templates require replacement of placeholder_paths. An empty_request accepts input {} locally. supported_media_types describes service capabilities, not this API's guaranteed response format.",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": false,
+          "properties": {
+            "Idempotency-Key": {
+              "description": "Optional wallet idempotency key, scoped to this customer for 24 hours. When the gateway honors the key, this synchronous in-process execution can continue after the caller disconnects, bounded by its execution deadline. A completed replayable result charges normally exactly once and can be replayed without another provider run or charge. A pending duplicate returns 409 idempotency_in_progress; reuse with different request semantics returns 409 idempotency_conflict.",
+              "type": "string"
+            },
+            "allowFallbacks": {
+              "description": "Optional, default true. When false, only the sources listed in `source` may serve; the request is refused with no charge if none of them can. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+              "type": "boolean"
+            },
+            "email": {
+              "type": "string"
+            },
+            "fields": {
+              "description": "Optional. Comma-separated keys (dotted paths like `author.name` descend into nested objects) to keep on each result item: each row of the API's result list, or the `data` object itself for an API that returns one record. Keys are matched relative to that item, not against the top-level response envelope, so use `jq` to reshape the whole envelope. Shrinks the response without changing cost.",
+              "type": "string"
+            },
+            "ignoreSources": {
+              "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves and the price is that of the dearest remaining source. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "jq": {
+              "description": "Optional. A jq expression applied to the result envelope; its output replaces `output` (multiple outputs collect into an array). Reshape freely, e.g. `jq=.data | {title, description, md: .markdown[:3500]}`. Runs sandboxed with a 250ms / 2MB budget; on failure the full result is returned with a `jqError`. Does not change cost.",
+              "type": "string"
+            },
+            "max_cost_usd": {
+              "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price.",
+              "type": "string"
+            },
+            "max_items": {
+              "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "preferLatencyUnderMs": {
+              "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "source": {
+              "description": "Optional. Source ids to prefer, in order, taken from this endpoint's `lanes[].source.id` in /catalog or /apis. Omit it and the cheapest source serves, with automatic failover. Listed sources are tried first in the order given, then the others, unless `allowFallbacks` is false. A single source with `allowFallbacks` false is served only by that source at its price, quoted and charged exactly, with no failover. The price is that of the dearest source that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "summary": {
+              "description": "Optional. Return only a structural outline (top-level keys, item counts, and per-field byte sizes) instead of the full data. Does not change cost.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "email"
+          ],
+          "type": "object"
+        },
+        "kind": "api",
+        "limitations": null,
+        "metadata_available": true,
+        "method": "POST",
+        "price_summary": {
+          "amount_usd": "0.0024",
+          "charge_condition": {
+            "op": "eq",
+            "pointer": null,
+            "source": "http_status",
+            "value": 200
+          },
+          "description": "USD 0.0024 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+          "is_quote": false,
+          "mode": "fixed",
+          "settlement": "gateway",
+          "status": "available",
+          "unit": "call"
+        },
+        "pricing": {
+          "charge_condition": {
+            "op": "eq",
+            "pointer": null,
+            "source": "http_status",
+            "value": 200
+          },
+          "currency": "USD",
+          "mode": "fixed",
+          "price_micro_usd": "2400",
+          "settlement": "gateway",
+          "status": "available",
+          "unit": "call"
+        },
+        "provider": "anyapi",
+        "public_path": "/v1/agent-apis/anyapi/v1/run/email_verification.icypeas",
+        "required_inputs": [
+          {
+            "description": "",
+            "path": "/email",
+            "scope": "request",
+            "type": "string"
+          }
+        ],
+        "response_hint": {
+          "authoritative": false,
+          "sample_http_status": 200,
+          "shape": {
+            "fields": [
+              "output"
+            ],
+            "items": null,
+            "type": "object"
+          },
+          "source": "public_sample_structure",
+          "status": "available",
+          "supported_media_types": [
+            "application/json",
+            "application/*+json",
+            "text/plain",
+            "text/markdown"
+          ]
+        },
+        "title": "Email Verification - Icypeas"
+      },
+      "primary_contract": {
+        "api": "anyapi_post_v1_run_email_verify",
+        "api_version": "02cde4b5bc21defc621bdd79a9232ca15c853f8ec90dad71f277f35a78e51070",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": false,
+          "properties": {
+            "Idempotency-Key": {
+              "description": "Optional wallet idempotency key, scoped to this customer for 24 hours. When the gateway honors the key, this synchronous in-process execution can continue after the caller disconnects, bounded by its execution deadline. A completed replayable result charges normally exactly once and can be replayed without another provider run or charge. A pending duplicate returns 409 idempotency_in_progress; reuse with different request semantics returns 409 idempotency_conflict.",
+              "type": "string"
+            },
+            "allowFallbacks": {
+              "description": "Optional, default true. When false, only the sources listed in `source` may serve; the request is refused with no charge if none of them can. When true, the listed sources are tried first and any other source may serve after them, at the normal price.",
+              "type": "boolean"
+            },
+            "email": {
+              "description": "email",
+              "type": "string"
+            },
+            "fields": {
+              "description": "Optional. Comma-separated keys (dotted paths like `author.name` descend into nested objects) to keep on each result item: each row of the API's result list, or the `data` object itself for an API that returns one record. Keys are matched relative to that item, not against the top-level response envelope, so use `jq` to reshape the whole envelope. Shrinks the response without changing cost.",
+              "type": "string"
+            },
+            "ignoreSources": {
+              "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves and the price is that of the dearest remaining source. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "jq": {
+              "description": "Optional. A jq expression applied to the result envelope; its output replaces `output` (multiple outputs collect into an array). Reshape freely, e.g. `jq=.data | {title, description, md: .markdown[:3500]}`. Runs sandboxed with a 250ms / 2MB budget; on failure the full result is returned with a `jqError`. Does not change cost.",
+              "type": "string"
+            },
+            "max_cost_usd": {
+              "description": "Optional. The most you are willing to pay for this one request, in US dollars (for example 0.05). Any route that would charge more than this is not used, so a request only ever runs on something you can afford. If nothing is available at or below your amount, the request is refused before it runs, nothing is charged, and the message tells you the cheapest price per request so you can raise it. Leave it out to accept the normal price.",
+              "type": "string"
+            },
+            "max_items": {
+              "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "preferLatencyUnderMs": {
+              "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted.",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "requireFields": {
+              "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `reason`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a result that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "source": {
+              "description": "Optional. Source ids to prefer, in order, taken from this endpoint's `lanes[].source.id` in /catalog or /apis. Omit it and the cheapest source serves, with automatic failover. Listed sources are tried first in the order given, then the others, unless `allowFallbacks` is false. A single source with `allowFallbacks` false is served only by that source at its price, quoted and charged exactly, with no failover. The price is that of the dearest source that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "summary": {
+              "description": "Optional. Return only a structural outline (top-level keys, item counts, and per-field byte sizes) instead of the full data. Does not change cost.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "email"
+          ],
+          "type": "object"
+        },
+        "pricing": {
+          "charge_condition": {
+            "op": "eq",
+            "pointer": null,
+            "source": "http_status",
+            "value": 200
+          },
+          "currency": "USD",
+          "mode": "fixed",
+          "price_micro_usd": "6600",
+          "settlement": "gateway",
+          "status": "available",
+          "unit": "call"
+        },
+        "price_summary": {
+          "amount_usd": "0.0066",
+          "charge_condition": {
+            "op": "eq",
+            "pointer": null,
+            "source": "http_status",
+            "value": 200
+          },
+          "description": "USD 0.0066 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+          "is_quote": false,
+          "mode": "fixed",
+          "settlement": "gateway",
+          "status": "available",
+          "unit": "call"
+        },
+        "limitations": null,
+        "examples": {
+          "status": "available"
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "request_id": "fixture-backup",
+        "data": {
+          "output": {
+            "found": true,
+            "data": {
+              "email": "fixture@example.org",
+              "status": "FOUND",
+              "certainty": "ultra_sure"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

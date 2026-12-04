@@ -30,6 +30,9 @@
       "inputMapping": {
         "email": "email",
         "max_cost_usd": "max_cost_usd"
+      },
+      "resultHints": {
+        "foundPath": "/data/output/found"
       }
     },
     {
@@ -59,7 +62,7 @@
       "name": "validate_phone_format",
       "api": "treg_post_call_hlrlookup_people_phone_validate",
       "title": "Validate phone formatting",
-      "description": "Validate supplied phone-number formatting and numbering-plan signals. request.telephone_number is required. This does not perform live HLR or identify a subscriber.",
+      "description": "Validate supplied phone-number formatting and numbering-plan signals. request.telephone_number is required. This does not perform live HLR or identify a subscriber. Supply international digits without a leading +; national numbers need input_format.",
       "readOnly": true,
       "inputSchema": {
         "type": "object",
@@ -80,7 +83,8 @@
               "telephone_number": {
                 "description": "International E.164 digits without the leading +, or a national number with input_format.",
                 "minLength": 1,
-                "type": "string"
+                "type": "string",
+                "pattern": "^[0-9]+$"
               }
             },
             "required": [
@@ -119,5 +123,44 @@
         "en": "workflows/evidence-brief.en.md"
       }
     }
-  ]
+  ],
+  "fallbacks": {
+    "verify_email": {
+      "binding": {
+        "name": "verify_email_backup",
+        "api": "anyapi_post_v1_run_email_verification_icypeas",
+        "title": "Verify supplied email with alternate route",
+        "description": "Read alternate verification signals for the same supplied email. Status vocabularies can differ.",
+        "readOnly": true,
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "email": {
+              "description": "email",
+              "type": "string",
+              "minLength": 1
+            },
+            "max_cost_usd": {
+              "description": "Maximum USD charge for this one API request; a positive decimal string.",
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "email"
+          ]
+        },
+        "inputMapping": {
+          "email": "email",
+          "max_cost_usd": "max_cost_usd"
+        },
+        "resultHints": {
+          "foundPath": "/data/output/found"
+        }
+      },
+      "adapter": "email",
+      "scope": "The same supplied email address only. Status, catch-all and certainty fields may differ; preserve source output and leave missing signals unknown."
+    }
+  }
 }

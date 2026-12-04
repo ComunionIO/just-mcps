@@ -21,3 +21,7 @@
 contact reference | requested check | returned status | uncertainty | recommended correction
 
 只核验用户提供的联系方式，不发现联系人或发消息。一次性邮箱标记与可投递性分开，电话格式与实时可达性分开；未知和catch-all保持未确定。
+
+## 邮箱回退与电话输入
+
+validate_phone_format的request.telephone_number仅接受不带+的数字；国内格式需request.input_format指定ISO3国家码，request.output_format可为E164、PLUS_E164、NATIONAL或ISO3国家格式。verify_email可传max_cost_usd，运行时还提供allow_fallback（布尔，默认true）和max_total_cost_usd（正USD十进制字符串，最多6位小数）。get_tool_info同时检查主备报价。仅确认安全且未收费的失败可回退一次；超时、状态未知或成功空结果均不切换。主备字段与状态词可能不同。

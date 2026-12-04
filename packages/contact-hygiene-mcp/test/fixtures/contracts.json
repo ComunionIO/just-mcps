@@ -175,7 +175,8 @@
     "tool": "validate_phone_format",
     "input": {
       "request": {
-        "telephone_number": "+14155552671"
+        "telephone_number": "447540822872",
+        "output_format": "PLUS_E164"
       }
     },
     "contract": {

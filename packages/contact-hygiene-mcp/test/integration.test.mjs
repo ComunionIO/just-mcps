@@ -10,13 +10,14 @@ import { loadDefinition } from '../src/config.js';
 
 const definition = await loadDefinition();
 const fixtures = JSON.parse(await readFile(new URL('./fixtures/contracts.json', import.meta.url), 'utf8'));
+const alternate = JSON.parse(await readFile(new URL('./fallback-fixtures.json', import.meta.url), 'utf8')).fixtures;
 const value = result => result.structuredContent ?? JSON.parse(result.content[0].text);
 const result = payload => ({ content: [{ type: 'text', text: JSON.stringify(payload) }] });
 function service() {
   return { calls: [], runs: [], results: [], failure: false,
     async callTool(call) {
       this.calls.push(structuredClone(call));
-      if (call.name === 'get_api') return result(fixtures.find(x => x.contract.api === call.arguments.api).contract);
+      if (call.name === 'get_api') return result((fixtures.find(x => x.contract.api === call.arguments.api) ?? alternate.find(x => x.contract.api === call.arguments.api)).contract);
       if (call.name === 'search_apis') return result({ results: this.results });
       if (call.name !== 'run_api') throw new Error('Unexpected fixture call.');
       this.runs.push(structuredClone(call.arguments));
@@ -41,7 +42,7 @@ test('dynamic tools and bilingual workflow assets use the real MCP protocol with
   for (const item of definition.bindings) {
     const tool = tools.find(x => x.name === item.name);
     assert.equal(tool.annotations.readOnlyHint, item.readOnly);
-    assert.deepEqual(Object.keys(tool.inputSchema.properties).sort(), Object.keys(item.inputSchema.properties).sort());
+    assert.deepEqual(Object.keys(tool.inputSchema.properties).sort(), [...Object.keys(item.inputSchema.properties), ...(definition.fallbacks?.[item.name] ? ['allow_fallback', 'max_total_cost_usd'] : [])].sort());
     assert.ok(!Object.keys(tool.inputSchema.properties).some(x => /^(api_version|revision|api_key|openany_api_key|authorization)$/i.test(x)));
   }
   for (const guide of definition.workflows) for (const language of ['zh', 'en']) {

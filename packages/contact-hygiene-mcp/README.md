@@ -84,7 +84,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 ## Example Prompts
 
-- "Use the research guide to plan a sourced email and phone validation task. Inspect prices before collecting a small sample."
+- "Check the email addresses I supply for verification and disposable-email signals. Validate my phone numbers using international digits without +; preserve unknown and catch-all outcomes."
 - "Compare the records returned by the relevant tools; keep identifiers, dates and missing values."
 - "Turn the collected sample into an evidence brief. Separate observations from hypotheses."
 - "Use only the results I provide. Make no new data calls; organize them into a comparison table."
@@ -108,19 +108,21 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 ## Tools Reference
 
-The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each data tool maps to one request. The client decides subsequent calls and pages.
+The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Most tools make one request; email verification permits one inspected backup after a confirmed safe, uncharged failure. The client decides subsequent calls and pages.
 
 ### Data Tools
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `verify_email` | `email` (string, required); `max_cost_usd` (string, optional) | Verify an email address | `output`; public catalogue sample, provider-dependent. |
-| `check_disposable_email` | `email` (string, required) | Check disposable email | `is_disposable_email`, `is_free_email`; public catalogue sample, provider-dependent. |
-| `validate_phone_format` | `request` (object, required) | Validate phone formatting | `results`; public catalogue sample, provider-dependent. |
+| `verify_email` | `email` (string, required); `max_cost_usd` (string, optional); `allow_fallback` (boolean, optional, default true); `max_total_cost_usd` (positive USD decimal string, optional) | Verify an email address | `email`, `status`, `catchAll`, `disposable`, `domain`, `score`, `certainty`; provider-dependent; optional fields may be absent. |
+| `check_disposable_email` | `email` (string, required) | Check disposable email | `is_disposable_email`, `is_free_email`; provider-dependent; optional fields may be absent. |
+| `validate_phone_format` | `request` (object, required) | Validate phone formatting | `detected_telephone_number`, `formatted_telephone_number`, `telephone_number_type`, `original_network_details`; provider-dependent; optional fields may be absent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 
 Check contacts supplied by the user; this package does not discover contacts or send messages. Keep disposable flags separate from deliverability, and phone formatting separate from live reachability. Unknown and catch-all results remain unresolved.
+
+For `validate_phone_format`, `request.telephone_number` must contain digits without a leading `+`. A national number needs `request.input_format` as an ISO3 country code; `request.output_format` can request `E164`, `PLUS_E164`, `NATIONAL` or an ISO3 country format. `verify_email` accepts optional `max_cost_usd`. Its runtime controls are `allow_fallback` (boolean, default `true`) and `max_total_cost_usd` (positive USD decimal string, at most six fractional digits). `get_tool_info` inspects both route quotes. At most one backup runs after a confirmed safe, uncharged failure; timeout, unknown state and successful empty results do not trigger it. Fields and status vocabulary may differ between routes.
 
 ### Utility Tools (Free, No API Key Required)
 
@@ -145,7 +147,7 @@ The [companion Skill](skills/contact-hygiene/SKILL.md) contains the same bilingu
 
 ## End-to-End Example
 
-**Prompt:** "Research my supplied email and phone validation question using one small sample per relevant tool. Return a comparison table and an evidence brief."
+**Prompt:** "Check the email addresses I supply for verification and disposable-email signals. Validate my phone numbers using international digits without +; preserve unknown and catch-all outcomes."
 
 **How the Agent Executes:**
 
@@ -175,7 +177,7 @@ Your client agent writes the report. `get_workflow` supplies instructions and a 
 
 ### Does it paginate or retry automatically?
 
-No. The client selects each subsequent page, and uncertain requests are not replayed automatically. Keep cursors within their original operation and query context.
+Pagination is client-controlled. Email verification allows at most one inspected backup after a confirmed safe, uncharged failure. Success, empty results and uncertain execution do not trigger a backup.
 
 ### What if I need another capability?
 

@@ -41,7 +41,8 @@
     "cursor",
     "email-validation",
     "phone-number-validation",
-    "contact-validation"
+    "contact-validation",
+    "ai-agents"
   ],
   "repository": {
     "type": "git",
