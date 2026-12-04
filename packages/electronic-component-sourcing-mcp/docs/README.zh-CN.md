@@ -84,7 +84,7 @@
 
 ## 示例提示词
 
-- “先加载调研指南，围绕我的问题制定带来源的采样方案，调用前查价。”
+- “按我的元件料号搜索，区分制造商后读取准确产品，比较包装与数量阶梯，再解释单价。”
 - “比较相关工具返回的记录，保留标识、日期和缺失字段。”
 - “将已有样本整理成证据简报，区分观察和假设。”
 - “仅使用我提供的结果，不新增数据调用，输出比较表。”
@@ -116,12 +116,14 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `search_components` | `query` (string, required) | Search electronic components | `cached`, `categories`, `credits_used`, `exact_matches`, `products`, `query`, `url`；公共目录样本，字段取决于实际接口（provider-dependent）。 |
-| `get_component` | `url` (string, optional); `distributor_part_number` (string, optional); `manufacturer_part_number` (string, optional); `manufacturer` (string, optional) | Get component details | `availability`, `brand_url`, `cached`, `categories`, `category`, `category_tree`, `credits_used`；公共目录样本，字段取决于实际接口（provider-dependent）。 |
+| `search_components` | `query` (string, required) | Search electronic components | `exact_matches`, `products`, `manufacturer`, `manufacturer_part_number`, `url`；字段取决于接口，部分字段可能缺失。 |
+| `get_component` | `url` (string, optional); `distributor_part_number` (string, optional); `manufacturer_part_number` (string, optional); `manufacturer` (string, optional) | Get component details | `manufacturer`, `manufacturer_part_number`, `digikey_part_number`, `packaging`, `pricing`, `currency`, `stock_quantity`；字段取决于接口，部分字段可能缺失。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 
 仅研究当前分销目录中的元件。核对制造商、MPN、分销料号和包装，保留实际返回的MOQ、币种与数量阶梯。不承诺跨分销商最低价，不下单，也不认证替代料工程兼容性。
+
+get_component要求url、distributor_part_number，或manufacturer_part_number与manufacturer。搜索可能在products为空时仍返回exact_matches，需同时检查两者再判无结果。核对选定制造商和产品URL，结合包装与最低数量比较价格阶梯。
 
 ### 免费辅助工具
 
@@ -146,7 +148,7 @@
 
 ## 完整示例
 
-**提示词：**“围绕我的电子元件与 BOM 采购调研问题，每个相关工具只采集一个小样本，输出比较表和证据简报。”
+**提示词：**“按我的元件料号搜索，区分制造商后读取准确产品，比较包装与数量阶梯，再解释单价。”
 
 1. 加载 `research`，明确问题、标识和预算。
 2. 通过 `get_tool_info` 检查每个目标数据工具。

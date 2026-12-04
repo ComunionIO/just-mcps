@@ -84,7 +84,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 ## Example Prompts
 
-- "Use the research guide to plan a sourced electronic component sourcing research task. Inspect prices before collecting a small sample."
+- "Search my component part number, distinguish manufacturers, and inspect one matching product. Compare packaging and quantity tiers before interpreting unit prices."
 - "Compare the records returned by the relevant tools; keep identifiers, dates and missing values."
 - "Turn the collected sample into an evidence brief. Separate observations from hypotheses."
 - "Use only the results I provide. Make no new data calls; organize them into a comparison table."
@@ -114,14 +114,16 @@ The server exposes **5 tools**: 2 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `search_components` | `query` (string, required) | Search electronic components | `cached`, `categories`, `credits_used`, `exact_matches`, `products`, `query`, `url`; public catalogue sample, provider-dependent. |
-| `get_component` | `url` (string, optional); `distributor_part_number` (string, optional); `manufacturer_part_number` (string, optional); `manufacturer` (string, optional) | Get component details | `availability`, `brand_url`, `cached`, `categories`, `category`, `category_tree`, `credits_used`; public catalogue sample, provider-dependent. |
+| `search_components` | `query` (string, required) | Search electronic components | `exact_matches`, `products`, `manufacturer`, `manufacturer_part_number`, `url`; provider-dependent; optional fields may be absent. |
+| `get_component` | `url` (string, optional); `distributor_part_number` (string, optional); `manufacturer_part_number` (string, optional); `manufacturer` (string, optional) | Get component details | `manufacturer`, `manufacturer_part_number`, `digikey_part_number`, `packaging`, `pricing`, `currency`, `stock_quantity`; provider-dependent; optional fields may be absent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 
 Research components within the available distributor catalogue. Match manufacturer, MPN, distributor part number and packaging. Keep MOQ, currency and quantity tiers when returned. No cross-distributor price guarantee, ordering or engineering substitution certification is included.
 
 Supply `url`, `distributor_part_number`, or both `manufacturer_part_number` and `manufacturer`.
+
+`get_component` requires `url`, `distributor_part_number`, or both `manufacturer_part_number` and `manufacturer`. Search can return `exact_matches` even when `products` is empty; inspect both before concluding there are no results. Match the selected manufacturer and part URL, and compare price tiers with their packaging and minimum quantities.
 
 ### Utility Tools (Free, No API Key Required)
 
@@ -146,7 +148,7 @@ The [companion Skill](skills/electronic-component-sourcing/SKILL.md) contains th
 
 ## End-to-End Example
 
-**Prompt:** "Research my supplied electronic component sourcing research question using one small sample per relevant tool. Return a comparison table and an evidence brief."
+**Prompt:** "Search my component part number, distinguish manufacturers, and inspect one matching product. Compare packaging and quantity tiers before interpreting unit prices."
 
 **How the Agent Executes:**
 

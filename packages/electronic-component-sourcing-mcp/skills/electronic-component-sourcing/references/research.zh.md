@@ -25,3 +25,5 @@
 按MPN或功能搜索并检查准确匹配，用返回的产品URL或分销料号查详情。直接使用MPN时同时提供制造商。只在相同包装、数量和币种口径比较，替代料工程等效性标为未验证。
 
 manufacturer | MPN | distributor part number | packaging/MOQ | quantity/currency/price | source URL
+
+get_component要求url、distributor_part_number，或manufacturer_part_number与manufacturer。搜索可能在products为空时仍返回exact_matches，需同时检查两者再判无结果。核对选定制造商和产品URL，结合包装与最低数量比较价格阶梯。

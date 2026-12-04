@@ -27,3 +27,5 @@ Research components within the available distributor catalogue. Match manufactur
 Search the desired MPN or function, inspect exact matches, and use a returned product URL or distributor part number for details. If supplying an MPN directly, include manufacturer. Compare only matching packaging, quantities and currency, and flag unverified engineering equivalence.
 
 manufacturer | MPN | distributor part number | packaging/MOQ | quantity/currency/price | source URL
+
+`get_component` requires `url`, `distributor_part_number`, or both `manufacturer_part_number` and `manufacturer`. Search can return `exact_matches` even when `products` is empty; inspect both before concluding there are no results. Match the selected manufacturer and part URL, and compare price tiers with their packaging and minimum quantities.

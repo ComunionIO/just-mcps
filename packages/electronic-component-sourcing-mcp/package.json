@@ -41,7 +41,8 @@
     "cursor",
     "digikey-parts",
     "bom-research",
-    "mpn"
+    "mpn",
+    "ai-agents"
   ],
   "repository": {
     "type": "git",
