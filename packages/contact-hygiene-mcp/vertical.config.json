@@ -1,0 +1,123 @@
+{
+  "packageName": "@openanysi/contact-hygiene-mcp",
+  "instructions": "Email and Phone Validation provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "verify_email",
+      "api": "anyapi_post_v1_run_email_verify",
+      "title": "Verify an email address",
+      "description": "Check deliverability signals for a supplied email address. Preserve unknown and catch-all outcomes; a positive signal does not guarantee delivery.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "description": "email",
+            "type": "string",
+            "minLength": 1
+          },
+          "max_cost_usd": {
+            "description": "Maximum USD charge for this one API request; a positive decimal string.",
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "email"
+        ]
+      },
+      "inputMapping": {
+        "email": "email",
+        "max_cost_usd": "max_cost_usd"
+      }
+    },
+    {
+      "name": "check_disposable_email",
+      "api": "treg_get_call_enrichlayer_email_disposable_check",
+      "title": "Check disposable email",
+      "description": "Check whether a supplied email address is marked disposable or free. This is distinct from deliverability verification.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "email"
+        ]
+      },
+      "inputMapping": {
+        "email": "email"
+      }
+    },
+    {
+      "name": "validate_phone_format",
+      "api": "treg_post_call_hlrlookup_people_phone_validate",
+      "title": "Validate phone formatting",
+      "description": "Validate supplied phone-number formatting and numbering-plan signals. request.telephone_number is required. This does not perform live HLR or identify a subscriber.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request": {
+            "additionalProperties": false,
+            "description": "Phone-number formatting request.",
+            "properties": {
+              "input_format": {
+                "description": "ISO3 country code when telephone_number is in national format, e.g. GBR.",
+                "type": "string"
+              },
+              "output_format": {
+                "description": "Format of formatted_telephone_number: E164, PLUS_E164, NATIONAL, or an ISO3 country code.",
+                "type": "string"
+              },
+              "telephone_number": {
+                "description": "International E.164 digits without the leading +, or a national number with input_format.",
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "telephone_number"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "request"
+        ]
+      },
+      "inputMapping": {
+        "request": "body"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "name": "@openanysi/contact-hygiene-mcp",
+  "version": "0.1.0",
+  "description": "Check supplied email addresses, disposable-email flags and phone-number formatting for contact data quality. Powered by OpenAny.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "Apache-2.0",
+  "bin": {
+    "contact-hygiene-mcp": "./bin/server.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "vertical.config.json",
+    "workflows",
+    "README.md",
+    "docs/README.zh-CN.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "skills"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check.mjs && node scripts/sync-skill.mjs --check",
+    "smoke:package": "node scripts/smoke-package.mjs",
+    "sync:skill": "node scripts/sync-skill.mjs"
+  },
+  "keywords": [
+    "contact-hygiene",
+    "email-verification",
+    "disposable-email",
+    "phone-validation",
+    "crm-data-quality",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "claude",
+    "cursor",
+    "email-validation",
+    "phone-number-validation",
+    "contact-validation"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/siopenany/just-mcps.git",
+    "directory": "packages/contact-hygiene-mcp"
+  },
+  "homepage": "https://github.com/siopenany/just-mcps/tree/main/packages/contact-hygiene-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/siopenany/just-mcps/issues"
+  },
+  "dependencies": {
+    "@openanysi/openany-core": "0.1.2"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0"
+  }
+}
