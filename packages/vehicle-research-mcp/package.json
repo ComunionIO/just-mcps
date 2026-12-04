@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/vehicle-research-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Research used-car listings, decode VIN data and search auto-parts catalogues with separate evidence for each task. Bilingual MCP guides for vehicle and parts researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

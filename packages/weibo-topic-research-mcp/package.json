@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/weibo-topic-research-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Research Weibo posts, topics and comment samples with preserved sources. Bilingual MCP guides for Chinese brand and topic-research teams; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

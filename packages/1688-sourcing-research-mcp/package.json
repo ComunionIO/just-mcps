@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/1688-sourcing-research-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Research 1688 products, factory search results and product details for sourcing briefs. Bilingual MCP guides for sourcing teams and independent merchants; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

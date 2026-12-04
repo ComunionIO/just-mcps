@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/aliexpress-product-research-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Research AliExpress product search results and available product information. Bilingual MCP guides for cross-border product researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

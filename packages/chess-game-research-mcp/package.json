@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/chess-game-research-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Research chess player records and available games with PGN data. Bilingual MCP guides for chess researchers and study editors; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

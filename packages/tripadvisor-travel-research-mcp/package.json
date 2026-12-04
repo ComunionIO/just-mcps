@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/tripadvisor-travel-research-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Research Tripadvisor travel listings and available reviews for destination briefs. Bilingual MCP guides for travel researchers and itinerary editors; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/hyperliquid-perps-research-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Research Hyperliquid perpetual-market metadata, candles and historical funding rates. Bilingual MCP guides for perpetual-market data researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

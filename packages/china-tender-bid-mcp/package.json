@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/china-tender-bid-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Research Chinese tender participants and company tender or award records for procurement research. Bilingual MCP guides for supplier researchers and business-development analysts; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

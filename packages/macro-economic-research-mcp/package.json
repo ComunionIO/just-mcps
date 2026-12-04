@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/macro-economic-research-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Research economic series, observations and vintage metadata with date and unit context. Bilingual MCP guides for economic-data researchers and policy analysts; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

@@ -106,7 +106,7 @@
   "workflows": [
     {
       "id": "research",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "files": {
         "zh": "workflows/research.zh.md",
         "en": "workflows/research.en.md"
@@ -114,7 +114,7 @@
     },
     {
       "id": "evidence_brief",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "files": {
         "zh": "workflows/evidence-brief.zh.md",
         "en": "workflows/evidence-brief.en.md"

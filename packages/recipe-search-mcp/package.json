@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/recipe-search-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Research recipe listings, ingredients and available cooking instructions. Bilingual MCP guides for recipe editors and meal researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

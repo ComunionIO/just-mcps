@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/solana-token-risk-research-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Research Solana token-security flags and available token risk reports. Bilingual MCP guides for Solana data researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

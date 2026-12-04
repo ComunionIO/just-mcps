@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/weather-location-research-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Retrieve location-based weather forecasts and available public weather data. Bilingual MCP guides for location-data and travel researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

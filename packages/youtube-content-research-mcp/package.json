@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/youtube-content-research-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Research YouTube videos, channel uploads and available comments for sourced content briefs. Bilingual MCP guides for video strategists and creator teams; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

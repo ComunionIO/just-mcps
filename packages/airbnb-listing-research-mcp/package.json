@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/airbnb-listing-research-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Research available Airbnb search results for supplied travel criteria. Bilingual MCP guides for accommodation researchers and travel planners; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

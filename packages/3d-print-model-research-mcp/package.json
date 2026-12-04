@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/3d-print-model-research-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Research physical-print examples and available metadata for known 3D-print models. Bilingual MCP guides for 3D-print researchers and makers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

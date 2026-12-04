@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/electronic-component-sourcing-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Search electronic component catalogues and inspect distributor part details for BOM sourcing research. Bilingual MCP guides for BOM and component-sourcing teams; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

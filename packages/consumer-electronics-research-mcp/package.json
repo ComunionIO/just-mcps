@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/consumer-electronics-research-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Research phone specifications and available device comparison data. Bilingual MCP guides for phone-specification researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

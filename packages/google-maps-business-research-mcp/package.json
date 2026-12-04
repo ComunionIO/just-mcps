@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/google-maps-business-research-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Research Google Maps business listings and available place details for local-market briefs. Bilingual MCP guides for local-market researchers and sales analysts; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

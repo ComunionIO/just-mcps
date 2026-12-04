@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/telegram-channel-research-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Research known public Telegram channels, recent post samples and individual posts. Bilingual MCP guides for public-community and media researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

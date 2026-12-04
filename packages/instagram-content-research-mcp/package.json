@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/instagram-content-research-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Research public Instagram profiles, posts and Reels for content comparisons. Bilingual MCP guides for brand researchers and social content editors; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

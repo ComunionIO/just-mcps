@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/wechat-article-research-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Research WeChat public-account articles and available account information. Bilingual MCP guides for Chinese editorial and industry-research teams; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

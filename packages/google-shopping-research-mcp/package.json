@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/google-shopping-research-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Research Google Shopping product offers for sourced shopping comparisons. Bilingual MCP guides for retail price researchers and ecommerce teams; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

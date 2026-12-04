@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/github-repository-research-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Research public GitHub repositories, trending lists and known-user repositories. Bilingual MCP guides for developer-tool researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

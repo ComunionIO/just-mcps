@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/app-review-research-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP server for Apple App Store app discovery and App Store / Google Play review samples. Research user complaints, feature requests and competitor feedback with bilingual guides in Claude, Cursor and other AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {

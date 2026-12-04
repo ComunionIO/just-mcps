@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/ip-network-intelligence-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Look up supplied public IP and ASN records and parse User-Agent strings for network research. Bilingual MCP guides for network analysts and technical-support teams; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
