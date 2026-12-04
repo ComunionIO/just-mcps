@@ -84,7 +84,7 @@
 
 ## 示例提示词
 
-- “先加载调研指南，围绕我的问题制定带来源的采样方案，调用前查价。”
+- “按我提供的公司名称和辖区定位主体，确认登记号，并从实际备案列表中选择一条整理详情。”
 - “比较相关工具返回的记录，保留标识、日期和缺失字段。”
 - “将已有样本整理成证据简报，区分观察和假设。”
 - “仅使用我提供的结果，不新增数据调用，输出比较表。”
@@ -116,14 +116,16 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `search_registered_companies` | `query` (string, required); `jurisdiction` (string, optional); `limit` (integer, optional); `page` (integer, optional) | Search registered companies | `cached`, `count`, `credits_used`, `jurisdiction`, `limit`, `next_page`, `page`；公共目录样本，字段取决于实际接口（provider-dependent）。 |
-| `get_registered_company` | `url` (string, optional); `jurisdiction` (string, optional); `company_number` (string, optional) | Get registered company | `addresses`, `agent_address`, `agent_name`, `alternative_names`, `annual_return_last_made_up_date`, `branch`, `cached`；公共目录样本，字段取决于实际接口（provider-dependent）。 |
-| `list_company_filings` | `url` (string, optional); `jurisdiction` (string, optional); `company_number` (string, optional); `page` (integer, optional) | List company filings | `cached`, `company_name`, `count`, `credits_used`, `filings`, `jurisdiction`, `next_page`；公共目录样本，字段取决于实际接口（provider-dependent）。 |
-| `get_filing` | `filing_id` (string, required) | Get filing metadata | `cached`, `company`, `credits_used`, `description`, `filing_code`, `filing_date`, `filing_number`；公共目录样本，字段取决于实际接口（provider-dependent）。 |
+| `search_registered_companies` | `query` (string, required); `jurisdiction` (string, optional); `limit` (integer, optional); `page` (integer, optional) | Search registered companies | `name`, `jurisdiction`, `number`, `url`, `next_page`；字段取决于接口，部分字段可能缺失。 |
+| `get_registered_company` | `url` (string, optional); `jurisdiction` (string, optional); `company_number` (string, optional) | Get registered company | `name`, `jurisdiction`, `number`, `status`, `registered_address`, `filings_url`；字段取决于接口，部分字段可能缺失。 |
+| `list_company_filings` | `url` (string, optional); `jurisdiction` (string, optional); `company_number` (string, optional); `page` (integer, optional) | List company filings | `filings`, `id`, `date`, `description`, `url`, `next_page`；字段取决于接口，部分字段可能缺失。 |
+| `get_filing` | `filing_id` (string, required) | Get filing metadata | `id`, `filing_date`, `filing_code`, `description`, `company`, `url`；字段取决于接口，部分字段可能缺失。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 
 用辖区与字符串登记号或准确来源URL定位主体，保留前导零并区分同名企业。备案元数据不等同完整原文；登记存在不证明当前经营活动。
+
+主体记录必填url或jurisdiction与字符串company_number。get_filing需要实际备案列表中的filing_id。保留登记号前导零及来源日期；返回的历史备案不一定是最新备案。
 
 ### 免费辅助工具
 
@@ -148,7 +150,7 @@
 
 ## 完整示例
 
-**提示词：**“围绕我的企业登记与备案调研问题，每个相关工具只采集一个小样本，输出比较表和证据简报。”
+**提示词：**“按我提供的公司名称和辖区定位主体，确认登记号，并从实际备案列表中选择一条整理详情。”
 
 1. 加载 `research`，明确问题、标识和预算。
 2. 通过 `get_tool_info` 检查每个目标数据工具。

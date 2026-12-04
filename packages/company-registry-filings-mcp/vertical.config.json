@@ -40,6 +40,9 @@
         "jurisdiction": "jurisdiction",
         "limit": "limit",
         "page": "page"
+      },
+      "resultHints": {
+        "itemsPath": "/data/results"
       }
     },
     {
@@ -177,6 +180,9 @@
         "jurisdiction": "jurisdiction",
         "company_number": "number",
         "page": "page"
+      },
+      "resultHints": {
+        "itemsPath": "/data/filings"
       }
     },
     {

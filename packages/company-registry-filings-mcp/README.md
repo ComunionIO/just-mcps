@@ -84,7 +84,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 ## Example Prompts
 
-- "Use the research guide to plan a sourced company registry and filings research task. Inspect prices before collecting a small sample."
+- "Find the company name I supply in its jurisdiction, confirm its registration number, and summarize one filing from its actual filing list."
 - "Compare the records returned by the relevant tools; keep identifiers, dates and missing values."
 - "Turn the collected sample into an evidence brief. Separate observations from hypotheses."
 - "Use only the results I provide. Make no new data calls; organize them into a comparison table."
@@ -114,16 +114,18 @@ The server exposes **7 tools**: 4 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `search_registered_companies` | `query` (string, required); `jurisdiction` (string, optional); `limit` (integer, optional); `page` (integer, optional) | Search registered companies | `cached`, `count`, `credits_used`, `jurisdiction`, `limit`, `next_page`, `page`; public catalogue sample, provider-dependent. |
-| `get_registered_company` | `url` (string, optional); `jurisdiction` (string, optional); `company_number` (string, optional) | Get registered company | `addresses`, `agent_address`, `agent_name`, `alternative_names`, `annual_return_last_made_up_date`, `branch`, `cached`; public catalogue sample, provider-dependent. |
-| `list_company_filings` | `url` (string, optional); `jurisdiction` (string, optional); `company_number` (string, optional); `page` (integer, optional) | List company filings | `cached`, `company_name`, `count`, `credits_used`, `filings`, `jurisdiction`, `next_page`; public catalogue sample, provider-dependent. |
-| `get_filing` | `filing_id` (string, required) | Get filing metadata | `cached`, `company`, `credits_used`, `description`, `filing_code`, `filing_date`, `filing_number`; public catalogue sample, provider-dependent. |
+| `search_registered_companies` | `query` (string, required); `jurisdiction` (string, optional); `limit` (integer, optional); `page` (integer, optional) | Search registered companies | `name`, `jurisdiction`, `number`, `url`, `next_page`; provider-dependent; optional fields may be absent. |
+| `get_registered_company` | `url` (string, optional); `jurisdiction` (string, optional); `company_number` (string, optional) | Get registered company | `name`, `jurisdiction`, `number`, `status`, `registered_address`, `filings_url`; provider-dependent; optional fields may be absent. |
+| `list_company_filings` | `url` (string, optional); `jurisdiction` (string, optional); `company_number` (string, optional); `page` (integer, optional) | List company filings | `filings`, `id`, `date`, `description`, `url`, `next_page`; provider-dependent; optional fields may be absent. |
+| `get_filing` | `filing_id` (string, required) | Get filing metadata | `id`, `filing_date`, `filing_code`, `description`, `company`, `url`; provider-dependent; optional fields may be absent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 
 Resolve a registered entity by jurisdiction and a string company number, or its exact source URL. Preserve leading zeros and distinguish namesakes. Filing metadata is distinct from a complete original document; incorporation does not prove current trading activity.
 
 Supply `url` or both `jurisdiction` and `company_number`; company numbers remain strings.
+
+Company records require `url` or both `jurisdiction` and string `company_number`. `get_filing` requires `filing_id` from an actual filing list. Preserve leading zeros and source dates; a returned historical filing is not necessarily the latest filing.
 
 ### Utility Tools (Free, No API Key Required)
 
@@ -148,7 +150,7 @@ The [companion Skill](skills/company-registry-filings/SKILL.md) contains the sam
 
 ## End-to-End Example
 
-**Prompt:** "Research my supplied company registry and filings research question using one small sample per relevant tool. Return a comparison table and an evidence brief."
+**Prompt:** "Find the company name I supply in its jurisdiction, confirm its registration number, and summarize one filing from its actual filing list."
 
 **How the Agent Executes:**
 

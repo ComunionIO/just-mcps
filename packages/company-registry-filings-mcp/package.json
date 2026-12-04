@@ -40,7 +40,8 @@
     "claude",
     "cursor",
     "registered-company",
-    "company-filings"
+    "company-filings",
+    "ai-agents"
   ],
   "repository": {
     "type": "git",
