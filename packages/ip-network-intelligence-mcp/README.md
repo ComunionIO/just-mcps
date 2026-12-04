@@ -84,7 +84,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 ## Example Prompts
 
-- "Use the research guide to plan a sourced ip and network intelligence task. Inspect prices before collecting a small sample."
+- "Look up the public IP I supply, inspect the ASN returned for it, and explain network context separately from approximate location."
 - "Compare the records returned by the relevant tools; keep identifiers, dates and missing values."
 - "Turn the collected sample into an evidence brief. Separate observations from hypotheses."
 - "Use only the results I provide. Make no new data calls; organize them into a comparison table."
@@ -114,13 +114,15 @@ The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `lookup_ip` | `ip` (string, required); `hostname` (boolean, optional) | Look up public IP | `carrier`, `company`, `connection`, `currency`, `hostname`, `ip`, `location`; public catalogue sample, provider-dependent. |
-| `lookup_asn` | `asn` (string, required) | Look up ASN | `allocated`, `asn`, `country_code`, `domain`, `name`, `prefixes`, `registry`; public catalogue sample, provider-dependent. |
-| `parse_user_agent` | `user_agent` (string, required) | Parse User-Agent | `device`, `engine`, `header`, `name`, `os`, `type`, `version`; public catalogue sample, provider-dependent. |
+| `lookup_ip` | `ip` (string, required); `hostname` (boolean, optional) | Look up public IP | `ip`, `company`, `connection`, `location`, `security`; provider-dependent; optional fields may be absent. |
+| `lookup_asn` | `asn` (string, required) | Look up ASN | `asn`, `name`, `domain`, `prefixes`, `registry`; provider-dependent; optional fields may be absent. |
+| `parse_user_agent` | `user_agent` (string, required) | Parse User-Agent | `header`, `name`, `version`, `engine`, `os`, `device`; provider-dependent; optional fields may be absent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 
 Supplied public IP, ASN and User-Agent queries are separate operations. Approximate network location is not a personal address. A parsed User-Agent describes a string, not a verified device. No scanning or account access is included.
+
+`lookup_ip` requires a public `ip`; optional `hostname` requests reverse DNS. `lookup_asn` requires an `AS`-prefixed identifier. `parse_user_agent` requires the full supplied `user_agent` string.
 
 ### Utility Tools (Free, No API Key Required)
 
@@ -145,7 +147,7 @@ The [companion Skill](skills/ip-network-intelligence/SKILL.md) contains the same
 
 ## End-to-End Example
 
-**Prompt:** "Research my supplied ip and network intelligence question using one small sample per relevant tool. Return a comparison table and an evidence brief."
+**Prompt:** "Look up the public IP I supply, inspect the ASN returned for it, and explain network context separately from approximate location."
 
 **How the Agent Executes:**
 

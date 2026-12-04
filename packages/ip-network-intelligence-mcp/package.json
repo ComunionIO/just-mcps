@@ -40,7 +40,8 @@
     "claude",
     "cursor",
     "asn-lookup",
-    "user-agent-parser"
+    "user-agent-parser",
+    "ai-agents"
   ],
   "repository": {
     "type": "git",
