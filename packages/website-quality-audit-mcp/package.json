@@ -1,0 +1,60 @@
+{
+  "name": "@openanysi/website-quality-audit-mcp",
+  "version": "0.1.0",
+  "description": "Discover sitemap URLs and inspect individual pages with technical and Lighthouse audit data. Powered by OpenAny.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "Apache-2.0",
+  "bin": {
+    "website-quality-audit-mcp": "./bin/server.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "vertical.config.json",
+    "workflows",
+    "README.md",
+    "docs/README.zh-CN.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "skills"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check.mjs && node scripts/sync-skill.mjs --check",
+    "smoke:package": "node scripts/smoke-package.mjs",
+    "sync:skill": "node scripts/sync-skill.mjs"
+  },
+  "keywords": [
+    "website-audit",
+    "lighthouse",
+    "technical-seo",
+    "sitemap",
+    "web-performance",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "claude",
+    "cursor",
+    "page-audit",
+    "lighthouse-audit"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/siopenany/just-mcps.git",
+    "directory": "packages/website-quality-audit-mcp"
+  },
+  "homepage": "https://github.com/siopenany/just-mcps/tree/main/packages/website-quality-audit-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/siopenany/just-mcps/issues"
+  },
+  "dependencies": {
+    "@openanysi/openany-core": "0.1.2"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0"
+  }
+}

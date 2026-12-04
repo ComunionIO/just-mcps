@@ -1,0 +1,657 @@
+[
+  {
+    "tool": "list_sitemap_urls",
+    "input": {
+      "url": "https://www.sitemaps.org/sitemap.xml",
+      "type": "sitemap"
+    },
+    "contract": {
+      "api": "search1api_post_sitemap",
+      "api_version": "5771c206a6e1feecf1b9f6928f0e9d85bc718ed8a8ecc90983e3bb411d73433c",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "enum": [
+              "sitemap",
+              "all"
+            ],
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "1000",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.001",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.001 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-04. Public examples are static fixtures, not evidence of upstream business success."
+  },
+  {
+    "tool": "inspect_page",
+    "input": {
+      "tasks": [
+        {
+          "url": "https://example.com/"
+        }
+      ]
+    },
+    "contract": {
+      "api": "dataforseo_post_v3_on_page_instant_pages",
+      "api_version": "29fee8548eede795216a811f1057534f5635f9f32cd5bb465833c9d5aed59693",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "description": "Using this function you will get page-specific data with detailed information on how well a particular page is optimized for organic search. for more info please visit 'https://docs.dataforseo.com/v3/on_page/instant_pages/?bash'",
+            "example": [
+              {
+                "custom_js": "meta = {}; meta.url = document.URL; meta;",
+                "enable_javascript": true,
+                "url": "https://dataforseo.com/blog"
+              }
+            ],
+            "items": {
+              "example": [
+                {
+                  "custom_js": "meta = {}; meta.url = document.URL; meta;",
+                  "enable_javascript": true,
+                  "url": "https://dataforseo.com/blog"
+                }
+              ],
+              "properties": {
+                "accept_language": {
+                  "description": "language header for accessing the website optional field all locale formats are supported (xx, xx-XX, xxx-XX, etc.) Note: if you do not specify this parameter, some websites may deny access; in this case, pages will be returned with the \"type\":\"broken in the response array",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "language header for accessing the websiteoptional fieldall locale formats are supported (xx, xx-XX, xxx-XX, etc.)Note: if you do not specify this parameter, some websites may deny access; in this case, pages will be returned with the \"type\":\"broken in the response array",
+                  "x-required-status": "optional"
+                },
+                "browser_preset": {
+                  "description": "preset for browser screen parameters optional field if you use this field, you don't need to indicate browser_screen_width, browser_screen_height, browser_screen_scale_factorpossible values: desktop, mobile, tablet desktop preset will apply the following values: browser_screen_width: 1920 browser_screen_height: 1080 browser_screen_scale_factor: 1 mobile preset will apply the following values: browser_screen_width: 390 browser_screen_height: 844 browser_screen_scale_factor: 3 tablet preset will apply the following values: browser_screen_width: 1024 browser_screen_height: 1366 browser_screen_scale_factor: 2 Note: to use this parameter, set enable_javascript or enable_browser_rendering to true",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "preset for browser screen parametersoptional fieldif you use this field, you don't need to indicate browser_screen_width, browser_screen_height, browser_screen_scale_factorpossible values:desktop, mobile, tabletdesktop preset will apply the following values:browser_screen_width: 1920browser_screen_height: 1080browser_screen_scale_factor: 1mobile preset will apply the following values:browser_screen_width: 390browser_screen_height: 844browser_screen_scale_factor: 3tablet preset will apply the following values:browser_screen_width: 1024browser_screen_height: 1366browser_screen_scale_factor: 2Note: to use this parameter, set enable_javascript or enable_browser_rendering to true",
+                  "x-required-status": "optional"
+                },
+                "browser_screen_height": {
+                  "description": "browser screen height optional field you can set a custom browser screen height to perform audit for a particular device; if you use this field, you don't need to indicate browser_preset as it will be ignored; Note: to use this parameter, set enable_javascript or enable_browser_rendering to trueminimum value, in pixels: 240 maximum value, in pixels: 9999",
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "browser screen heightoptional fieldyou can set a custom browser screen height to perform audit for a particular device;if you use this field, you don't need to indicate browser_preset as it will be ignored;Note: to use this parameter, set enable_javascript or enable_browser_rendering to trueminimum value, in pixels: 240maximum value, in pixels: 9999",
+                  "x-required-status": "optional"
+                },
+                "browser_screen_scale_factor": {
+                  "description": "browser screen scale factor optional field you can set a custom browser screen resolution ratio to perform audit for a particular device; if you use this field, you don't need to indicate browser_preset as it will be ignored; Note: to use this parameter, set enable_javascript or enable_browser_rendering to trueminimum value: 0.5 maximum value: 3",
+                  "maximum": 3,
+                  "minimum": 0.5,
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "x-constraints-from-official-description": [
+                    "maximum",
+                    "minimum"
+                  ],
+                  "x-original-openapi-description": "browser screen scale factoroptional fieldyou can set a custom browser screen resolution ratio to perform audit for a particular device;if you use this field, you don't need to indicate browser_preset as it will be ignored;Note: to use this parameter, set enable_javascript or enable_browser_rendering to trueminimum value: 0.5maximum value: 3",
+                  "x-required-status": "optional"
+                },
+                "browser_screen_width": {
+                  "description": "browser screen width optional field you can set a custom browser screen width to perform audit for a particular device; if you use this field, you don't need to indicate browser_preset as it will be ignored; Note: to use this parameter, set enable_javascript or enable_browser_rendering to trueminimum value, in pixels: 240 maximum value, in pixels: 9999",
+                  "format": "int64",
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "browser screen widthoptional fieldyou can set a custom browser screen width to perform audit for a particular device;if you use this field, you don't need to indicate browser_preset as it will be ignored;Note: to use this parameter, set enable_javascript or enable_browser_rendering to trueminimum value, in pixels: 240maximum value, in pixels: 9999",
+                  "x-required-status": "optional"
+                },
+                "check_spell": {
+                  "default": false,
+                  "description": "check spelling optional field set to true to check spelling on a website using Hunspell library default value: false",
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "x-constraints-from-official-description": [
+                    "default"
+                  ],
+                  "x-original-openapi-description": "check spellingoptional fieldset to true to check spelling on a website using Hunspell librarydefault value: false",
+                  "x-required-status": "optional"
+                },
+                "checks_threshold": {
+                  "additionalProperties": {
+                    "format": "int64",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "description": "custom threshold values for checks optional field you can specify custom threshold values for the parameters included in the checks array of OnPage API responses; Note: only integer threshold values can be modified;",
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "custom threshold values for checksoptional fieldyou can specify custom threshold values for the parameters included in the checks array of OnPage API responses;Note: only integer threshold values can be modified;",
+                  "x-required-status": "optional"
+                },
+                "custom_js": {
+                  "description": "custom javascript optional field Note that the execution time for the script you enter here should be 700 ms maximum; for example, you can use the following JS snippet to check if the website contains Google Tag Manager as a scr attribute: let meta = { haveGoogleAnalytics: false, haveTagManager: false };rnfor (var i = 0; i < document.scripts.length; i++) {rn let src = document.scripts[i].getAttribute(\"src\");rn if (src != undefined) {rn if (src.indexOf(\"analytics.js\") >= 0)rn meta.haveGoogleAnalytics = true;rntif (src.indexOf(\"gtm.js\") >= 0)rn meta.haveTagManager = true;rn }rn}rnmeta;the returned value depends on what you specified in this field. For instance, if you specify the following script: meta = {}; meta.url = document.URL; meta.test = 'test'; meta; as a response you will receive the following data: \"custom_js_response\": { \"url\": \"https://dataforseo.com/\", \"test\": \"test\" }",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "custom javascriptoptional fieldNote that the execution time for the script you enter here should be 700 ms maximum;for example, you can use the following JS snippet to check if the website contains Google Tag Manager as a scr attribute:let meta = { haveGoogleAnalytics: false, haveTagManager: false };rnfor (var i = 0; i < document.scripts.length; i++) {rn let src = document.scripts[i].getAttribute(\"src\");rn if (src != undefined) {rn if (src.indexOf(\"analytics.js\") >= 0)rn meta.haveGoogleAnalytics = true;rntif (src.indexOf(\"gtm.js\") >= 0)rn meta.haveTagManager = true;rn }rn}rnmeta;the returned value depends on what you specified in this field. For instance, if you specify the following script:meta = {}; meta.url = document.URL; meta.test = 'test'; meta;as a response you will receive the following data:\"custom_js_response\": {\"url\": \"https://dataforseo.com/\",\"test\": \"test\"}",
+                  "x-required-status": "optional"
+                },
+                "custom_user_agent": {
+                  "description": "custom user agent optional field custom user agent for crawling a website example: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.116 Safari/537.36 default value: Mozilla/5.0 (compatible; RSiteAuditor)",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "custom user agentoptional fieldcustom user agent for crawling a websiteexample: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.116 Safari/537.36default value: Mozilla/5.0 (compatible; RSiteAuditor)",
+                  "x-required-status": "optional"
+                },
+                "disable_cookie_popup": {
+                  "default": false,
+                  "description": "disable the cookie popup optional field set to true if you want to disable the popup requesting cookie consent from the user; default value: false",
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "x-constraints-from-official-description": [
+                    "default"
+                  ],
+                  "x-original-openapi-description": "disable the cookie popup optional fieldset to true if you want to disable the popup requesting cookie consent from the user;default value:false",
+                  "x-required-status": "optional"
+                },
+                "enable_browser_rendering": {
+                  "default": false,
+                  "description": "emulate browser rendering to measure Core Web Vitals optional field by using this parameter you will be able to emulate a browser when loading a web page; enable_browser_rendering loads styles, images, fonts, animations, videos, and other resources on a page; default value: false set to true to obtain Core Web Vitals (FID, CLS, LCP) metrics in the response; if you use this field, parameters enable_javascript, and load_resources are enabled automatically; Note: if you use this parameter, additional charges will apply; learn more about the cost of tasks with this parameter in our help article; the cost can be calculated on the Pricing Page",
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "x-constraints-from-official-description": [
+                    "default"
+                  ],
+                  "x-original-openapi-description": "emulate browser rendering to measure Core Web Vitalsoptional fieldby using this parameter you will be able to emulate a browser when loading a web page;enable_browser_rendering loads styles, images, fonts, animations, videos, and other resources on a page;default value: falseset to true to obtain Core Web Vitals (FID, CLS, LCP) metrics in the response;if you use this field, parameters enable_javascript, and load_resources are enabled automatically;Note: if you use this parameter, additional charges will apply; learn more about the cost of tasks with this parameter in our help article; the cost can be calculated on the Pricing Page",
+                  "x-required-status": "optional"
+                },
+                "enable_javascript": {
+                  "default": false,
+                  "description": "load javascript on a page optional field set to true if you want to load the scripts available on a page default value: false Note: if you use this parameter, additional charges will apply; learn more about the cost of tasks with this parameter in our help article; the cost can be calculated on the Pricing Page",
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "x-constraints-from-official-description": [
+                    "default"
+                  ],
+                  "x-original-openapi-description": "load javascript on a pageoptional fieldset to true if you want to load the scripts available on a pagedefault value: falseNote: if you use this parameter, additional charges will apply; learn more about the cost of tasks with this parameter in our help article; the cost can be calculated on the Pricing Page",
+                  "x-required-status": "optional"
+                },
+                "enable_xhr": {
+                  "default": false,
+                  "description": "enable XMLHttpRequest on a page optional field set to true if you want our crawler to request data from a web server using the XMLHttpRequest object default value: falseif you use this field, enable_javascript must be set to true;",
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "x-constraints-from-official-description": [
+                    "default"
+                  ],
+                  "x-original-openapi-description": "enable XMLHttpRequest on a pageoptional fieldset to true if you want our crawler to request data from a web server using the XMLHttpRequest objectdefault value:falseif you use this field, enable_javascript must be set to true;",
+                  "x-required-status": "optional"
+                },
+                "ip_pool_for_scan": {
+                  "description": "proxy pool optional field you can choose a location of the proxy pool that will be used to obtain the requested data; the parameter can be used if page content is inaccessible in one of the locations, resulting in occasional site_unreachable errors possible values: us, de",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "proxy pooloptional fieldyou can choose a location of the proxy pool that will be used to obtain the requested data;the parameter can be used if page content is inaccessible in one of the locations, resulting in occasional site_unreachable errorspossible values: us, de",
+                  "x-required-status": "optional"
+                },
+                "load_resources": {
+                  "default": false,
+                  "description": "load resources optional field set to true if you want to load image, stylesheets, scripts, and broken resources default value: false Note: if you use this parameter, additional charges will apply; learn more about the cost of tasks with this parameter in our help article; the cost can be calculated on the Pricing Page",
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "x-constraints-from-official-description": [
+                    "default"
+                  ],
+                  "x-original-openapi-description": "load resourcesoptional fieldset to true if you want to load image, stylesheets, scripts, and broken resourcesdefault value: falseNote: if you use this parameter, additional charges will apply; learn more about the cost of tasks with this parameter in our help article; the cost can be calculated on the Pricing Page",
+                  "x-required-status": "optional"
+                },
+                "return_despite_timeout": {
+                  "default": false,
+                  "description": "return data on pages despite the timeout error optional field if true, the data will be provided on pages that failed to load within 120 seconds and responded with a timeout error; default value: false",
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "x-constraints-from-official-description": [
+                    "default"
+                  ],
+                  "x-original-openapi-description": "return data on pages despite the timeout erroroptional fieldif true, the data will be provided on pages that failed to load within 120 seconds and responded with a timeout error;default value: false",
+                  "x-required-status": "optional"
+                },
+                "store_raw_html": {
+                  "default": false,
+                  "description": "store HTML of a crawled page optional field set to true if you want get the HTML of the page using the OnPage Raw HTML endpoint default value: false",
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "x-constraints-from-official-description": [
+                    "default"
+                  ],
+                  "x-original-openapi-description": "store HTML of a crawled pageoptional fieldset to true if you want get the HTML of the page using the OnPage Raw HTML endpointdefault value: false",
+                  "x-required-status": "optional"
+                },
+                "switch_pool": {
+                  "description": "switch proxy pool optional field if true, additional proxy pools will be used to obtain the requested data; the parameter can be used if a multitude of tasks is set simultaneously, resulting in occasional rate-limit and/or site_unreachable errors",
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "switch proxy pooloptional fieldif true, additional proxy pools will be used to obtain the requested data;the parameter can be used if a multitude of tasks is set simultaneously, resulting in occasional rate-limit and/or site_unreachable errors",
+                  "x-required-status": "optional"
+                },
+                "url": {
+                  "description": "target page url required field absolute URL of the target page; Note #1: results will be returned for the specified URL only; Note #2: to prevent denial-of-service events, tasks that contain a duplicate crawl host will be returned with a 40501 error; to prevent this error from occurring, avoid setting tasks with the same domain if at least one of your previous tasks with this domain (including a page URL on the domain) is still in a crawling queue",
+                  "type": "string",
+                  "x-original-openapi-description": "target page urlrequired fieldabsolute URL of the target page;Note #1: results will be returned for the specified URL only;Note #2: to prevent denial-of-service events, tasks that contain a duplicate crawl host will be returned with a 40501 error;to prevent this error from occurring, avoid setting tasks with the same domain if at least one of your previous tasks with this domain (including a page URL on the domain) is still in a crawling queue",
+                  "x-required-status": "required"
+                },
+                "validate_micromarkup": {
+                  "default": false,
+                  "description": "enable microdata validation optional field if set to true, you can use the OnPage API Microdata endpoint with the id of the task; default value: false",
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "x-constraints-from-official-description": [
+                    "default"
+                  ],
+                  "x-original-openapi-description": "enable microdata validationoptional fieldif set to true, you can use the OnPage API Microdata endpoint with the id of the task;default value: false",
+                  "x-required-status": "optional"
+                }
+              },
+              "required": [
+                "url"
+              ],
+              "type": [
+                "object",
+                "null"
+              ],
+              "x-required-origin": "official_required_array_plus_explicit_unconditional_required_field_prose"
+            },
+            "maxItems": 1,
+            "minItems": 1,
+            "type": "array",
+            "x-openany-retail-scope": "single_native_task_per_sale_execution",
+            "x-openapi-version": "3.0.1",
+            "x-schema-origin": "official_openapi_with_local_refs_rebased"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/status_code",
+          "source": "body",
+          "value": 20000
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "150",
+            "max_cost_micro_usd": "150",
+            "quantities": [
+              {
+                "id": "task_errors",
+                "label": "任务错误数必须为零",
+                "max_quantity": "0",
+                "measure": "value",
+                "pointer": "/tasks_error",
+                "price_micro_usd": "0",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "task_error",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-04. Public examples are static fixtures, not evidence of upstream business success."
+  },
+  {
+    "tool": "run_lighthouse",
+    "input": {
+      "tasks": [
+        {
+          "url": "https://example.com/",
+          "for_mobile": false,
+          "categories": [
+            "performance",
+            "seo"
+          ]
+        }
+      ]
+    },
+    "contract": {
+      "api": "dataforseo_post_v3_on_page_lighthouse_live_json",
+      "api_version": "94ba3c07634dcbc0b82dcafc6124a5337524a162060b4d44706e7c6569f0f353",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "description": "‌The OnPage Lighthouse API is based on Google’s open-source Lighthouse project for measuring the quality of web pages and web apps.",
+            "example": [
+              {
+                "for_mobile": true,
+                "tag": "some_string_123",
+                "url": "https://dataforseo.com"
+              }
+            ],
+            "items": {
+              "example": [
+                {
+                  "for_mobile": true,
+                  "tag": "some_string_123",
+                  "url": "https://dataforseo.com"
+                }
+              ],
+              "properties": {
+                "audits": {
+                  "description": "Lighthouse audits optional field audits are individual tests Lighthouse runs for each specific feature/optimization/metric to produce a numeric score (see official definition); if you ignore this field, we will return data for all audits; use this field to get data for specific audits you indicate here; Note: that some audits do not belong to a specific category and are stand-alone page quality measurements; in general, there can be several use cases: 1. if you ignore categories, you can use this field to get data for the specified audits only for example, if you ignore \"categories\" and specify \"audits\": [\"metrics/cumulative-layout-shift\",\"metrics/largest-contentful-paint\",\"metrics/total-blocking-time\"], you will get data only for these audits 2. if you specify a category, you can use this field to additionally receive audits that do not belong to the category(-ies) you specified for example, if you specify \"categories\": [\"seo\"] and \"audits\": [\"metrics/cumulative-layout-shift\",\"metrics/largest-contentful-paint\",\"metrics/total-blocking-time\"], you will get only these audits under \"performance\" and all audits under \"seo\" you can get the full list of possible audits here",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "Lighthouse audits optional field audits are individual tests Lighthouse runs for each specific feature/optimization/metric to produce a numeric score (see official definition); if you ignore this field, we will return data for all audits ; use this field to get data for specific audits you indicate here; Note: that some audits do not belong to a specific category and are stand-alone page quality measurements; in general, there can be several use cases: 1. if you ignore categories , you can use this field to get data for the specified audits only for example, if you ignore \"categories\" and specify \"audits\": [\"metrics/cumulative-layout-shift\",\"metrics/largest-contentful-paint\",\"metrics/total-blocking-time\"] , you will get data only for these audits 2. if you specify a category, you can use this field to additionally receive audits that do not belong to the category(-ies) you specified for example, if you specify \"categories\": [\"seo\"] and \"audits\": [\"metrics/cumulative-layout-shift\",\"metrics/largest-contentful-paint\",\"metrics/total-blocking-time\"] , you will get only these audits under \"performance\" and all audits under \"seo\" you can get the full list of possible audits here",
+                  "x-required-status": "optional"
+                },
+                "browser_cpu_throttling_multiplier": {
+                  "description": "browser CPU throttling multiplier required if browser_network_throttling_method is set to devtools; set the CPU throttling multiplier to simulate device performance conditions during the Lighthouse audit; can be specified within the following range: 1–4; Note: this parameter is applied only when browser_network_throttling_method is set to devtools;",
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "browser CPU throttling multiplier required if browser_network_throttling_method is set to devtools ; set the CPU throttling multiplier to simulate device performance conditions during the Lighthouse audit; can be specified within the following range: 1–4 ; Note: this parameter is applied only when browser_network_throttling_method is set to devtools ;",
+                  "x-required-status": "conditional"
+                },
+                "browser_network_throttling": {
+                  "description": "browser network throttling required if browser_network_throttling_method is set to devtools; set the network throttling profile to simulate connection speed conditions during the Lighthouse audit; possible values: no_throttling, fast_4g, slow_4g, regular_3g, pc; Note: this parameter is applied only when browser_network_throttling_method is set to devtools;",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "browser network throttling required if browser_network_throttling_method is set to devtools ; set the network throttling profile to simulate connection speed conditions during the Lighthouse audit; possible values: no_throttling , fast_4g , slow_4g , regular_3g , pc ; Note: this parameter is applied only when browser_network_throttling_method is set to devtools ;",
+                  "x-required-status": "conditional"
+                },
+                "browser_network_throttling_method": {
+                  "description": "browser network throttling method optional field defines the method used to apply throttling during the Lighthouse audit; possible vaules: simulate - calculates estimated performance metrics without applying explicit throttling; devtools - applies the throttling settings specified in browser_network_throttling and browser_cpu_throttling_multiplier; provided - uses the network conditions of the crawling environment;",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "browser network throttling method optional field defines the method used to apply throttling during the Lighthouse audit; possible vaules: simulate - calculates estimated performance metrics without applying explicit throttling; devtools - applies the throttling settings specified in browser_network_throttling and browser_cpu_throttling_multiplier ; provided - uses the network conditions of the crawling environment;",
+                  "x-required-status": "optional"
+                },
+                "browser_screen_height": {
+                  "description": "browser screen height optional field set the screen height of the browser used for the Lighthouse audit to emulate a specific device; can be specified within the following range: 240–9999;",
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "browser screen height optional field set the screen height of the browser used for the Lighthouse audit to emulate a specific device; can be specified within the following range: 240–9999 ;",
+                  "x-required-status": "optional"
+                },
+                "browser_screen_scale_factor": {
+                  "description": "browser screen scale factor optional field set the device pixel ratio of the browser used for the Lighthouse audit; can be specified within the following range: 0.5–3;",
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "browser screen scale factor optional field set the device pixel ratio of the browser used for the Lighthouse audit; can be specified within the following range: 0.5–3 ;",
+                  "x-required-status": "optional"
+                },
+                "browser_screen_width": {
+                  "description": "browser screen width optional field set the screen width of the browser used for the Lighthouse audit to emulate a specific device; can be specified within the following range: 240–9999;",
+                  "format": "int64",
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "browser screen width optional field set the screen width of the browser used for the Lighthouse audit to emulate a specific device; can be specified within the following range: 240–9999 ;",
+                  "x-required-status": "optional"
+                },
+                "categories": {
+                  "description": "categories of Lighthouse audits optional field each category is a collection of audits and audit groups that applies weighting and scoring to the section (see official definition) if you ignore this field, we will return data for all categories unless you specify audits use this field to get data for specific categories you indicate here possible values: seo, performance, best_practices, accessibility",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "x-original-openapi-description": "categories of Lighthouse audits optional field each category is a collection of audits and audit groups that applies weighting and scoring to the section (see official definition) if you ignore this field, we will return data for all categories unless you specify audits use this field to get data for specific categories you indicate here possible values: seo , performance , best_practices , accessibility",
+                  "x-required-status": "optional"
+                },
+                "custom_user_agent": {
+                  "description": "custom user agent optional field specify the custom user agent used by the browser when running the Lighthouse audit; can be specified with up to 254 characters;",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-required-status": "optional"
+                },
+                "for_mobile": {
+                  "default": false,
+                  "description": "applies mobile emulation optional field if set to true, Lighthouse will use mobile device and screen emulation to test the page against mobile environment if set to false, the results will be provided for desktop default value: false",
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "x-constraints-from-official-description": [
+                    "default"
+                  ],
+                  "x-original-openapi-description": "applies mobile emulation optional field if set to true , Lighthouse will use mobile device and screen emulation to test the page against mobile environment if set to false , the results will be provided for desktop default value: false",
+                  "x-required-status": "optional"
+                },
+                "language_code": {
+                  "description": "lighthouse language code optional field you can receive the list of available languages of the search engine with their language_code by making a separate request to https://api.dataforseo.com/v3/on_page/lighthouse/languages default value: en",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-required-status": "optional"
+                },
+                "language_name": {
+                  "description": "lighthouse language name optional field you can receive the list of available languages of the search engine with their language_name by making a separate request to https://api.dataforseo.com/v3/on_page/lighthouse/languages default value: English",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-required-status": "optional"
+                },
+                "tag": {
+                  "description": "user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the task and match it with the result you will find the specified tag value in the data object of the response",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-required-status": "optional"
+                },
+                "url": {
+                  "description": "target URL required field target page should be specified with its absolute URL (including http:// or https://) example: https://dataforseo.com/",
+                  "type": "string",
+                  "x-required-status": "required"
+                },
+                "version": {
+                  "description": "lighthouse version optional field you can obtain the results specific to a certain Lighthouse version by specifying its number the list of available versions is available through the Lighthouse Versions endpoint",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-required-status": "optional"
+                }
+              },
+              "required": [
+                "url"
+              ],
+              "type": [
+                "object",
+                "null"
+              ],
+              "x-required-origin": "official_required_array_plus_explicit_unconditional_required_field_prose"
+            },
+            "maxItems": 1,
+            "minItems": 1,
+            "type": "array",
+            "x-openany-retail-scope": "single_native_task_per_sale_execution",
+            "x-openapi-version": "3.0.1",
+            "x-schema-origin": "official_openapi_with_local_refs_rebased"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": "/status_code",
+          "source": "body",
+          "value": 20000
+        },
+        "currency": "USD",
+        "mode": "rules",
+        "policy": {
+          "parameters": [],
+          "policy_version": 2,
+          "sale": {
+            "addons": [],
+            "base_price_micro_usd": "5000",
+            "max_cost_micro_usd": "5000",
+            "quantities": [
+              {
+                "id": "task_errors",
+                "label": "任务错误数必须为零",
+                "max_quantity": "0",
+                "measure": "value",
+                "pointer": "/tasks_error",
+                "price_micro_usd": "0",
+                "quantity_scale": 0,
+                "source": "response",
+                "unit": "task_error",
+                "unit_quantity": "1",
+                "when": []
+              }
+            ],
+            "rounding": "ceil",
+            "variants": []
+          }
+        },
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "price_summary": {
+        "description": "Rule-based pricing: inspect pricing.policy.sale variants, addons and quantities. The gateway computes the charge; a base price is not the final total.",
+        "is_quote": false,
+        "mode": "rules",
+        "settlement": "gateway",
+        "status": "available"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-04. Public examples are static fixtures, not evidence of upstream business success."
+  }
+]
