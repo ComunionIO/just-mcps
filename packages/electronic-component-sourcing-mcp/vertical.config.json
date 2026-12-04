@@ -1,0 +1,136 @@
+{
+  "packageName": "@openanysi/electronic-component-sourcing-mcp",
+  "instructions": "Electronic Component Sourcing Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_components",
+      "api": "apish_get_digikey_v1_search",
+      "title": "Search electronic components",
+      "description": "Search electronic-component catalogue records by part number or keyword for BOM research. Inspect returned manufacturer, packaging and distributor identifiers.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "description": "Component keyword or part number to search.",
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "inputMapping": {
+        "query": "q"
+      }
+    },
+    {
+      "name": "get_component",
+      "api": "apish_get_digikey_v1_product",
+      "title": "Get component details",
+      "description": "Read an exact component using a product URL, distributor_part_number, or manufacturer_part_number together with manufacturer. Preserve packaging and quantity tiers; this does not certify substitute compatibility.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "url": {
+            "description": "The product's digikey.com/<lang>/products/detail/... link (or give mpn or dkpn).",
+            "type": "string",
+            "minLength": 1
+          },
+          "distributor_part_number": {
+            "description": "DigiKey part number, e.g. 296-LM358DRCT-ND (instead of url).",
+            "type": "string",
+            "minLength": 1
+          },
+          "manufacturer_part_number": {
+            "description": "Manufacturer part number, e.g. LM358DR (instead of url). When several manufacturers use it, the first match is returned unless `manufacturer` picks one.",
+            "type": "string",
+            "minLength": 1
+          },
+          "manufacturer": {
+            "description": "With mpn: part of the manufacturer's name, e.g. Texas Instruments.",
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [],
+        "anyOf": [
+          {
+            "required": [
+              "url"
+            ],
+            "properties": {
+              "url": {
+                "description": "The product's digikey.com/<lang>/products/detail/... link (or give mpn or dkpn).",
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          {
+            "required": [
+              "distributor_part_number"
+            ],
+            "properties": {
+              "distributor_part_number": {
+                "description": "DigiKey part number, e.g. 296-LM358DRCT-ND (instead of url).",
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          {
+            "required": [
+              "manufacturer_part_number",
+              "manufacturer"
+            ],
+            "properties": {
+              "manufacturer_part_number": {
+                "description": "Manufacturer part number, e.g. LM358DR (instead of url). When several manufacturers use it, the first match is returned unless `manufacturer` picks one.",
+                "type": "string",
+                "minLength": 1
+              },
+              "manufacturer": {
+                "description": "With mpn: part of the manufacturer's name, e.g. Texas Instruments.",
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        ]
+      },
+      "inputMapping": {
+        "url": "url",
+        "distributor_part_number": "dkpn",
+        "manufacturer_part_number": "mpn",
+        "manufacturer": "manufacturer"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}

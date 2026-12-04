@@ -1,0 +1,61 @@
+{
+  "name": "@openanysi/electronic-component-sourcing-mcp",
+  "version": "0.1.0",
+  "description": "Search electronic component catalogues and inspect distributor part details for BOM sourcing research. Powered by OpenAny.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "Apache-2.0",
+  "bin": {
+    "electronic-component-sourcing-mcp": "./bin/server.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "vertical.config.json",
+    "workflows",
+    "README.md",
+    "docs/README.zh-CN.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "skills"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check.mjs && node scripts/sync-skill.mjs --check",
+    "smoke:package": "node scripts/smoke-package.mjs",
+    "sync:skill": "node scripts/sync-skill.mjs"
+  },
+  "keywords": [
+    "digikey",
+    "electronic-components",
+    "bom",
+    "part-number",
+    "component-sourcing",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "claude",
+    "cursor",
+    "digikey-parts",
+    "bom-research",
+    "mpn"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/siopenany/just-mcps.git",
+    "directory": "packages/electronic-component-sourcing-mcp"
+  },
+  "homepage": "https://github.com/siopenany/just-mcps/tree/main/packages/electronic-component-sourcing-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/siopenany/just-mcps/issues"
+  },
+  "dependencies": {
+    "@openanysi/openany-core": "0.1.2"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0"
+  }
+}
