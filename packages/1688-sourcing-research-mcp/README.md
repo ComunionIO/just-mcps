@@ -38,8 +38,8 @@ Your agent can build a sourcing shortlist that preserves variants, quantity cond
 - [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
-- [License](#license)
 - [Contact Us](#contact-us)
+- [License](#license)
 
 ## Quick Start
 
@@ -260,10 +260,11 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, verification and guide mainten
 
 Discover additional capabilities with `search_openany_capabilities` or connect the general [OpenAny MCP](https://mcp.openany.si/).
 
+## Contact Us
+
+- Community discussions and usage questions: [Telegram community](https://t.me/openanylabs)
+- Integration support and business inquiries: [team@openany.si](mailto:team@openany.si)
+
 ## License
 
 [Apache-2.0](LICENSE)
-
-## Contact Us
-
-Questions, feedback or integration help? Join our [Telegram community](https://t.me/openanylabs) or email [team@openany.si](mailto:team@openany.si).

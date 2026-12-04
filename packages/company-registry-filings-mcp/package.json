@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/company-registry-filings-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Resolve registered company identities and research available company records and filing metadata. Bilingual MCP guides for company researchers and due-diligence teams; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

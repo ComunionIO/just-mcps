@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/amazon-review-research-mcp",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "MCP server for Amazon ASIN product details, customer review analysis, and Voice of Customer (VoC) insights for competitor research & bilingual guides. For Claude, Cursor, and other AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {

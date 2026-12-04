@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/ad-creative-research-mcp",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "MCP server for competitor ad research across Meta Ad Library & Google Ads Transparency: search ads, inspect creatives, and get Meta video ad transcripts. For Claude, Cursor, and other AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {

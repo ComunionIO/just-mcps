@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/zhihu-answer-research-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Research Zhihu questions, answers and available comments for sourced insight briefs. Bilingual MCP guides for content researchers and product-discovery teams; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

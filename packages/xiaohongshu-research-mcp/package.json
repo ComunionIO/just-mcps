@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/xiaohongshu-research-mcp",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "No-cookie Xiaohongshu (RedNote / XHS) MCP server for keyword note search, note details, and top-comment sample analysis in Claude, Cursor, and other AI agents. Includes bilingual research guides. Powered by OpenAny.",
   "type": "module",
   "engines": {

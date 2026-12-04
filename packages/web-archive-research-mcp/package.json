@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/web-archive-research-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Research historical web captures and available archived page content. Bilingual MCP guides for web historians and evidence researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

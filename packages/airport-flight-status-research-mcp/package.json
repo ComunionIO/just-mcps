@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/airport-flight-status-research-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Research airline airborne-flight lists and available airport flight-board information. Bilingual MCP guides for travel operations and aviation researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

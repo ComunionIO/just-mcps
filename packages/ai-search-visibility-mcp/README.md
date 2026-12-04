@@ -39,8 +39,8 @@ With a single OpenAny API key, your agent can inspect live Google AI Overview an
 - [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
-- [License](#license)
 - [Contact Us](#contact-us)
+- [License](#license)
 
 ## Quick Start
 
@@ -274,10 +274,11 @@ For local checkout setup, tests, and contributor checks, see [CONTRIBUTING.md](C
 
 `ai-search-visibility-mcp` focuses on GEO and AEO research across Google AI answers and ChatGPT mentions. When a task calls for traditional SEO data, other models, or additional tools, your agent can discover them via `search_openany_capabilities` or connect the general [OpenAny MCP](https://mcp.openany.si/).
 
+## Contact Us
+
+- Community discussions and usage questions: [Telegram community](https://t.me/openanylabs)
+- Integration support and business inquiries: [team@openany.si](mailto:team@openany.si)
+
 ## License
 
 [Apache-2.0](LICENSE)
-
-## Contact Us
-
-Questions, feedback or integration help? Join our [Telegram community](https://t.me/openanylabs) or email [team@openany.si](mailto:team@openany.si).

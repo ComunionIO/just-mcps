@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/competitor-seo-research-mcp",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "MCP server for competitor SEO & keyword gap research: domain ranked keywords, backlink summaries, keyword metrics, and bilingual workflow guides. For Claude, Cursor, and other AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {

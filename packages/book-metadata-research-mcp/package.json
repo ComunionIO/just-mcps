@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/book-metadata-research-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Research book metadata, editions and available public-domain catalogues. Bilingual MCP guides for book researchers and librarians; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

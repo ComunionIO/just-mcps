@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/university-directory-research-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Research university directory records and available ranking information. Bilingual MCP guides for education researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

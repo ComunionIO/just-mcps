@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/biodiversity-observation-research-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Research biodiversity records and available species observations. Bilingual MCP guides for biodiversity-data researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/gpu-rental-price-research-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Read GPU rental-price snapshots and historical series for reference compute-budget research. Bilingual MCP guides for compute-budget and infrastructure researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

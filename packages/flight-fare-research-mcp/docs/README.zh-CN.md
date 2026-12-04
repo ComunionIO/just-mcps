@@ -38,8 +38,8 @@
 - [相关 MCP 服务](#相关-mcp-服务)
 - [开发](#开发)
 - [关于 OpenAny](#关于-openany)
-- [许可证](#许可证)
 - [联系我们](#联系我们)
+- [许可证](#许可证)
 
 ## 快速开始
 
@@ -256,10 +256,11 @@ Apache-2.0 软件包没有 MCP 订阅费，3 个辅助工具免费免 Key；1 �
 
 使用 `search_openany_capabilities` 或连接 [OpenAny 通用 MCP](https://mcp.openany.si/) 扩展能力。
 
+## 联系我们
+
+- 社区交流与使用讨论：[Telegram 社区](https://t.me/openanylabs)
+- 接入支持与商务合作：[team@openany.si](mailto:team@openany.si)
+
 ## 许可证
 
 [Apache-2.0](../LICENSE)
-
-## 联系我们
-
-有问题、反馈或需要接入帮助？欢迎加入 [Telegram 社区](https://t.me/openanylabs)，或发送邮件至 [team@openany.si](mailto:team@openany.si)。

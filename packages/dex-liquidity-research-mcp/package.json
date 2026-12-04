@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/dex-liquidity-research-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Research DEX pairs, pools and available liquidity or volume data. Bilingual MCP guides for on-chain market-data researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

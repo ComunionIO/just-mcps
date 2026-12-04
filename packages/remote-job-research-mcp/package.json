@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/remote-job-research-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Research public remote-job listings for supplied role and location criteria. Bilingual MCP guides for job-market researchers and career analysts; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

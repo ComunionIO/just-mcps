@@ -39,8 +39,8 @@
 - [相关 MCP 服务](#相关-mcp-服务)
 - [开发](#开发)
 - [关于 OpenAny](#关于-openany)
-- [许可证](#许可证)
 - [联系我们](#联系我们)
+- [许可证](#许可证)
 
 ## 快速开始
 
@@ -271,10 +271,11 @@ CLI 客户端在使用数据工具前，请在 Agent 的启动环境或私有服
 
 `competitor-seo-research-mcp` 专注于竞品 SEO、关键词差距和外链研究。任务需要 AI 搜索可见性（GEO/AEO）、其他模型或额外工具时，Agent 可通过 `search_openany_capabilities` 发现相关能力，或连接通用 [OpenAny MCP](https://mcp.openany.si/)。
 
+## 联系我们
+
+- 社区交流与使用讨论：[Telegram 社区](https://t.me/openanylabs)
+- 接入支持与商务合作：[team@openany.si](mailto:team@openany.si)
+
 ## 许可证
 
 [Apache-2.0](../LICENSE)
-
-## 联系我们
-
-有问题、反馈或需要接入帮助？欢迎加入 [Telegram 社区](https://t.me/openanylabs)，或发送邮件至 [team@openany.si](mailto:team@openany.si)。

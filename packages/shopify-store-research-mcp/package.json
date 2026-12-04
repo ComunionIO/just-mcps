@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/shopify-store-research-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Read a known Shopify store's public products for catalogue and positioning research. Bilingual MCP guides for ecommerce analysts and merchandising researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

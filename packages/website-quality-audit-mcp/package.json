@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/website-quality-audit-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Discover sitemap URLs and inspect individual pages with technical and Lighthouse audit data. Bilingual MCP guides for website owners and technical SEO teams; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

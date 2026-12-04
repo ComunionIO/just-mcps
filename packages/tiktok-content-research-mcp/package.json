@@ -1,6 +1,6 @@
 {
   "name": "@openanysi/tiktok-content-research-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Search international TikTok videos and read available video-comment samples for content research. Bilingual MCP guides for short-video strategists and content researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
