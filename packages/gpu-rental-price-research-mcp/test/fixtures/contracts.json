@@ -1,0 +1,131 @@
+[
+  {
+    "tool": "get_gpu_price_snapshot",
+    "input": {
+      "series": "h100"
+    },
+    "contract": {
+      "api": "financialdatasets_get_macro_gpu_prices_snapshot",
+      "api_version": "00c313af27010912f1937426a35c1d6890af07796ee6e4f08f64705670a34aa2",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "series": {
+            "description": "Optional GPU model to return one row instead of all four: h100, h200, b200, or b300.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "20000",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.02",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.02 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-04. Public examples are static fixtures, not evidence of upstream business success."
+  },
+  {
+    "tool": "get_gpu_price_history",
+    "input": {
+      "series": "h100",
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-03"
+    },
+    "contract": {
+      "api": "financialdatasets_get_macro_gpu_prices",
+      "api_version": "76dc32c8a0c451fafbf79c065e2673a534853293387ccb2781b442a86b030de8",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "description": "Opaque pagination cursor from a previous response's next_page_url. When provided, all other query parameters are ignored: the cursor carries the original request's filters. Treat it as opaque; do not construct or modify it.",
+            "type": "string"
+          },
+          "end_date": {
+            "description": "The last day to return, inclusive, in YYYY-MM-DD format. Defaults to today.",
+            "type": "string"
+          },
+          "series": {
+            "description": "The GPU model: h100, h200, b200, or b300. Use the /macro/gpu-prices/series endpoint to get the list.",
+            "type": "string"
+          },
+          "start_date": {
+            "description": "The first day to return, inclusive, in YYYY-MM-DD format. Defaults to 90 days before end_date when both dates are omitted; omit it with an end_date to get all available history through that day.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "series"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "20000",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.02",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.02 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-04. Public examples are static fixtures, not evidence of upstream business success."
+  }
+]

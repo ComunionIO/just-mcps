@@ -1,0 +1,63 @@
+{
+  "name": "@openanysi/gpu-rental-price-research-mcp",
+  "version": "0.1.0",
+  "description": "Read GPU rental-price snapshots and historical series for reference compute-budget research. Powered by OpenAny.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "Apache-2.0",
+  "bin": {
+    "gpu-rental-price-research-mcp": "./bin/server.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "vertical.config.json",
+    "workflows",
+    "README.md",
+    "docs/README.zh-CN.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "skills"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check.mjs && node scripts/sync-skill.mjs --check",
+    "smoke:package": "node scripts/smoke-package.mjs",
+    "sync:skill": "node scripts/sync-skill.mjs"
+  },
+  "keywords": [
+    "gpu-pricing",
+    "gpu-rental",
+    "compute-cost",
+    "h100",
+    "h200",
+    "b200",
+    "b300",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "claude",
+    "cursor",
+    "gpu-price-index",
+    "gpu-hour",
+    "cloud-compute-pricing"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/siopenany/just-mcps.git",
+    "directory": "packages/gpu-rental-price-research-mcp"
+  },
+  "homepage": "https://github.com/siopenany/just-mcps/tree/main/packages/gpu-rental-price-research-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/siopenany/just-mcps/issues"
+  },
+  "dependencies": {
+    "@openanysi/openany-core": "0.1.2"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0"
+  }
+}
