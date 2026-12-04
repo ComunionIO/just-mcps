@@ -84,7 +84,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 ## Example Prompts
 
-- "Use the research guide to plan a sourced gpu rental price index research task. Inspect prices before collecting a small sample."
+- "Compare the H100 rental-price index snapshot with its last seven days of history. Keep USD per GPU-hour, observation dates and source attribution in the report."
 - "Compare the records returned by the relevant tools; keep identifiers, dates and missing values."
 - "Turn the collected sample into an evidence brief. Separate observations from hypotheses."
 - "Use only the results I provide. Make no new data calls; organize them into a comparison table."
@@ -114,12 +114,14 @@ The server exposes **5 tools**: 2 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `get_gpu_price_snapshot` | `series` (string, optional; h100, h200, b200, b300) | Get GPU price index snapshot | `attribution`, `gpu_prices`; public catalogue sample, provider-dependent. |
-| `get_gpu_price_history` | `series` (string, required; h100, h200, b200, b300); `start_date` (string, optional); `end_date` (string, optional); `cursor` (string, optional) | Get GPU price index history | `attribution`, `gpu_prices`, `next_page_url`; public catalogue sample, provider-dependent. |
+| `get_gpu_price_snapshot` | `series` (string, optional; h100, h200, b200, b300) | Get GPU price index snapshot | `series`, `date`, `value`, `stability_band`, `change_1d_pct`, `as_of`, `attribution`; provider-dependent; optional fields may be absent. |
+| `get_gpu_price_history` | `series` (string, required; h100, h200, b200, b300); `start_date` (string, optional); `end_date` (string, optional); `cursor` (string, optional) | Get GPU price index history | `series`, `date`, `value`, `stability_band`, `as_of`, `attribution`; provider-dependent; optional fields may be absent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 
 Reference index series are h100, h200, b200 and b300, in USD per GPU-hour. Keep observation date, as_of and attribution. stability_band is the standard deviation of provider prices, not a min/max range. No stock, booking or supplier quote is offered.
+
+`series` supports `h100`, `h200`, `b200` and `b300`. It is optional for a snapshot and required for history. History accepts `start_date` and `end_date` in YYYY-MM-DD format and an opaque `cursor`; keep the same `series` with that cursor. Reports should preserve `as_of`, index attribution and USD/GPU-hour units.
 
 ### Utility Tools (Free, No API Key Required)
 
@@ -144,7 +146,7 @@ The [companion Skill](skills/gpu-rental-price-research/SKILL.md) contains the sa
 
 ## End-to-End Example
 
-**Prompt:** "Research my supplied gpu rental price index research question using one small sample per relevant tool. Return a comparison table and an evidence brief."
+**Prompt:** "Compare the H100 rental-price index snapshot with its last seven days of history. Keep USD per GPU-hour, observation dates and source attribution in the report."
 
 **How the Agent Executes:**
 

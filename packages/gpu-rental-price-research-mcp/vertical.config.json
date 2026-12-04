@@ -28,6 +28,9 @@
       },
       "inputMapping": {
         "series": "series"
+      },
+      "resultHints": {
+        "itemsPath": "/data/gpu_prices"
       }
     },
     {
@@ -76,6 +79,9 @@
         "start_date": "start_date",
         "end_date": "end_date",
         "cursor": "cursor"
+      },
+      "resultHints": {
+        "itemsPath": "/data/gpu_prices"
       }
     }
   ],

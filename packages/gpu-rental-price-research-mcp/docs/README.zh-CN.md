@@ -84,7 +84,7 @@
 
 ## 示例提示词
 
-- “先加载调研指南，围绕我的问题制定带来源的采样方案，调用前查价。”
+- “比较H100租赁价格指数快照与近7天历史，报告保留USD/GPU-hour单位、观察日期和来源。”
 - “比较相关工具返回的记录，保留标识、日期和缺失字段。”
 - “将已有样本整理成证据简报，区分观察和假设。”
 - “仅使用我提供的结果，不新增数据调用，输出比较表。”
@@ -116,12 +116,14 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `get_gpu_price_snapshot` | `series` (string, optional; h100, h200, b200, b300) | Get GPU price index snapshot | `attribution`, `gpu_prices`；公共目录样本，字段取决于实际接口（provider-dependent）。 |
-| `get_gpu_price_history` | `series` (string, required; h100, h200, b200, b300); `start_date` (string, optional); `end_date` (string, optional); `cursor` (string, optional) | Get GPU price index history | `attribution`, `gpu_prices`, `next_page_url`；公共目录样本，字段取决于实际接口（provider-dependent）。 |
+| `get_gpu_price_snapshot` | `series` (string, optional; h100, h200, b200, b300) | Get GPU price index snapshot | `series`, `date`, `value`, `stability_band`, `change_1d_pct`, `as_of`, `attribution`；字段取决于接口，部分字段可能缺失。 |
+| `get_gpu_price_history` | `series` (string, required; h100, h200, b200, b300); `start_date` (string, optional); `end_date` (string, optional); `cursor` (string, optional) | Get GPU price index history | `series`, `date`, `value`, `stability_band`, `as_of`, `attribution`；字段取决于接口，部分字段可能缺失。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 
 参考指数覆盖h100、h200、b200、b300，单位USD/GPU-hour。保留观察日期、as_of和来源。stability_band为供应商价格标准差，不是最高最低报价区间；不提供库存、预订或可下单报价。
+
+series支持h100、h200、b200、b300，快照可选，历史必填。历史可传YYYY-MM-DD格式start_date/end_date及不透明cursor；分页仍保留同一series。报告保留as_of、指数来源与USD/GPU-hour单位。
 
 ### 免费辅助工具
 
@@ -146,7 +148,7 @@
 
 ## 完整示例
 
-**提示词：**“围绕我的GPU 租赁价格指数调研问题，每个相关工具只采集一个小样本，输出比较表和证据简报。”
+**提示词：**“比较H100租赁价格指数快照与近7天历史，报告保留USD/GPU-hour单位、观察日期和来源。”
 
 1. 加载 `research`，明确问题、标识和预算。
 2. 通过 `get_tool_info` 检查每个目标数据工具。
