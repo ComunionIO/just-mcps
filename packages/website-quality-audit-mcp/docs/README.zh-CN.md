@@ -84,7 +84,7 @@
 
 ## 示例提示词
 
-- “先加载调研指南，围绕我的问题制定带来源的采样方案，调用前查价。”
+- “发现我的网站链接，选一个相关HTML页面，结合技术检查与桌面Lighthouse结果，输出有证据的修复优先级。”
 - “比较相关工具返回的记录，保留标识、日期和缺失字段。”
 - “将已有样本整理成证据简报，区分观察和假设。”
 - “仅使用我提供的结果，不新增数据调用，输出比较表。”
@@ -116,13 +116,15 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `list_sitemap_urls` | `url` (string, required); `type` (string, optional; sitemap, all) | Discover sitemap URLs | `links`；公共目录样本，字段取决于实际接口（provider-dependent）。 |
-| `inspect_page` | `tasks` (array, required) | Inspect one page | `cost`, `status_code`, `status_message`, `tasks`, `tasks_count`, `tasks_error`, `time`；公共目录样本，字段取决于实际接口（provider-dependent）。 |
-| `run_lighthouse` | `tasks` (array, required) | Run one Lighthouse audit | `cost`, `status_code`, `status_message`, `tasks`, `tasks_count`, `tasks_error`, `time`；公共目录样本，字段取决于实际接口（provider-dependent）。 |
+| `list_sitemap_urls` | `url` (string, required); `type` (string, optional; sitemap, all) | Discover sitemap URLs | `links`；字段取决于接口，部分字段可能缺失。 |
+| `inspect_page` | `tasks` (array, required) | Inspect one page | `url`, `status_code`, `onpage_score`, `checks`, `meta`, `page_timing`；字段取决于接口，部分字段可能缺失。 |
+| `run_lighthouse` | `tasks` (array, required) | Run one Lighthouse audit | `requestedUrl`, `finalUrl`, `categories`, `audits`, `fetchTime`；字段取决于接口，部分字段可能缺失。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 
 先发现URL，再逐页检查。tasks数组只允许一个页面，需检查任务级状态并保留运行环境。Lighthouse是实验室测量，不是真实用户Core Web Vitals，也不自动审计全站。
+
+list_sitemap_urls必填url，可选type（sitemap/all）。检查返回链接，保持目标域名并选择HTML页面，不将sitemap文件当作页面审计。审计tasks必须恰好包含一个对象且提供url；inspect_page对象内可选enable_javascript、browser_preset、accept_language；run_lighthouse对象内可选for_mobile、categories、audits、language_code。
 
 ### 免费辅助工具
 
@@ -147,7 +149,7 @@
 
 ## 完整示例
 
-**提示词：**“围绕我的网站质量与性能审计问题，每个相关工具只采集一个小样本，输出比较表和证据简报。”
+**提示词：**“发现我的网站链接，选一个相关HTML页面，结合技术检查与桌面Lighthouse结果，输出有证据的修复优先级。”
 
 1. 加载 `research`，明确问题、标识和预算。
 2. 通过 `get_tool_info` 检查每个目标数据工具。

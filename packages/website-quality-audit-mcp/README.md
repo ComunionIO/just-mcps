@@ -84,7 +84,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 ## Example Prompts
 
-- "Use the research guide to plan a sourced website quality audit task. Inspect prices before collecting a small sample."
+- "Discover links for my website, choose one relevant HTML page, and compare its technical checks with a desktop Lighthouse audit. Return prioritized fixes with evidence."
 - "Compare the records returned by the relevant tools; keep identifiers, dates and missing values."
 - "Turn the collected sample into an evidence brief. Separate observations from hypotheses."
 - "Use only the results I provide. Make no new data calls; organize them into a comparison table."
@@ -114,15 +114,17 @@ The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `list_sitemap_urls` | `url` (string, required); `type` (string, optional; sitemap, all) | Discover sitemap URLs | `links`; public catalogue sample, provider-dependent. |
-| `inspect_page` | `tasks` (array, required) | Inspect one page | `cost`, `status_code`, `status_message`, `tasks`, `tasks_count`, `tasks_error`, `time`; public catalogue sample, provider-dependent. |
-| `run_lighthouse` | `tasks` (array, required) | Run one Lighthouse audit | `cost`, `status_code`, `status_message`, `tasks`, `tasks_count`, `tasks_error`, `time`; public catalogue sample, provider-dependent. |
+| `list_sitemap_urls` | `url` (string, required); `type` (string, optional; sitemap, all) | Discover sitemap URLs | `links`; provider-dependent; optional fields may be absent. |
+| `inspect_page` | `tasks` (array, required) | Inspect one page | `url`, `status_code`, `onpage_score`, `checks`, `meta`, `page_timing`; provider-dependent; optional fields may be absent. |
+| `run_lighthouse` | `tasks` (array, required) | Run one Lighthouse audit | `requestedUrl`, `finalUrl`, `categories`, `audits`, `fetchTime`; provider-dependent; optional fields may be absent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 
 Discover URLs, then audit selected pages individually. Each tasks array contains exactly one page. Check task-level success and retain run/device context. Lighthouse is a laboratory measurement, not field Core Web Vitals or an automatic whole-site audit.
 
 Each audit `tasks` array must contain exactly one item with a non-empty `url`.
+
+`list_sitemap_urls` accepts required `url` and optional `type` (`sitemap` or `all`). Inspect returned links, keep the intended host, and select an HTML page rather than passing a sitemap file into an audit. Audit `tasks` must contain exactly one object with required `url`. `inspect_page` also accepts `enable_javascript`, `browser_preset` and `accept_language` inside that object; `run_lighthouse` accepts `for_mobile`, `categories`, `audits` and `language_code`.
 
 ### Utility Tools (Free, No API Key Required)
 
@@ -147,7 +149,7 @@ The [companion Skill](skills/website-quality-audit/SKILL.md) contains the same b
 
 ## End-to-End Example
 
-**Prompt:** "Research my supplied website quality audit question using one small sample per relevant tool. Return a comparison table and an evidence brief."
+**Prompt:** "Discover links for my website, choose one relevant HTML page, and compare its technical checks with a desktop Lighthouse audit. Return prioritized fixes with evidence."
 
 **How the Agent Executes:**
 

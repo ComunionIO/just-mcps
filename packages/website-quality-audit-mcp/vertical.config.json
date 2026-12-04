@@ -32,6 +32,9 @@
       "inputMapping": {
         "url": "url",
         "type": "type"
+      },
+      "resultHints": {
+        "itemsPath": "/data/links"
       }
     },
     {

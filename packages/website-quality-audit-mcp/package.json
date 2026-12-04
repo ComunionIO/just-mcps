@@ -40,7 +40,8 @@
     "claude",
     "cursor",
     "page-audit",
-    "lighthouse-audit"
+    "lighthouse-audit",
+    "ai-agents"
   ],
   "repository": {
     "type": "git",
