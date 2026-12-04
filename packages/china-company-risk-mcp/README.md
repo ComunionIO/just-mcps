@@ -40,6 +40,7 @@ With a single OpenAny API key, your agent can screen a Chinese company by its fu
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
+- [Contact Us](#contact-us)
 
 ## Quick Start
 
@@ -51,7 +52,17 @@ With a single OpenAny API key, your agent can screen a Chinese company by its fu
 
 ### Configure Your Client
 
-For clients using `mcpServers`, add this entry to private settings and replace `YOUR_OPENANY_API_KEY` locally. Other hosts can register the same command, arguments, and environment through their MCP settings or CLI:
+[<img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/claude-color.svg" width="20" height="20" alt=""> Claude Desktop](https://modelcontextprotocol.io/docs/develop/connect-local-servers) · [<img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/cursor.svg" width="20" height="20" alt=""> Cursor](https://cursor.com/docs/context/mcp) · [<img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/windsurf.svg" width="20" height="20" alt=""> Windsurf](https://docs.windsurf.com/windsurf/cascade/mcp) · [<img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/cline.svg" width="20" height="20" alt=""> Cline](https://docs.cline.bot/mcp/mcp-overview) · [<img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/claude-color.svg" width="20" height="20" alt=""> Claude Code](https://code.claude.com/docs/en/mcp) · [<img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/openai.svg" width="20" height="20" alt=""> Codex](https://developers.openai.com/codex/mcp/)
+
+**Run with npx (no global installation required):**
+
+```bash
+npx -y @openanysi/china-company-risk-mcp
+```
+
+Use this command when adding a local `stdio` server to your agent.
+
+Add this entry to your client's private `mcpServers` settings and replace `YOUR_OPENANY_API_KEY` locally (don't have a key yet? [Create an OpenAny API key](https://openany.si/dashboard/?page=api-keys)):
 
 ```json
 {
@@ -64,7 +75,28 @@ For clients using `mcpServers`, add this entry to private settings and replace `
 }
 ```
 
-**Security Note:** Store `OPENANY_API_KEY` in your client's secret settings or inherited shell environment (omit `env` for keyless utility use). Never paste real keys into chat logs, prompts, screenshots, or public repositories.
+**API key:** Data tools require `OPENANY_API_KEY`; omit `env` for keyless utilities. Keep real keys in private client settings or environment variables, never in chat or public repositories.
+
+**Client-specific setup**
+
+- **Claude Desktop:** Open **Settings → Developer → Edit Config**, merge the JSON above, then restart Claude Desktop.
+- **Cursor:** Merge the JSON into your private `~/.cursor/mcp.json`, then refresh the MCP server list.
+- **Windsurf:** Open MCP settings and add a local `stdio` server using the `command`, `args` and private `env` above.
+- **Cline:** Open **MCP Servers → Configure → Configure MCP Servers** and merge the JSON above.
+
+**Claude Code**
+
+```bash
+claude mcp add --transport stdio china-company-risk-mcp -- npx -y @openanysi/china-company-risk-mcp
+```
+
+**Codex**
+
+```bash
+codex mcp add china-company-risk-mcp -- npx -y @openanysi/china-company-risk-mcp
+```
+
+For CLI clients, set `OPENANY_API_KEY` in the agent's launch environment or private server settings before using data tools.
 
 ### Verify It Works
 
@@ -245,3 +277,7 @@ For local checkout setup, tests, and contributor checks, see [CONTRIBUTING.md](C
 ## License
 
 [Apache-2.0](LICENSE)
+
+## Contact Us
+
+Questions, feedback or integration help? Join our [Telegram community](https://t.me/openanylabs) or email [team@openany.si](mailto:team@openany.si).

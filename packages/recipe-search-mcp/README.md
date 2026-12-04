@@ -39,6 +39,7 @@ Designed for recipe editors and meal researchers, it supplies evidence your agen
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
+- [Contact Us](#contact-us)
 
 ## Quick Start
 
@@ -50,7 +51,17 @@ Designed for recipe editors and meal researchers, it supplies evidence your agen
 
 ### Configure Your Client
 
-For clients using `mcpServers`, add this to private settings. Other hosts register the same command, arguments and environment through their MCP settings or CLI.
+[<img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/claude-color.svg" width="20" height="20" alt=""> Claude Desktop](https://modelcontextprotocol.io/docs/develop/connect-local-servers) · [<img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/cursor.svg" width="20" height="20" alt=""> Cursor](https://cursor.com/docs/context/mcp) · [<img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/windsurf.svg" width="20" height="20" alt=""> Windsurf](https://docs.windsurf.com/windsurf/cascade/mcp) · [<img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/cline.svg" width="20" height="20" alt=""> Cline](https://docs.cline.bot/mcp/mcp-overview) · [<img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/claude-color.svg" width="20" height="20" alt=""> Claude Code](https://code.claude.com/docs/en/mcp) · [<img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/openai.svg" width="20" height="20" alt=""> Codex](https://developers.openai.com/codex/mcp/)
+
+**Run with npx (no global installation required):**
+
+```bash
+npx -y @openanysi/recipe-search-mcp
+```
+
+Use this command when adding a local `stdio` server to your agent.
+
+Add this entry to your client's private `mcpServers` settings and replace `YOUR_OPENANY_API_KEY` locally (don't have a key yet? [Create an OpenAny API key](https://openany.si/dashboard/?page=api-keys)):
 
 ```json
 {
@@ -63,7 +74,28 @@ For clients using `mcpServers`, add this to private settings. Other hosts regist
 }
 ```
 
-Store `OPENANY_API_KEY` in private client settings or the inherited environment. Omit `env` for utility-only use. Keep real keys out of chat and repositories.
+**API key:** Data tools require `OPENANY_API_KEY`; omit `env` for keyless utilities. Keep real keys in private client settings or environment variables, never in chat or public repositories.
+
+**Client-specific setup**
+
+- **Claude Desktop:** Open **Settings → Developer → Edit Config**, merge the JSON above, then restart Claude Desktop.
+- **Cursor:** Merge the JSON into your private `~/.cursor/mcp.json`, then refresh the MCP server list.
+- **Windsurf:** Open MCP settings and add a local `stdio` server using the `command`, `args` and private `env` above.
+- **Cline:** Open **MCP Servers → Configure → Configure MCP Servers** and merge the JSON above.
+
+**Claude Code**
+
+```bash
+claude mcp add --transport stdio recipe-search-mcp -- npx -y @openanysi/recipe-search-mcp
+```
+
+**Codex**
+
+```bash
+codex mcp add recipe-search-mcp -- npx -y @openanysi/recipe-search-mcp
+```
+
+For CLI clients, set `OPENANY_API_KEY` in the agent's launch environment or private server settings before using data tools.
 
 ### Verify It Works
 
@@ -222,3 +254,7 @@ Discover additional capabilities with `search_openany_capabilities` or connect t
 ## License
 
 [Apache-2.0](LICENSE)
+
+## Contact Us
+
+Questions, feedback or integration help? Join our [Telegram community](https://t.me/openanylabs) or email [team@openany.si](mailto:team@openany.si).
