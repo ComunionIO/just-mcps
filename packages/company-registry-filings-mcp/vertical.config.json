@@ -1,0 +1,229 @@
+{
+  "packageName": "@openanysi/company-registry-filings-mcp",
+  "instructions": "Company Registry and Filings Research provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "search_registered_companies",
+      "api": "apish_get_opencorporates_v1_search",
+      "title": "Search registered companies",
+      "description": "Search registered legal entities by company name and optional jurisdiction. Resolve the exact jurisdiction and company number before reading records.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "description": "Company name to search.",
+            "type": "string",
+            "minLength": 1
+          },
+          "jurisdiction": {
+            "description": "Jurisdiction code, e.g. `gb`, `us_de`, `de`, `fr`.",
+            "type": "string",
+            "minLength": 1
+          },
+          "limit": {
+            "description": "Results per page, 1-100 (default 25).",
+            "type": "integer"
+          },
+          "page": {
+            "description": "Page number (default 1); at most 250 matches in all.",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "inputMapping": {
+        "query": "q",
+        "jurisdiction": "jurisdiction",
+        "limit": "limit",
+        "page": "page"
+      }
+    },
+    {
+      "name": "get_registered_company",
+      "api": "apish_get_opencorporates_v1_company",
+      "title": "Get registered company",
+      "description": "Read one registered entity using its source URL or jurisdiction and company_number. Keep company numbers as strings, including leading zeros.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "url": {
+            "description": "Instead of jurisdiction and number: the company's opencorporates.com/companies/... link.",
+            "type": "string",
+            "minLength": 1
+          },
+          "jurisdiction": {
+            "description": "Jurisdiction code, e.g. `gb`.",
+            "type": "string",
+            "minLength": 1
+          },
+          "company_number": {
+            "description": "Company number in that register, e.g. `00445790`.",
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [],
+        "anyOf": [
+          {
+            "required": [
+              "url"
+            ],
+            "properties": {
+              "url": {
+                "description": "Instead of jurisdiction and number: the company's opencorporates.com/companies/... link.",
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          {
+            "required": [
+              "jurisdiction",
+              "company_number"
+            ],
+            "properties": {
+              "jurisdiction": {
+                "description": "Jurisdiction code, e.g. `gb`.",
+                "type": "string",
+                "minLength": 1
+              },
+              "company_number": {
+                "description": "Company number in that register, e.g. `00445790`.",
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        ]
+      },
+      "inputMapping": {
+        "url": "url",
+        "jurisdiction": "jurisdiction",
+        "company_number": "number"
+      }
+    },
+    {
+      "name": "list_company_filings",
+      "api": "apish_get_opencorporates_v1_filings",
+      "title": "List company filings",
+      "description": "List filing metadata for an exact registered entity. Supply its source URL or jurisdiction and company_number; use actual returned filing IDs for details.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "url": {
+            "description": "Instead of jurisdiction and number: the company's opencorporates.com link.",
+            "type": "string",
+            "minLength": 1
+          },
+          "jurisdiction": {
+            "description": "Jurisdiction code, e.g. `gb`.",
+            "type": "string",
+            "minLength": 1
+          },
+          "company_number": {
+            "description": "Company number, e.g. `00445790`.",
+            "type": "string",
+            "minLength": 1
+          },
+          "page": {
+            "description": "Page number, 1-500 (default 1).",
+            "type": "integer"
+          }
+        },
+        "required": [],
+        "anyOf": [
+          {
+            "required": [
+              "url"
+            ],
+            "properties": {
+              "url": {
+                "description": "Instead of jurisdiction and number: the company's opencorporates.com link.",
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          {
+            "required": [
+              "jurisdiction",
+              "company_number"
+            ],
+            "properties": {
+              "jurisdiction": {
+                "description": "Jurisdiction code, e.g. `gb`.",
+                "type": "string",
+                "minLength": 1
+              },
+              "company_number": {
+                "description": "Company number, e.g. `00445790`.",
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        ]
+      },
+      "inputMapping": {
+        "url": "url",
+        "jurisdiction": "jurisdiction",
+        "company_number": "number",
+        "page": "page"
+      }
+    },
+    {
+      "name": "get_filing",
+      "api": "apish_get_opencorporates_v1_filing",
+      "title": "Get filing metadata",
+      "description": "Read metadata for a filing ID or source filing URL taken from an actual company filing list. Complete original filing documents are not guaranteed.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "filing_id": {
+            "description": "Filing id (from the filings list) or its opencorporates.com/filings link, e.g. `242544421`.",
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "filing_id"
+        ]
+      },
+      "inputMapping": {
+        "filing_id": "id"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}
