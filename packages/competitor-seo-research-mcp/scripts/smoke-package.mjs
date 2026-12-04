@@ -48,7 +48,7 @@ try {
   const documentation = lintPublicReadme({readmeZh:await readFile(join(root,'docs/README.zh-CN.md'),'utf8'),readme:await readFile(join(root,'README.md'),'utf8'),manifest,bindings:definition.bindings,
     workflows:definition.workflows,qaValues:exampleIdentities(fixtures),availableFiles:files});
   assert.equal(documentation.passed,true,JSON.stringify(documentation.errors));
-  assert.ok(!packed.files.some(x => /^(test|docs|scripts|node_modules)\//.test(x.path)));
+  assert.ok(!packed.files.some(x => /^(test|docs|scripts|node_modules)\//.test(x.path) && x.path !== 'docs/README.zh-CN.md'));
   assert.ok(packed.files.find(x => x.path === 'bin/server.js').mode & 0o111);
   agent = new Client({ name: 'vertical-package-smoke', version: '1' }, { capabilities: {} });
   await agent.connect(new StdioClientTransport({ command: process.execPath,

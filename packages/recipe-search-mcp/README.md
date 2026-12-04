@@ -35,6 +35,7 @@ Designed for recipe editors and meal researchers, it supplies evidence your agen
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -55,14 +56,8 @@ For clients using `mcpServers`, add this to private settings. Other hosts regist
 {
   "mcpServers": {
     "recipe-search-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/recipe-search-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/recipe-search-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -206,6 +201,13 @@ Preserve the original request ID and inspect its outcome before another call. A 
 - **Sampling & Data Boundaries:** Recipe discovery and a supplied recipe ID use different catalogues. Preserve servings, measurement units, ingredients and source links; nutrition/allergen completeness is not guaranteed and no dietary or medical recommendation is made.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [google-shopping-research-mcp](https://www.npmjs.com/package/@openanysi/google-shopping-research-mcp): Research Google Shopping product offers for sourced shopping comparisons.
+- [book-metadata-research-mcp](https://www.npmjs.com/package/@openanysi/book-metadata-research-mcp): Research book metadata, editions and available public-domain catalogues.
 
 ## Development
 

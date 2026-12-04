@@ -35,6 +35,7 @@ Designed for phone-specification researchers, it supplies evidence your agent ca
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -55,14 +56,8 @@ For clients using `mcpServers`, add this to private settings. Other hosts regist
 {
   "mcpServers": {
     "consumer-electronics-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/consumer-electronics-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/consumer-electronics-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -206,6 +201,14 @@ Preserve the original request ID and inspect its outcome before another call. A 
 - **Sampling & Data Boundaries:** Search phone models and read a supplied model ID/URL or explicit model query. Marketing names can cover regional variants; preserve version, dimensions, units and source date. Specifications are not lab measurements or purchase availability.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [pc-component-research-mcp](https://www.npmjs.com/package/@openanysi/pc-component-research-mcp): Research PC component listings and available specification information.
+- [google-shopping-research-mcp](https://www.npmjs.com/package/@openanysi/google-shopping-research-mcp): Research Google Shopping product offers for sourced shopping comparisons.
+- [amazon-review-research-mcp](https://www.npmjs.com/package/@openanysi/amazon-review-research-mcp): Amazon product details, filtered ordinary reviews, and top reviews by URL/ASIN.
 
 ## Development
 

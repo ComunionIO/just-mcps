@@ -35,6 +35,7 @@ Designed for editors and reference researchers, it supplies evidence your agent 
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -55,14 +56,8 @@ For clients using `mcpServers`, add this to private settings. Other hosts regist
 {
   "mcpServers": {
     "wikipedia-source-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/wikipedia-source-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/wikipedia-source-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -208,6 +203,14 @@ Preserve the original request ID and inspect its outcome before another call. A 
 - **Sampling & Data Boundaries:** Search English Wikipedia pages, read a title and list external links. Page IDs, titles and external-link continuations are distinct. An external link is not necessarily a citation supporting a claim; preserve page context and source dates.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [academic-paper-research-mcp](https://www.npmjs.com/package/@openanysi/academic-paper-research-mcp): Research scholarly paper metadata, references, public peer reviews and research-data records for sourced literature briefs.
+- [book-metadata-research-mcp](https://www.npmjs.com/package/@openanysi/book-metadata-research-mcp): Research book metadata, editions and available public-domain catalogues.
+- [news-source-research-mcp](https://www.npmjs.com/package/@openanysi/news-source-research-mcp): Research news search results and RSS sources for evidence-based briefs.
 
 ## Development
 

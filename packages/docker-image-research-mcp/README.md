@@ -35,6 +35,7 @@ Designed for platform engineers and container maintainers, it supplies evidence 
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -55,14 +56,8 @@ For clients using `mcpServers`, add this to private settings. Other hosts regist
 {
   "mcpServers": {
     "docker-image-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/docker-image-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/docker-image-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -208,6 +203,14 @@ Preserve the original request ID and inspect its outcome before another call. A 
 - **Sampling & Data Boundaries:** Search image metadata, inspect repository details and list tags. No image is pulled, run or scanned; tags and download counts do not establish security or immutable reproducibility.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [dependency-risk-research-mcp](https://www.npmjs.com/package/@openanysi/dependency-risk-research-mcp): Research package metadata, releases and known vulnerability records for dependency risk reviews.
+- [github-repository-research-mcp](https://www.npmjs.com/package/@openanysi/github-repository-research-mcp): Research public GitHub repositories, trending lists and known-user repositories.
+- [gpu-rental-price-research-mcp](https://www.npmjs.com/package/@openanysi/gpu-rental-price-research-mcp): Read GPU rental-price snapshots and historical series for compute-budget research.
 
 ## Development
 

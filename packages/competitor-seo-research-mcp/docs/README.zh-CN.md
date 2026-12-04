@@ -36,6 +36,7 @@
 - [常见问题](#常见问题)
 - [错误处理与重试](#错误处理与重试)
 - [范围、数据与计费说明](#范围数据与计费说明)
+- [相关 MCP 服务](#相关-mcp-服务)
 - [开发](#开发)
 - [关于 OpenAny](#关于-openany)
 - [许可证](#许可证)
@@ -56,11 +57,8 @@
 {
   "mcpServers": {
     "competitor-seo-research-mcp": {
-      "command": "npx",
-      "args": ["-y", "@openanysi/competitor-seo-research-mcp"],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/competitor-seo-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -222,6 +220,14 @@
 - **采样与数据边界：** 每次调用返回一页样本或一份概览，不会抓取整个域名。关键词差距反映所比较的样本，以及声明的市场/排序设置。
 - **报告标准：** 区分**观察到的指标**、**市场/子域名范围**、**分析**、**内容建议**和**样本覆盖情况**。缺失值标记为未知。
 - **网络与隐私：**通过 stdio 在本地运行不代表离线执行；为完成所选请求，查询输入会发送给 OpenAny。
+
+## 相关 MCP 服务
+
+[查看服务目录](https://github.com/siopenany/just-mcps#mcp-server-catalog)，按相邻任务选择服务；各包的输入和覆盖范围独立。
+
+- [ai-search-visibility-mcp](https://www.npmjs.com/package/@openanysi/ai-search-visibility-mcp)：Google AI Overview、Google AI Mode 答案与索引 Google/ChatGPT 品牌及域名提及检索。
+- [website-quality-audit-mcp](https://www.npmjs.com/package/@openanysi/website-quality-audit-mcp)：发现站点地图 URL，读取单页技术检查与 Lighthouse 审计数据。
+- [ad-creative-research-mcp](https://www.npmjs.com/package/@openanysi/ad-creative-research-mcp)：Meta 广告库搜索、创意详情、视频语音转录与 Google 广告主公开广告列表。
 
 ## 开发
 

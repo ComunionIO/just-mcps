@@ -35,6 +35,7 @@ Designed for ML engineers and model researchers, it supplies evidence your agent
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -55,14 +56,8 @@ For clients using `mcpServers`, add this to private settings. Other hosts regist
 {
   "mcpServers": {
     "huggingface-model-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/huggingface-model-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/huggingface-model-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -208,6 +203,14 @@ Preserve the original request ID and inspect its outcome before another call. A 
 - **Sampling & Data Boundaries:** Model and dataset metadata use separate repository IDs. Preserve revision, license, gating and card context; metadata does not grant download access, establish commercial rights or benchmark performance.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [gpu-rental-price-research-mcp](https://www.npmjs.com/package/@openanysi/gpu-rental-price-research-mcp): Read GPU rental-price snapshots and historical series for compute-budget research.
+- [github-repository-research-mcp](https://www.npmjs.com/package/@openanysi/github-repository-research-mcp): Research public GitHub repositories, trending lists and known-user repositories.
+- [academic-paper-research-mcp](https://www.npmjs.com/package/@openanysi/academic-paper-research-mcp): Research scholarly paper metadata, references, public peer reviews and research-data records for sourced literature briefs.
 
 ## Development
 

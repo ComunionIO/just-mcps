@@ -36,6 +36,7 @@ Designed for cross-border product researchers, it supplies evidence your agent c
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -56,14 +57,8 @@ For clients using `mcpServers`, add this to private settings. Other hosts regist
 {
   "mcpServers": {
     "aliexpress-product-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/aliexpress-product-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/aliexpress-product-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -236,6 +231,14 @@ Preserve the original request ID and inspect its outcome before another call. A 
 - **Sampling & Data Boundaries:** Product search and known-product details only. Keep market, currency, variants and collection time separate; no reviews, verified sales or profit projections are included.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [1688-sourcing-research-mcp](https://www.npmjs.com/package/@openanysi/1688-sourcing-research-mcp): Research 1688 products, factory search results and product details for sourcing briefs.
+- [taobao-product-research-mcp](https://www.npmjs.com/package/@openanysi/taobao-product-research-mcp): Research Taobao and Tmall products and available review samples.
+- [walmart-product-research-mcp](https://www.npmjs.com/package/@openanysi/walmart-product-research-mcp): Research Walmart product search results and available product information.
 
 ## Development
 

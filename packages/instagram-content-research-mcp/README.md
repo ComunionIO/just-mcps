@@ -35,6 +35,7 @@ Designed for brand researchers and social content editors, it supplies evidence 
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -55,14 +56,8 @@ For clients using `mcpServers`, add this to private settings. Other hosts regist
 {
   "mcpServers": {
     "instagram-content-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/instagram-content-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/instagram-content-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -208,6 +203,14 @@ Preserve the original request ID and inspect its outcome before another call. A 
 - **Sampling & Data Boundaries:** Profiles require a user ID; Reels use a supplied handle; comments accept a public post/Reel URL or exact shortcode. Keep long identifiers as strings; do not reconstruct them from rounded numbers. No keyword-wide account discovery, private content or audience demographic inference is included.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [tiktok-content-research-mcp](https://www.npmjs.com/package/@openanysi/tiktok-content-research-mcp): Search international TikTok videos and read available video-comment samples for content research.
+- [youtube-content-research-mcp](https://www.npmjs.com/package/@openanysi/youtube-content-research-mcp): Research YouTube videos, channel uploads and available comments for sourced content briefs.
+- [xiaohongshu-research-mcp](https://www.npmjs.com/package/@openanysi/xiaohongshu-research-mcp): No-cookie Xiaohongshu (RedNote) keyword note search, note details, and top comment samples with bilingual guides.
 
 ## Development
 

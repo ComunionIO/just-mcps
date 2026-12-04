@@ -35,6 +35,7 @@ Designed for compute-budget and infrastructure researchers, it supplies evidence
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -55,14 +56,8 @@ For clients using `mcpServers`, add this to private settings. Other hosts regist
 {
   "mcpServers": {
     "gpu-rental-price-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/gpu-rental-price-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/gpu-rental-price-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -208,6 +203,14 @@ Preserve the original request ID and inspect its outcome before another call. A 
 - **Sampling & Data Boundaries:** Reference index series are h100, h200, b200 and b300, in USD per GPU-hour. Keep observation date, `as_of` and attribution. `stability_band` is the standard deviation of provider prices, not a min/max range. No stock, booking or supplier quote is offered.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [pc-component-research-mcp](https://www.npmjs.com/package/@openanysi/pc-component-research-mcp): Research PC component listings and available specification information.
+- [huggingface-model-research-mcp](https://www.npmjs.com/package/@openanysi/huggingface-model-research-mcp): Research Hugging Face model and dataset metadata for model selection briefs.
+- [energy-data-research-mcp](https://www.npmjs.com/package/@openanysi/energy-data-research-mcp): Research regional electricity demand, day-ahead prices and carbon-intensity data.
 
 ## Development
 

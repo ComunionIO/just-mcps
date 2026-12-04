@@ -35,6 +35,7 @@ Designed for product managers and independent app teams, it supplies evidence yo
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -55,14 +56,8 @@ For clients using `mcpServers`, add this to private settings. Other hosts regist
 {
   "mcpServers": {
     "app-review-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/app-review-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/app-review-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -93,12 +88,11 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 ## Why app-review-research-mcp?
 
-| What You Care About | How We Handle It | Value to You |
+| Approach | Best Fit | Setup & Boundary |
 | --- | --- | --- |
-| Correct app identity | Apple search followed by explicit numeric-ID confirmation | Avoid analyzing a similarly named app |
-| Targeted user feedback | Store-specific review tools and supported Google Play filters | Investigate onboarding, sync or login complaints |
-| Comparable competitor evidence | Separate app/store identifiers, filters and sample counts | See coverage differences without a misleading merged score |
-| Research without store sessions | One OpenAny key; no personal Apple/Google cookies | Keep research inside the current MCP client |
+| This MCP | App discovery and store-separated review research | OpenAny key; Apple app search plus separate App Store and Google Play review tools; no reply/publish operation. |
+| [Apple App Store Connect](https://developer.apple.com/documentation/appstoreconnectapi/customer-reviews) | Reading reviews for your own app | Authorized App Store Connect access; developer review-management scope. |
+| [Google Play Developer API](https://developers.google.com/android-publisher/reply-to-reviews) | Managing feedback for your app | Developer authorization for your app; separate from public competitor-review research. |
 
 ## What You Can Build & Deliver
 
@@ -158,6 +152,20 @@ These are example arguments for `search_apps`; they were not sent as business re
 
 All Apple search fields belong inside `request`. Set `property: "developer"` for developer-name matching. Use numeric Apple app IDs without the URL's `id` prefix, and Android package names or supported Google Play URLs for the other review tool. Both review `limit` values are 1–100; neither exposes review-date filters. Google Play's documented rating range is 1–5 and sorting values are `mostRelevant`, `newest` or `rating`; inspect `get_tool_info` for current constraints. `max_cost_usd` is available on the review tools, not Apple search.
 
+### Observed Output Example
+
+Selected business fields from a recorded `get_google_play_reviews` result captured on **2026-12-03**. Identity/text/URL fields and wrappers are omitted; this excerpt is not a fixed output schema.
+
+```json
+{
+  "rating": 2,
+  "version": "9.0.10.415",
+  "helpfulVotes": 737
+}
+```
+
+**Observed boundary:** The projection is from a Google Play review object; `version` belongs to the reviewed app, not this MCP. A separate archived App Store request returned no records. Keep stores and request filters separate and do not infer that an empty sample means the app has no reviews.
+
 ### Utility Tools (Free, No API Key Required)
 
 | Tool | Parameters | Behavior |
@@ -193,41 +201,29 @@ The [companion Skill](skills/app-review-research/SKILL.md) contains the same bil
 
 ## FAQ
 
-### Which inputs should I confirm before starting?
+### Can one app_id identify both stores?
 
-`search_apps` requires `request`; `get_app_store_reviews` requires `app_id`; `get_google_play_reviews` requires `app_id`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
+No. Confirm the Apple numeric app ID separately from the Google Play package name. `search_apps` discovers Apple App Store candidates; it does not provide Google Play app details.
 
-### How should I compare the returned records?
+### What does an empty App Store sample mean?
 
-Align Store / app identifier; Storefront / filters; Review evidence before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
+It means that request returned no review records. Retain the app, storefront and input conditions; it cannot establish that the app has no reviews in any market.
 
-### What are the domain-specific scope limits?
+### Do I need platform login or cookies?
 
-Apple-only app discovery; Apple reviews accept a cursor, while Google Play reviews do not. Neither review tool exposes date, app-version or device filtering. Similar titles do not establish that an iOS and Android app are the same product; samples do not establish total demand or defect rates.
+Data requests use `OPENANY_API_KEY`; the MCP does not take personal platform login or browser cookies. Access remains limited to the exposed read-only operations.
 
-### How much does this MCP cost?
+### What costs apply, and which tools are keyless?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. The 3 utilities are free and keyless; the 3 data tools follow current OpenAny pricing via `get_tool_info`. Your client model is billed separately.
 
-### Do I need a platform account or browser cookies?
+### How do I connect a client and export a brief?
 
-Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Use local `stdio`; the JSON example is for hosts using `mcpServers`. `get_workflow` supports `language: "en"`. Analysis and available Markdown/CSV export use your client; missing facts remain unknown.
 
-### Which clients work, and what can I try without a key?
+### What if a call times out?
 
-Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
-
-### Can I treat missing fields as zero or infer complete coverage?
-
-No. Preserve object identity, source, filters and sample scope. Mark missing values unknown; the returned sample does not represent uncollected records.
-
-### Who writes the report and exports files?
-
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
-
-### What should I do after a timeout or uncertain result?
-
-Preserve the original request ID and inspect its outcome before another call. A missing final response does not prove that it was uncharged; do not automatically replay an uncertain request.
+Preserve the original request ID, inspect execution and charges, and decide the next step from that evidence. An uncertain request is not automatically replayed.
 
 ## Error Handling & Retries
 
@@ -243,6 +239,13 @@ Preserve the original request ID and inspect its outcome before another call. A 
 - **Sampling & Data Boundaries:** Apple app search takes a request object. Google Play review reads require a supplied Android package ID or supported store URL; this package has no Google Play discovery tool. Do not combine store ratings.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [reddit-hn-painpoint-mcp](https://www.npmjs.com/package/@openanysi/reddit-hn-painpoint-mcp): Reddit and Hacker News discussion search and comment retrieval for pain-point discovery.
+- [stackoverflow-question-research-mcp](https://www.npmjs.com/package/@openanysi/stackoverflow-question-research-mcp): Search Stack Overflow questions by tag for sourced technical problem research.
 
 ## Development
 

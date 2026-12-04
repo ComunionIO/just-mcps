@@ -10,16 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Use this MCP to research available Google Flights itineraries and fare quotes for supplied routes and dates.
+Compare Google Flights fare observations for a supplied origin, destination and departure date. Set passenger counts, cabin and currency deliberately before comparing prices, stops and journey duration.
 
-Designed for travel planners and fare researchers, it supplies evidence your agent can turn into an itinerary table showing route, timing, stops and observed fare context.
+The result supports an itinerary shortlist; ticket purchase, fare guarantees and live airport operations require their own workflows.
 
 **Best For / Not For**
 
-- **Best For:** Search flights to compare itineraries without presenting search prices as issued tickets.
-- **Best For:** comparing collected records with their object, time and field-coverage context.
-- **Best For:** analyzing supplied material without collecting again merely to write a report.
-- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
+- **Best For:** Comparing like-for-like fares for a known route and departure date.
+- **Best For:** Separating nonstop and connecting itineraries under the same passenger and cabin assumptions.
+- **Best For:** Keeping quote currency and collection context beside each option.
+- **Best For:** analyzing supplied records without extra collection.
+- **Not For:** operations and filters absent from Tools Reference; coverage limits are stated below.
 
 ## Table of Contents
 
@@ -34,6 +35,7 @@ Designed for travel planners and fare researchers, it supplies evidence your age
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -54,14 +56,8 @@ For clients using `mcpServers`, add this to private settings. Other hosts regist
 {
   "mcpServers": {
     "flight-fare-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/flight-fare-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/flight-fare-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -92,20 +88,22 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 ## Why flight-fare-research-mcp?
 
-| What You Care About | How We Handle It | Value to You |
+| Approach | Best Fit | Setup & Boundary |
 | --- | --- | --- |
-| Search flights | Use `search_flights` with `origin`, `destination`, `depart` | Compare itineraries without presenting search prices as issued tickets |
+| This MCP | Agent research using origin, destination and depart | OpenAny key; only exposed search controls; no ticket issue. |
+| [Google Flights](https://support.google.com/travel/answer/2475306?hl=en) | Interactive date exploration and a booking handoff | Use its website for calendar/price-graph exploration and continue to the chosen booking provider. |
+| [Custom browser workflow](https://playwright.dev/docs/locators) | A tailored extraction or visual research process | Maintain browser selectors and extraction code; account/session handling depends on the chosen pages. |
 
 ## What You Can Build & Deliver
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Search flights | Choose `search_flights` with the identifiers and inputs required by its current contract. | Sourced evidence to help compare itineraries without presenting search prices as issued tickets. |
-| Flight Fare brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
+| Fare shortlist | Align origin, destination, depart, passengers, cabin and currency | A table of observed price, stops and duration. |
+| Connection trade-off brief | Compare the returned options within one search context | Time/price differences and details to recheck before booking. |
 
 ## Tools Reference
 
-The server exposes **4 tools**: 1 data tools and 3 free keyless utilities. Each data tool maps to one request. The client decides subsequent calls and pages.
+The server exposes **4 tools**: 1 data tool and 3 free keyless utilities. Each data tool maps to one request. The client decides subsequent calls and pages.
 
 ### Data Tools
 
@@ -116,6 +114,21 @@ The server exposes **4 tools**: 1 data tools and 3 free keyless utilities. Each 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 
 Search a supplied route and travel dates. Compare passenger counts, cabin, currency and taxes; displayed fares are observations and may not be bookable. No purchase or reservation is performed.
+
+### Observed Output Example
+
+Selected business fields from a recorded `search_flights` result captured on **2026-12-03**. Identity/text/URL fields and wrappers are omitted; this excerpt is not a fixed output schema.
+
+```json
+{
+  "price": 169,
+  "currency": "USD",
+  "stops": 0,
+  "duration": "6 hr 31 min"
+}
+```
+
+**Observed boundary:** The captured fare is a dated observation. Its duration is a display string; preserve currency, and recheck baggage, taxes and bookability rather than treating the quote as an issued ticket.
 
 ### Utility Tools (Free, No API Key Required)
 
@@ -152,41 +165,29 @@ The [companion Skill](skills/flight-fare-research/SKILL.md) contains the same bi
 
 ## FAQ
 
-### Which inputs should I confirm before starting?
+### Can this confirm a ticket or monitor an airport?
 
-`search_flights` requires `origin`, `destination`, `depart`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
+No. `search_flights` compares fare observations. Use the booking provider to confirm a ticket and a separate airport-status tool for operations.
 
-### How should I compare the returned records?
+### Which settings must match across fare comparisons?
 
-Align Route / dates; Passenger / cabin assumptions; Departure / arrival before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
+Keep origin, destination and depart aligned, plus passenger counts, cabin, currency and relevant stop filters. A cheaper result under different assumptions is not the same itinerary offer.
 
-### What are the domain-specific scope limits?
+### Do I need a platform account or cookies?
 
-Search a supplied route and travel dates. Compare passenger counts, cabin, currency and taxes; displayed fares are observations and may not be bookable. No purchase or reservation is performed.
+This MCP uses `OPENANY_API_KEY` for data requests and does not take your personal platform login or browser cookies. Its exposed read-only scope still applies.
 
-### How much does this MCP cost?
+### What is charged, and how can I start without a key?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 1 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. The 3 utilities are free and keyless; 1 data tool follows current OpenAny pricing via `get_tool_info`. Client model costs are separate.
 
-### Do I need a platform account or browser cookies?
+### Which client and export setup should I use?
 
-Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Use a local `stdio` MCP client; the JSON example is for `mcpServers` hosts. Load `get_workflow` with `language: "en"` for English. Your client handles analysis and available Markdown/CSV export; keep missing fields unknown.
 
-### Which clients work, and what can I try without a key?
+### What if a request times out?
 
-Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
-
-### Can I treat missing fields as zero or infer complete coverage?
-
-No. Preserve object identity, source, filters and sample scope. Mark missing values unknown; the returned sample does not represent uncollected records.
-
-### Who writes the report and exports files?
-
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
-
-### What should I do after a timeout or uncertain result?
-
-Preserve the original request ID and inspect its outcome before another call. A missing final response does not prove that it was uncharged; do not automatically replay an uncertain request.
+Preserve the original request ID and inspect its execution/charge outcome before another attempt. A missing final response leaves the charge outcome unknown; uncertain calls are not replayed automatically.
 
 ## Error Handling & Retries
 
@@ -202,6 +203,14 @@ Preserve the original request ID and inspect its outcome before another call. A 
 - **Sampling & Data Boundaries:** Search a supplied route and travel dates. Compare passenger counts, cabin, currency and taxes; displayed fares are observations and may not be bookable. No purchase or reservation is performed.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [airport-flight-status-research-mcp](https://www.npmjs.com/package/@openanysi/airport-flight-status-research-mcp): Research airline airborne-flight lists and available airport flight-board information.
+- [eurostar-fare-research-mcp](https://www.npmjs.com/package/@openanysi/eurostar-fare-research-mcp): Research Eurostar journeys and available fare quotes for supplied travel criteria.
+- [airbnb-listing-research-mcp](https://www.npmjs.com/package/@openanysi/airbnb-listing-research-mcp): Research available Airbnb search results for supplied travel criteria.
 
 ## Development
 

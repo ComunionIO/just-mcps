@@ -10,16 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Use this MCP to search Stack Overflow questions by tag for sourced technical problem research.
+Research public Stack Overflow questions for a supplied tag, using supported sorting and a deliberate limit. Compare question scores, answer counts, answered flags and available text as separate observations.
 
-Designed for developers and technical-support researchers, it supplies evidence your agent can turn into a troubleshooting evidence brief with source links and untested suggestions.
+The output supports a technical-question shortlist; the tool does not retrieve complete answer threads or execute suggested code.
 
 **Best For / Not For**
 
-- **Best For:** Search questions to find discussions matching the actual technical context.
-- **Best For:** comparing collected records with their object, time and field-coverage context.
-- **Best For:** analyzing supplied material without collecting again merely to write a report.
-- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
+- **Best For:** Finding public questions for an explicit request.tag.
+- **Best For:** Comparing question signals under the same sort and collection context.
+- **Best For:** Preparing a source-linked reading list before checking actual answers.
+- **Best For:** analyzing supplied records without extra collection.
+- **Not For:** operations and filters absent from Tools Reference; coverage limits are stated below.
 
 ## Table of Contents
 
@@ -34,6 +35,7 @@ Designed for developers and technical-support researchers, it supplies evidence 
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -54,14 +56,8 @@ For clients using `mcpServers`, add this to private settings. Other hosts regist
 {
   "mcpServers": {
     "stackoverflow-question-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/stackoverflow-question-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/stackoverflow-question-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -92,20 +88,22 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 ## Why stackoverflow-question-research-mcp?
 
-| What You Care About | How We Handle It | Value to You |
+| Approach | Best Fit | Setup & Boundary |
 | --- | --- | --- |
-| Search questions | Use `search_questions` with `request` | Find discussions matching the actual technical context |
+| This MCP | Tag-based question research in an MCP client | OpenAny key; one question-search tool with exposed sort and limit. |
+| [Stack Exchange API](https://api.stackexchange.com/docs/questions) | A custom integration across question/answer endpoints | Implement its current authentication, quotas and backoff rules; choose fields and endpoints explicitly. |
+| [Custom browser workflow](https://playwright.dev/docs/locators) | Reading the visible context of selected threads | Maintain page extraction and separately verify answer content before using code. |
 
 ## What You Can Build & Deliver
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Search questions | Choose `search_questions` with the identifiers and inputs required by its current contract. | Sourced evidence to help find discussions matching the actual technical context. |
-| Stackoverflow Question brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
+| Question reading list | Search a tag using one chosen sort | Question references with score, answer count and answered flag. |
+| Technical problem brief | Review the returned text and its gaps | Recurring problem themes and answer-verification questions. |
 
 ## Tools Reference
 
-The server exposes **4 tools**: 1 data tools and 3 free keyless utilities. Each data tool maps to one request. The client decides subsequent calls and pages.
+The server exposes **4 tools**: 1 data tool and 3 free keyless utilities. Each data tool maps to one request. The client decides subsequent calls and pages.
 
 ### Data Tools
 
@@ -128,6 +126,26 @@ Paths show actual nesting; do not send nested fields at the tool top level. `[]`
 | `request.limit` | Optional | integer (1–100) |
 | `request.sort` | Optional | "activity", "votes", "creation", "hot", "week", "month" |
 | `request.tag` | Required within parent | string |
+
+### Observed Output Example
+
+Selected business fields from a recorded `search_questions` result captured on **2026-12-03**. Identity/text/URL fields and wrappers are omitted; this excerpt is not a fixed output schema.
+
+```json
+{
+  "tags": [
+    "python",
+    "iterator",
+    "generator",
+    "yield"
+  ],
+  "score": 13138,
+  "answers": 51,
+  "answered": true
+}
+```
+
+**Observed boundary:** `score` is a question `score`, `answers` is a count, and `answered` is a separate flag. None supplies an accepted answer body. Available text may be an excerpt; validate a solution in the linked thread before using it.
 
 ### Utility Tools (Free, No API Key Required)
 
@@ -164,41 +182,29 @@ The [companion Skill](skills/stackoverflow-question-research/SKILL.md) contains 
 
 ## FAQ
 
-### Which inputs should I confirm before starting?
+### Does an answered flag include a verified solution?
 
-`search_questions` requires `request`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
+No. This tool lists questions and available excerpts. A flag or answer count does not retrieve, validate or execute an answer.
 
-### How should I compare the returned records?
+### Which query controls are exposed?
 
-Align Question URL; Query / tags; Version context before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
+Use `request.tag` and the declared `request.sort` and `request.limit`. Do not pass a free-text search or an answer-detail operation that the schema does not expose.
 
-### What are the domain-specific scope limits?
+### Do I need a platform account or cookies?
 
-Search public Stack Overflow questions by tag with the declared sort and limit. Returned text may be excerpts; there is no answer/thread-detail tool or automatic code execution.
+This MCP uses `OPENANY_API_KEY` for data requests and does not take your personal platform login or browser cookies. Its exposed read-only scope still applies.
 
-### How much does this MCP cost?
+### What is charged, and how can I start without a key?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 1 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. The 3 utilities are free and keyless; 1 data tool follows current OpenAny pricing via `get_tool_info`. Client model costs are separate.
 
-### Do I need a platform account or browser cookies?
+### Which client and export setup should I use?
 
-Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Use a local `stdio` MCP client; the JSON example is for `mcpServers` hosts. Load `get_workflow` with `language: "en"` for English. Your client handles analysis and available Markdown/CSV export; keep missing fields unknown.
 
-### Which clients work, and what can I try without a key?
+### What if a request times out?
 
-Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
-
-### Can I treat missing fields as zero or infer complete coverage?
-
-No. Preserve object identity, source, filters and sample scope. Mark missing values unknown; the returned sample does not represent uncollected records.
-
-### Who writes the report and exports files?
-
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
-
-### What should I do after a timeout or uncertain result?
-
-Preserve the original request ID and inspect its outcome before another call. A missing final response does not prove that it was uncharged; do not automatically replay an uncertain request.
+Preserve the original request ID and inspect its execution/charge outcome before another attempt. A missing final response leaves the charge outcome unknown; uncertain calls are not replayed automatically.
 
 ## Error Handling & Retries
 
@@ -214,6 +220,14 @@ Preserve the original request ID and inspect its outcome before another call. A 
 - **Sampling & Data Boundaries:** Search public Stack Overflow questions by tag with the declared sort and limit. Returned text may be excerpts; there is no answer/thread-detail tool or automatic code execution.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [github-repository-research-mcp](https://www.npmjs.com/package/@openanysi/github-repository-research-mcp): Research public GitHub repositories, trending lists and known-user repositories.
+- [dependency-risk-research-mcp](https://www.npmjs.com/package/@openanysi/dependency-risk-research-mcp): Research package metadata, releases and known vulnerability records for dependency risk reviews.
+- [app-review-research-mcp](https://www.npmjs.com/package/@openanysi/app-review-research-mcp): Discover Apple App Store apps and read separate App Store and Google Play review samples.
 
 ## Development
 

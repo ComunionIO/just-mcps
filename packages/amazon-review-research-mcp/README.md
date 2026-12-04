@@ -36,6 +36,7 @@ With a single OpenAny API key—and no Amazon cookies or scraping proxies—your
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -56,11 +57,8 @@ For clients using `mcpServers`, add this entry to private settings and replace `
 {
   "mcpServers": {
     "amazon-review-research-mcp": {
-      "command": "npx",
-      "args": ["-y", "@openanysi/amazon-review-research-mcp"],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/amazon-review-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -236,6 +234,14 @@ Inspect the returned request ID and error status before retrying. To avoid unint
 - **Sampling & Data Boundaries:** Review tools return single-call samples without pagination. Findings describe the collected sample and filters—not total defect rates across all buyers.
 - **Reporting Standards:** Separate **observed quotes/metadata**, **ASIN and filter scope**, **analysis**, **improvement hypotheses**, and **sample coverage**. Keep missing fields marked as unknown.
 - **Network & Privacy:** Running locally over stdio does not mean offline execution—query inputs are sent to OpenAny to fulfill selected requests.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [walmart-product-research-mcp](https://www.npmjs.com/package/@openanysi/walmart-product-research-mcp): Research Walmart product search results and available product information.
+- [aliexpress-product-research-mcp](https://www.npmjs.com/package/@openanysi/aliexpress-product-research-mcp): Research AliExpress product search results and available product information.
+- [tiktok-shop-research-mcp](https://www.npmjs.com/package/@openanysi/tiktok-shop-research-mcp): TikTok Shop product search, details, buyer reviews, and public creator profiles/showcases.
 
 ## Development
 

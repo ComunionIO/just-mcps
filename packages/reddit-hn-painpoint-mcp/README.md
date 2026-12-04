@@ -36,6 +36,7 @@ Skip Reddit OAuth apps and brittle scrapers. With a single OpenAny API key, your
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -56,11 +57,8 @@ For clients using `mcpServers`, add this entry to private settings and replace `
 {
   "mcpServers": {
     "reddit-hn-painpoint-mcp": {
-      "command": "npx",
-      "args": ["-y", "@openanysi/reddit-hn-painpoint-mcp"],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/reddit-hn-painpoint-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -245,6 +243,14 @@ Inspect the returned request ID and error status before retrying. To avoid unint
 - **Sampling & Data Boundaries:** A successful primary call makes one request; compatible fallback may add one backup and does not crawl entire subreddits or comment trees. Findings reflect the collected sample only.
 - **Reporting Standards:** Separate **observed comments**, **source links/dates**, **analysis/hypotheses**, **counterevidence**, and **sample coverage**. Keep missing fields marked as unknown.
 - **Network & Privacy:** Running locally over stdio does not mean offline execution—query inputs are sent to OpenAny to fulfill selected requests.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [stackoverflow-question-research-mcp](https://www.npmjs.com/package/@openanysi/stackoverflow-question-research-mcp): Search Stack Overflow questions by tag for sourced technical problem research.
+- [app-review-research-mcp](https://www.npmjs.com/package/@openanysi/app-review-research-mcp): Discover Apple App Store apps and read separate App Store and Google Play review samples.
+- [zhihu-answer-research-mcp](https://www.npmjs.com/package/@openanysi/zhihu-answer-research-mcp): Research Zhihu questions, answers and available comments for sourced insight briefs.
 
 ## Development
 

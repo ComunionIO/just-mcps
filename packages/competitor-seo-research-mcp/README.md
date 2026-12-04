@@ -36,6 +36,7 @@ Skip heavyweight SEO SaaS subscriptions for quick domain research. With a single
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -56,11 +57,8 @@ For clients using `mcpServers`, add this entry to private settings and replace `
 {
   "mcpServers": {
     "competitor-seo-research-mcp": {
-      "command": "npx",
-      "args": ["-y", "@openanysi/competitor-seo-research-mcp"],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/competitor-seo-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -222,6 +220,14 @@ Inspect the returned request ID and error status before retrying. To prevent uni
 - **Sampling & Data Boundaries:** Each call returns one sample page or summary—not a full-domain crawl. Keyword gaps reflect the compared sample and declared market/sort settings.
 - **Reporting Standards:** Separate **observed metrics**, **market/subdomain scope**, **analysis**, **content recommendations**, and **sample coverage**. Keep missing values marked as unknown.
 - **Network & Privacy:** Running locally over stdio does not mean offline execution—query inputs are sent to OpenAny to fulfill selected requests.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [ai-search-visibility-mcp](https://www.npmjs.com/package/@openanysi/ai-search-visibility-mcp): Google AI Overview, Google AI Mode, and indexed Google/ChatGPT brand & domain mentions.
+- [website-quality-audit-mcp](https://www.npmjs.com/package/@openanysi/website-quality-audit-mcp): Discover sitemap URLs and inspect individual pages with technical and Lighthouse audit data.
+- [ad-creative-research-mcp](https://www.npmjs.com/package/@openanysi/ad-creative-research-mcp): Meta Ad Library search, creative details, video speech transcripts, and Google Ads Transparency lists.
 
 ## Development
 

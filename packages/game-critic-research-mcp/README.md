@@ -35,6 +35,7 @@ Designed for game editors and review researchers, it supplies evidence your agen
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -55,14 +56,8 @@ For clients using `mcpServers`, add this to private settings. Other hosts regist
 {
   "mcpServers": {
     "game-critic-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/game-critic-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/game-critic-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -219,6 +214,13 @@ Preserve the original request ID and inspect its outcome before another call. A 
 - **Sampling & Data Boundaries:** Steam application details, OpenCritic scores and professional reviews use separate platform IDs. Match title, release, platform and critic date before comparisons. Critic reviews are not player comments, full review text or permission to reproduce copyrighted content.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [collectibles-price-research-mcp](https://www.npmjs.com/package/@openanysi/collectibles-price-research-mcp): Research collectible and trading-card metadata with available price observations.
+- [movie-streaming-research-mcp](https://www.npmjs.com/package/@openanysi/movie-streaming-research-mcp): Research film metadata and available regional streaming listings.
 
 ## Development
 

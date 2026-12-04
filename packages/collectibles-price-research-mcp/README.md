@@ -35,6 +35,7 @@ Designed for collectible and trading-card researchers, it supplies evidence your
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -55,14 +56,8 @@ For clients using `mcpServers`, add this to private settings. Other hosts regist
 {
   "mcpServers": {
     "collectibles-price-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/collectibles-price-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/collectibles-price-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -208,6 +203,14 @@ Preserve the original request ID and inspect its outcome before another call. A 
 - **Sampling & Data Boundaries:** Collectible price listings and trading-card metadata are different records. Match edition, set, region, condition and transaction type; asking prices are not realized sale prices or guaranteed resale value. No purchase or valuation certification.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [nft-collection-research-mcp](https://www.npmjs.com/package/@openanysi/nft-collection-research-mcp): Research NFT metadata, collections and available owner records.
+- [game-critic-research-mcp](https://www.npmjs.com/package/@openanysi/game-critic-research-mcp): Research game metadata, regional prices and professional critic reviews.
+- [google-shopping-research-mcp](https://www.npmjs.com/package/@openanysi/google-shopping-research-mcp): Research Google Shopping product offers for sourced shopping comparisons.
 
 ## Development
 

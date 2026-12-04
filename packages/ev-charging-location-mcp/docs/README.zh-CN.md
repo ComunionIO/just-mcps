@@ -35,6 +35,7 @@
 - [常见问题](#常见问题)
 - [错误处理与重试](#错误处理与重试)
 - [范围、数据与计费](#范围数据与计费)
+- [相关 MCP 服务](#相关-mcp-服务)
 - [开发](#开发)
 - [关于 OpenAny](#关于-openany)
 - [许可证](#许可证)
@@ -55,14 +56,8 @@
 {
   "mcpServers": {
     "ev-charging-location-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/ev-charging-location-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/ev-charging-location-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -210,6 +205,14 @@ Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 �
 - **采样边界：**状态和兼容性按返回核实；不保证到站可用。
 - **报告规范：**区分原始数据、观察、假设与草稿；缺失事实标未知。
 - **网络和隐私：**服务在本地运行，目录查询和业务输入会发送到 OpenAny。
+
+## 相关 MCP 服务
+
+[查看服务目录](https://github.com/siopenany/just-mcps#mcp-server-catalog)，按相邻任务选择服务；各包的输入和覆盖范围独立。
+
+- [vehicle-research-mcp](https://www.npmjs.com/package/@openanysi/vehicle-research-mcp)：二手车挂牌比较、VIN 识别与配件目录查询。
+- [google-maps-business-research-mcp](https://www.npmjs.com/package/@openanysi/google-maps-business-research-mcp)：本地商家发现与公开商家资料研究。
+- [weather-location-research-mcp](https://www.npmjs.com/package/@openanysi/weather-location-research-mcp)：指定地点天气与气象资料研究。
 
 ## 开发
 

@@ -35,6 +35,7 @@ Designed for energy-data analysts, it supplies evidence your agent can turn into
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -55,14 +56,8 @@ For clients using `mcpServers`, add this to private settings. Other hosts regist
 {
   "mcpServers": {
     "energy-data-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/energy-data-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/energy-data-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -208,6 +203,14 @@ Preserve the original request ID and inspect its outcome before another call. A 
 - **Sampling & Data Boundaries:** Electricity prices, demand and Great Britain carbon intensity are different series. Preserve bidding zone/country/region, units, settlement interval, forecast/actual status and timezone; do not compare unlike units or imply full-grid live coverage.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [weather-location-research-mcp](https://www.npmjs.com/package/@openanysi/weather-location-research-mcp): Retrieve location-based weather forecasts and available public weather data.
+- [macro-economic-research-mcp](https://www.npmjs.com/package/@openanysi/macro-economic-research-mcp): Research economic series, observations and vintage metadata with date and unit context.
+- [gpu-rental-price-research-mcp](https://www.npmjs.com/package/@openanysi/gpu-rental-price-research-mcp): Read GPU rental-price snapshots and historical series for compute-budget research.
 
 ## Development
 

@@ -35,6 +35,7 @@ Designed for chess researchers and study editors, it supplies evidence your agen
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -55,14 +56,8 @@ For clients using `mcpServers`, add this to private settings. Other hosts regist
 {
   "mcpServers": {
     "chess-game-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/chess-game-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/chess-game-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -208,6 +203,13 @@ Preserve the original request ID and inspect its outcome before another call. A 
 - **Sampling & Data Boundaries:** Known player profiles, supplied-player game samples and tournament details use source-specific IDs. Preserve site, time control, rating pool, dates and PGN availability; no engine analysis, live play or account actions.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [game-critic-research-mcp](https://www.npmjs.com/package/@openanysi/game-critic-research-mcp): Research game metadata, regional prices and professional critic reviews.
+- [wikipedia-source-research-mcp](https://www.npmjs.com/package/@openanysi/wikipedia-source-research-mcp): Research Wikipedia articles and available reference links for background briefs.
 
 ## Development
 

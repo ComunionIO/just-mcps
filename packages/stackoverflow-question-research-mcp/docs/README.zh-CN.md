@@ -10,16 +10,17 @@
 
 ## 概览
 
-本包面向开发者与技术支持研究人员。研究范围包括搜索技术问题。
+按给定标签研究公开 Stack Overflow 问题，选择已支持排序和明确的数量。把问题分数、回答数、已回答标记和可用文本分别作为观察。
 
-可交付的成果包括：含来源链接与未实测建议的排障证据简报。
+结果用于技术问题候选表；本工具不读取完整回答串，也不执行建议代码。
 
 **适合 / 不适合**
 
-- **适合：**搜索技术问题，用于寻找符合实际技术背景的讨论。
-- **适合：**比较已收集记录的对象、时间和字段覆盖，明确缺失信息。
-- **适合：**仅分析用户提供的已有材料，不为写报告新增采集。
-- **不适合：**使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。
+- **适合：**按明确的 request.tag 发现公开问题。
+- **适合：**在相同排序和采集背景下比较问题信号。
+- **适合：**阅读实际回答前整理带来源的问题列表。
+- **适合：**仅分析用户提供的记录，不增加采集。
+- **不适合：**工具参考未开放的操作和筛选；覆盖限制见下文。
 
 ## 目录
 
@@ -34,6 +35,7 @@
 - [常见问题](#常见问题)
 - [错误处理与重试](#错误处理与重试)
 - [范围、数据与计费](#范围数据与计费)
+- [相关 MCP 服务](#相关-mcp-服务)
 - [开发](#开发)
 - [关于 OpenAny](#关于-openany)
 - [许可证](#许可证)
@@ -54,14 +56,8 @@
 {
   "mcpServers": {
     "stackoverflow-question-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/stackoverflow-question-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/stackoverflow-question-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -92,16 +88,18 @@
 
 ## 为什么选择本 MCP
 
-| 关注点 | 处理方式 | 用户价值 |
+| 方案 | 适用任务 | 接入与边界 |
 | --- | --- | --- |
-| 搜索技术问题 | 使用 `search_questions`，按当前契约提供 `request` | 寻找符合实际技术背景的讨论 |
+| 本 MCP | 在 MCP 客户端中按标签研究问题 | 使用 OpenAny Key；一个问题搜索工具，提供已开放排序与数量。 |
+| [Stack Exchange API](https://api.stackexchange.com/docs/questions) | 跨问题、回答端点的定制集成 | 遵循当前鉴权、配额及退避规则，并明确选择字段和端点。 |
+| [自建浏览器流程](https://playwright.dev/docs/locators) | 阅读选中讨论的可见背景 | 维护页面提取，采用代码前另行核查回答正文。 |
 
 ## 可以构建与交付什么
 
 | 场景 | 客户端执行方式 | 交付物 |
 | --- | --- | --- |
-| 搜索技术问题 | 选择 `search_questions`，按当前契约提供所需标识和输入。 | 用于寻找符合实际技术背景的讨论的来源证据表。 |
-| 领域比较简报 | 对齐已采集记录的对象、日期和单位，再解释差异。 | 有来源的观察、未解决差异和后续核查问题。 |
+| 问题阅读清单 | 以选定排序搜索标签 | 附分数、回答数及已回答标记的问题引用。 |
+| 技术问题简报 | 查看已返回文本及其缺口 | 问题主题与需核查实际回答的事项。 |
 
 ## 工具参考
 
@@ -130,6 +128,26 @@
 | `request.limit` | 可选 | integer (1–100) |
 | `request.sort` | 可选 | "activity", "votes", "creation", "hot", "week", "month" |
 | `request.tag` | 所属对象内必填 | string |
+
+### 已记录输出示例
+
+选取 **2026-12-03** 已记录 `search_questions` 结果中的部分业务字段，省略身份、正文、URL 与外层包装；本片段不是固定输出 Schema。
+
+```json
+{
+  "tags": [
+    "python",
+    "iterator",
+    "generator",
+    "yield"
+  ],
+  "score": 13138,
+  "answers": 51,
+  "answered": true
+}
+```
+
+**观察边界：**`score` 是问题分数，`answers` 是数量，`answered` 是独立标记，均不提供已采纳回答正文。可用文本可能是摘录，采用方案前需回到原讨论核查。
 
 ### 免费辅助工具
 
@@ -166,41 +184,29 @@
 
 ## 常见问题
 
-### 开始前需要确认哪些输入？
+### answered 标记是否附带已验证方案？
 
-`search_questions` 需要 `request`。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。
+不附带。工具列出问题及可用摘录；标记或回答数不能读取、验证或执行某条回答。
 
-### 如何比较本领域的记录？
+### 开放了哪些查询条件？
 
-比较前对齐问题 URL、查询 / 标签、版本背景。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。
+使用 `request.tag`、已声明的 `request.sort` 与 `request.limit`；不能传入 Schema 未开放的全文搜索或回答详情操作。
 
-### 有哪些领域范围限制？
+### 需要平台账号或 Cookie 吗？
 
-当前只有问题搜索；不承诺答案正文、已验证解决方案或代码执行。
+本 MCP 的数据请求使用 `OPENANY_API_KEY`，不接收个人平台登录或浏览器 Cookie；工具已开放的只读范围仍然适用。
 
-### 使用费用是多少？
+### 哪些操作收费，无 Key 如何开始？
 
-Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；1 个数据工具按 OpenAny 当前价格计费，调用前通过 `get_tool_info` 查看。客户端模型费用另计。
+Apache-2.0 软件包没有 MCP 订阅费，3 个辅助工具免费免 Key；1 个数据工具通过 `get_tool_info` 查看当前 OpenAny 价格，客户端模型费用另计。
 
-### 需要目标平台账号或 Cookie 吗？
+### 客户端和文件导出如何配置？
 
-本包的数据调用使用 `OPENANY_API_KEY`，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。
+使用本地 `stdio` MCP 客户端；示例 JSON 适用于 `mcpServers` 宿主。英文指南通过 `get_workflow` 传 `language: "en"`。客户端负责分析和可用的 Markdown / CSV 导出，缺失字段保留未知。
 
-### 支持哪些客户端，无 Key 能做什么？
+### 请求超时怎么办？
 
-支持标准本地 `stdio` MCP。配置 JSON 适用于采用 `mcpServers` 的宿主；其他客户端注册相同命令。无 Key 时可查看工具信息、读取指南和发现相关能力。
-
-### 可以把缺失字段当作零，或推断全量结果吗？
-
-不能。保留对象、来源、筛选和采样范围；缺失值标未知，结果不代表未采集到的记录。
-
-### 谁负责报告与文件导出？
-
-客户端 Agent 负责分析和写作，导出 Markdown / CSV 需要其文件工具。MCP 返回数据和指南，不直接生成报告。包外能力可通过 `search_openany_capabilities` 或 OpenAny 通用 MCP 查找。
-
-### 超时或执行状态不明怎么办？
-
-保留原请求 ID，先核查结果再决定后续调用；未收到最终结果不代表未收费，不自动重放未知请求。
+保留原请求 ID，先核对执行和收费结果再决定下一次尝试。缺少最终响应不能证明未收费，不自动重放未知请求。
 
 ## 错误处理与重试
 
@@ -216,6 +222,14 @@ Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；1 �
 - **采样边界：**当前只有问题搜索；不承诺答案正文、已验证解决方案或代码执行。
 - **报告规范：**区分原始数据、观察、假设与草稿；缺失事实标未知。
 - **网络和隐私：**服务在本地运行，目录查询和业务输入会发送到 OpenAny。
+
+## 相关 MCP 服务
+
+[查看服务目录](https://github.com/siopenany/just-mcps#mcp-server-catalog)，按相邻任务选择服务；各包的输入和覆盖范围独立。
+
+- [github-repository-research-mcp](https://www.npmjs.com/package/@openanysi/github-repository-research-mcp)：公开仓库、趋势榜与用户仓库研究。
+- [dependency-risk-research-mcp](https://www.npmjs.com/package/@openanysi/dependency-risk-research-mcp)：软件包元数据、版本与已知漏洞记录调研。
+- [app-review-research-mcp](https://www.npmjs.com/package/@openanysi/app-review-research-mcp)：发现 Apple App Store 应用，分别读取 App Store 与 Google Play 评论样本。
 
 ## 开发
 

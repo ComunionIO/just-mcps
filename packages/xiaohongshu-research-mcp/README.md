@@ -36,6 +36,7 @@ Skip the hassle of sniffing, exporting, or rotating Xiaohongshu cookies. With a 
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -56,11 +57,8 @@ Add this entry to your client's private `mcpServers` settings and replace `YOUR_
 {
   "mcpServers": {
     "xiaohongshu-research-mcp": {
-      "command": "npx",
-      "args": ["-y", "@openanysi/xiaohongshu-research-mcp"],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/xiaohongshu-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -96,25 +94,11 @@ Restart or refresh your client, then try:
 
 ## Why xiaohongshu-research-mcp?
 
-| What You Care About | How We Handle It | Value to You |
+| Approach | Best Fit | Setup & Boundary |
 | --- | --- | --- |
-| **Avoiding Xiaohongshu cookie maintenance** | Authenticates with `OPENANY_API_KEY`; never requires or accepts `XHS_COOKIE` | Ready out of the box—no packet sniffing or constant cookie refreshes |
-| **Knowing where to start your research** | Ships with three workflow guides: topic research, comment insights, and content creation | Your agent gets structured data, step-by-step guidance, and output templates |
-| **Predictable, transparent costs** | `get_tool_info` returns live schemas, pricing, and billing units before execution | Confirm parameters and per-call rates upfront—pay-as-you-go with no subscriptions |
-| **Keeping your own agent and LLM** | Your client controls tool orchestration, note selection, sample size, and writing | Fits into your existing workflow without locking you into a separate writing service |
-| **Verifiable, citation-backed output** | Guides require source links/IDs and separate raw observations from analysis | Every claim is traceable for team review and downstream reference |
-| **Expanding to cross-platform research** | Built-in `search_openany_capabilities` catalog discovery | Reuse the same OpenAny key to tap into other platforms, APIs, and models |
-
-### How It Compares to Cookie / Browser-Automation Xiaohongshu MCPs
-
-| Dimension | This MCP: OpenAny API | Cookie / Browser-Automation Approaches |
-| --- | --- | --- |
-| **Auth & Setup** | OpenAny API key; no Xiaohongshu login, cookie export, or local browser automation | Usually a signed-in browser session, QR-code login, or imported cookies; setup varies |
-| **Account Risk** | Does not use your personal Xiaohongshu account or cookies; API and platform availability still apply | Uses a logged-in account; session expiry, re-login, and platform checks depend on the implementation and usage |
-| **Operations** | Read-only note search, note details, and comment reads | May include publishing, commenting, liking, or other account actions, depending on the server |
-| **Best For** | Public-data research, competitor comparisons, comment analysis, and content planning | Account operations and browser workflows requiring a signed-in session |
-
-For an example of the browser-based approach, see the [Xiaohongshu MCP project documentation](https://github.com/xpzouying/xiaohongshu-mcp/blob/main/README_EN.md). This comparison describes access and workflow differences; it does not claim higher uptime or zero account risk.
+| This MCP | Read-only note, detail and comment research | OpenAny key; no personal Xiaohongshu login/cookie in the MCP configuration; token-bearing note links may still be needed. |
+| [Manual Xiaohongshu research](https://www.xiaohongshu.com/) | Viewing the platform and using its account features | Use the platform interface for the current visible context and account actions. |
+| [Custom browser workflow](https://playwright.dev/docs/locators) | Automating a chosen visible-page workflow | You maintain locators and any required browser session; actions depend on that implementation. |
 
 ## What You Can Build & Deliver
 
@@ -157,6 +141,22 @@ Compatible fallback is **enabled by default** for `search_notes`, `get_note`, `g
 | `get_comments` | Backup is a first-page comment sample, not ranked top comments; no pagination. |
 
 `fallback.used` and `fallback.attempts` identify available request IDs, statuses, timing and reported costs. `source_payload` retains the original backup response; available fields and payload layouts can differ. Keep unreported costs and missing fields unknown. Do not continue a backup cursor through the primary route. Both contracts must be inspected first; failed primary inspection fails closed. Analysis and writing remain with your client Agent.
+
+### Observed Output Example
+
+Selected business fields from a recorded `get_note` result captured on **2026-12-02**. Identity/text/URL fields and wrappers are omitted; this excerpt is not a fixed output schema.
+
+```json
+{
+  "type": "normal",
+  "liked_count": 238,
+  "comments_count": 231,
+  "shared_count": 41,
+  "last_update_time": 0
+}
+```
+
+**Observed boundary:** This excerpt is from a currently configured compatible detail route. Names, text, identifiers and access links are omitted; other routes can use different field names. A zero `last_update_time` cannot establish a real update date, and a detail counter does not mean all comments were retrieved.
 
 ### Utility Tools (Free, No API Key Required)
 
@@ -203,9 +203,9 @@ The open-source MCP package is free to use, with no MCP subscription fee. Its 3 
 
 This server reads data through OpenAny APIs using an API key, without a local browser, Xiaohongshu login, or cookies. It provides read-only research tools; browser-based servers may also automate account actions. You avoid maintaining a personal browser session here, while data availability and request reliability still depend on the API and platform.
 
-### Does it work with Cursor, Claude Desktop, and Claude Code?
+### Which clients work, and what can I try without an API key?
 
-Yes. It uses standard local `stdio` MCP, including in Cursor, Claude Desktop, and Claude Code. Copy the `mcpServers` entry above into clients that use that configuration format; for other clients, register the same `npx` command, arguments, and `OPENANY_API_KEY` through their MCP settings or CLI.
+Use any client supporting local `stdio`; the shown JSON is for `mcpServers` hosts. The 3 keyless utilities inspect tools, load bilingual guides and discover capabilities; use `language: "en"` for English. Data requests need an OpenAny key.
 
 ### Do I need to provide a Xiaohongshu cookie?
 
@@ -227,10 +227,6 @@ Yes. If your MCP client (such as Cursor or Claude Desktop) has local file-writin
 
 No. The data tools do not expose date-range or sort request parameters. When returned notes include timestamps, your agent can filter the collected sample locally and note the coverage in the report.
 
-### Can I try it without an OpenAny API key?
-
-Yes. Omit the `env` block to list tools, inspect live pricing and schemas via `get_tool_info`, load bilingual guides via `get_workflow`, and search OpenAny capabilities.
-
 ### How should I handle request timeouts?
 
 Inspect the returned request ID and error status before retrying. To prevent unintended duplicate charges, the server never auto-replays paid business requests on timeout.
@@ -249,6 +245,14 @@ Inspect the returned request ID and error status before retrying. To prevent uni
 - **Sampling & Data Boundaries:** Data tools make one request by default. Compatible fallback permits at most two attempts for one tool call; count and record both attempts. Comments cover only a limited top sample or backup first-page sample, not all feedback. Findings reflect only the collected sample—not platform-wide rankings, keyword search volume, market size, or conversion rates. Comment counts do not equal unique users.
 - **Reporting Standards:** Separate **observed data** (notes/comments and timestamps), **sources** (links/IDs and collection time), **analysis**, **drafted content**, and **sample coverage**. Keep missing fields marked as unknown.
 - **Network & Privacy:** Running the MCP server locally over stdio does not mean offline execution—query inputs are sent to OpenAny to fulfill your selected requests.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [douyin-content-research-mcp](https://www.npmjs.com/package/@openanysi/douyin-content-research-mcp): Research Douyin video search results, details and available audience feedback.
+- [bilibili-creator-research-mcp](https://www.npmjs.com/package/@openanysi/bilibili-creator-research-mcp): Bilibili creator profiles, relation stats, upload pages, video details, and comments.
+- [reddit-hn-painpoint-mcp](https://www.npmjs.com/package/@openanysi/reddit-hn-painpoint-mcp): Reddit and Hacker News discussion search and comment retrieval for pain-point discovery.
 
 ## Development
 

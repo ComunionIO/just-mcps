@@ -36,6 +36,7 @@ With a single OpenAny API key, your agent can screen a Chinese company by its fu
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -56,11 +57,8 @@ For clients using `mcpServers`, add this entry to private settings and replace `
 {
   "mcpServers": {
     "china-company-risk-mcp": {
-      "command": "npx",
-      "args": ["-y", "@openanysi/china-company-risk-mcp"],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/china-company-risk-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -225,6 +223,14 @@ Inspect the returned request ID and error status before retrying. To avoid unint
 - **Sampling & Data Boundaries:** Each tool executes one independent request with no pagination or upper date bound. Absence of returned records does not guarantee zero legal or operational risk.
 - **Reporting Standards:** Separate **observed records**, **dates and party roles**, **follow-up questions**, and **check coverage**. Keep missing or failed checks marked as unknown.
 - **Network & Privacy:** Running locally over stdio does not mean offline execution—query inputs are sent to OpenAny to fulfill selected requests.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [company-registry-filings-mcp](https://www.npmjs.com/package/@openanysi/company-registry-filings-mcp): Resolve registered company identities and inspect company records and filing metadata.
+- [b2b-prospect-research-mcp](https://www.npmjs.com/package/@openanysi/b2b-prospect-research-mcp): B2B company discovery, domain enrichment, domain email search, and known-person email lookup.
+- [china-tender-bid-mcp](https://www.npmjs.com/package/@openanysi/china-tender-bid-mcp): Research Chinese tender participants and company tender or award records for procurement research.
 
 ## Development
 

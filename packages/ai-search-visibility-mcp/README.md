@@ -36,6 +36,7 @@ With a single OpenAny API key, your agent can inspect live Google AI Overview an
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -56,11 +57,8 @@ For clients using `mcpServers`, add this entry to private settings and replace `
 {
   "mcpServers": {
     "ai-search-visibility-mcp": {
-      "command": "npx",
-      "args": ["-y", "@openanysi/ai-search-visibility-mcp"],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/ai-search-visibility-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -225,6 +223,14 @@ Inspect the returned request ID and error status before retrying. To avoid unint
 - **Sampling & Data Boundaries:** Each tool performs one independent request. Indexed mention coverage varies by platform, language, and location; absence in a sample does not prove zero global visibility.
 - **Reporting Standards:** Separate **observed answers/citations**, **source domains/dates**, **analysis**, **content recommendations**, and **sample coverage**. Keep missing fields marked as unknown.
 - **Network & Privacy:** Running locally over stdio does not mean offline execution—query inputs are sent to OpenAny to fulfill selected requests.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [competitor-seo-research-mcp](https://www.npmjs.com/package/@openanysi/competitor-seo-research-mcp): Domain ranked keywords, backlink summaries, and keyword metrics.
+- [website-quality-audit-mcp](https://www.npmjs.com/package/@openanysi/website-quality-audit-mcp): Discover sitemap URLs and inspect individual pages with technical and Lighthouse audit data.
+- [news-source-research-mcp](https://www.npmjs.com/package/@openanysi/news-source-research-mcp): Research news search results and RSS sources for evidence-based briefs.
 
 ## Development
 

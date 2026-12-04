@@ -35,6 +35,7 @@
 - [常见问题](#常见问题)
 - [错误处理与重试](#错误处理与重试)
 - [范围、数据与计费](#范围数据与计费)
+- [相关 MCP 服务](#相关-mcp-服务)
 - [开发](#开发)
 - [关于 OpenAny](#关于-openany)
 - [许可证](#许可证)
@@ -55,14 +56,8 @@
 {
   "mcpServers": {
     "commercial-property-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/commercial-property-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/commercial-property-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -208,6 +203,14 @@ Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；2 �
 - **采样边界：**租金和售价口径不同；不构成估值模型。
 - **报告规范：**区分原始数据、观察、假设与草稿；缺失事实标未知。
 - **网络和隐私：**服务在本地运行，目录查询和业务输入会发送到 OpenAny。
+
+## 相关 MCP 服务
+
+[查看服务目录](https://github.com/siopenany/just-mcps#mcp-server-catalog)，按相邻任务选择服务；各包的输入和覆盖范围独立。
+
+- [zillow-property-research-mcp](https://www.npmjs.com/package/@openanysi/zillow-property-research-mcp)：美国住宅挂牌与房源资料研究。
+- [google-maps-business-research-mcp](https://www.npmjs.com/package/@openanysi/google-maps-business-research-mcp)：本地商家发现与公开商家资料研究。
+- [company-registry-filings-mcp](https://www.npmjs.com/package/@openanysi/company-registry-filings-mcp)：确认注册企业身份，读取企业记录与申报文件元数据。
 
 ## 开发
 

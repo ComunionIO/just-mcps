@@ -35,6 +35,7 @@ Your agent can build a sourcing shortlist that preserves variants, quantity cond
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -55,14 +56,8 @@ For clients using `mcpServers`, add this to private settings. Other hosts regist
 {
   "mcpServers": {
     "1688-sourcing-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/1688-sourcing-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/1688-sourcing-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -93,11 +88,11 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 ## Why 1688-sourcing-research-mcp?
 
-| What You Care About | How We Handle It | Value to You |
+| Approach | Best Fit | Setup & Boundary |
 | --- | --- | --- |
-| Search 1688 products | Use `search_products` with `query` | Narrow product candidates using procurement conditions |
-| Search 1688 factory listings | Use `search_factories` with `query` | Separate factory discovery from product price sorting |
-| Read 1688 product details | Use `get_product` with `item_id` | Compare the actual item and variant before contacting a supplier |
+| This MCP | Wholesale product, factory-lead and selected-item research | OpenAny key; product MOQ/price controls and factory sorting are separate tool contracts. |
+| [1688 website](https://www.1688.com/) | Visual offer inspection and supplier conversations | Use the marketplace for the displayed offer, seller interaction and commercial confirmation. |
+| [Custom browser workflow](https://playwright.dev/docs/locators) | A custom extraction and review process | Maintain page interactions and session handling; qualify suppliers separately. |
 
 ## What You Can Build & Deliver
 
@@ -122,6 +117,24 @@ The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 
 Factory search results are sourcing leads, not certified suppliers. Compare quantities, variants, currency and shipping terms; no inventory, profit or procurement outcome is guaranteed.
+
+### Observed Output Example
+
+Selected business fields from a recorded `get_product` result captured on **2026-12-03**. Identity/text/URL fields and wrappers are omitted; this excerpt is not a fixed output schema.
+
+```json
+{
+  "currency": "CNY",
+  "moq": 1,
+  "is_sold_out": false,
+  "price_info": {
+    "price_min": "2.20",
+    "price_max": "17.00"
+  }
+}
+```
+
+**Observed boundary:** The recorded item has a price range and an MOQ. A minimum price is not a quote for every variant or quantity, and `is_sold_out` does not certify a supplier or confirm final commercial terms.
 
 ### Utility Tools (Free, No API Key Required)
 
@@ -158,41 +171,29 @@ The [companion Skill](skills/1688-sourcing-research/SKILL.md) contains the same 
 
 ## FAQ
 
-### Can I use the same filters for products and factories?
+### Can products and factories share the same filters?
 
-No. Product search exposes `moq`, `min_price` and `max_price`, with its own sorting values. Factory search separately supports `sort=repurchase_rate`. Inspect each tool rather than moving filters between them.
+No. Product search exposes `moq`, `min_price` and `max_price`, with its own sorting values. Factory search separately supports `sort=repurchase_rate`; inspect each tool.
 
-### Does a factory search match certify a supplier?
+### Does a factory match certify a supplier?
 
-No. A match is a sourcing lead. Confirm qualifications, packaging, quantities and commercial terms separately before a purchasing decision.
+No. It is a sourcing lead. Confirm qualifications, packaging, quantities and commercial terms with the supplier; this MCP does not order or contact sellers.
 
-### What are the domain-specific scope limits?
+### Do I need platform login or cookies?
 
-Factory search results are sourcing leads, not certified suppliers. Compare quantities, variants, currency and shipping terms; no inventory, profit or procurement outcome is guaranteed.
+Data requests use `OPENANY_API_KEY`; the MCP does not take personal platform login or browser cookies. Access remains limited to the exposed read-only operations.
 
-### How much does this MCP cost?
+### What costs apply, and which tools are keyless?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. The 3 utilities are free and keyless; the 3 data tools follow current OpenAny pricing via `get_tool_info`. Your client model is billed separately.
 
-### Do I need a platform account or browser cookies?
+### How do I connect a client and export a brief?
 
-Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Use local `stdio`; the JSON example is for hosts using `mcpServers`. `get_workflow` supports `language: "en"`. Analysis and available Markdown/CSV export use your client; missing facts remain unknown.
 
-### Which clients work, and what can I try without a key?
+### What if a call times out?
 
-Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
-
-### Can I treat missing fields as zero or infer complete coverage?
-
-No. Preserve object identity, source, filters and sample scope. Mark missing values unknown; the returned sample does not represent uncollected records.
-
-### Who writes the report and exports files?
-
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
-
-### What should I do after a timeout or uncertain result?
-
-Preserve the original request ID and inspect its outcome before another call. A missing final response does not prove that it was uncharged; do not automatically replay an uncertain request.
+Preserve the original request ID, inspect execution and charges, and decide the next step from that evidence. An uncertain request is not automatically replayed.
 
 ## Error Handling & Retries
 
@@ -208,6 +209,14 @@ Preserve the original request ID and inspect its outcome before another call. A 
 - **Sampling & Data Boundaries:** Factory search results are sourcing leads, not certified suppliers. Compare quantities, variants, currency and shipping terms; no inventory, profit or procurement outcome is guaranteed.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [taobao-product-research-mcp](https://www.npmjs.com/package/@openanysi/taobao-product-research-mcp): Research Taobao and Tmall products and available review samples.
+- [aliexpress-product-research-mcp](https://www.npmjs.com/package/@openanysi/aliexpress-product-research-mcp): Research AliExpress product search results and available product information.
+- [import-supply-chain-research-mcp](https://www.npmjs.com/package/@openanysi/import-supply-chain-research-mcp): Research ImportYeti company and shipment-related data for sourcing briefs.
 
 ## Development
 

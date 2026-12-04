@@ -35,6 +35,7 @@
 - [常见问题](#常见问题)
 - [错误处理与重试](#错误处理与重试)
 - [范围、数据与计费](#范围数据与计费)
+- [相关 MCP 服务](#相关-mcp-服务)
 - [开发](#开发)
 - [关于 OpenAny](#关于-openany)
 - [许可证](#许可证)
@@ -55,14 +56,8 @@
 {
   "mcpServers": {
     "chess-game-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/chess-game-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/chess-game-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -210,6 +205,13 @@ Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 �
 - **采样边界：**无引擎分析能力；不能声称评估真实棋力或最佳着。
 - **报告规范：**区分原始数据、观察、假设与草稿；缺失事实标未知。
 - **网络和隐私：**服务在本地运行，目录查询和业务输入会发送到 OpenAny。
+
+## 相关 MCP 服务
+
+[查看服务目录](https://github.com/siopenany/just-mcps#mcp-server-catalog)，按相邻任务选择服务；各包的输入和覆盖范围独立。
+
+- [game-critic-research-mcp](https://www.npmjs.com/package/@openanysi/game-critic-research-mcp)：游戏资料、区域价格与专业媒体评测调研。
+- [wikipedia-source-research-mcp](https://www.npmjs.com/package/@openanysi/wikipedia-source-research-mcp)：百科条目、引用关系与背景研究。
 
 ## 开发
 

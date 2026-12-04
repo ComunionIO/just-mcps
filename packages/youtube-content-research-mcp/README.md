@@ -35,6 +35,7 @@ Designed for video strategists and creator teams, it supplies evidence your agen
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -55,14 +56,8 @@ For clients using `mcpServers`, add this to private settings. Other hosts regist
 {
   "mcpServers": {
     "youtube-content-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/youtube-content-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/youtube-content-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -208,6 +203,14 @@ Preserve the original request ID and inspect its outcome before another call. A 
 - **Sampling & Data Boundaries:** Video search, known-channel uploads and comment samples are separate operations. This package does not retrieve transcripts or predict video performance.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [bilibili-creator-research-mcp](https://www.npmjs.com/package/@openanysi/bilibili-creator-research-mcp): Bilibili creator profiles, relation stats, upload pages, video details, and comments.
+- [tiktok-content-research-mcp](https://www.npmjs.com/package/@openanysi/tiktok-content-research-mcp): Search international TikTok videos and read available video-comment samples for content research.
+- [instagram-content-research-mcp](https://www.npmjs.com/package/@openanysi/instagram-content-research-mcp): Research public Instagram profiles, posts and Reels for content comparisons.
 
 ## Development
 

@@ -10,16 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Use this MCP to research Google Shopping product offers for sourced shopping comparisons.
+Compare Google Shopping search observations for a product query within an explicit country and language context. Keep merchant identity, displayed price text, delivery text and destination links together.
 
-Designed for retail price researchers and ecommerce teams, it supplies evidence your agent can turn into a market-specific offer comparison with source links and price-condition gaps.
+This is product-offer discovery for your agent; it does not manage a merchant account or confirm checkout totals.
 
 **Best For / Not For**
 
-- **Best For:** Search shopping to compare offers within explicit market and language context.
-- **Best For:** comparing collected records with their object, time and field-coverage context.
-- **Best For:** analyzing supplied material without collecting again merely to write a report.
-- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
+- **Best For:** Finding candidate merchant offers for a supplied query.
+- **Best For:** Comparing displayed price and delivery wording within one market.
+- **Best For:** Preparing a shortlist for checking the underlying product pages.
+- **Best For:** analyzing supplied records without extra collection.
+- **Not For:** operations and filters absent from Tools Reference; coverage limits are stated below.
 
 ## Table of Contents
 
@@ -35,6 +36,7 @@ Designed for retail price researchers and ecommerce teams, it supplies evidence 
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -55,14 +57,8 @@ For clients using `mcpServers`, add this to private settings. Other hosts regist
 {
   "mcpServers": {
     "google-shopping-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/google-shopping-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/google-shopping-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -93,20 +89,22 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 ## Why google-shopping-research-mcp?
 
-| What You Care About | How We Handle It | Value to You |
+| Approach | Best Fit | Setup & Boundary |
 | --- | --- | --- |
-| Search shopping | Use `search_shopping` with `query` | Compare offers within explicit market and language context |
+| This MCP | Researching returned Shopping offers | OpenAny key; query plus gl/hl and supported paging inputs. |
+| [Google Merchant API](https://developers.google.com/merchant/api/overview) | Managing your Merchant Center products and account | Merchant integration and account setup; its product-management purpose differs from cross-merchant search. |
+| [Custom browser workflow](https://playwright.dev/docs/locators) | Extracting additional visible page context | Maintain selectors, localization and interpretation of price/merchant fields. |
 
 ## What You Can Build & Deliver
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Search shopping | Choose `search_shopping` with the identifiers and inputs required by its current contract. | Sourced evidence to help compare offers within explicit market and language context. |
-| Google Shopping brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
+| Merchant-offer shortlist | Search query with consistent gl/hl | Displayed price strings, merchants and links to verify. |
+| Offer-coverage brief | Inspect which result fields are actually present | Delivery context and missing comparison fields. |
 
 ## Tools Reference
 
-The server exposes **4 tools**: 1 data tools and 3 free keyless utilities. Each data tool makes one primary request; listed tools can make one compatible backup request after a safe uncharged failure. The client decides subsequent calls and pages.
+The server exposes **4 tools**: 1 data tool and 3 free keyless utilities. Each data tool makes one primary request; listed tools can make one compatible backup request after a safe uncharged failure. The client decides subsequent calls and pages.
 
 ### Data Tools
 
@@ -117,6 +115,19 @@ The server exposes **4 tools**: 1 data tools and 3 free keyless utilities. Each 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 
 Read Google Shopping result samples with explicit country and language where supported. Advertised price, shipping, tax, stock and seller identity are separate fields; results are not checkout offers or guaranteed lowest prices.
+
+### Observed Output Example
+
+Selected business fields from a recorded `search_shopping` result captured on **2026-12-03**. Identity/text/URL fields and wrappers are omitted; this excerpt is not a fixed output schema.
+
+```json
+{
+  "position": 1,
+  "price": "$14.99"
+}
+```
+
+**Observed boundary:** The shown price is a string. This captured record did not include rating or review-count fields, or a separate currency field. Missing values are unknown; a currency symbol alone is insufficient for cross-market normalization.
 
 ### Utility Tools (Free, No API Key Required)
 
@@ -163,41 +174,29 @@ The [companion Skill](skills/google-shopping-research/SKILL.md) contains the sam
 
 ## FAQ
 
-### Which inputs should I confirm before starting?
+### Can every result be ranked by rating or review volume?
 
-`search_shopping` requires `query`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
+No. The captured example lacks those fields. Rank only on present, comparable evidence and mark absent ratings or review counts unknown.
 
-### How should I compare the returned records?
+### How do I keep market comparisons consistent?
 
-Align Product query / market; Offer source; Variant / seller before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
+Use query with the intended gl and hl, retain merchant and delivery context, and verify the currency and final terms on the destination page.
 
-### What are the domain-specific scope limits?
+### Do I need a platform account or cookies?
 
-Read Google Shopping result samples with explicit country and language where supported. Advertised price, shipping, tax, stock and seller identity are separate fields; results are not checkout offers or guaranteed lowest prices.
+This MCP uses `OPENANY_API_KEY` for data requests and does not take your personal platform login or browser cookies. Its exposed read-only scope still applies.
 
-### How much does this MCP cost?
+### What is charged, and how can I start without a key?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 1 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. The 3 utilities are free and keyless; 1 data tool follows current OpenAny pricing via `get_tool_info`. Client model costs are separate.
 
-### Do I need a platform account or browser cookies?
+### Which client and export setup should I use?
 
-Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Use a local `stdio` MCP client; the JSON example is for `mcpServers` hosts. Load `get_workflow` with `language: "en"` for English. Your client handles analysis and available Markdown/CSV export; keep missing fields unknown.
 
-### Which clients work, and what can I try without a key?
+### What if a request times out?
 
-Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
-
-### Can I treat missing fields as zero or infer complete coverage?
-
-No. Preserve object identity, source, filters and sample scope. Mark missing values unknown; the returned sample does not represent uncollected records.
-
-### Who writes the report and exports files?
-
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
-
-### What should I do after a timeout or uncertain result?
-
-Preserve the original request ID and inspect its outcome before another call. A missing final response does not prove that it was uncharged; do not automatically replay an uncertain request.
+Preserve the original request ID and inspect its execution/charge outcome before another attempt. A missing final response leaves the charge outcome unknown; uncertain calls are not replayed automatically.
 
 ## Error Handling & Retries
 
@@ -213,6 +212,14 @@ Preserve the original request ID and inspect its outcome before another call. A 
 - **Sampling & Data Boundaries:** Read Google Shopping result samples with explicit country and language where supported. Advertised price, shipping, tax, stock and seller identity are separate fields; results are not checkout offers or guaranteed lowest prices.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [shopify-store-research-mcp](https://www.npmjs.com/package/@openanysi/shopify-store-research-mcp): Read a known Shopify store's public products for catalogue and positioning research.
+- [walmart-product-research-mcp](https://www.npmjs.com/package/@openanysi/walmart-product-research-mcp): Research Walmart product search results and available product information.
+- [amazon-review-research-mcp](https://www.npmjs.com/package/@openanysi/amazon-review-research-mcp): Amazon product details, filtered ordinary reviews, and top reviews by URL/ASIN.
 
 ## Development
 

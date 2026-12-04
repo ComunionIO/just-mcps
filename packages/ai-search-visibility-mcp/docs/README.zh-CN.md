@@ -36,6 +36,7 @@
 - [常见问题](#常见问题)
 - [错误处理与重试](#错误处理与重试)
 - [范围、数据与计费说明](#范围数据与计费说明)
+- [相关 MCP 服务](#相关-mcp-服务)
 - [开发](#开发)
 - [关于 OpenAny](#关于-openany)
 - [许可证](#许可证)
@@ -56,11 +57,8 @@
 {
   "mcpServers": {
     "ai-search-visibility-mcp": {
-      "command": "npx",
-      "args": ["-y", "@openanysi/ai-search-visibility-mcp"],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/ai-search-visibility-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -225,6 +223,14 @@
 - **采样与数据边界：**每个工具只执行一次独立请求。索引提及覆盖因平台、语言和地区而异；样本中未出现，不证明品牌在全网没有可见性。
 - **报告规范：**区分**观察到的答案／引用**、**来源域名／日期**、**分析**、**内容建议**及**样本覆盖**；缺失字段保持未知。
 - **网络与隐私：**通过 stdio 在本地运行不代表离线执行；为完成所选请求，查询输入会发送给 OpenAny。
+
+## 相关 MCP 服务
+
+[查看服务目录](https://github.com/siopenany/just-mcps#mcp-server-catalog)，按相邻任务选择服务；各包的输入和覆盖范围独立。
+
+- [competitor-seo-research-mcp](https://www.npmjs.com/package/@openanysi/competitor-seo-research-mcp)：域名排名关键词样本、外链摘要与关键词指标查询。
+- [website-quality-audit-mcp](https://www.npmjs.com/package/@openanysi/website-quality-audit-mcp)：发现站点地图 URL，读取单页技术检查与 Lighthouse 审计数据。
+- [news-source-research-mcp](https://www.npmjs.com/package/@openanysi/news-source-research-mcp)：新闻检索与来源对照研究。
 
 ## 开发
 

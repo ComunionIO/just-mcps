@@ -35,6 +35,7 @@ Designed for product researchers and communication teams, it supplies evidence y
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -55,14 +56,8 @@ For clients using `mcpServers`, add this to private settings. Other hosts regist
 {
   "mcpServers": {
     "x-social-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/x-social-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/x-social-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -208,6 +203,14 @@ Preserve the original request ID and inspect its outcome before another call. A 
 - **Sampling & Data Boundaries:** Search results, known public profiles and a supplied post thread are separate samples. Results do not represent complete social listening or historical archives.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [weibo-topic-research-mcp](https://www.npmjs.com/package/@openanysi/weibo-topic-research-mcp): Research Weibo posts, topics and comment samples with preserved sources.
+- [threads-conversation-research-mcp](https://www.npmjs.com/package/@openanysi/threads-conversation-research-mcp): Research Threads posts and public profiles for conversation briefs.
+- [bluesky-community-research-mcp](https://www.npmjs.com/package/@openanysi/bluesky-community-research-mcp): Research known Bluesky profiles and their public posts for community analysis.
 
 ## Development
 

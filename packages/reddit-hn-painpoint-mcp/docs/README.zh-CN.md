@@ -36,6 +36,7 @@
 - [常见问题](#常见问题)
 - [错误处理与重试](#错误处理与重试)
 - [范围、数据与计费说明](#范围数据与计费说明)
+- [相关 MCP 服务](#相关-mcp-服务)
 - [开发](#开发)
 - [关于 OpenAny](#关于-openany)
 - [许可证](#许可证)
@@ -56,11 +57,8 @@
 {
   "mcpServers": {
     "reddit-hn-painpoint-mcp": {
-      "command": "npx",
-      "args": ["-y", "@openanysi/reddit-hn-painpoint-mcp"],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/reddit-hn-painpoint-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -245,6 +243,14 @@ Reddit `sort` 可选值：`relevance`、`hot`、`top`、`new`、`comments`。`ti
 - **采样与数据边界：** 主路径成功时只发一个请求，兼容 fallback 可增加一次备用尝试，不会抓取整个 subreddit 或完整评论树。研究结果仅反映已采集样本。
 - **报告标准：** 区分**观察到的评论**、**来源链接/日期**、**分析/假设**、**反证**和**样本覆盖情况**。缺失字段标记为未知。
 - **网络与隐私：**通过 stdio 在本地运行不代表离线执行；为完成所选请求，查询输入会发送给 OpenAny。
+
+## 相关 MCP 服务
+
+[查看服务目录](https://github.com/siopenany/just-mcps#mcp-server-catalog)，按相邻任务选择服务；各包的输入和覆盖范围独立。
+
+- [stackoverflow-question-research-mcp](https://www.npmjs.com/package/@openanysi/stackoverflow-question-research-mcp)：按标签搜索 Stack Overflow 问题并整理问题线索。
+- [app-review-research-mcp](https://www.npmjs.com/package/@openanysi/app-review-research-mcp)：发现 Apple App Store 应用，分别读取 App Store 与 Google Play 评论样本。
+- [zhihu-answer-research-mcp](https://www.npmjs.com/package/@openanysi/zhihu-answer-research-mcp)：知乎问题、回答与用户诉求研究。
 
 ## 开发
 

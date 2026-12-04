@@ -36,6 +36,7 @@ With a single OpenAny API key—and no Meta or Google ad-account logins—your a
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -56,11 +57,8 @@ For clients using `mcpServers`, add this entry to private settings and replace `
 {
   "mcpServers": {
     "ad-creative-research-mcp": {
-      "command": "npx",
-      "args": ["-y", "@openanysi/ad-creative-research-mcp"],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/ad-creative-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -236,6 +234,14 @@ Inspect the returned request ID and error status before retrying. To avoid unint
 - **Sampling & Data Boundaries:** Each tool returns one page or single ad record and does not estimate ad spend, ROAS, or conversion performance. Meta dates filter impressions; Google dates filter when ads were first shown.
 - **Reporting Standards:** Separate **observed ad copy/transcripts**, **platform and date scope**, **analysis**, **original creative concepts**, and **sample coverage**. Keep missing fields marked as unknown.
 - **Network & Privacy:** Running locally over stdio does not mean offline execution—query inputs are sent to OpenAny to fulfill selected requests.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [tiktok-shop-research-mcp](https://www.npmjs.com/package/@openanysi/tiktok-shop-research-mcp): TikTok Shop product search, details, buyer reviews, and public creator profiles/showcases.
+- [tiktok-content-research-mcp](https://www.npmjs.com/package/@openanysi/tiktok-content-research-mcp): Search international TikTok videos and read available video-comment samples for content research.
+- [competitor-seo-research-mcp](https://www.npmjs.com/package/@openanysi/competitor-seo-research-mcp): Domain ranked keywords, backlink summaries, and keyword metrics.
 
 ## Development
 

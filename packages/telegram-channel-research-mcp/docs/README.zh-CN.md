@@ -36,6 +36,7 @@
 - [常见问题](#常见问题)
 - [错误处理与重试](#错误处理与重试)
 - [范围、数据与计费](#范围数据与计费)
+- [相关 MCP 服务](#相关-mcp-服务)
 - [开发](#开发)
 - [关于 OpenAny](#关于-openany)
 - [许可证](#许可证)
@@ -56,14 +57,8 @@
 {
   "mcpServers": {
     "telegram-channel-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/telegram-channel-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/telegram-channel-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -225,6 +220,14 @@ Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 �
 - **采样边界：**需提供公开 handle 或帖子 URL；不包含全平台频道发现、私密群、群成员或实时监听。
 - **报告规范：**区分原始数据、观察、假设与草稿；缺失事实标未知。
 - **网络和隐私：**服务在本地运行，目录查询和业务输入会发送到 OpenAny。
+
+## 相关 MCP 服务
+
+[查看服务目录](https://github.com/siopenany/just-mcps#mcp-server-catalog)，按相邻任务选择服务；各包的输入和覆盖范围独立。
+
+- [x-social-research-mcp](https://www.npmjs.com/package/@openanysi/x-social-research-mcp)：X 话题、帖子与公开账号研究。
+- [bluesky-community-research-mcp](https://www.npmjs.com/package/@openanysi/bluesky-community-research-mcp)：已知 Bluesky 账号与公开帖子研究。
+- [reddit-hn-painpoint-mcp](https://www.npmjs.com/package/@openanysi/reddit-hn-painpoint-mcp)：Reddit 与 Hacker News 讨论检索及评论读取，用于用户痛点与产品机会挖掘。
 
 ## 开发
 

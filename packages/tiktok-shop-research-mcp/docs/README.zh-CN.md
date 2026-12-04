@@ -36,6 +36,7 @@
 - [常见问题](#常见问题)
 - [错误处理与重试](#错误处理与重试)
 - [范围、数据与计费说明](#范围数据与计费说明)
+- [相关 MCP 服务](#相关-mcp-服务)
 - [开发](#开发)
 - [关于 OpenAny](#关于-openany)
 - [许可证](#许可证)
@@ -56,11 +57,8 @@
 {
   "mcpServers": {
     "tiktok-shop-research-mcp": {
-      "command": "npx",
-      "args": ["-y", "@openanysi/tiktok-shop-research-mcp"],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/tiktok-shop-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -213,11 +211,11 @@
 
 ### 与卖家账号或视频自动化工具有什么区别？
 
-本服务通过 OpenAny API 读取公开 Shop 和已知账号数据，由客户端撰写脚本文本；它不管理卖家账号、不发布视频，也不生成视频文件。
+本服务通过 OpenAny API 读取公开 Shop 和已知账号数据，由客户端 LLM 起草原创脚本文本；MCP 不管理卖家账号、不发布视频、不提取字幕，也不生成视频文件。
 
-### 支持 Cursor、Claude Desktop 和 Claude Code 吗？
+### 哪些客户端可用，能导出 Markdown 或 CSV 吗？
 
-支持。本服务采用标准本地 `stdio` MCP。采用 `mcpServers` 格式的客户端可使用上方配置；其他宿主可通过各自的 MCP 设置或 CLI 注册相同的 `npx` 命令、参数及 `OPENANY_API_KEY`。
+使用标准本地 `stdio` MCP 客户端。`mcpServers` 宿主采用上方 JSON，其他宿主注册相同命令、参数与 `OPENANY_API_KEY`。客户端具备文件工具和权限时可导出 Markdown / CSV，否则在聊天中返回格式化文本。
 
 ### 会估算 7 天或 30 天销量或 GMV 吗？
 
@@ -230,14 +228,6 @@
 ### 需要 TikTok Cookie 或卖家账号吗？
 
 不需要。所有数据调用仅通过 `OPENANY_API_KEY` 鉴权，无需 TikTok 登录、卖家中心凭据或浏览器 Cookie。
-
-### 会提取视频字幕或生成视频吗？
-
-不会。本 MCP 提供结构化 Shop/达人数据和写作指南；客户端自己的 LLM 负责分析和起草原创脚本。
-
-### 可以将结果导出为 CSV 或 Markdown 吗？
-
-可以。如果 MCP 客户端启用了本地文件写入工具及权限，Agent 可直接导出 CSV 或 Markdown 文件；否则在聊天中输出格式化文本。
 
 ### 为什么超时调用没有自动重试？
 
@@ -257,6 +247,14 @@
 - **采样与数据边界：** 每个数据工具返回一页数据或一个快照。服务端不会自动分页、抓取完整目录、估算 7/30 天 GMV，也不会根据橱窗商品列表认定存在付费合作关系。
 - **报告标准：** 区分**观察到的数据**、**来源 URL/账号**、**分析**、**起草脚本**和**样本覆盖情况**。缺失字段标记为未知。
 - **网络与隐私：** MCP 服务在本地通过 stdio 运行，目录查询和业务工具输入会发送到 OpenAny API。
+
+## 相关 MCP 服务
+
+[查看服务目录](https://github.com/siopenany/just-mcps#mcp-server-catalog)，按相邻任务选择服务；各包的输入和覆盖范围独立。
+
+- [tiktok-content-research-mcp](https://www.npmjs.com/package/@openanysi/tiktok-content-research-mcp)：国际 TikTok 关键词视频搜索与指定视频评论样本调研。
+- [amazon-review-research-mcp](https://www.npmjs.com/package/@openanysi/amazon-review-research-mcp)：Amazon 商品详情、可筛选普通评论样本与平台精选评论研究（支持 URL/ASIN）。
+- [ad-creative-research-mcp](https://www.npmjs.com/package/@openanysi/ad-creative-research-mcp)：Meta 广告库搜索、创意详情、视频语音转录与 Google 广告主公开广告列表。
 
 ## 开发
 

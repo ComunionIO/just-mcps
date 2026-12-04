@@ -35,6 +35,7 @@ Designed for short-video strategists and content researchers, it supplies eviden
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -55,14 +56,8 @@ For clients using `mcpServers`, add this to private settings. Other hosts regist
 {
   "mcpServers": {
     "tiktok-content-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/tiktok-content-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/tiktok-content-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -206,6 +201,14 @@ Preserve the original request ID and inspect its outcome before another call. A 
 - **Sampling & Data Boundaries:** These tools target international TikTok, with keyword search and video-comment samples only. Video IDs must be verified from actual results. No Shop sales data, transcripts, creator demographics or publishing are included.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [tiktok-shop-research-mcp](https://www.npmjs.com/package/@openanysi/tiktok-shop-research-mcp): TikTok Shop product search, details, buyer reviews, and public creator profiles/showcases.
+- [douyin-content-research-mcp](https://www.npmjs.com/package/@openanysi/douyin-content-research-mcp): Research Douyin video search results, details and available audience feedback.
+- [instagram-content-research-mcp](https://www.npmjs.com/package/@openanysi/instagram-content-research-mcp): Research public Instagram profiles, posts and Reels for content comparisons.
 
 ## Development
 

@@ -35,6 +35,7 @@ Designed for company researchers and B2B analysts, it supplies evidence your age
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -55,14 +56,8 @@ For clients using `mcpServers`, add this to private settings. Other hosts regist
 {
   "mcpServers": {
     "hiring-signal-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/hiring-signal-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/hiring-signal-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -206,6 +201,14 @@ Preserve the original request ID and inspect its outcome before another call. A 
 - **Sampling & Data Boundaries:** LinkedIn job postings and classified company news are separate signals; LinkedIn company IDs and company-event domains are different namespaces and are never resolved implicitly; a posting describes an advertised role; growth, headcount and actual hiring intent remain unverified. Match the supplied company domain, date window and job location. Contact discovery and outreach are excluded.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [remote-job-research-mcp](https://www.npmjs.com/package/@openanysi/remote-job-research-mcp): Research public remote-job listings for supplied role and location criteria.
+- [linkedin-research-mcp](https://www.npmjs.com/package/@openanysi/linkedin-research-mcp): Search LinkedIn companies and research public company profiles and posts for sourced business briefs.
+- [b2b-prospect-research-mcp](https://www.npmjs.com/package/@openanysi/b2b-prospect-research-mcp): B2B company discovery, domain enrichment, domain email search, and known-person email lookup.
 
 ## Development
 

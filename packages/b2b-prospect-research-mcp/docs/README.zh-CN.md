@@ -36,6 +36,7 @@
 - [常见问题](#常见问题)
 - [错误处理与重试](#错误处理与重试)
 - [范围、数据与计费说明](#范围数据与计费说明)
+- [相关 MCP 服务](#相关-mcp-服务)
 - [开发](#开发)
 - [关于 OpenAny](#关于-openany)
 - [许可证](#许可证)
@@ -56,11 +57,8 @@
 {
   "mcpServers": {
     "b2b-prospect-research-mcp": {
-      "command": "npx",
-      "args": ["-y", "@openanysi/b2b-prospect-research-mcp"],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/b2b-prospect-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -241,6 +239,14 @@
 - **采样与数据边界：** 主路径成功时只发一个请求，兼容 fallback 可增加一次备用尝试，不会自动抓取完整目录。邮箱验证值（`valid`、`accept_all`、`unknown`）和来源值（`found`、`inferred`）应按返回结果保留。
 - **报告标准：** 区分**观察到的记录**、**验证/来源状态**、**ICP 匹配说明**和**样本覆盖情况**。缺失字段标记为未知。
 - **网络与隐私：**通过 stdio 在本地运行不代表离线执行；为完成所选请求，查询输入会发送给 OpenAny。
+
+## 相关 MCP 服务
+
+[查看服务目录](https://github.com/siopenany/just-mcps#mcp-server-catalog)，按相邻任务选择服务；各包的输入和覆盖范围独立。
+
+- [company-registry-filings-mcp](https://www.npmjs.com/package/@openanysi/company-registry-filings-mcp)：确认注册企业身份，读取企业记录与申报文件元数据。
+- [china-company-risk-mcp](https://www.npmjs.com/package/@openanysi/china-company-risk-mcp)：中国企业风险扫描、经营异常、行政处罚与立案信息核查。
+- [contact-hygiene-mcp](https://www.npmjs.com/package/@openanysi/contact-hygiene-mcp)：核查给定邮箱、一次性邮箱标记与电话号码格式。
 
 ## 开发
 

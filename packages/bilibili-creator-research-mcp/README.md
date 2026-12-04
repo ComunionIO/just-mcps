@@ -36,6 +36,7 @@ Skip Bilibili login cookies and anti-bot friction. With a single OpenAny API key
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -56,11 +57,8 @@ For clients using `mcpServers`, add this entry to private settings and replace `
 {
   "mcpServers": {
     "bilibili-creator-research-mcp": {
-      "command": "npx",
-      "args": ["-y", "@openanysi/bilibili-creator-research-mcp"],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/bilibili-creator-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -242,6 +240,14 @@ Inspect the returned request ID and error status before retrying. To avoid unint
 - **Sampling & Data Boundaries:** Each tool makes one single-page request and does not crawl full upload histories or complete comment threads. Findings reflect the collected sample only.
 - **Reporting Standards:** Separate **observed data**, **source UIDs/BVIDs/AIDs**, **analysis**, **topic suggestions**, and **sample coverage**. Keep missing fields marked as unknown.
 - **Network & Privacy:** Running locally over stdio does not mean offline execution—query inputs are sent to OpenAny to fulfill selected requests.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [youtube-content-research-mcp](https://www.npmjs.com/package/@openanysi/youtube-content-research-mcp): Research YouTube videos, channel uploads and available comments for sourced content briefs.
+- [douyin-content-research-mcp](https://www.npmjs.com/package/@openanysi/douyin-content-research-mcp): Research Douyin video search results, details and available audience feedback.
+- [xiaohongshu-research-mcp](https://www.npmjs.com/package/@openanysi/xiaohongshu-research-mcp): No-cookie Xiaohongshu (RedNote) keyword note search, note details, and top comment samples with bilingual guides.
 
 ## Development
 

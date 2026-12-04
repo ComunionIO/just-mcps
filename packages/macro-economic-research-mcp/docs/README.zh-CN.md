@@ -35,6 +35,7 @@
 - [常见问题](#常见问题)
 - [错误处理与重试](#错误处理与重试)
 - [范围、数据与计费](#范围数据与计费)
+- [相关 MCP 服务](#相关-mcp-服务)
 - [开发](#开发)
 - [关于 OpenAny](#关于-openany)
 - [许可证](#许可证)
@@ -55,14 +56,8 @@
 {
   "mcpServers": {
     "macro-economic-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/macro-economic-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/macro-economic-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -210,6 +205,14 @@ Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 �
 - **采样边界：**单位、频率和修订版本需保留；不自动作因果解释。
 - **报告规范：**区分原始数据、观察、假设与草稿；缺失事实标未知。
 - **网络和隐私：**服务在本地运行，目录查询和业务输入会发送到 OpenAny。
+
+## 相关 MCP 服务
+
+[查看服务目录](https://github.com/siopenany/just-mcps#mcp-server-catalog)，按相邻任务选择服务；各包的输入和覆盖范围独立。
+
+- [stock-fundamentals-research-mcp](https://www.npmjs.com/package/@openanysi/stock-fundamentals-research-mcp)：股票公司基本面、财务报表与机构披露持仓调研。
+- [us-market-catalyst-research-mcp](https://www.npmjs.com/package/@openanysi/us-market-catalyst-research-mcp)：美股评级变化、并购、FDA 事件与异动期权数据调研。
+- [energy-data-research-mcp](https://www.npmjs.com/package/@openanysi/energy-data-research-mcp)：电力需求、日前价格与碳强度研究。
 
 ## 开发
 

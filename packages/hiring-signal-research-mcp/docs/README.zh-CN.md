@@ -35,6 +35,7 @@
 - [常见问题](#常见问题)
 - [错误处理与重试](#错误处理与重试)
 - [范围、数据与计费](#范围数据与计费)
+- [相关 MCP 服务](#相关-mcp-服务)
 - [开发](#开发)
 - [关于 OpenAny](#关于-openany)
 - [许可证](#许可证)
@@ -55,14 +56,8 @@
 {
   "mcpServers": {
     "hiring-signal-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/hiring-signal-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/hiring-signal-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -208,6 +203,14 @@ Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；2 �
 - **采样边界：**招聘数量不直接等于增长或购买意向；不自动外联 岗位按 LinkedIn company ID 筛选，事件按独立公司 ID/domain 查询；两类标识不自动转换。
 - **报告规范：**区分原始数据、观察、假设与草稿；缺失事实标未知。
 - **网络和隐私：**服务在本地运行，目录查询和业务输入会发送到 OpenAny。
+
+## 相关 MCP 服务
+
+[查看服务目录](https://github.com/siopenany/just-mcps#mcp-server-catalog)，按相邻任务选择服务；各包的输入和覆盖范围独立。
+
+- [remote-job-research-mcp](https://www.npmjs.com/package/@openanysi/remote-job-research-mcp)：远程岗位发现与求职清单整理。
+- [linkedin-research-mcp](https://www.npmjs.com/package/@openanysi/linkedin-research-mcp)：LinkedIn 公司发现、公开公司资料与帖子调研。
+- [b2b-prospect-research-mcp](https://www.npmjs.com/package/@openanysi/b2b-prospect-research-mcp)：目标公司发现、域名公司资料补全、域名邮箱检索与已知姓名工作邮箱查找。
 
 ## 开发
 

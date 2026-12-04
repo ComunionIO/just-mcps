@@ -35,6 +35,7 @@ Designed for entertainment editors and catalogue researchers, it supplies eviden
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -55,14 +56,8 @@ For clients using `mcpServers`, add this to private settings. Other hosts regist
 {
   "mcpServers": {
     "movie-streaming-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/movie-streaming-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/movie-streaming-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -208,6 +203,14 @@ Preserve the original request ID and inspect its outcome before another call. A 
 - **Sampling & Data Boundaries:** Read title availability for explicit regions, recent streaming offers and known IMDb title IDs. Availability, subscription/rental type and observation time may vary; no playback, downloads, subscription purchase or assumption that IDs match across sources.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [game-critic-research-mcp](https://www.npmjs.com/package/@openanysi/game-critic-research-mcp): Research game metadata, regional prices and professional critic reviews.
+- [music-credit-research-mcp](https://www.npmjs.com/package/@openanysi/music-credit-research-mcp): Research music recordings, releases and available artist credits.
+- [news-source-research-mcp](https://www.npmjs.com/package/@openanysi/news-source-research-mcp): Research news search results and RSS sources for evidence-based briefs.
 
 ## Development
 

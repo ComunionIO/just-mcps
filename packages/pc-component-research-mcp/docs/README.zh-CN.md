@@ -35,6 +35,7 @@
 - [常见问题](#常见问题)
 - [错误处理与重试](#错误处理与重试)
 - [范围、数据与计费](#范围数据与计费)
+- [相关 MCP 服务](#相关-mcp-服务)
 - [开发](#开发)
 - [关于 OpenAny](#关于-openany)
 - [许可证](#许可证)
@@ -55,14 +56,8 @@
 {
   "mcpServers": {
     "pc-component-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/pc-component-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/pc-component-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -208,6 +203,14 @@ Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；2 �
 - **采样边界：**不保证整机兼容、实时库存或最终装机成本。
 - **报告规范：**区分原始数据、观察、假设与草稿；缺失事实标未知。
 - **网络和隐私：**服务在本地运行，目录查询和业务输入会发送到 OpenAny。
+
+## 相关 MCP 服务
+
+[查看服务目录](https://github.com/siopenany/just-mcps#mcp-server-catalog)，按相邻任务选择服务；各包的输入和覆盖范围独立。
+
+- [gpu-rental-price-research-mcp](https://www.npmjs.com/package/@openanysi/gpu-rental-price-research-mcp)：读取 GPU 租赁价格快照与历史序列，辅助算力预算研究。
+- [consumer-electronics-research-mcp](https://www.npmjs.com/package/@openanysi/consumer-electronics-research-mcp)：手机规格、型号与配置比较。
+- [electronic-component-sourcing-mcp](https://www.npmjs.com/package/@openanysi/electronic-component-sourcing-mcp)：搜索电子元件目录并读取分销商零件详情，辅助 BOM 寻源。
 
 ## 开发
 

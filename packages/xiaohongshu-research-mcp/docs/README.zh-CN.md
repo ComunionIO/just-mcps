@@ -36,6 +36,7 @@
 - [常见问题](#常见问题)
 - [错误处理与重试](#错误处理与重试)
 - [范围、数据与计费说明](#范围数据与计费说明)
+- [相关 MCP 服务](#相关-mcp-服务)
 - [开发](#开发)
 - [关于 OpenAny](#关于-openany)
 - [许可证](#许可证)
@@ -56,11 +57,8 @@
 {
   "mcpServers": {
     "xiaohongshu-research-mcp": {
-      "command": "npx",
-      "args": ["-y", "@openanysi/xiaohongshu-research-mcp"],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/xiaohongshu-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -96,25 +94,11 @@
 
 ## 为什么选择 xiaohongshu-research-mcp
 
-| 你关心的问题 | 我们如何处理 | 对你的价值 |
+| 方案 | 适用任务 | 接入与边界 |
 | --- | --- | --- |
-| **免维护小红书 Cookie** | 使用 `OPENANY_API_KEY` 鉴权，不要求也不接受 `XHS_COOKIE` | 开箱即用，无需抓包或持续刷新 Cookie |
-| **知道从哪里开始调研** | 提供选题调研、评论洞察和内容创作三份工作流指南 | Agent 同时获得结构化数据、分步指导和输出模板 |
-| **透明、可预估的费用** | `get_tool_info` 在执行前返回实时 Schema、价格和计费单位 | 提前确认参数及单次费率，按量付费，无需订阅 |
-| **继续使用自己的 Agent 和 LLM** | 客户端控制工具编排、笔记选择、样本量和写作 | 融入现有工作流，无需绑定独立写作服务 |
-| **可核验、有引用的输出** | 指南要求保留来源链接/ID，并区分原始观察与分析 | 每项结论可追溯，便于团队审阅和后续引用 |
-| **扩展到跨平台研究** | 内置 `search_openany_capabilities` 目录发现工具 | 同一个 OpenAny Key 可用于其他平台、API 和模型 |
-
-### 与 Cookie 或浏览器自动化小红书 MCP 的对比
-
-| 维度 | 本 MCP：OpenAny API | Cookie 或浏览器自动化方案 |
-| --- | --- | --- |
-| **鉴权与配置** | 使用 OpenAny API Key；无需小红书登录、Cookie 导出或本地浏览器自动化 | 通常需要已登录的浏览器会话、扫码登录或导入 Cookie，具体配置因方案而异 |
-| **账号风险** | 不使用你的小红书个人账号或 Cookie；仍受 API 和平台可用性影响 | 使用已登录账号；会话过期、重新登录及平台校验取决于具体实现和使用方式 |
-| **操作范围** | 只读笔记搜索、笔记详情和评论读取 | 部分服务支持发帖、评论、点赞或其他账号操作，具体以对应服务为准 |
-| **适合任务** | 公开数据调研、竞品比较、评论分析和内容策划 | 需要已登录会话的账号运营和浏览器工作流 |
-
-浏览器方案示例可参考 [Xiaohongshu MCP 项目文档](https://github.com/xpzouying/xiaohongshu-mcp/blob/main/README_EN.md)。本表说明访问方式和工作流差异，不承诺更高可用率或账号零风险。
+| 本 MCP | 只读笔记、详情与评论研究 | 使用 OpenAny Key；MCP 配置不存个人小红书登录或 Cookie，但部分操作仍需带访问参数的笔记链接。 |
+| [人工小红书研究](https://www.xiaohongshu.com/) | 查看平台及使用账号功能 | 通过平台界面查看当前可见背景并执行账号操作。 |
+| [自建浏览器流程](https://playwright.dev/docs/locators) | 自动化选定可见页面流程 | 维护页面定位及所需浏览器会话；具体动作由该实现决定。 |
 
 ## 可以构建和交付什么
 
@@ -157,6 +141,22 @@
 | `get_comments` | 备用是第一页评论样本，不是头部排序样本；不支持分页。 |
 
 `fallback.used` 与 `fallback.attempts` 保留可用请求 ID、状态、耗时和已报告费用；`source_payload` 保留完整备用原响应，字段和结构可能不同。未报告费用与缺失字段仍为未知。不要将备用游标交给主路径继续。主备契约须先检查；主契约检查失败时直接停止。分析和创作仍由客户端 Agent 完成。
+
+### 已记录输出示例
+
+选取 **2026-12-02** 已记录 `get_note` 结果中的部分业务字段，省略身份、正文、URL 与外层包装；本片段不是固定输出 Schema。
+
+```json
+{
+  "type": "normal",
+  "liked_count": 238,
+  "comments_count": 231,
+  "shared_count": 41,
+  "last_update_time": 0
+}
+```
+
+**观察边界：**该片段来自当前已配置的兼容详情路由，已省略名称、正文、标识与访问链接；其他路由字段名可能不同。`last_update_time` 为零不能确定真实更新时间，详情计数也不代表已取得全部评论。
 
 ### 辅助工具（免费，无需 API Key）
 
@@ -203,9 +203,9 @@
 
 本服务使用 API Key 通过 OpenAny API 读取数据，无需本地浏览器、小红书登录或 Cookie。它提供只读调研工具；浏览器方案还可能自动执行账号操作。在这里无需维护个人浏览器会话，但数据可用性和请求可靠性仍取决于 API 及平台。
 
-### 支持 Cursor、Claude Desktop 和 Claude Code 吗？
+### 哪些客户端可用，无 Key 能试什么？
 
-支持。本服务采用标准本地 `stdio` MCP，可用于 Cursor、Claude Desktop 和 Claude Code。使用 `mcpServers` 配置格式的客户端可复制上方配置；其他客户端可通过各自的 MCP 设置或 CLI 注册相同的 `npx` 命令、参数及 `OPENANY_API_KEY`。
+使用支持本地 `stdio` 的客户端；示例 JSON 适用于 `mcpServers` 宿主。3 个免 Key 辅助工具可查看工具信息、加载双语指南和发现能力，英文传 `language: "en"`；数据请求需要 OpenAny Key。
 
 ### 需要提供小红书 Cookie 吗？
 
@@ -227,10 +227,6 @@
 
 不可以。数据工具未提供日期范围或排序请求参数。返回笔记含时间戳时，Agent 可以在本地筛选已采集样本，并在报告中注明覆盖范围。
 
-### 可以不填 OpenAny API Key 试用吗？
-
-可以。省略 `env` 配置块后，仍可列出工具，通过 `get_tool_info` 查看实时价格和 Schema，通过 `get_workflow` 加载双语指南，以及搜索 OpenAny 能力。
-
 ### 请求超时后应如何处理？
 
 重试前，先检查返回的请求 ID 和错误状态。为防止意外重复收费，服务端不会在超时后自动重放付费业务请求。
@@ -249,6 +245,14 @@
 - **采样与数据边界：** 数据工具默认各发一次请求。适用的 fallback 发生时，一次工具调用最多有两次尝试，须分别计数并记录。评论仅覆盖有限头部样本或备用第一页样本，并非全部反馈。结论仅反映已采集样本，不能代表全平台排名、关键词搜索量、市场规模或转化率。评论条数不等于独立用户数。
 - **报告标准：** 区分**观察到的数据**（笔记/评论和时间戳）、**来源**（链接/ID 和采集时间）、**分析**、**起草内容**和**样本覆盖情况**。缺失字段标记为未知。
 - **网络与隐私：** 在本地通过 stdio 运行 MCP 服务并不代表离线执行；查询输入会发送到 OpenAny，用于完成你选择的请求。
+
+## 相关 MCP 服务
+
+[查看服务目录](https://github.com/siopenany/just-mcps#mcp-server-catalog)，按相邻任务选择服务；各包的输入和覆盖范围独立。
+
+- [douyin-content-research-mcp](https://www.npmjs.com/package/@openanysi/douyin-content-research-mcp)：抖音视频、选题及受众反馈研究。
+- [bilibili-creator-research-mcp](https://www.npmjs.com/package/@openanysi/bilibili-creator-research-mcp)：B 站 UP 主资料、关系统计、投稿列表、视频详情与视频评论研究。
+- [reddit-hn-painpoint-mcp](https://www.npmjs.com/package/@openanysi/reddit-hn-painpoint-mcp)：Reddit 与 Hacker News 讨论检索及评论读取，用于用户痛点与产品机会挖掘。
 
 ## 开发
 

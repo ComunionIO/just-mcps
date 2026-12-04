@@ -35,6 +35,7 @@
 - [常见问题](#常见问题)
 - [错误处理与重试](#错误处理与重试)
 - [范围、数据与计费](#范围数据与计费)
+- [相关 MCP 服务](#相关-mcp-服务)
 - [开发](#开发)
 - [关于 OpenAny](#关于-openany)
 - [许可证](#许可证)
@@ -55,14 +56,8 @@
 {
   "mcpServers": {
     "1688-sourcing-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/1688-sourcing-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/1688-sourcing-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -93,11 +88,11 @@
 
 ## 为什么选择本 MCP
 
-| 关注点 | 处理方式 | 用户价值 |
+| 方案 | 适用任务 | 接入与边界 |
 | --- | --- | --- |
-| 搜索 1688 商品 | 使用 `search_products`，按当前契约提供 `query` | 用采购条件缩小商品候选 |
-| 搜索工厂线索 | 使用 `search_factories`，按当前契约提供 `query` | 区分工厂发现与商品价格排序 |
-| 读取商品详情 | 使用 `get_product`，按当前契约提供 `item_id` | 联系供应商前核对具体商品和规格 |
+| 本 MCP | 批发商品、工厂线索与选中商品研究 | 使用 OpenAny Key；商品 MOQ、价格条件与工厂排序分别属于不同工具。 |
+| [1688 网站](https://www.1688.com/) | 可视化查看报价及沟通供应商 | 通过市场页面查看所展示报价、与卖家沟通并确认商业条款。 |
+| [自建浏览器流程](https://playwright.dev/docs/locators) | 定制提取与核对流程 | 维护页面交互与会话，另行核实供应商资质。 |
 
 ## 可以构建与交付什么
 
@@ -124,6 +119,24 @@
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 
 工厂搜索命中不等于资质认证；运费与起订量按返回核对。
+
+### 已记录输出示例
+
+选取 **2026-12-03** 已记录 `get_product` 结果中的部分业务字段，省略身份、正文、URL 与外层包装；本片段不是固定输出 Schema。
+
+```json
+{
+  "currency": "CNY",
+  "moq": 1,
+  "is_sold_out": false,
+  "price_info": {
+    "price_min": "2.20",
+    "price_max": "17.00"
+  }
+}
+```
+
+**观察边界：**已记录商品带有价格区间和 MOQ。最低价不能代表所有规格或数量的报价，`is_sold_out` 也不能证明供应商资质或最终商业条款。
 
 ### 免费辅助工具
 
@@ -160,41 +173,29 @@
 
 ## 常见问题
 
-### 商品和工厂可以使用相同筛选吗？
+### 商品和工厂能共用筛选吗？
 
-不能。商品搜索提供 `moq`、`min_price`、`max_price` 及自己的排序；工厂搜索单独支持 `sort=repurchase_rate`。应分别检查工具，不能混用筛选。
+不能。商品搜索提供 `moq`、`min_price`、`max_price` 及自己的排序；工厂搜索单独支持 `sort=repurchase_rate`，应分别检查工具。
 
-### 搜索到工厂就代表供应商已认证吗？
+### 工厂命中代表供应商已认证吗？
 
-不代表。命中结果是寻源线索，采购决策前仍需分别核实资质、包装、数量和商业条款。
+不代表。它只是寻源线索，资质、包装、数量和商业条款需与供应商确认；本 MCP 不下单或联系卖家。
 
-### 有哪些领域范围限制？
+### 需要平台登录或 Cookie 吗？
 
-工厂搜索命中不等于资质认证；运费与起订量按返回核对。
+数据请求使用 `OPENANY_API_KEY`，MCP 不接收个人平台登录或浏览器 Cookie；访问仍限于已开放的只读操作。
 
-### 使用费用是多少？
+### 有哪些费用，哪些工具免 Key？
 
-Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 个数据工具按 OpenAny 当前价格计费，调用前通过 `get_tool_info` 查看。客户端模型费用另计。
+Apache-2.0 软件包没有 MCP 订阅费；3 个辅助工具免费免 Key，3 个数据工具通过 `get_tool_info` 查看当前 OpenAny 价格，客户端模型另行计费。
 
-### 需要目标平台账号或 Cookie 吗？
+### 如何接入客户端和导出简报？
 
-本包的数据调用使用 `OPENANY_API_KEY`，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。
+使用本地 `stdio`；JSON 示例适用于 `mcpServers` 宿主。英文 `get_workflow` 指南传 `language: "en"`。分析和可用的 Markdown / CSV 导出由客户端完成，缺失事实保持未知。
 
-### 支持哪些客户端，无 Key 能做什么？
+### 调用超时怎么办？
 
-支持标准本地 `stdio` MCP。配置 JSON 适用于采用 `mcpServers` 的宿主；其他客户端注册相同命令。无 Key 时可查看工具信息、读取指南和发现相关能力。
-
-### 可以把缺失字段当作零，或推断全量结果吗？
-
-不能。保留对象、来源、筛选和采样范围；缺失值标未知，结果不代表未采集到的记录。
-
-### 谁负责报告与文件导出？
-
-客户端 Agent 负责分析和写作，导出 Markdown / CSV 需要其文件工具。MCP 返回数据和指南，不直接生成报告。包外能力可通过 `search_openany_capabilities` 或 OpenAny 通用 MCP 查找。
-
-### 超时或执行状态不明怎么办？
-
-保留原请求 ID，先核查结果再决定后续调用；未收到最终结果不代表未收费，不自动重放未知请求。
+保留原请求 ID，核对执行和收费情况后再决定下一步；未知状态的请求不自动重放。
 
 ## 错误处理与重试
 
@@ -210,6 +211,14 @@ Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 �
 - **采样边界：**工厂搜索命中不等于资质认证；运费与起订量按返回核对。
 - **报告规范：**区分原始数据、观察、假设与草稿；缺失事实标未知。
 - **网络和隐私：**服务在本地运行，目录查询和业务输入会发送到 OpenAny。
+
+## 相关 MCP 服务
+
+[查看服务目录](https://github.com/siopenany/just-mcps#mcp-server-catalog)，按相邻任务选择服务；各包的输入和覆盖范围独立。
+
+- [taobao-product-research-mcp](https://www.npmjs.com/package/@openanysi/taobao-product-research-mcp)：淘宝天猫商品与评论研究。
+- [aliexpress-product-research-mcp](https://www.npmjs.com/package/@openanysi/aliexpress-product-research-mcp)：AliExpress 商品搜索与商品资料比较。
+- [import-supply-chain-research-mcp](https://www.npmjs.com/package/@openanysi/import-supply-chain-research-mcp)：进口商、供应商及公开提单线索研究。
 
 ## 开发
 

@@ -35,6 +35,7 @@
 - [常见问题](#常见问题)
 - [错误处理与重试](#错误处理与重试)
 - [范围、数据与计费](#范围数据与计费)
+- [相关 MCP 服务](#相关-mcp-服务)
 - [开发](#开发)
 - [关于 OpenAny](#关于-openany)
 - [许可证](#许可证)
@@ -55,14 +56,8 @@
 {
   "mcpServers": {
     "website-quality-audit-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/website-quality-audit-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/website-quality-audit-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -93,11 +88,11 @@
 
 ## 为什么选择本 MCP
 
-| 关注点 | 处理方式 | 用户价值 |
+| 方案 | 适用任务 | 接入与边界 |
 | --- | --- | --- |
-| 发现站点 URL | 使用 `list_sitemap_urls`，按当前契约提供 `url` | 付费审计前选择真实 HTML 页面 |
-| 检查单个页面 | 使用 `inspect_page`，按当前契约提供 `tasks` | 检查页面专属技术证据 |
-| 执行单页 Lighthouse 审计 | 使用 `run_lighthouse`，按当前契约提供 `tasks` | 在明确设备背景下比较实验室性能 |
+| 本 MCP | Agent 组织的站点地图发现、单页检查与 Lighthouse 研究 | 使用 OpenAny Key；三个数据工具独立选择，分别检查各自输入。 |
+| [Lighthouse CLI / DevTools](https://developer.chrome.com/docs/lighthouse/overview/) | 在选定本地浏览器环境运行审计 | 设置浏览器或 CLI 并控制环境；Lighthouse 也支持本地已登录页面流程。 |
+| [自建浏览器流程](https://playwright.dev/docs/locators) | 检查应用状态或定制页面交互 | 明确编写交互与断言；本 MCP 不执行任意浏览器脚本。 |
 
 ## 可以构建与交付什么
 
@@ -150,6 +145,26 @@
 | `tasks[].language_code` | 可选 | string / null |
 | `tasks[].url` | 所属对象内必填 | string (长度 1–…) |
 
+### 已记录输出示例
+
+选取 **2026-12-04** 已记录 `run_lighthouse` 结果中的部分业务字段，省略身份、正文、URL 与外层包装；本片段不是固定输出 Schema。
+
+```json
+{
+  "lighthouseVersion": "13.4.0",
+  "categories": {
+    "performance": {
+      "score": 1
+    },
+    "seo": {
+      "score": 0.8
+    }
+  }
+}
+```
+
+**观察边界：**这是某次已记录实验室报告中 0–1 区间的分数，不能代表真实用户 Core Web Vitals、全站覆盖或 Google 排名、收录保证；比较审计前需核对环境和页面状态。
+
 ### 免费辅助工具
 
 | 工具 | 参数 | 行为 |
@@ -185,41 +200,29 @@
 
 ## 常见问题
 
-### 开始前需要确认哪些输入？
+### 每个页面都应调用三个工具吗？
 
-`list_sitemap_urls` 需要 `url`；`inspect_page` 需要 `tasks`；`run_lighthouse` 需要 `tasks`。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。
+不应。`list_sitemap_urls` 用于发现 URL，`inspect_page` 检查单页技术信息，`run_lighthouse` 执行选定实验室审计；检查所选工具后仅采集问题所需内容。
 
-### 如何比较本领域的记录？
+### Lighthouse 分数能确认收录或真实用户性能吗？
 
-比较前对齐页面 URL、审计 / 任务状态、设备 / 运行时间。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。
+不能。它描述一次实验室运行；比较时要核对环境与页面状态，搜索收录和真实用户性能需要各自证据。
 
-### 有哪些领域范围限制？
+### 需要平台登录或 Cookie 吗？
 
-先发现 URL，再逐页检查。tasks 数组只允许一个页面，需检查任务级状态并保留运行环境。Lighthouse 是实验室测量，不是真实用户 Core Web Vitals，也不自动审计全站。
+数据请求使用 `OPENANY_API_KEY`，MCP 不接收个人平台登录或浏览器 Cookie；访问仍限于已开放的只读操作。
 
-### 使用费用是多少？
+### 有哪些费用，哪些工具免 Key？
 
-Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 个数据工具按 OpenAny 当前价格计费，调用前通过 `get_tool_info` 查看。客户端模型费用另计。
+Apache-2.0 软件包没有 MCP 订阅费；3 个辅助工具免费免 Key，3 个数据工具通过 `get_tool_info` 查看当前 OpenAny 价格，客户端模型另行计费。
 
-### 需要目标平台账号或 Cookie 吗？
+### 如何接入客户端和导出简报？
 
-本包的数据调用使用 `OPENANY_API_KEY`，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。
+使用本地 `stdio`；JSON 示例适用于 `mcpServers` 宿主。英文 `get_workflow` 指南传 `language: "en"`。分析和可用的 Markdown / CSV 导出由客户端完成，缺失事实保持未知。
 
-### 支持哪些客户端，无 Key 能做什么？
+### 调用超时怎么办？
 
-支持标准本地 `stdio` MCP。配置 JSON 适用于采用 `mcpServers` 的宿主；其他客户端注册相同命令。无 Key 时可查看工具信息、读取指南和发现相关能力。
-
-### 可以把缺失字段当作零，或推断全量结果吗？
-
-不能。保留对象、来源、筛选和采样范围；缺失值标未知，结果不代表未采集到的记录。
-
-### 谁负责报告与文件导出？
-
-客户端 Agent 负责分析和写作，导出 Markdown / CSV 需要其文件工具。MCP 返回数据和指南，不直接生成报告。包外能力可通过 `search_openany_capabilities` 或 OpenAny 通用 MCP 查找。
-
-### 超时或执行状态不明怎么办？
-
-保留原请求 ID，先核查结果再决定后续调用；未收到最终结果不代表未收费，不自动重放未知请求。
+保留原请求 ID，核对执行和收费情况后再决定下一步；未知状态的请求不自动重放。
 
 ## 错误处理与重试
 
@@ -235,6 +238,14 @@ Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 �
 - **采样边界：**先发现 URL，再逐页检查。tasks 数组只允许一个页面，需检查任务级状态并保留运行环境。Lighthouse 是实验室测量，不是真实用户 Core Web Vitals，也不自动审计全站。
 - **报告规范：**区分原始数据、观察、假设与草稿；缺失事实标未知。
 - **网络和隐私：**服务在本地运行，目录查询和业务输入会发送到 OpenAny。
+
+## 相关 MCP 服务
+
+[查看服务目录](https://github.com/siopenany/just-mcps#mcp-server-catalog)，按相邻任务选择服务；各包的输入和覆盖范围独立。
+
+- [competitor-seo-research-mcp](https://www.npmjs.com/package/@openanysi/competitor-seo-research-mcp)：域名排名关键词样本、外链摘要与关键词指标查询。
+- [ai-search-visibility-mcp](https://www.npmjs.com/package/@openanysi/ai-search-visibility-mcp)：Google AI Overview、Google AI Mode 答案与索引 Google/ChatGPT 品牌及域名提及检索。
+- [ip-network-intelligence-mcp](https://www.npmjs.com/package/@openanysi/ip-network-intelligence-mcp)：查询给定公共 IP 与 ASN 记录，并解析 User-Agent 字符串。
 
 ## 开发
 

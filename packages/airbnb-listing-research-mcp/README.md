@@ -10,16 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Use this MCP to research available Airbnb search results for supplied travel criteria.
+Research Airbnb stay-listing samples for a destination or map bounds, with explicit dates, guests and comparison currency when available. Keep the returned price structure, trip duration, ratings and listing context together.
 
-Designed for accommodation researchers and travel planners, it supplies evidence your agent can turn into a stay-listing comparison with trip assumptions, source links and unresolved price components.
+This is a stay shortlist for trip planning; a listing sample does not confirm a booking, complete review history or rental-income forecast.
 
 **Best For / Not For**
 
-- **Best For:** Search stays to compare accommodation within an explicit trip context.
-- **Best For:** comparing collected records with their object, time and field-coverage context.
-- **Best For:** analyzing supplied material without collecting again merely to write a report.
-- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
+- **Best For:** Comparing stay samples under matching trip dates and guest counts.
+- **Best For:** Keeping total-trip price qualifiers separate from nightly estimates.
+- **Best For:** Recording which route and listing fields were actually returned.
+- **Best For:** analyzing supplied records without extra collection.
+- **Not For:** operations and filters absent from Tools Reference; coverage limits are stated below.
 
 ## Table of Contents
 
@@ -35,6 +36,7 @@ Designed for accommodation researchers and travel planners, it supplies evidence
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -55,14 +57,8 @@ For clients using `mcpServers`, add this to private settings. Other hosts regist
 {
   "mcpServers": {
     "airbnb-listing-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/airbnb-listing-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/airbnb-listing-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -93,20 +89,22 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 ## Why airbnb-listing-research-mcp?
 
-| What You Care About | How We Handle It | Value to You |
+| Approach | Best Fit | Setup & Boundary |
 | --- | --- | --- |
-| Search stays | Use `search_stays` with `request` | Compare accommodation within an explicit trip context |
+| This MCP | Agent-readable listing research | OpenAny key; exposed destination/map/date inputs; compatible fallback has its own sample layout. |
+| [Airbnb website](https://www.airbnb.com/help/article/3117) | Visual search, host questions and booking | Use the website for its current filters and account/booking workflows. |
+| [Custom browser workflow](https://playwright.dev/docs/locators) | A tailored visible-page research process | Maintain page interactions and session handling for the selected workflow. |
 
 ## What You Can Build & Deliver
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Search stays | Choose `search_stays` with the identifiers and inputs required by its current contract. | Sourced evidence to help compare accommodation within an explicit trip context. |
-| Airbnb Listing brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
+| Stay comparison | Match trip dates and guests; retain original price qualifiers | Listing references, rating context and unresolved fees. |
+| Trip-budget checklist | Separate whole-stay amounts from nightly interpretations | Components to confirm on the booking page. |
 
 ## Tools Reference
 
-The server exposes **4 tools**: 1 data tools and 3 free keyless utilities. Each data tool makes one primary request; tools listed in Compatible Fallbacks can make one additional compatible request after a safe uncharged failure. The client decides other calls and pages.
+The server exposes **4 tools**: 1 data tool and 3 free keyless utilities. Each data tool makes one primary request; tools listed in Compatible Fallbacks can make one additional compatible request after a safe uncharged failure. The client decides other calls and pages.
 
 ### Data Tools
 
@@ -153,6 +151,23 @@ Paths show actual nesting; do not send nested fields at the tool top level. `[]`
 | `request.q` | Optional | string or null |
 | `request.room_type` | Optional | "`entire_home`", "`private_room`" or null |
 | `request.self_check_in` | Optional | boolean |
+
+### Observed Output Example
+
+Selected business fields from a recorded `search_stays` result captured on **2026-12-03**. Identity/text/URL fields and wrappers are omitted; this excerpt is not a fixed output schema.
+
+```json
+{
+  "price": {
+    "discountedPrice": "$210",
+    "originalPrice": "$255",
+    "qualifier": "for 2 nights"
+  },
+  "rating": 4.94
+}
+```
+
+**Observed boundary:** The captured price qualifier says for 2 nights. Its `discountedPrice` is a stay-level observation, not a nightly quote. The primary and compatible backup can expose different field names; preserve the route/sample context.
 
 ### Utility Tools (Free, No API Key Required)
 
@@ -201,41 +216,29 @@ The [companion Skill](skills/airbnb-listing-research/SKILL.md) contains the same
 
 ## FAQ
 
-### Which inputs should I confirm before starting?
+### Is discountedPrice a nightly rate?
 
-`search_stays` requires `request`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
+Read `price.qualifier` first. The recorded example is for two nights; do not divide or add fees without confirming which components are included.
 
-### How should I compare the returned records?
+### Can primary and backup results be treated as the same page?
 
-Align Listing URL; Dates / guests; Filters before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
+No. Retain the source/sample context and the actual fields. Use only the continuation inputs exposed by the inspected tool and do not move cursors between routes.
 
-### What are the domain-specific scope limits?
+### Do I need a platform account or cookies?
 
-This package searches stays only. Provide a destination or explicit map bounds; dates, guests, fees and currency affect comparisons. It does not retrieve complete reviews or forecast occupancy or income.
+This MCP uses `OPENANY_API_KEY` for data requests and does not take your personal platform login or browser cookies. Its exposed read-only scope still applies.
 
-### How much does this MCP cost?
+### What is charged, and how can I start without a key?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 1 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. The 3 utilities are free and keyless; 1 data tool follows current OpenAny pricing via `get_tool_info`. Client model costs are separate.
 
-### Do I need a platform account or browser cookies?
+### Which client and export setup should I use?
 
-Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Use a local `stdio` MCP client; the JSON example is for `mcpServers` hosts. Load `get_workflow` with `language: "en"` for English. Your client handles analysis and available Markdown/CSV export; keep missing fields unknown.
 
-### Which clients work, and what can I try without a key?
+### What if a request times out?
 
-Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
-
-### Can I treat missing fields as zero or infer complete coverage?
-
-No. Preserve object identity, source, filters and sample scope. Mark missing values unknown; the returned sample does not represent uncollected records.
-
-### Who writes the report and exports files?
-
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
-
-### What should I do after a timeout or uncertain result?
-
-Preserve the original request ID and inspect its outcome before another call. A missing final response does not prove that it was uncharged; do not automatically replay an uncertain request.
+Preserve the original request ID and inspect its execution/charge outcome before another attempt. A missing final response leaves the charge outcome unknown; uncertain calls are not replayed automatically.
 
 ## Error Handling & Retries
 
@@ -251,6 +254,14 @@ Preserve the original request ID and inspect its outcome before another call. A 
 - **Sampling & Data Boundaries:** This package searches stays only. Provide a destination or explicit map bounds; dates, guests, fees and currency affect comparisons. It does not retrieve complete reviews or forecast occupancy or income.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [tripadvisor-travel-research-mcp](https://www.npmjs.com/package/@openanysi/tripadvisor-travel-research-mcp): Research Tripadvisor travel listings and available reviews for destination briefs.
+- [flight-fare-research-mcp](https://www.npmjs.com/package/@openanysi/flight-fare-research-mcp): Research available Google Flights itineraries and fare quotes for supplied routes and dates.
+- [zillow-property-research-mcp](https://www.npmjs.com/package/@openanysi/zillow-property-research-mcp): Research Zillow property listings and available property details.
 
 ## Development
 

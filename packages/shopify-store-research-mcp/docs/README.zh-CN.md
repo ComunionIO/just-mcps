@@ -10,16 +10,17 @@
 
 ## 概览
 
-本包面向电商分析与商品研究人员。研究范围包括读取公开店铺商品目录。
+逐页读取已知 Shopify 店铺的公开商品目录。提供 request.store 及已支持的 page/limit 条件，再比较可见商品、价格区间与可用状态。
 
-可交付的成果包括：含商品结构、规格与缺失经营指标的店铺目录简报。
+公开目录记录用于选品结构研究；订单、客户记录和销售分析需使用独立商家集成。
 
 **适合 / 不适合**
 
-- **适合：**读取公开店铺商品目录，用于无需商家账号权限即可查看公开商品结构。
-- **适合：**比较已收集记录的对象、时间和字段覆盖，明确缺失信息。
-- **适合：**仅分析用户提供的已有材料，不为写报告新增采集。
-- **不适合：**使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。
+- **适合：**查看已知店铺的公开商品结构。
+- **适合：**区分商品价格区间、可用状态与销售估算。
+- **适合：**比较明确选取的目录页面并记录覆盖缺口。
+- **适合：**仅分析用户提供的记录，不增加采集。
+- **不适合：**工具参考未开放的操作和筛选；覆盖限制见下文。
 
 ## 目录
 
@@ -34,6 +35,7 @@
 - [常见问题](#常见问题)
 - [错误处理与重试](#错误处理与重试)
 - [范围、数据与计费](#范围数据与计费)
+- [相关 MCP 服务](#相关-mcp-服务)
 - [开发](#开发)
 - [关于 OpenAny](#关于-openany)
 - [许可证](#许可证)
@@ -54,14 +56,8 @@
 {
   "mcpServers": {
     "shopify-store-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/shopify-store-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/shopify-store-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -92,16 +88,18 @@
 
 ## 为什么选择本 MCP
 
-| 关注点 | 处理方式 | 用户价值 |
+| 方案 | 适用任务 | 接入与边界 |
 | --- | --- | --- |
-| 读取公开店铺商品目录 | 使用 `list_store_products`，按当前契约提供 `request` | 无需商家账号权限即可查看公开商品结构 |
+| 本 MCP | 只读公开目录调研 | 使用 OpenAny Key；提供已知店铺及开放的 page/limit，不执行后台写入。 |
+| [Shopify Storefront API](https://shopify.dev/docs/api/storefront/latest) | 构建面向买家的店面 | 既有基础免 Token 访问，也有基于 Token 的能力；访问范围取决于店铺配置。 |
+| [Shopify Admin API](https://shopify.dev/docs/api/usage/authentication) | 获授权的商家操作 | 通过限定权限的应用访问商家数据并执行获准读写。 |
 
 ## 可以构建与交付什么
 
 | 场景 | 客户端执行方式 | 交付物 |
 | --- | --- | --- |
-| 读取公开店铺商品目录 | 选择 `list_store_products`，按当前契约提供所需标识和输入。 | 用于无需商家账号权限即可查看公开商品结构的来源证据表。 |
-| 领域比较简报 | 对齐已采集记录的对象、日期和单位，再解释差异。 | 有来源的观察、未解决差异和后续核查问题。 |
+| 商品结构快照 | 读取已知公开店铺的一页目录 | 可见商品属性、价格区间与可用状态。 |
+| 目录比较 | 区分店铺、页码与采集背景 | 可比商品及明确的覆盖缺口。 |
 
 ## 工具参考
 
@@ -130,6 +128,20 @@
 | `request.limit` | 可选 | integer (1–250) |
 | `request.page` | 可选 | integer (1–…) |
 | `request.store` | 所属对象内必填 | string |
+
+### 已记录输出示例
+
+选取 **2026-12-03** 已记录 `list_store_products` 结果中的部分业务字段，省略身份、正文、URL 与外层包装；本片段不是固定输出 Schema。
+
+```json
+{
+  "price": "110.00",
+  "price_max": "110.00",
+  "available": true
+}
+```
+
+**观察边界：**该商品的价格为十进制字符串，未带币种字段。`available` 是商品观察值，不能当作库存数量、订单量或收入；公开目录可能被关闭或不完整。
 
 ### 免费辅助工具
 
@@ -166,41 +178,29 @@
 
 ## 常见问题
 
-### 开始前需要确认哪些输入？
+### available 能证明库存或销量吗？
 
-`list_store_products` 需要 `request`。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。
+不能。它只保留返回的商品可用标记，不能证明库存数量、订单、销量或收入。
 
-### 如何比较本领域的记录？
+### 如何继续比较店铺目录？
 
-比较前对齐店铺 URL、商品 / 规格、可用价格。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。
+检查 `request.store`、`request.page` 与 `request.limit`，只请求所需页面；缺失币种与未完整覆盖的目录保持未知。
 
-### 有哪些领域范围限制？
+### 需要平台账号或 Cookie 吗？
 
-仅公开目录；没有后台订单、客户或真实收入。
+本 MCP 的数据请求使用 `OPENANY_API_KEY`，不接收个人平台登录或浏览器 Cookie；工具已开放的只读范围仍然适用。
 
-### 使用费用是多少？
+### 哪些操作收费，无 Key 如何开始？
 
-Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；1 个数据工具按 OpenAny 当前价格计费，调用前通过 `get_tool_info` 查看。客户端模型费用另计。
+Apache-2.0 软件包没有 MCP 订阅费，3 个辅助工具免费免 Key；1 个数据工具通过 `get_tool_info` 查看当前 OpenAny 价格，客户端模型费用另计。
 
-### 需要目标平台账号或 Cookie 吗？
+### 客户端和文件导出如何配置？
 
-本包的数据调用使用 `OPENANY_API_KEY`，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。
+使用本地 `stdio` MCP 客户端；示例 JSON 适用于 `mcpServers` 宿主。英文指南通过 `get_workflow` 传 `language: "en"`。客户端负责分析和可用的 Markdown / CSV 导出，缺失字段保留未知。
 
-### 支持哪些客户端，无 Key 能做什么？
+### 请求超时怎么办？
 
-支持标准本地 `stdio` MCP。配置 JSON 适用于采用 `mcpServers` 的宿主；其他客户端注册相同命令。无 Key 时可查看工具信息、读取指南和发现相关能力。
-
-### 可以把缺失字段当作零，或推断全量结果吗？
-
-不能。保留对象、来源、筛选和采样范围；缺失值标未知，结果不代表未采集到的记录。
-
-### 谁负责报告与文件导出？
-
-客户端 Agent 负责分析和写作，导出 Markdown / CSV 需要其文件工具。MCP 返回数据和指南，不直接生成报告。包外能力可通过 `search_openany_capabilities` 或 OpenAny 通用 MCP 查找。
-
-### 超时或执行状态不明怎么办？
-
-保留原请求 ID，先核查结果再决定后续调用；未收到最终结果不代表未收费，不自动重放未知请求。
+保留原请求 ID，先核对执行和收费结果再决定下一次尝试。缺少最终响应不能证明未收费，不自动重放未知请求。
 
 ## 错误处理与重试
 
@@ -216,6 +216,14 @@ Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；1 �
 - **采样边界：**仅公开目录；没有后台订单、客户或真实收入。
 - **报告规范：**区分原始数据、观察、假设与草稿；缺失事实标未知。
 - **网络和隐私：**服务在本地运行，目录查询和业务输入会发送到 OpenAny。
+
+## 相关 MCP 服务
+
+[查看服务目录](https://github.com/siopenany/just-mcps#mcp-server-catalog)，按相邻任务选择服务；各包的输入和覆盖范围独立。
+
+- [google-shopping-research-mcp](https://www.npmjs.com/package/@openanysi/google-shopping-research-mcp)：Google Shopping 商品报价研究。
+- [amazon-review-research-mcp](https://www.npmjs.com/package/@openanysi/amazon-review-research-mcp)：Amazon 商品详情、可筛选普通评论样本与平台精选评论研究（支持 URL/ASIN）。
+- [competitor-seo-research-mcp](https://www.npmjs.com/package/@openanysi/competitor-seo-research-mcp)：域名排名关键词样本、外链摘要与关键词指标查询。
 
 ## 开发
 

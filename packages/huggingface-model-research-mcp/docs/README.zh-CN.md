@@ -35,6 +35,7 @@
 - [常见问题](#常见问题)
 - [错误处理与重试](#错误处理与重试)
 - [范围、数据与计费](#范围数据与计费)
+- [相关 MCP 服务](#相关-mcp-服务)
 - [开发](#开发)
 - [关于 OpenAny](#关于-openany)
 - [许可证](#许可证)
@@ -55,14 +56,8 @@
 {
   "mcpServers": {
     "huggingface-model-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/huggingface-model-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/huggingface-model-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -210,6 +205,14 @@ Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 �
 - **采样边界：**模型卡声明不等于本机实测；不自动下载运行模型。
 - **报告规范：**区分原始数据、观察、假设与草稿；缺失事实标未知。
 - **网络和隐私：**服务在本地运行，目录查询和业务输入会发送到 OpenAny。
+
+## 相关 MCP 服务
+
+[查看服务目录](https://github.com/siopenany/just-mcps#mcp-server-catalog)，按相邻任务选择服务；各包的输入和覆盖范围独立。
+
+- [gpu-rental-price-research-mcp](https://www.npmjs.com/package/@openanysi/gpu-rental-price-research-mcp)：读取 GPU 租赁价格快照与历史序列，辅助算力预算研究。
+- [github-repository-research-mcp](https://www.npmjs.com/package/@openanysi/github-repository-research-mcp)：公开仓库、趋势榜与用户仓库研究。
+- [academic-paper-research-mcp](https://www.npmjs.com/package/@openanysi/academic-paper-research-mcp)：论文发现、引用关系、公开审稿及研究数据与 DOI 元数据调研。
 
 ## 开发
 

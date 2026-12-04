@@ -36,6 +36,7 @@
 - [常见问题](#常见问题)
 - [错误处理与重试](#错误处理与重试)
 - [范围、数据与计费说明](#范围数据与计费说明)
+- [相关 MCP 服务](#相关-mcp-服务)
 - [开发](#开发)
 - [关于 OpenAny](#关于-openany)
 - [许可证](#许可证)
@@ -56,11 +57,8 @@
 {
   "mcpServers": {
     "amazon-review-research-mcp": {
-      "command": "npx",
-      "args": ["-y", "@openanysi/amazon-review-research-mcp"],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/amazon-review-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -236,6 +234,14 @@
 - **采样与数据边界：** 评论工具返回单次调用样本，不支持分页。结论描述采集到的样本和筛选范围，不能代表全部买家的总体缺陷率。
 - **报告标准：** 区分**观察到的引文/元数据**、**ASIN 与筛选范围**、**分析**、**改进假设**和**样本覆盖情况**。缺失字段标记为未知。
 - **网络与隐私：**通过 stdio 在本地运行不代表离线执行；为完成所选请求，查询输入会发送给 OpenAny。
+
+## 相关 MCP 服务
+
+[查看服务目录](https://github.com/siopenany/just-mcps#mcp-server-catalog)，按相邻任务选择服务；各包的输入和覆盖范围独立。
+
+- [walmart-product-research-mcp](https://www.npmjs.com/package/@openanysi/walmart-product-research-mcp)：Walmart 商品搜索与商品资料比较。
+- [aliexpress-product-research-mcp](https://www.npmjs.com/package/@openanysi/aliexpress-product-research-mcp)：AliExpress 商品搜索与商品资料比较。
+- [tiktok-shop-research-mcp](https://www.npmjs.com/package/@openanysi/tiktok-shop-research-mcp)：TikTok Shop 商品搜索、详情、买家评论，以及已知达人公开资料与橱窗研究。
 
 ## 开发
 

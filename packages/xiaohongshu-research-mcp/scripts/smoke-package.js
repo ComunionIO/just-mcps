@@ -32,7 +32,7 @@ try {
     ...['common', 'topic-research', 'comment-insights', 'content-creation'].flatMap(name => ['zh', 'en'].map(language => `workflows/${name}.${language}.md`))]) {
     assert.ok(paths.has(file), `Missing packed asset: ${file}`);
   }
-  assert.ok(!vertical.files.some(file => /^(test|docs|node_modules)\//.test(file.path)));
+  assert.ok(!vertical.files.some(file => /^(test|docs|node_modules)\//.test(file.path) && file.path !== 'docs/README.zh-CN.md'));
   assert.ok(vertical.files.find(file => file.path === 'bin/server.js').mode & 0o111, 'CLI must be executable.');
   const documentation = await inspectPublicDocs(root, { availableFiles: paths });
   assert.equal(documentation.passed, true, JSON.stringify(documentation.errors));

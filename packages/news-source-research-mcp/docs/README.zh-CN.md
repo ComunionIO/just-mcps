@@ -36,6 +36,7 @@
 - [常见问题](#常见问题)
 - [错误处理与重试](#错误处理与重试)
 - [范围、数据与计费](#范围数据与计费)
+- [相关 MCP 服务](#相关-mcp-服务)
 - [开发](#开发)
 - [关于 OpenAny](#关于-openany)
 - [许可证](#许可证)
@@ -56,14 +57,8 @@
 {
   "mcpServers": {
     "news-source-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/news-source-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/news-source-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -258,6 +253,14 @@ Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；2 �
 - **采样边界：**摘要不是全文；转载需去重，发生时间与发布时间分开。
 - **报告规范：**区分原始数据、观察、假设与草稿；缺失事实标未知。
 - **网络和隐私：**服务在本地运行，目录查询和业务输入会发送到 OpenAny。
+
+## 相关 MCP 服务
+
+[查看服务目录](https://github.com/siopenany/just-mcps#mcp-server-catalog)，按相邻任务选择服务；各包的输入和覆盖范围独立。
+
+- [web-archive-research-mcp](https://www.npmjs.com/package/@openanysi/web-archive-research-mcp)：历史网页、快照与版本变化研究。
+- [us-market-catalyst-research-mcp](https://www.npmjs.com/package/@openanysi/us-market-catalyst-research-mcp)：美股评级变化、并购、FDA 事件与异动期权数据调研。
+- [ai-search-visibility-mcp](https://www.npmjs.com/package/@openanysi/ai-search-visibility-mcp)：Google AI Overview、Google AI Mode 答案与索引 Google/ChatGPT 品牌及域名提及检索。
 
 ## 开发
 

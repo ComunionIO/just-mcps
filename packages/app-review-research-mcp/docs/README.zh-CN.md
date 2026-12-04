@@ -35,6 +35,7 @@
 - [常见问题](#常见问题)
 - [错误处理与重试](#错误处理与重试)
 - [范围、数据与计费](#范围数据与计费)
+- [相关 MCP 服务](#相关-mcp-服务)
 - [开发](#开发)
 - [关于 OpenAny](#关于-openany)
 - [许可证](#许可证)
@@ -55,14 +56,8 @@
 {
   "mcpServers": {
     "app-review-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/app-review-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/app-review-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -93,12 +88,11 @@
 
 ## 为什么选择本 MCP
 
-| 关注点 | 处理方式 | 用户价值 |
+| 方案 | 适用任务 | 接入与边界 |
 | --- | --- | --- |
-| 选对应用 | Apple 搜索后明确核对数字应用 ID | 避免分析同名或错误竞品 |
-| 定位用户反馈 | 独立商店评论工具与已支持的 Google Play 筛选 | 调查新手引导、同步或登录抱怨 |
-| 同口径竞品证据 | 分别记录应用/商店标识、筛选和样本量 | 展示覆盖差异，避免误导性的合并评分 |
-| 无需维护商店会话 | 使用一枚 OpenAny Key，无需个人 Apple/Google Cookie | 在当前 MCP 客户端内完成研究 |
+| 本 MCP | 发现应用并分别研究不同商店评论 | 使用 OpenAny Key；Apple 应用搜索与两商店评论工具独立，不提供回复或发布操作。 |
+| [Apple App Store Connect](https://developer.apple.com/documentation/appstoreconnectapi/customer-reviews) | 读取自己应用的评论 | 通过获授权的 App Store Connect 访问开发者评论管理能力。 |
+| [Google Play Developer API](https://developers.google.com/android-publisher/reply-to-reviews) | 管理自身应用反馈 | 需要该应用的开发者授权，与公开竞品评论研究用途不同。 |
 
 ## 可以构建与交付什么
 
@@ -160,6 +154,20 @@
 
 Apple 搜索字段全部放在 `request` 内；`property: "developer"` 用于开发者名称匹配。Apple 数字应用 ID 不带 URL 中的 `id` 前缀；Google Play 使用 Android 包名或受支持的商店 URL。两个评论工具的 `limit` 都为 1–100，均未开放评论日期筛选。Google Play 文档所述评分范围为 1–5，排序值为 `mostRelevant`、`newest`、`rating`；当前约束以 `get_tool_info` 为准。`max_cost_usd` 仅在评论工具开放，Apple 搜索不接受此参数。
 
+### 已记录输出示例
+
+选取 **2026-12-03** 已记录 `get_google_play_reviews` 结果中的部分业务字段，省略身份、正文、URL 与外层包装；本片段不是固定输出 Schema。
+
+```json
+{
+  "rating": 2,
+  "version": "9.0.10.415",
+  "helpfulVotes": 737
+}
+```
+
+**观察边界：**该片段来自 Google Play 评论对象，`version` 是被评应用版本，不是 MCP 版本。另一条已记录 App Store 请求未返回记录；需分开保留商店与筛选条件，不能据空样本推断应用没有评论。
+
 ### 免费辅助工具
 
 | 工具 | 参数 | 行为 |
@@ -195,41 +203,29 @@ Apple 搜索字段全部放在 `request` 内；`property: "developer"` 用于开
 
 ## 常见问题
 
-### 开始前需要确认哪些输入？
+### 一个 app_id 能对应两个商店吗？
 
-`search_apps` 需要 `request`；`get_app_store_reviews` 需要 `app_id`；`get_google_play_reviews` 需要 `app_id`。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。
+不能。Apple 数字应用 ID 与 Google Play 包名需分别确认。`search_apps` 发现 Apple App Store 候选，不提供 Google Play 应用详情。
 
-### 如何比较本领域的记录？
+### App Store 空样本代表什么？
 
-比较前对齐商店 / 应用标识、商店地区 / 筛选、评论证据。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。
+代表该请求没有返回评论记录。保留应用、商店与输入条件，不能据此确定所有市场都没有评论。
 
-### 有哪些领域范围限制？
+### 需要平台登录或 Cookie 吗？
 
-仅提供 Apple 应用发现；Apple 评论支持游标，Google Play 评论没有游标输入。两个评论工具都未开放日期、应用版本或设备筛选。名称相似不能证明 iOS 与 Android 应用是同一产品，样本也不能证明总体需求或缺陷率。
+数据请求使用 `OPENANY_API_KEY`，MCP 不接收个人平台登录或浏览器 Cookie；访问仍限于已开放的只读操作。
 
-### 使用费用是多少？
+### 有哪些费用，哪些工具免 Key？
 
-Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 个数据工具按 OpenAny 当前价格计费，调用前通过 `get_tool_info` 查看。客户端模型费用另计。
+Apache-2.0 软件包没有 MCP 订阅费；3 个辅助工具免费免 Key，3 个数据工具通过 `get_tool_info` 查看当前 OpenAny 价格，客户端模型另行计费。
 
-### 需要目标平台账号或 Cookie 吗？
+### 如何接入客户端和导出简报？
 
-本包的数据调用使用 `OPENANY_API_KEY`，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。
+使用本地 `stdio`；JSON 示例适用于 `mcpServers` 宿主。英文 `get_workflow` 指南传 `language: "en"`。分析和可用的 Markdown / CSV 导出由客户端完成，缺失事实保持未知。
 
-### 支持哪些客户端，无 Key 能做什么？
+### 调用超时怎么办？
 
-支持标准本地 `stdio` MCP。配置 JSON 适用于采用 `mcpServers` 的宿主；其他客户端注册相同命令。无 Key 时可查看工具信息、读取指南和发现相关能力。
-
-### 可以把缺失字段当作零，或推断全量结果吗？
-
-不能。保留对象、来源、筛选和采样范围；缺失值标未知，结果不代表未采集到的记录。
-
-### 谁负责报告与文件导出？
-
-客户端 Agent 负责分析和写作，导出 Markdown / CSV 需要其文件工具。MCP 返回数据和指南，不直接生成报告。包外能力可通过 `search_openany_capabilities` 或 OpenAny 通用 MCP 查找。
-
-### 超时或执行状态不明怎么办？
-
-保留原请求 ID，先核查结果再决定后续调用；未收到最终结果不代表未收费，不自动重放未知请求。
+保留原请求 ID，核对执行和收费情况后再决定下一步；未知状态的请求不自动重放。
 
 ## 错误处理与重试
 
@@ -245,6 +241,13 @@ Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 �
 - **采样边界：**覆盖 Apple App Store 与 Google Play；Google Play 缺少发现入口需提供应用 ID；两个商店评分不混合，不承诺全量评论或下载量。
 - **报告规范：**区分原始数据、观察、假设与草稿；缺失事实标未知。
 - **网络和隐私：**服务在本地运行，目录查询和业务输入会发送到 OpenAny。
+
+## 相关 MCP 服务
+
+[查看服务目录](https://github.com/siopenany/just-mcps#mcp-server-catalog)，按相邻任务选择服务；各包的输入和覆盖范围独立。
+
+- [reddit-hn-painpoint-mcp](https://www.npmjs.com/package/@openanysi/reddit-hn-painpoint-mcp)：Reddit 与 Hacker News 讨论检索及评论读取，用于用户痛点与产品机会挖掘。
+- [stackoverflow-question-research-mcp](https://www.npmjs.com/package/@openanysi/stackoverflow-question-research-mcp)：按标签搜索 Stack Overflow 问题并整理问题线索。
 
 ## 开发
 

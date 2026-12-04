@@ -10,16 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Use this MCP to read a known Shopify store's public products for catalogue and positioning research.
+Inspect a known Shopify store's public product catalogue one page at a time. Supply request.store and the supported page/limit controls, then compare visible products, price ranges and availability.
 
-Designed for ecommerce analysts and merchandising researchers, it supplies evidence your agent can turn into a store-catalogue brief with product structure, variants and missing business metrics.
+Public catalogue records support assortment research; orders, customer records and sales analytics require a separate merchant integration.
 
 **Best For / Not For**
 
-- **Best For:** List store products to inspect public assortment without requesting merchant-account access.
-- **Best For:** comparing collected records with their object, time and field-coverage context.
-- **Best For:** analyzing supplied material without collecting again merely to write a report.
-- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
+- **Best For:** Inspecting the public assortment of a known store.
+- **Best For:** Keeping product price ranges and availability separate from sales estimates.
+- **Best For:** Comparing deliberately selected catalogue pages with known coverage gaps.
+- **Best For:** analyzing supplied records without extra collection.
+- **Not For:** operations and filters absent from Tools Reference; coverage limits are stated below.
 
 ## Table of Contents
 
@@ -34,6 +35,7 @@ Designed for ecommerce analysts and merchandising researchers, it supplies evide
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -54,14 +56,8 @@ For clients using `mcpServers`, add this to private settings. Other hosts regist
 {
   "mcpServers": {
     "shopify-store-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/shopify-store-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/shopify-store-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -92,20 +88,22 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 ## Why shopify-store-research-mcp?
 
-| What You Care About | How We Handle It | Value to You |
+| Approach | Best Fit | Setup & Boundary |
 | --- | --- | --- |
-| List store products | Use `list_store_products` with `request` | Inspect public assortment without requesting merchant-account access |
+| This MCP | Read-only public catalogue research | OpenAny key; a known store plus exposed page/limit controls; no admin writes. |
+| [Shopify Storefront API](https://shopify.dev/docs/api/storefront/latest) | Building a buyer-facing storefront | Supports tokenless basic access and token-based capabilities; access depends on store configuration. |
+| [Shopify Admin API](https://shopify.dev/docs/api/usage/authentication) | Authorized merchant operations | Scoped app access for merchant data and permitted read/write operations. |
 
 ## What You Can Build & Deliver
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| List store products | Choose `list_store_products` with the identifiers and inputs required by its current contract. | Sourced evidence to help inspect public assortment without requesting merchant-account access. |
-| Shopify Store brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
+| Assortment snapshot | Read one known public store page | Visible product attributes, price ranges and availability. |
+| Catalogue comparison | Keep store, page and collection context separate | Comparable products and explicit coverage gaps. |
 
 ## Tools Reference
 
-The server exposes **4 tools**: 1 data tools and 3 free keyless utilities. Each data tool maps to one request. The client decides subsequent calls and pages.
+The server exposes **4 tools**: 1 data tool and 3 free keyless utilities. Each data tool maps to one request. The client decides subsequent calls and pages.
 
 ### Data Tools
 
@@ -128,6 +126,20 @@ Paths show actual nesting; do not send nested fields at the tool top level. `[]`
 | `request.limit` | Optional | integer (1–250) |
 | `request.page` | Optional | integer (1–…) |
 | `request.store` | Required within parent | string |
+
+### Observed Output Example
+
+Selected business fields from a recorded `list_store_products` result captured on **2026-12-03**. Identity/text/URL fields and wrappers are omitted; this excerpt is not a fixed output schema.
+
+```json
+{
+  "price": "110.00",
+  "price_max": "110.00",
+  "available": true
+}
+```
+
+**Observed boundary:** Prices in the captured product are decimal strings with no currency field. `available` is a product observation, not a stock quantity, order count or revenue measure. Public catalogues can be disabled or incomplete.
 
 ### Utility Tools (Free, No API Key Required)
 
@@ -164,41 +176,29 @@ The [companion Skill](skills/shopify-store-research/SKILL.md) contains the same 
 
 ## FAQ
 
-### Which inputs should I confirm before starting?
+### Does available reveal inventory or sales?
 
-`list_store_products` requires `request`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
+No. Keep it as the returned product-availability flag. It does not confirm quantity on hand, orders, sales or revenue.
 
-### How should I compare the returned records?
+### How do I continue a catalogue comparison?
 
-Align Store URL; Product / variant; Available price before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
+Inspect `request.store`, `request.page` and `request.limit`, and request only the needed pages. Preserve missing currency and incomplete catalogue coverage as unknown.
 
-### What are the domain-specific scope limits?
+### Do I need a platform account or cookies?
 
-Read a known store's public product catalogue one page at a time. A disabled public catalogue may return no data. Prices may lack currency and are not orders, sales, revenue or customer information.
+This MCP uses `OPENANY_API_KEY` for data requests and does not take your personal platform login or browser cookies. Its exposed read-only scope still applies.
 
-### How much does this MCP cost?
+### What is charged, and how can I start without a key?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 1 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. The 3 utilities are free and keyless; 1 data tool follows current OpenAny pricing via `get_tool_info`. Client model costs are separate.
 
-### Do I need a platform account or browser cookies?
+### Which client and export setup should I use?
 
-Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Use a local `stdio` MCP client; the JSON example is for `mcpServers` hosts. Load `get_workflow` with `language: "en"` for English. Your client handles analysis and available Markdown/CSV export; keep missing fields unknown.
 
-### Which clients work, and what can I try without a key?
+### What if a request times out?
 
-Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
-
-### Can I treat missing fields as zero or infer complete coverage?
-
-No. Preserve object identity, source, filters and sample scope. Mark missing values unknown; the returned sample does not represent uncollected records.
-
-### Who writes the report and exports files?
-
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
-
-### What should I do after a timeout or uncertain result?
-
-Preserve the original request ID and inspect its outcome before another call. A missing final response does not prove that it was uncharged; do not automatically replay an uncertain request.
+Preserve the original request ID and inspect its execution/charge outcome before another attempt. A missing final response leaves the charge outcome unknown; uncertain calls are not replayed automatically.
 
 ## Error Handling & Retries
 
@@ -214,6 +214,14 @@ Preserve the original request ID and inspect its outcome before another call. A 
 - **Sampling & Data Boundaries:** Read a known store's public product catalogue one page at a time. A disabled public catalogue may return no data. Prices may lack currency and are not orders, sales, revenue or customer information.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [google-shopping-research-mcp](https://www.npmjs.com/package/@openanysi/google-shopping-research-mcp): Research Google Shopping product offers for sourced shopping comparisons.
+- [amazon-review-research-mcp](https://www.npmjs.com/package/@openanysi/amazon-review-research-mcp): Amazon product details, filtered ordinary reviews, and top reviews by URL/ASIN.
+- [competitor-seo-research-mcp](https://www.npmjs.com/package/@openanysi/competitor-seo-research-mcp): Domain ranked keywords, backlink summaries, and keyword metrics.
 
 ## Development
 

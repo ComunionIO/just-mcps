@@ -10,16 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Use this MCP to research Eurostar journeys and available fare quotes for supplied travel criteria.
+Compare Eurostar journey and fare observations between supplied stations or cities. Keep the resolved route, travel date, passenger ages, class and currency together when comparing changes and available fare classes.
 
-Designed for rail-trip researchers, it supplies evidence your agent can turn into a route-specific train comparison with price assumptions.
+Use it to prepare a rail shortlist for your agent; confirm ticket conditions and final availability with the seller.
 
 **Best For / Not For**
 
-- **Best For:** Search trains to compare trains under explicit journey conditions.
-- **Best For:** comparing collected records with their object, time and field-coverage context.
-- **Best For:** analyzing supplied material without collecting again merely to write a report.
-- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
+- **Best For:** Comparing train journeys for a resolved from/to pair.
+- **Best For:** Keeping class and passenger-age assumptions visible beside each fare.
+- **Best For:** Investigating direct versus connecting rail options before a purchase.
+- **Best For:** analyzing supplied records without extra collection.
+- **Not For:** operations and filters absent from Tools Reference; coverage limits are stated below.
 
 ## Table of Contents
 
@@ -34,6 +35,7 @@ Designed for rail-trip researchers, it supplies evidence your agent can turn int
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -54,14 +56,8 @@ For clients using `mcpServers`, add this to private settings. Other hosts regist
 {
   "mcpServers": {
     "eurostar-fare-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/eurostar-fare-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/eurostar-fare-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -92,20 +88,22 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 ## Why eurostar-fare-research-mcp?
 
-| What You Care About | How We Handle It | Value to You |
+| Approach | Best Fit | Setup & Boundary |
 | --- | --- | --- |
-| Search trains | Use `search_trains` with `from`, `to` | Compare trains under explicit journey conditions |
+| This MCP | Agent-readable route and fare comparisons | OpenAny key; from/to and supported date/passenger inputs; no reservation. |
+| [Eurostar ticketing](https://www.eurostar.com/travel-info/your-trip/tickets) | Ticket purchase and booking management | Use the operator or an authorized seller for ticket conditions and transactions. |
+| [Custom browser workflow](https://playwright.dev/docs/locators) | A custom rail-search interface or extraction | You maintain browser interactions and interpretation of fare conditions. |
 
 ## What You Can Build & Deliver
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Search trains | Choose `search_trains` with the identifiers and inputs required by its current contract. | Sourced evidence to help compare trains under explicit journey conditions. |
-| Eurostar Fare brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
+| Rail options table | Resolve from/to and retain requested travel/passenger context | Journey options with changes, currency and fare-class context. |
+| Fare-condition checklist | Compare available classes before selecting a seller | Unknown conditions and availability to reconfirm. |
 
 ## Tools Reference
 
-The server exposes **4 tools**: 1 data tools and 3 free keyless utilities. Each data tool maps to one request. The client decides subsequent calls and pages.
+The server exposes **4 tools**: 1 data tool and 3 free keyless utilities. Each data tool maps to one request. The client decides subsequent calls and pages.
 
 ### Data Tools
 
@@ -116,6 +114,22 @@ The server exposes **4 tools**: 1 data tools and 3 free keyless utilities. Each 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 
 Research Eurostar passenger services for supplied origins, destinations and travel dates. Stations, passenger ages, travel class, currency and availability are distinct. No booking or price lock is performed.
+
+### Observed Output Example
+
+Selected business fields from a recorded `search_trains` result captured on **2026-12-03**. Identity/text/URL fields and wrappers are omitted; this excerpt is not a fixed output schema.
+
+```json
+{
+  "currency": "GBP",
+  "lowest_price": 180,
+  "lowest_class": "STANDARD",
+  "changes": 0,
+  "sold_out": false
+}
+```
+
+**Observed boundary:** The example shows a journey-level lowest fare, not every class price or a held ticket. Station resolution, travel date and passenger/class assumptions must match before comparison.
 
 ### Utility Tools (Free, No API Key Required)
 
@@ -152,41 +166,29 @@ The [companion Skill](skills/eurostar-fare-research/SKILL.md) contains the same 
 
 ## FAQ
 
-### Which inputs should I confirm before starting?
+### Is lowest_price the price for every class?
 
-`search_trains` requires `from`, `to`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
+No. Preserve `lowest_class` and inspect the available fares; the lowest observation does not confirm refund terms, seat availability or the price for another class.
 
-### How should I compare the returned records?
+### Can I omit the travel date?
 
-Align Route; Trip date; Passenger context before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
+The tool accepts date or supported relative-date controls. Confirm the resolved date in the response before comparison; from and to remain required.
 
-### What are the domain-specific scope limits?
+### Do I need a platform account or cookies?
 
-Research Eurostar passenger services for supplied origins, destinations and travel dates. Stations, passenger ages, travel class, currency and availability are distinct. No booking or price lock is performed.
+This MCP uses `OPENANY_API_KEY` for data requests and does not take your personal platform login or browser cookies. Its exposed read-only scope still applies.
 
-### How much does this MCP cost?
+### What is charged, and how can I start without a key?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 1 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. The 3 utilities are free and keyless; 1 data tool follows current OpenAny pricing via `get_tool_info`. Client model costs are separate.
 
-### Do I need a platform account or browser cookies?
+### Which client and export setup should I use?
 
-Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Use a local `stdio` MCP client; the JSON example is for `mcpServers` hosts. Load `get_workflow` with `language: "en"` for English. Your client handles analysis and available Markdown/CSV export; keep missing fields unknown.
 
-### Which clients work, and what can I try without a key?
+### What if a request times out?
 
-Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
-
-### Can I treat missing fields as zero or infer complete coverage?
-
-No. Preserve object identity, source, filters and sample scope. Mark missing values unknown; the returned sample does not represent uncollected records.
-
-### Who writes the report and exports files?
-
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
-
-### What should I do after a timeout or uncertain result?
-
-Preserve the original request ID and inspect its outcome before another call. A missing final response does not prove that it was uncharged; do not automatically replay an uncertain request.
+Preserve the original request ID and inspect its execution/charge outcome before another attempt. A missing final response leaves the charge outcome unknown; uncertain calls are not replayed automatically.
 
 ## Error Handling & Retries
 
@@ -202,6 +204,14 @@ Preserve the original request ID and inspect its outcome before another call. A 
 - **Sampling & Data Boundaries:** Research Eurostar passenger services for supplied origins, destinations and travel dates. Stations, passenger ages, travel class, currency and availability are distinct. No booking or price lock is performed.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [flight-fare-research-mcp](https://www.npmjs.com/package/@openanysi/flight-fare-research-mcp): Research available Google Flights itineraries and fare quotes for supplied routes and dates.
+- [airport-flight-status-research-mcp](https://www.npmjs.com/package/@openanysi/airport-flight-status-research-mcp): Research airline airborne-flight lists and available airport flight-board information.
+- [tripadvisor-travel-research-mcp](https://www.npmjs.com/package/@openanysi/tripadvisor-travel-research-mcp): Research Tripadvisor travel listings and available reviews for destination briefs.
 
 ## Development
 

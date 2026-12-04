@@ -36,6 +36,7 @@
 - [常见问题](#常见问题)
 - [错误处理与重试](#错误处理与重试)
 - [范围、数据与计费说明](#范围数据与计费说明)
+- [相关 MCP 服务](#相关-mcp-服务)
 - [开发](#开发)
 - [关于 OpenAny](#关于-openany)
 - [许可证](#许可证)
@@ -56,11 +57,8 @@
 {
   "mcpServers": {
     "ad-creative-research-mcp": {
-      "command": "npx",
-      "args": ["-y", "@openanysi/ad-creative-research-mcp"],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/ad-creative-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -236,6 +234,14 @@ Meta 筛选项：`status`（`ALL`、`ACTIVE`、`INACTIVE`）、`media_type`（`A
 - **采样与数据边界：**每个工具返回一页或一条广告记录，不估算广告花费、ROAS 或转化效果。Meta 日期筛选对应展示日期；Google 日期筛选对应广告首次展示日期。
 - **报告规范：**区分**观察到的广告文案／转录**、**平台与日期范围**、**分析**、**原创创意概念**及**样本覆盖**；缺失字段保持未知。
 - **网络与隐私：**通过 stdio 在本地运行不代表离线执行；为完成所选请求，查询输入会发送给 OpenAny。
+
+## 相关 MCP 服务
+
+[查看服务目录](https://github.com/siopenany/just-mcps#mcp-server-catalog)，按相邻任务选择服务；各包的输入和覆盖范围独立。
+
+- [tiktok-shop-research-mcp](https://www.npmjs.com/package/@openanysi/tiktok-shop-research-mcp)：TikTok Shop 商品搜索、详情、买家评论，以及已知达人公开资料与橱窗研究。
+- [tiktok-content-research-mcp](https://www.npmjs.com/package/@openanysi/tiktok-content-research-mcp)：国际 TikTok 关键词视频搜索与指定视频评论样本调研。
+- [competitor-seo-research-mcp](https://www.npmjs.com/package/@openanysi/competitor-seo-research-mcp)：域名排名关键词样本、外链摘要与关键词指标查询。
 
 ## 开发
 

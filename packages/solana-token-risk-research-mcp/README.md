@@ -35,6 +35,7 @@ Designed for Solana data researchers, it supplies evidence your agent can turn i
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -55,14 +56,8 @@ For clients using `mcpServers`, add this to private settings. Other hosts regist
 {
   "mcpServers": {
     "solana-token-risk-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/solana-token-risk-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/solana-token-risk-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -206,6 +201,14 @@ Preserve the original request ID and inspect its outcome before another call. A 
 - **Sampling & Data Boundaries:** Solana token-address reports from two distinct methodologies remain separate tools. Report unflagged fields as unflagged, leaving safety unresolved; match the exact mint and report time. No wallet interaction or token transaction.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [crypto-market-research-mcp](https://www.npmjs.com/package/@openanysi/crypto-market-research-mcp): Research cryptocurrency market metadata and available historical observations.
+- [dex-liquidity-research-mcp](https://www.npmjs.com/package/@openanysi/dex-liquidity-research-mcp): Research DEX pairs, pools and available liquidity or volume data.
+- [nft-collection-research-mcp](https://www.npmjs.com/package/@openanysi/nft-collection-research-mcp): Research NFT metadata, collections and available owner records.
 
 ## Development
 

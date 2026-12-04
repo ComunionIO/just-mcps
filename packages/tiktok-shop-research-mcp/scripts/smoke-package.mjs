@@ -29,7 +29,7 @@ try {
   const skillFiles = ['skills/tiktok-shop-research/SKILL.md', 'skills/tiktok-shop-research/agents/openai.yaml',
     ...guideFiles.map(file => `skills/tiktok-shop-research/references/${file.split('/').at(-1)}`)];
   for (const file of ['bin/server.js', 'src/config.js', 'src/server.js', 'vertical.config.json', 'README.md', 'LICENSE', ...guideFiles, ...skillFiles]) assert.ok(files.has(file), `Missing packed asset: ${file}`);
-  assert.ok(!packed.files.some(x => /^(test|docs|scripts|node_modules)\//.test(x.path)));
+  assert.ok(!packed.files.some(x => /^(test|docs|scripts|node_modules)\//.test(x.path) && x.path !== 'docs/README.zh-CN.md'));
   assert.ok(packed.files.find(x => x.path === 'bin/server.js').mode & 0o111);
   agent = new Client({ name: 'vertical-package-smoke', version: '1' }, { capabilities: {} });
   await agent.connect(new StdioClientTransport({ command: process.execPath,

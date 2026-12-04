@@ -36,6 +36,7 @@ With a single OpenAny API key—and no TikTok login or browser cookies—your ag
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -56,11 +57,8 @@ For clients using `mcpServers`, add this entry to private settings and replace `
 {
   "mcpServers": {
     "tiktok-shop-research-mcp": {
-      "command": "npx",
-      "args": ["-y", "@openanysi/tiktok-shop-research-mcp"],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/tiktok-shop-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -213,11 +211,11 @@ The open-source MCP package is free to use, with no MCP subscription fee. Its 3 
 
 ### How is this different from seller-account or video-automation tools?
 
-It reads public Shop and known-handle data through OpenAny APIs. The client writes script text; this MCP does not manage seller accounts, publish videos, or generate video files.
+It reads public Shop and known-handle data through OpenAny APIs. Your client LLM drafts original script text; this MCP does not manage seller accounts, publish videos, extract transcripts or generate video files.
 
-### Does it work with Cursor, Claude Desktop, and Claude Code?
+### Which clients work, and can I export Markdown or CSV?
 
-Yes. It uses standard local `stdio` MCP. Clients using `mcpServers` can use the configuration above; other hosts can register the same `npx` command, arguments, and `OPENANY_API_KEY` through their MCP settings or CLI.
+Use a standard local `stdio` MCP client. `mcpServers` hosts use the JSON above; other hosts register the same command, arguments and `OPENANY_API_KEY`. Your client can export Markdown/CSV with its file tools and permissions, or return formatted text in chat.
 
 ### Does it estimate 7-day or 30-day sales or GMV?
 
@@ -230,14 +228,6 @@ No. `get_creator_profile` and `get_creator_showcase` require known TikTok handle
 ### Do I need TikTok cookies or a seller account?
 
 No. All data calls authenticate with `OPENANY_API_KEY` only—no TikTok login, seller center credentials, or browser cookies are required.
-
-### Does it extract video transcripts or generate videos?
-
-No. This MCP supplies structured Shop/creator data and writing guides; your client's own LLM performs analysis and drafts original scripts.
-
-### Can I export results to CSV or Markdown?
-
-Yes. If your MCP client has local file-writing tools and permissions enabled, the agent can export CSV or Markdown files directly; otherwise it outputs formatted text in chat.
 
 ### Why didn't a timed-out call retry automatically?
 
@@ -257,6 +247,14 @@ To avoid unintended duplicate charges, the server never auto-replays paid busine
 - **Sampling & Data Boundaries:** Each data tool returns one page/snapshot. The server does not auto-paginate, crawl full catalogs, estimate 7/30-day GMV, or establish paid partnerships from showcase listings.
 - **Reporting Standards:** Separate **observed data**, **source URLs/handles**, **analysis**, **drafted scripts**, and **sample coverage**. Keep missing fields marked as unknown.
 - **Network & Privacy:** The MCP server runs locally over stdio, while catalog queries and business tool inputs are sent to OpenAny APIs.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [tiktok-content-research-mcp](https://www.npmjs.com/package/@openanysi/tiktok-content-research-mcp): Search international TikTok videos and read available video-comment samples for content research.
+- [amazon-review-research-mcp](https://www.npmjs.com/package/@openanysi/amazon-review-research-mcp): Amazon product details, filtered ordinary reviews, and top reviews by URL/ASIN.
+- [ad-creative-research-mcp](https://www.npmjs.com/package/@openanysi/ad-creative-research-mcp): Meta Ad Library search, creative details, video speech transcripts, and Google Ads Transparency lists.
 
 ## Development
 

@@ -35,6 +35,7 @@
 - [常见问题](#常见问题)
 - [错误处理与重试](#错误处理与重试)
 - [范围、数据与计费](#范围数据与计费)
+- [相关 MCP 服务](#相关-mcp-服务)
 - [开发](#开发)
 - [关于 OpenAny](#关于-openany)
 - [许可证](#许可证)
@@ -55,14 +56,8 @@
 {
   "mcpServers": {
     "instagram-content-research-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/instagram-content-research-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/instagram-content-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -210,6 +205,14 @@ Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 �
 - **采样边界：**主页查询需要用户 ID，Reels 使用账号 handle，评论使用公开帖子/Reel URL 或准确短码。长标识应保留字符串，不从已舍入的数字重建。不推导受众画像。
 - **报告规范：**区分原始数据、观察、假设与草稿；缺失事实标未知。
 - **网络和隐私：**服务在本地运行，目录查询和业务输入会发送到 OpenAny。
+
+## 相关 MCP 服务
+
+[查看服务目录](https://github.com/siopenany/just-mcps#mcp-server-catalog)，按相邻任务选择服务；各包的输入和覆盖范围独立。
+
+- [tiktok-content-research-mcp](https://www.npmjs.com/package/@openanysi/tiktok-content-research-mcp)：国际 TikTok 关键词视频搜索与指定视频评论样本调研。
+- [youtube-content-research-mcp](https://www.npmjs.com/package/@openanysi/youtube-content-research-mcp)：选题、频道与视频评论研究。
+- [xiaohongshu-research-mcp](https://www.npmjs.com/package/@openanysi/xiaohongshu-research-mcp)：免 Cookie 小红书关键词笔记搜索、笔记详情与头部评论样本，内置双语研究指南。
 
 ## 开发
 

@@ -36,6 +36,7 @@ With a single OpenAny API key—and no monthly sales-intelligence seat subscript
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -56,11 +57,8 @@ For clients using `mcpServers`, add this entry to private settings and replace `
 {
   "mcpServers": {
     "b2b-prospect-research-mcp": {
-      "command": "npx",
-      "args": ["-y", "@openanysi/b2b-prospect-research-mcp"],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/b2b-prospect-research-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -241,6 +239,14 @@ Inspect the returned request ID and error status before retrying. To avoid unint
 - **Sampling & Data Boundaries:** A successful primary call makes one request; compatible fallback may add one backup and does not auto-crawl full directories. Email verification values (`valid`, `accept_all`, `unknown`) and provenance (`found`, `inferred`) should be preserved as returned.
 - **Reporting Standards:** Separate **observed records**, **verification/provenance status**, **ICP fit notes**, and **sample coverage**. Keep missing fields marked as unknown.
 - **Network & Privacy:** Running locally over stdio does not mean offline execution—query inputs are sent to OpenAny to fulfill selected requests.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [company-registry-filings-mcp](https://www.npmjs.com/package/@openanysi/company-registry-filings-mcp): Resolve registered company identities and inspect company records and filing metadata.
+- [china-company-risk-mcp](https://www.npmjs.com/package/@openanysi/china-company-risk-mcp): Chinese company risk scans, business exceptions, administrative penalties, and case filings.
+- [contact-hygiene-mcp](https://www.npmjs.com/package/@openanysi/contact-hygiene-mcp): Check supplied email addresses, disposable-email flags and phone-number formatting.
 
 ## Development
 

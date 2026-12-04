@@ -35,6 +35,7 @@ Designed for website owners and technical SEO teams, it supplies evidence your a
 - [FAQ](#faq)
 - [Error Handling & Retries](#error-handling--retries)
 - [Scope, Data & Billing Notes](#scope-data--billing-notes)
+- [Related MCP Servers](#related-mcp-servers)
 - [Development](#development)
 - [About OpenAny](#about-openany)
 - [License](#license)
@@ -55,14 +56,8 @@ For clients using `mcpServers`, add this to private settings. Other hosts regist
 {
   "mcpServers": {
     "website-quality-audit-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openanysi/website-quality-audit-mcp"
-      ],
-      "env": {
-        "OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"
-      }
+      "command": "npx", "args": ["-y", "@openanysi/website-quality-audit-mcp"],
+      "env": {"OPENANY_API_KEY": "YOUR_OPENANY_API_KEY"}
     }
   }
 }
@@ -93,11 +88,11 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 ## Why website-quality-audit-mcp?
 
-| What You Care About | How We Handle It | Value to You |
+| Approach | Best Fit | Setup & Boundary |
 | --- | --- | --- |
-| Discover sitemap URLs | Use `list_sitemap_urls` with `url` | Select a real HTML page before spending on an audit |
-| Inspect one page | Use `inspect_page` with `tasks` | Inspect page-specific technical evidence |
-| Run one Lighthouse audit | Use `run_lighthouse` with `tasks` | Compare laboratory performance within explicit device context |
+| This MCP | Agent-led sitemap discovery, page inspection and Lighthouse research | OpenAny key; three separately selected data tools; each task has its own inspected inputs. |
+| [Lighthouse CLI / DevTools](https://developer.chrome.com/docs/lighthouse/overview/) | Running audits in your chosen local browser environment | Set up the browser/CLI and control its environment; Lighthouse also supports local authenticated-page workflows. |
+| [Custom browser workflow](https://playwright.dev/docs/locators) | Inspecting application states or custom page interactions | Implement interactions and assertions explicitly; this MCP does not run an arbitrary browser script. |
 
 ## What You Can Build & Deliver
 
@@ -150,6 +145,26 @@ Paths show actual nesting; do not send nested fields at the tool top level. `[]`
 | `tasks[].language_code` | Optional | string / null |
 | `tasks[].url` | Required within parent | string (length 1–…) |
 
+### Observed Output Example
+
+Selected business fields from a recorded `run_lighthouse` result captured on **2026-12-04**. Identity/text/URL fields and wrappers are omitted; this excerpt is not a fixed output schema.
+
+```json
+{
+  "lighthouseVersion": "13.4.0",
+  "categories": {
+    "performance": {
+      "score": 1
+    },
+    "seo": {
+      "score": 0.8
+    }
+  }
+}
+```
+
+**Observed boundary:** These are scores on a 0–1 scale from one captured lab report. They are not field Core Web Vitals, site-wide coverage or a Google ranking/indexing guarantee; recheck environment and page state before comparing audits.
+
 ### Utility Tools (Free, No API Key Required)
 
 | Tool | Parameters | Behavior |
@@ -185,41 +200,29 @@ The [companion Skill](skills/website-quality-audit/SKILL.md) contains the same b
 
 ## FAQ
 
-### Which inputs should I confirm before starting?
+### Should I run all three tools for every page?
 
-`list_sitemap_urls` requires `url`; `inspect_page` requires `tasks`; `run_lighthouse` requires `tasks`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
+No. Use `list_sitemap_urls` for URL discovery, `inspect_page` for one-page technical checks, or `run_lighthouse` for a chosen lab audit. Inspect the selected tool and collect only what the question needs.
 
-### How should I compare the returned records?
+### Can a Lighthouse score confirm indexing or field performance?
 
-Align Page URL; Audit / task status; Device / run time before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
+No. It describes a captured lab run. Check the environment and page state for comparisons; search indexing and real-user performance require their own evidence.
 
-### What are the domain-specific scope limits?
+### Do I need platform login or cookies?
 
-Discover URLs, then audit selected pages individually. Each tasks array contains exactly one page. Check task-level success and retain run/device context. Lighthouse is a laboratory measurement, not field Core Web Vitals or an automatic whole-site audit.
+Data requests use `OPENANY_API_KEY`; the MCP does not take personal platform login or browser cookies. Access remains limited to the exposed read-only operations.
 
-### How much does this MCP cost?
+### What costs apply, and which tools are keyless?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. The 3 utilities are free and keyless; the 3 data tools follow current OpenAny pricing via `get_tool_info`. Your client model is billed separately.
 
-### Do I need a platform account or browser cookies?
+### How do I connect a client and export a brief?
 
-Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Use local `stdio`; the JSON example is for hosts using `mcpServers`. `get_workflow` supports `language: "en"`. Analysis and available Markdown/CSV export use your client; missing facts remain unknown.
 
-### Which clients work, and what can I try without a key?
+### What if a call times out?
 
-Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
-
-### Can I treat missing fields as zero or infer complete coverage?
-
-No. Preserve object identity, source, filters and sample scope. Mark missing values unknown; the returned sample does not represent uncollected records.
-
-### Who writes the report and exports files?
-
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
-
-### What should I do after a timeout or uncertain result?
-
-Preserve the original request ID and inspect its outcome before another call. A missing final response does not prove that it was uncharged; do not automatically replay an uncertain request.
+Preserve the original request ID, inspect execution and charges, and decide the next step from that evidence. An uncertain request is not automatically replayed.
 
 ## Error Handling & Retries
 
@@ -235,6 +238,14 @@ Preserve the original request ID and inspect its outcome before another call. A 
 - **Sampling & Data Boundaries:** Discover URLs, then audit selected pages individually. Each tasks array contains exactly one page. Check task-level success and retain run/device context. Lighthouse is a laboratory measurement, not field Core Web Vitals or an automatic whole-site audit.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
+
+## Related MCP Servers
+
+[Browse the server catalog](https://github.com/siopenany/just-mcps#mcp-server-catalog) for adjacent tasks. Each server has separate inputs and coverage.
+
+- [competitor-seo-research-mcp](https://www.npmjs.com/package/@openanysi/competitor-seo-research-mcp): Domain ranked keywords, backlink summaries, and keyword metrics.
+- [ai-search-visibility-mcp](https://www.npmjs.com/package/@openanysi/ai-search-visibility-mcp): Google AI Overview, Google AI Mode, and indexed Google/ChatGPT brand & domain mentions.
+- [ip-network-intelligence-mcp](https://www.npmjs.com/package/@openanysi/ip-network-intelligence-mcp): Look up supplied public IP and ASN records and parse User-Agent strings.
 
 ## Development
 
