@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/weibo-topic-research-mcp",
   "version": "0.1.0",
-  "description": "Research Weibo posts, topics and comment samples with preserved sources. Powered by OpenAny.",
+  "description": "Research Weibo posts, topics and comment samples with preserved sources. Bilingual MCP guides for Chinese brand and topic-research teams; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,14 +28,19 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "ai-agents",
     "weibo",
     "weibo-mcp",
     "topic-research",
     "comment-analysis",
-    "mcp",
-    "mcp-server",
-    "model-context-protocol",
-    "openany"
+    "微博",
+    "brand-research",
+    "claude",
+    "cursor"
   ],
   "repository": {
     "type": "git",

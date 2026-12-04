@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/tripadvisor-travel-research-mcp",
   "version": "0.1.0",
-  "description": "Research Tripadvisor travel listings and available reviews for destination briefs. Powered by OpenAny.",
+  "description": "Research Tripadvisor travel listings and available reviews for destination briefs. Bilingual MCP guides for travel researchers and itinerary editors; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,14 +28,19 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "ai-agents",
     "tripadvisor",
     "travel-research",
     "destination-research",
     "reviews",
-    "mcp",
-    "mcp-server",
-    "model-context-protocol",
-    "openany"
+    "place-comparison",
+    "travel-reviews",
+    "claude",
+    "cursor"
   ],
   "repository": {
     "type": "git",

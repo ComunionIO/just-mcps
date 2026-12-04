@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/threads-conversation-research-mcp",
   "version": "0.1.0",
-  "description": "Research Threads posts and public profiles for conversation briefs. Powered by OpenAny.",
+  "description": "Research Threads posts and public profiles for conversation briefs. Bilingual MCP guides for social researchers and product teams; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,17 +28,19 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "threads",
-    "threads-mcp",
-    "conversation-research",
-    "social-media",
     "mcp",
     "mcp-server",
     "model-context-protocol",
     "openany",
     "ai-agents",
+    "threads",
+    "threads-mcp",
+    "conversation-research",
+    "social-media",
     "claude",
-    "cursor"
+    "cursor",
+    "customer-feedback",
+    "social-research"
   ],
   "repository": {
     "type": "git",

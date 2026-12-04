@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/docker-image-research-mcp",
   "version": "0.1.0",
-  "description": "Research Docker Hub images, tags and available repository metadata. Powered by OpenAny.",
+  "description": "Research Docker Hub images, tags and available repository metadata. Bilingual MCP guides for platform engineers and container maintainers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,14 +28,19 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "ai-agents",
     "docker",
     "docker-hub",
     "container-images",
     "image-research",
-    "mcp",
-    "mcp-server",
-    "model-context-protocol",
-    "openany"
+    "image-tags",
+    "platform-engineering",
+    "claude",
+    "cursor"
   ],
   "repository": {
     "type": "git",

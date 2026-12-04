@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/ev-charging-location-mcp",
   "version": "0.1.0",
-  "description": "Research EV charging locations and available station information. Powered by OpenAny.",
+  "description": "Research EV charging locations and available station information. Bilingual MCP guides for EV trip researchers and location planners; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,14 +28,19 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "ai-agents",
     "ev-charging",
     "plugshare",
     "charging-stations",
     "location-search",
-    "mcp",
-    "mcp-server",
-    "model-context-protocol",
-    "openany"
+    "location-research",
+    "connector-data",
+    "claude",
+    "cursor"
   ],
   "repository": {
     "type": "git",

@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/x-social-research-mcp",
   "version": "0.1.0",
-  "description": "Research X posts and public profiles for sourced conversation analysis. Powered by OpenAny.",
+  "description": "Research X posts and public profiles for sourced conversation analysis. Bilingual MCP guides for product researchers and communication teams; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,14 +28,21 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "ai-agents",
     "x-twitter",
     "twitter",
     "x-mcp",
     "social-listening",
-    "mcp",
-    "mcp-server",
-    "model-context-protocol",
-    "openany"
+    "x",
+    "x-research",
+    "customer-feedback",
+    "thread-analysis",
+    "claude",
+    "cursor"
   ],
   "repository": {
     "type": "git",

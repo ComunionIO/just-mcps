@@ -1,17 +1,19 @@
-# Weibo Topic Research: evidence brief
+# weibo-topic-research-mcp: evidence brief
 
-Use the available outputs of `search_posts`, `get_post`, `get_post_comments`. Start from collected evidence and ask before spending beyond the agreed scope. No additional request is required to write this brief.
+Write from collected outputs of `search_posts`, `get_post`, `get_post_comments` or supplied records. Do not fetch again merely to write.
 
 ## Deliverable
 
-1. Research question, platform/region, collection date and sample coverage.
-2. A table of sources and observed values, retaining identifiers and missing fields.
-3. Three to five observations, each linked to evidence. Separate hypotheses from observed facts.
-4. Limitations and unresolved questions. Avoid population estimates from small samples.
-5. Suggested next steps and the precise additional data needed, if any.
+A dated topic-evidence table and a brief of questions, reactions and coverage gaps.
 
-If drafting content, use confirmed product facts and write original material; sampled opinions are not verified product claims. The client controls writing and local exports.
+## Contents
 
-## Domain limits
+1. Research question: Research how a launch topic was discussed on Weibo during an explicit time window.
+2. Method and coverage: Set start/end dates and hours before searching. Reuse actual post IDs for detail and comment reads, preserve the chosen sorting, and report only the collected window and sample. State which checks ran and which were skipped.
+3. Evidence table: Post ID / source | Search window / ordering | Source date | Reaction or question | Evidence | Gaps.
+4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
+5. The client writes original prose and exports Markdown/CSV only with its file tools.
 
-Search requires explicit start/end dates and hours. Post IDs must come from actual results or supplied links; keyword samples are not platform-wide trending statistics.
+## Scope
+
+ Search requires explicit start/end dates and hours. Post IDs must come from actual results or supplied links; keyword samples are not platform-wide trending statistics.

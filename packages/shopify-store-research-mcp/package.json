@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/shopify-store-research-mcp",
   "version": "0.1.0",
-  "description": "Read a known Shopify store's public products for catalogue and positioning research. Powered by OpenAny.",
+  "description": "Read a known Shopify store's public products for catalogue and positioning research. Bilingual MCP guides for ecommerce analysts and merchandising researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,17 +28,20 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "shopify",
-    "shopify-mcp",
-    "store-research",
-    "product-catalog",
     "mcp",
     "mcp-server",
     "model-context-protocol",
     "openany",
     "ai-agents",
+    "shopify",
+    "shopify-mcp",
+    "store-research",
+    "product-catalog",
     "claude",
-    "cursor"
+    "cursor",
+    "store-catalogue",
+    "ecommerce-research",
+    "product-assortment"
   ],
   "repository": {
     "type": "git",

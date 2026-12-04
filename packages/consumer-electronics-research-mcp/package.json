@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/consumer-electronics-research-mcp",
   "version": "0.1.0",
-  "description": "Research phone specifications and available device comparison data. Powered by OpenAny.",
+  "description": "Research phone specifications and available device comparison data. Bilingual MCP guides for phone-specification researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,17 +28,21 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "gsmarena",
-    "phone-specs",
-    "device-comparison",
-    "electronics",
     "mcp",
     "mcp-server",
     "model-context-protocol",
     "openany",
     "ai-agents",
+    "gsmarena",
+    "phone-specs",
+    "device-comparison",
+    "electronics",
     "claude",
-    "cursor"
+    "cursor",
+    "phone-specifications",
+    "consumer-electronics",
+    "model-comparison",
+    "device-research"
   ],
   "repository": {
     "type": "git",

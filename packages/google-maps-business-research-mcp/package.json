@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/google-maps-business-research-mcp",
   "version": "0.1.0",
-  "description": "Research Google Maps business listings and available place details for local-market briefs. Powered by OpenAny.",
+  "description": "Research Google Maps business listings and available place details for local-market briefs. Bilingual MCP guides for local-market researchers and sales analysts; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,14 +28,20 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "ai-agents",
     "google-maps",
     "local-business",
     "local-search",
     "lead-research",
-    "mcp",
-    "mcp-server",
-    "model-context-protocol",
-    "openany"
+    "business-research",
+    "local-market-research",
+    "prospecting",
+    "claude",
+    "cursor"
   ],
   "repository": {
     "type": "git",

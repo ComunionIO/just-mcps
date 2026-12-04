@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/home-improvement-product-research-mcp",
   "version": "0.1.0",
-  "description": "Research home-improvement and furniture product listings for specification comparisons. Powered by OpenAny.",
+  "description": "Research home-improvement and furniture product listings for specification comparisons. Bilingual MCP guides for home-product researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,17 +28,18 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "home-depot",
-    "ikea",
-    "home-improvement",
-    "product-comparison",
     "mcp",
     "mcp-server",
     "model-context-protocol",
     "openany",
     "ai-agents",
+    "home-depot",
+    "ikea",
+    "home-improvement",
+    "product-comparison",
     "claude",
-    "cursor"
+    "cursor",
+    "specification-comparison"
   ],
   "repository": {
     "type": "git",

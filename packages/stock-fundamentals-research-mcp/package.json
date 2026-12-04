@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/stock-fundamentals-research-mcp",
   "version": "0.1.0",
-  "description": "Research company facts, financial statements and disclosed institutional holdings for sourced stock research. Powered by OpenAny.",
+  "description": "Research company facts, financial statements and disclosed institutional holdings for sourced stock research. Bilingual MCP guides for financial-data researchers and reporting analysts; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,15 +28,22 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "ai-agents",
     "stock-research",
     "financial-statements",
     "fundamentals",
     "institutional-holdings",
     "13f",
-    "mcp",
-    "mcp-server",
-    "model-context-protocol",
-    "openany"
+    "company-fundamentals",
+    "ownership-disclosures",
+    "financial-data",
+    "equity-research",
+    "claude",
+    "cursor"
   ],
   "repository": {
     "type": "git",

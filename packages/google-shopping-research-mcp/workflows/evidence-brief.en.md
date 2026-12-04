@@ -1,17 +1,19 @@
-# Google Shopping Research: evidence brief
+# google-shopping-research-mcp: evidence brief
 
-Use the available outputs of `search_shopping`. Start from collected evidence and ask before spending beyond the agreed scope. No additional request is required to write this brief.
+Write from collected outputs of `search_shopping` or supplied records. Do not fetch again merely to write.
 
 ## Deliverable
 
-1. Research question, platform/region, collection date and sample coverage.
-2. A table of sources and observed values, retaining identifiers and missing fields.
-3. Three to five observations, each linked to evidence. Separate hypotheses from observed facts.
-4. Limitations and unresolved questions. Avoid population estimates from small samples.
-5. Suggested next steps and the precise additional data needed, if any.
+A market-specific offer comparison with source links and price-condition gaps.
 
-If drafting content, use confirmed product facts and write original material; sampled opinions are not verified product claims. The client controls writing and local exports.
+## Contents
 
-## Domain limits
+1. Research question: Compare Google Shopping result samples for a supplied product query and market.
+2. Method and coverage: Set query, country and language deliberately, then compare the returned shopping records. Preserve seller, variant, currency and observation time; later pages cannot reuse a different route's cursor. State which checks ran and which were skipped.
+3. Evidence table: Product query / market | Offer source | Variant / seller | Price / currency | Collection time | Missing conditions.
+4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
+5. The client writes original prose and exports Markdown/CSV only with its file tools.
 
-Read Google Shopping result samples with explicit country and language where supported. Advertised price, shipping, tax, stock and seller identity are separate fields; results are not checkout offers or guaranteed lowest prices.
+## Scope
+
+ Read Google Shopping result samples with explicit country and language where supported. Advertised price, shipping, tax, stock and seller identity are separate fields; results are not checkout offers or guaranteed lowest prices.

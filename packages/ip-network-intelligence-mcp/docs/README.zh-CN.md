@@ -1,6 +1,6 @@
 # ip-network-intelligence-mcp：IP 与网络背景调研 MCP
 
-通过 OpenAny 为 Claude、Cursor 等客户端提供IP 与网络背景调研。本地 stdio 运行，客户端负责分析、写作与导出。
+通过 OpenAny 为 Claude、Cursor 等客户端提供 IP 与网络背景调研。本地 stdio 运行，客户端负责分析、写作与导出。
 
 [![npm](https://img.shields.io/npm/v/@openanysi/ip-network-intelligence-mcp.svg)](https://www.npmjs.com/package/@openanysi/ip-network-intelligence-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](../LICENSE)
@@ -12,13 +12,16 @@
 
 本包包含 3 个只读数据工具和三个免费辅助工具。每个数据工具执行一个独立请求，采样、分页、标识衔接和下一步由客户端决定。
 
-**适合 / 不适合**
+查询指定公网 IP，读取已确认的 AS 前缀 ASN，并独立解析完整 User-Agent 字符串；区分近似网络位置与个人身份。
 
-- 适合指定平台范围内带来源的记录比较。
-- 适合使用 Claude、Cursor 等客户端整理证据表和调研简报。
-- 适合仅分析用户提供的已有结果。
-- 不适合账号运营、发布、购买或隐藏的多请求编排。
-- 不适合用小样本推断全平台统计或承诺未经核实的结果。
+含来源信号与身份限制的网络背景简报。
+
+**适合 / 不适合**
+- **适合：**网络分析与技术支持团队。
+- **适合：**研究指定公网 IP、ASN 和 User-Agent 背景。
+- **适合：**将 User-Agent 解析当作字符串描述，而不是设备身份认证。
+- **适合：**仅分析用户提供的已有材料，保留来源与缺失字段。
+- **不适合：**超出工具表的操作、未开放的筛选，或将返回样本当作完整覆盖；具体领域限制见 FAQ。
 
 ## 目录
 
@@ -75,36 +78,35 @@
 
 ## 核心特性
 
-- 3 个原子数据工具，具体能力见下表。
-- 调用前通过 `get_tool_info` 查看当前参数和价格。
-- 调研与证据简报两套中英文指南。
-- 附带与指南文本同步的可选 companion Skill。
-- 分页、比较及可用的 CSV/Markdown 导出由客户端决定。
-- 通过 OpenAny 通用目录发现包外能力。
+- **查询公网 IP：**通过 `lookup_ip` 独立读取；输入和可用字段见工具参考。
+- **查询 ASN：**通过 `lookup_asn` 独立读取；输入和可用字段见工具参考。
+- **解析 User-Agent：**通过 `parse_user_agent` 独立读取；输入和可用字段见工具参考。
+- **领域方法：**查询指定公网 IP，读取已确认的 AS 前缀 ASN，并独立解析完整 User-Agent 字符串；区分近似网络位置与个人身份。
+- **一次一决策：**先查当前参数和费用，再决定每个请求；超时或未知状态不自动重放。
+- **双语任务指南：**内置采集和简报指南；客户端使用自己的模型完成分析和可用的本地导出。
 
 ## 示例提示词
 
-- “查询我提供的公网IP，再检查实际返回的ASN，区分网络背景与近似地理位置。”
-- “比较相关工具返回的记录，保留标识、日期和缺失字段。”
-- “将已有样本整理成证据简报，区分观察和假设。”
-- “仅使用我提供的结果，不新增数据调用，输出比较表。”
+- “研究指定公网 IP、ASN 和 User-Agent 背景。”
+- “查询我提供的公网 IP，读取实际返回的 ASN 后再解释网络背景。”
+- “将 User-Agent 解析当作字符串描述，而不是设备身份认证。”
+- “只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。”
 
 ## 为什么选择本 MCP
 
 | 关注点 | 处理方式 | 用户价值 |
 | --- | --- | --- |
-| 明确范围 | 单一调研领域的只读工具 | 工具集合小且可检查 |
-| 控制费用 | 每次请求前查价 | 对每次付费调用作明确决定 |
-| 可追溯证据 | 保留原记录与样本边界 | 便于复核比较与简报 |
-| 灵活交付 | 客户端模型分析和写作 | 使用自己的模型及文件工具 |
+| 查询公网 IP | 使用 `lookup_ip`，按当前契约提供 `ip` | 查看指定 IP 的可用背景 |
+| 查询 ASN | 使用 `lookup_asn`，按当前契约提供 `asn` | 核对 ASN 而不从地区推断运营者 |
+| 解析 User-Agent | 使用 `parse_user_agent`，按当前契约提供 `user_agent` | 区分解析声明与已核实设备身份 |
 
 ## 可以构建与交付什么
 
 | 场景 | 客户端执行方式 | 交付物 |
 | --- | --- | --- |
-| 来源采集 | 选择相关工具并读取受控样本 | 带链接的证据表 |
-| 对比研究 | 对齐记录对象及范围 | 比较表与缺失字段 |
-| 证据简报 | 使用 `evidence_brief` 分析已有输出 | Markdown 简报及后续问题 |
+| 完成本次领域研究 | 研究指定公网 IP、ASN 和 User-Agent 背景。 | 含来源信号与身份限制的网络背景简报。 |
+| 复核记录差异 | 将 User-Agent 解析当作字符串描述，而不是设备身份认证。 | 公网 IP / ASN  /  查询时间  /  网络信号  /  近似位置  /  User-Agent 声明  /  局限 |
+| 形成下一步行动 | 查看指定 IP 的可用背景；核对 ASN 而不从地区推断运营者；区分解析声明与已核实设备身份 | 有来源的观察、反例和待核查项 |
 
 ## 工具参考
 
@@ -116,15 +118,15 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `lookup_ip` | `ip` (string, required); `hostname` (boolean, optional) | Look up public IP | `ip`, `company`, `connection`, `location`, `security`；字段取决于接口，部分字段可能缺失。 |
-| `lookup_asn` | `asn` (string, required) | Look up ASN | `asn`, `name`, `domain`, `prefixes`, `registry`；字段取决于接口，部分字段可能缺失。 |
-| `parse_user_agent` | `user_agent` (string, required) | Parse User-Agent | `header`, `name`, `version`, `engine`, `os`, `device`；字段取决于接口，部分字段可能缺失。 |
+| `lookup_ip` | `ip` (string, required); `hostname` (boolean, optional) | 查询公网 IP | `ip`, `company`, `connection`, `location`, `security`；字段取决于接口，部分字段可能缺失。 |
+| `lookup_asn` | `asn` (string, required) | 查询 ASN | `asn`, `name`, `domain`, `prefixes`, `registry`；字段取决于接口，部分字段可能缺失。 |
+| `parse_user_agent` | `user_agent` (string, required) | 解析 User-Agent | `header`, `name`, `version`, `engine`, `os`, `device`；字段取决于接口，部分字段可能缺失。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 
-公网IP、ASN与User-Agent是独立查询。网络近似地区不是个人地址，User-Agent解析描述字符串而非已验证设备；不扫描主机或访问账号。
+公网 IP、ASN 与 User-Agent 是独立查询。网络近似地区不是个人地址，User-Agent 解析描述字符串而非已验证设备；不扫描主机或访问账号。
 
-lookup_ip必填公网ip，可选hostname请求反向DNS。lookup_asn需要带AS前缀的标识，parse_user_agent需要完整user_agent字符串。
+lookup_ip 必填公网 ip，可选 hostname 请求反向 DNS。lookup_asn 需要带 AS 前缀的标识，parse_user_agent 需要完整 user_agent 字符串。
 
 ### 免费辅助工具
 
@@ -136,56 +138,66 @@ lookup_ip必填公网ip，可选hostname请求反向DNS。lookup_asn需要带AS�
 
 ## 内置工作流指南
 
-`get_workflow` 返回客户端使用的说明和模板，本身不调用数据、模型，也不直接生成报告。
+get_workflow 返回供客户端使用的说明，本身不调用数据或模型。英文指南传 language: "en"。
 
 | 指南 ID | 适用任务 | 内容 |
 | --- | --- | --- |
-| `research` | 规划和收集样本 | 工具选择、标识核对与证据表 |
-| `evidence_brief` | 根据已有记录撰写简报 | 来源、发现、缺口与后续问题 |
+| research | 研究指定公网 IP、ASN 和 User-Agent 背景。 | 查询指定公网 IP，读取已确认的 AS 前缀 ASN，并独立解析完整 User-Agent 字符串；区分近似网络位置与个人身份。 |
+| evidence_brief | 含来源信号与身份限制的网络背景简报。 | 公网 IP / ASN  /  查询时间  /  网络信号  /  近似位置  /  User-Agent 声明  /  局限 |
 
 ### 可选 companion Skill
 
-[领域 Skill](../skills/ip-network-intelligence/SKILL.md) 包含相同双语指南；仅在客户端支持 Skill 时安装该目录。不安装仍可使用 MCP 内置指南。
+[领域 Skill](../skills/ip-network-intelligence/SKILL.md) 包含相同双语指南。仅在客户端支持 Skill 时安装；不安装仍可使用 MCP 指南。
 
 ## 完整示例
 
-**提示词：**“查询我提供的公网IP，再检查实际返回的ASN，区分网络背景与近似地理位置。”
+**提示词：**“查询我提供的公网 IP，读取实际返回的 ASN 后再解释网络背景。”
 
-1. 加载 `research`，明确问题、标识和预算。
-2. 通过 `get_tool_info` 检查每个目标数据工具。
-3. 执行已批准的独立请求，检查真实结果后再复用标识。
-4. 保留来源和未知字段，使用 `evidence_brief` 整理观察与假设。
-5. 客户端具备文件工具时再导出 Markdown 或 CSV。
+**客户端执行方式：**
+
+1. 加载 research，明确对象、范围和预算，选择实际需要的工具：`lookup_ip`, `lookup_asn`, `parse_user_agent`。
+2. 通过 get_tool_info 核对当前 Schema 和价格。只有标识与必填字段齐全时才发起已获授权的调用；不要编造标识或自动追加页面。
+3. 查询指定公网 IP，读取已确认的 AS 前缀 ASN，并独立解析完整 User-Agent 字符串；区分近似网络位置与个人身份。
+4. 按以下列保留证据：公网 IP / ASN | 查询时间 | 网络信号 | 近似位置 | User-Agent 声明 | 局限。缺失字段标未知。
+5. 加载 evidence_brief，完成含来源信号与身份限制的网络背景简报。客户端具备文件工具时再导出 Markdown / CSV。
 
 ## 常见问题
 
+### 这个包适合解决什么问题？
+
+研究指定公网 IP、ASN 和 User-Agent 背景。 查询指定公网 IP，读取已确认的 AS 前缀 ASN，并独立解析完整 User-Agent 字符串；区分近似网络位置与个人身份。
+
+### 应保留哪些证据？
+
+公网 IP / ASN | 查询时间 | 网络信号 | 近似位置 | User-Agent 声明 | 局限。含来源信号与身份限制的网络背景简报。
+
+### 有哪些领域范围限制？
+
+公网 IP、ASN 与 User-Agent 是独立查询。网络近似地区不是个人地址，User-Agent 解析描述字符串而非已验证设备；不扫描主机或访问账号。
+
 ### 使用费用是多少？
 
-Apache-2.0 软件包免费，3 个辅助工具免费免 Key；3 个数据工具按 OpenAny 当前 API 定价计费。调用前用 `get_tool_info` 查价，客户端模型费用另计。
+Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 个数据工具按 OpenAny 当前价格计费，调用前通过 get_tool_info 查看。客户端模型费用另计。
 
-### 支持 Cursor、Claude Desktop 和 Claude Code 吗？
+### 需要目标平台账号或 Cookie 吗？
 
-支持标准本地 stdio MCP。上述 JSON 适用于采用 mcpServers 格式的宿主，其他客户端使用各自设置注册相同启动命令。
+本包的数据调用使用 OPENANY_API_KEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。
 
-### 无 Key 可以体验吗？
+### 支持哪些客户端，无 Key 能做什么？
 
-可以，三个辅助工具可读取参数、指南和能力候选；数据请求需要 OPENANY_API_KEY。
+支持标准本地 stdio MCP。配置 JSON 适用于采用 mcpServers 的宿主；其他客户端注册相同命令。无 Key 时可查看工具信息、读取指南和发现相关能力。
 
-### MCP 会直接撰写最终报告吗？
+### 可以把缺失字段当作零，或推断全量结果吗？
 
-报告由客户端 Agent 撰写。get_workflow 提供指南和模板，数据工具提供证据。
+不能。保留对象、来源、筛选和采样范围；缺失值标未知，结果不代表未采集到的记录。
 
-### 会自动分页或重试吗？
+### 谁负责报告与文件导出？
 
-不会。客户端选择每一页，执行不明的请求不会自动重放。游标必须与原工具和查询条件匹配。
+客户端 Agent 负责分析和写作，导出 Markdown / CSV 需要其文件工具。MCP 返回数据和指南，不直接生成报告。包外能力可通过 search_openany_capabilities 或 OpenAny 通用 MCP 查找。
 
-### 缺少能力怎么办？
+### 超时或执行状态不明怎么办？
 
-使用 search_openany_capabilities 或连接 [OpenAny 通用 MCP](https://mcp.openany.si/)。目录发现不会自动调用或安装另一个服务。
-
-### 超时如何处理？
-
-保留请求 ID，先核对原请求再决定下一次调用；缺少最终响应不代表未收费。
+保留原请求 ID，先核查结果再决定后续调用；未收到最终结果不代表未收费，不自动重放未知请求。
 
 ## 错误处理与重试
 
@@ -198,7 +210,7 @@ Apache-2.0 软件包免费，3 个辅助工具免费免 Key；3 个数据工具�
 ## 范围、数据与计费
 
 - **执行和计费：**逐次检查并执行；空结果也可能按所选规则收费。
-- **采样边界：**公网IP、ASN与User-Agent是独立查询。网络近似地区不是个人地址，User-Agent解析描述字符串而非已验证设备；不扫描主机或访问账号。
+- **采样边界：**公网 IP、ASN 与 User-Agent 是独立查询。网络近似地区不是个人地址，User-Agent 解析描述字符串而非已验证设备；不扫描主机或访问账号。
 - **报告规范：**区分原始数据、观察、假设与草稿；缺失事实标未知。
 - **网络和隐私：**服务在本地运行，目录查询和业务输入会发送到 OpenAny。
 

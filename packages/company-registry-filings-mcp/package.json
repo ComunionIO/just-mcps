@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/company-registry-filings-mcp",
   "version": "0.1.0",
-  "description": "Resolve registered company identities and research available company records and filing metadata. Powered by OpenAny.",
+  "description": "Resolve registered company identities and research available company records and filing metadata. Bilingual MCP guides for company researchers and due-diligence teams; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,20 +28,22 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "ai-agents",
     "company-registry",
     "opencorporates",
     "corporate-filings",
     "company-identity",
     "due-diligence",
-    "mcp",
-    "mcp-server",
-    "model-context-protocol",
-    "openany",
     "claude",
     "cursor",
     "registered-company",
     "company-filings",
-    "ai-agents"
+    "entity-resolution",
+    "corporate-records"
   ],
   "repository": {
     "type": "git",

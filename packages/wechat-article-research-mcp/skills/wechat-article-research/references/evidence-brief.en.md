@@ -1,17 +1,19 @@
-# WeChat Article Research: evidence brief
+# wechat-article-research-mcp: evidence brief
 
-Use the available outputs of `search_public_content`, `get_article`, `list_account_articles`. Start from collected evidence and ask before spending beyond the agreed scope. No additional request is required to write this brief.
+Write from collected outputs of `search_public_content`, `get_article`, `list_account_articles` or supplied records. Do not fetch again merely to write.
 
 ## Deliverable
 
-1. Research question, platform/region, collection date and sample coverage.
-2. A table of sources and observed values, retaining identifiers and missing fields.
-3. Three to five observations, each linked to evidence. Separate hypotheses from observed facts.
-4. Limitations and unresolved questions. Avoid population estimates from small samples.
-5. Suggested next steps and the precise additional data needed, if any.
+A source-attributed article comparison and an original editorial brief.
 
-If drafting content, use confirmed product facts and write original material; sampled opinions are not verified product claims. The client controls writing and local exports.
+## Contents
 
-## Domain limits
+1. Research question: Compare public WeChat articles covering an industry topic and their account sources.
+2. Method and coverage: Choose article or account search scope. Read article details from complete public URLs and list account articles only with a verified username; an article business ID is not an account username. State which checks ran and which were skipped.
+3. Evidence table: Article URL | Account username | Available date | Claim / source | Repetition | Missing context.
+4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
+5. The client writes original prose and exports Markdown/CSV only with its file tools.
 
-Search scope is article or account. Detail reads require a complete public article URL; account listings need a known account username, which is not interchangeable with an article business ID.
+## Scope
+
+ Search scope is article or account. Detail reads require a complete public article URL; account listings need a known account username, which is not interchangeable with an article business ID.

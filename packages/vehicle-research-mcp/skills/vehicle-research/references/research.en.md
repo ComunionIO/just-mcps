@@ -1,23 +1,30 @@
-# Vehicle Research: research
+# vehicle-research-mcp: domain research
 
-1. Clarify the question, supplied identifiers, marketplace or jurisdiction, dates, sample limits and spending cap.
-2. Inspect the relevant tools: `search_vehicles`, `get_vehicle`, `decode_vin`, `list_vehicle_models`, `search_parts`. Select only the calls needed for this question.
-3. Run the discovery tool when available, or ask for the exact identifier required by a lookup. Inspect actual records before reusing an ID or URL. Never substitute account, content and product identifiers for one another.
-4. Request one page or record at a time. Carry a cursor only into the same tool and query context. Do not infer additional input parameters from response metadata.
-5. Compare like-for-like records. Keep source links, dates, sample counts and unavailable fields. Use supplied materials without new calls when the user requests it.
-6. Produce a sourced comparison table and an observation-led brief. The client model performs all analysis and writes local CSV/Markdown only when it has file tools.
+## Task
 
-## Evidence table
+Compare vehicle listings and supplied VIN or parts references.
 
-| Record / source link | Identifier | Collected / source date | Observed facts | Missing fields | Research implication |
-| --- | --- | --- | --- | --- | --- |
+## Method
+
+Inspect listings, VIN metadata, model directories and parts searches as distinct tasks. Preserve model year, trim, market and units; VIN decoding is not accident/ownership verification.
+
+1. Establish supplied identifiers, market/time context, required evidence and budget. Relevant tools: `search_vehicles`, `get_vehicle`, `decode_vin`, `list_vehicle_models`, `search_parts`; not every task needs all of them.
+2. Inspect get_tool_info for current inputs, nested shapes and pricing. Use confirmed or actually returned identifiers rather than matching names by assumption.
+3. Execute only needed, authorized requests. Continue only with a real cursor accepted by that same tool. Reuse supplied materials without fresh calls when sufficient.
+4. Align object, units and filters before interpretation. Mark absent values unknown and separate source records from client inferences.
+
+## Evidence columns
+
+Listing / VIN | Market / model year / trim | Units | Source date | Observed fact | Verification gap
+
+## Deliverable
+
+A vehicle evidence shortlist with specification and fitment questions.
 
 ## Stop conditions
 
-Stop on missing required input, an unaffordable quote, an uncertain execution or a mismatched identifier. Do not retry to conceal an empty or partial sample. Request missing inputs or use the general OpenAny catalog for capabilities outside this package.
+Stop on missing required input, mismatched identity, unaffordable cost or uncertain execution/billing. Preserve the original request ID; do not retry to conceal an empty sample.
 
-## Package scope
+## Domain scope
 
-Research used-car listings, decode VIN data and search auto-parts catalogues with separate evidence for each task.
-
-Vehicle listing searches, an exact or explicitly latest vehicle listing, VIN decoding, model directories and parts searches are separate operations. Preserve market, model year, trim and units. VIN metadata is not ownership/accident verification, and a parts search does not establish vehicle fitment.
+ Vehicle listing searches, an exact or explicitly latest vehicle listing, VIN decoding, model directories and parts searches are separate operations. Preserve market, model year, trim and units. VIN metadata is not ownership/accident verification, and a parts search does not establish vehicle fitment.

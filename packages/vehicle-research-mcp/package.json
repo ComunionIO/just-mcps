@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/vehicle-research-mcp",
   "version": "0.1.0",
-  "description": "Research used-car listings, decode VIN data and search auto-parts catalogues with separate evidence for each task. Powered by OpenAny.",
+  "description": "Research used-car listings, decode VIN data and search auto-parts catalogues with separate evidence for each task. Bilingual MCP guides for vehicle and parts researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,6 +28,11 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "ai-agents",
     "vehicle-research",
     "used-cars",
     "car-listings",
@@ -35,13 +40,10 @@
     "vin-decoder",
     "auto-parts",
     "parts-catalog",
-    "mcp",
-    "mcp-server",
-    "model-context-protocol",
-    "openany",
-    "ai-agents",
     "claude",
-    "cursor"
+    "cursor",
+    "vin-decoding",
+    "vehicle-metadata"
   ],
   "repository": {
     "type": "git",

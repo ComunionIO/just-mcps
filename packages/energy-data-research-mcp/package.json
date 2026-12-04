@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/energy-data-research-mcp",
   "version": "0.1.0",
-  "description": "Research regional electricity demand, day-ahead prices and carbon-intensity data. Powered by OpenAny.",
+  "description": "Research regional electricity demand, day-ahead prices and carbon-intensity data. Bilingual MCP guides for energy-data analysts; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,17 +28,18 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "energy-data",
-    "electricity-prices",
-    "carbon-intensity",
-    "energy-research",
     "mcp",
     "mcp-server",
     "model-context-protocol",
     "openany",
     "ai-agents",
+    "energy-data",
+    "electricity-prices",
+    "carbon-intensity",
+    "energy-research",
     "claude",
-    "cursor"
+    "cursor",
+    "power-demand"
   ],
   "repository": {
     "type": "git",

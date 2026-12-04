@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/us-market-catalyst-research-mcp",
   "version": "0.1.0",
-  "description": "Research US stock analyst rating changes, M&A and FDA calendars, and unusual options activity. Powered by OpenAny.",
+  "description": "Research US stock analyst rating changes, M&A and FDA calendars, and unusual options activity. Bilingual MCP guides for market-event and disclosure researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,15 +28,23 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "ai-agents",
     "us-stocks",
     "market-catalysts",
     "analyst-ratings",
     "event-research",
     "options-activity",
-    "mcp",
-    "mcp-server",
-    "model-context-protocol",
-    "openany"
+    "market-events",
+    "fda-events",
+    "mergers",
+    "rating-changes",
+    "disclosure-research",
+    "claude",
+    "cursor"
   ],
   "repository": {
     "type": "git",

@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/music-credit-research-mcp",
   "version": "0.1.0",
-  "description": "Research music recordings, releases and available artist credits. Powered by OpenAny.",
+  "description": "Research music recordings, releases and available artist credits. Bilingual MCP guides for music editors and discography researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,17 +28,20 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "musicbrainz",
-    "discogs",
-    "music-research",
-    "music-metadata",
     "mcp",
     "mcp-server",
     "model-context-protocol",
     "openany",
     "ai-agents",
+    "musicbrainz",
+    "discogs",
+    "music-research",
+    "music-metadata",
     "claude",
-    "cursor"
+    "cursor",
+    "music-credits",
+    "discography",
+    "recording-metadata"
   ],
   "repository": {
     "type": "git",

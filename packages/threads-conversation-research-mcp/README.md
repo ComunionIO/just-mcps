@@ -12,13 +12,16 @@ English | [简体中文](docs/README.zh-CN.md)
 
 Research Threads posts and public profiles for conversation briefs. The server provides 3 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
 
-**Best For / Not For**
+Search a query, inspect selected post URLs and confirm known profile handles. Keep original post context, profile identity and any backup sample differences visible.
 
-- **Best For:** sourced comparisons within the supported platform and task scope.
-- **Best For:** turning available records into an evidence table and research brief in Claude, Cursor or another MCP client.
-- **Best For:** analyzing supplied outputs without additional data calls.
-- **Not For:** account automation, publishing, purchases or hidden multi-request workflows.
-- **Not For:** complete population statistics or claims unsupported by the collected sample.
+A conversation-evidence brief with attributed problems and follow-up questions.
+
+**Best For / Not For**
+- **Best For:** social researchers and product teams.
+- **Best For:** Research public Threads conversations about a supplied product problem.
+- **Best For:** Compare comments or statements only within the returned scope; do not treat the sample as representative demand.
+- **Best For:** analyzing supplied records with sources and missing fields retained.
+- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
 
 ## Table of Contents
 
@@ -76,36 +79,35 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 ## Key Features
 
-- 3 atomic tools for the operations listed below.
-- Current parameters and prices available through `get_tool_info`.
-- Two English/Chinese workflow guides for research and evidence briefs.
-- A packaged optional companion Skill using the same guide texts.
-- Client-controlled pagination, comparisons and supported CSV/Markdown exports.
-- Broader capability discovery through the OpenAny catalog.
+- **Search posts:** use `search_posts` as an independent operation; inspect its inputs and available fields below.
+- **Get post:** use `get_post` as an independent operation; inspect its inputs and available fields below.
+- **Get profile:** use `get_profile` as an independent operation; inspect its inputs and available fields below.
+- **Research method:** Search a query, inspect selected post URLs and confirm known profile handles. Keep original post context, profile identity and any backup sample differences visible.
+- **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
+- **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 
 ## Example Prompts
 
-- "Use the research guide to plan a sourced threads conversation research task. Inspect prices before collecting a small sample."
-- "Compare the records returned by the relevant tools; keep identifiers, dates and missing values."
-- "Turn the collected sample into an evidence brief. Separate observations from hypotheses."
-- "Use only the results I provide. Make no new data calls; organize them into a comparison table."
+- "Research public Threads conversations about a supplied product problem."
+- "Search my product problem and show candidate post URLs before reading the discussions I choose."
+- "Compare comments or statements only within the returned scope; do not treat the sample as representative demand."
+- "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
 
 ## Why threads-conversation-research-mcp?
 
 | What You Care About | How We Handle It | Value to You |
 | --- | --- | --- |
-| Focused scope | Read-only tools for one research domain | A small, inspectable tool set |
-| Spending control | Read current pricing before individual requests | Explicit decisions about each paid call |
-| Evidence quality | Preserve source records and sample limits | Reviewable comparisons and briefs |
-| Flexible reporting | Your client performs analysis and writing | Use your chosen model and file tools |
+| Search posts | Use `search_posts` with `query` | Discover relevant conversation candidates |
+| Get post | Use `get_post` with `url` | Inspect the selected post context |
+| Get profile | Use `get_profile` with `handle` | Check the supplied speaker identity |
 
 ## What You Can Build & Deliver
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Source collection | Select the relevant tools and request a bounded sample | Linked evidence table |
-| Comparative research | Compare matching records and their scope | Comparison table with missing fields |
-| Evidence brief | Load `evidence_brief` and analyze existing outputs | Markdown brief and next questions |
+| Answer the research question | Research public Threads conversations about a supplied product problem. | A conversation-evidence brief with attributed problems and follow-up questions. |
+| Check differences between records | Compare comments or statements only within the returned scope; do not treat the sample as representative demand. | Post URL  /  Handle  /  Query / source  /  Attributed statement  /  Problem hypothesis  /  Coverage |
+| Plan the next verification | Discover relevant conversation candidates; Inspect the selected post context; Check the supplied speaker identity | Sourced observations, counterexamples and open checks |
 
 ## Tools Reference
 
@@ -131,7 +133,6 @@ Research public Threads posts and known handles. Search dates constrain the samp
 | `get_workflow` | Required `workflow`; optional `language` (`zh` or `en`, default `zh`) | Return a guide; use `language: "en"` for English |
 | `search_openany_capabilities` | Required `query` (1-256 characters); optional `limit` (1-10, default 5) | Search related capabilities without executing them |
 
-
 ## Compatible Fallbacks
 
 The following tools have a compatible backup enabled by default. Inspect `get_tool_info` for both current quotes. A request uses at most two physical attempts; a backup requires a confirmed safe, uncharged failure. Unknown execution or billing, timeouts, authentication/input errors, and successful empty or partial results do not switch routes.
@@ -146,58 +147,66 @@ Only these tools accept `allow_fallback` (optional boolean, default `true`) and 
 
 ## Built-in Workflow Guides
 
-`get_workflow` returns instructions and templates for your client. It makes no data or model call and does not itself generate a report.
+get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| `research` | Planning and collecting a scoped sample | Call selection, identifier checks and an evidence-table template |
-| `evidence_brief` | Reporting from collected or supplied records | Sourced findings, gaps and next questions |
+| research | Research public Threads conversations about a supplied product problem. | Search a query, inspect selected post URLs and confirm known profile handles. Keep original post context, profile identity and any backup sample differences visible. |
+| evidence_brief | A conversation-evidence brief with attributed problems and follow-up questions. | Post URL  /  Handle  /  Query / source  /  Attributed statement  /  Problem hypothesis  /  Coverage |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/threads-conversation-research/SKILL.md) contains the same bilingual guides. Install that directory only if your client supports Skills. The MCP guides remain usable independently.
+The [companion Skill](skills/threads-conversation-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
-**Prompt:** "Research my supplied threads conversation research question using one small sample per relevant tool. Return a comparison table and an evidence brief."
+**Prompt:** "Search my product problem and show candidate post URLs before reading the discussions I choose."
 
 **How the Agent Executes:**
 
-1. Load `research` with `language: "en"` and clarify the question, identifiers and budget.
-2. Inspect `get_tool_info` for each selected data tool.
-3. Make the approved individual calls. Reuse identifiers only after inspecting the actual returned records.
-4. Preserve sources and missing fields, then load `evidence_brief` to summarize observations and hypotheses.
-5. Write Markdown or CSV locally if the client provides file tools.
+1. Load research, establish identifiers, scope and budget, and select the needed tools: `search_posts`, `get_post`, `get_profile`.
+2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+3. Search a query, inspect selected post URLs and confirm known profile handles. Keep original post context, profile identity and any backup sample differences visible.
+4. Retain evidence using these columns: Post URL | Handle | Query / source | Attributed statement | Problem hypothesis | Coverage. Mark absent fields unknown.
+5. Load evidence_brief and produce the deliverable: A conversation-evidence brief with attributed problems and follow-up questions. Export Markdown/CSV only when the client has file tools.
 
 ## FAQ
 
-### How much does threads-conversation-research-mcp cost?
+### What research question does this package support?
 
-The Apache-2.0 package is free to use. The 3 utility tools are free and keyless; the 3 data tools follow current OpenAny API pricing. Inspect `get_tool_info` before calling. Your client's model costs are separate.
+Research public Threads conversations about a supplied product problem. Search a query, inspect selected post URLs and confirm known profile handles. Keep original post context, profile identity and any backup sample differences visible.
 
-### Does it work with Cursor, Claude Desktop and Claude Code?
+### What evidence should I retain?
 
-Yes, it uses standard local `stdio` MCP. The JSON above applies to hosts using `mcpServers`; other clients register the same launch command through their own settings.
+Post URL | Handle | Query / source | Attributed statement | Problem hypothesis | Coverage. A conversation-evidence brief with attributed problems and follow-up questions.
 
-### Can I try it without an API key?
+### What are the domain-specific scope limits?
 
-Yes. Use the three utility tools to read parameters, guides and capability candidates. Data requests require `OPENANY_API_KEY`.
+Research public Threads posts and known handles. Search dates constrain the sample; post URLs and profile handles are different identifiers. Do not publish, message or infer full conversation coverage.
 
-### Does the MCP write the final report?
+### How much does this MCP cost?
 
-Your client agent writes the report. `get_workflow` supplies instructions and a template; data tools supply the evidence.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
 
-### Does it paginate or retry automatically?
+### Do I need a platform account or browser cookies?
 
-No. The client selects each subsequent page, and uncertain requests are not replayed automatically. Keep cursors within their original operation and query context.
+Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
-### What if I need another capability?
+### Which clients work, and what can I try without a key?
 
-Use `search_openany_capabilities` or connect the general [OpenAny MCP](https://mcp.openany.si/). Discovery does not automatically execute or install another service.
+Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
-### How should I handle timeouts?
+### Can I treat missing fields as zero or infer complete coverage?
 
-Keep the request ID and check the original outcome before another call. A missing final response does not prove that the request was uncharged.
+No. Preserve object identity, source, filters and sample scope. Mark missing values unknown; the returned sample does not represent uncollected records.
+
+### Who writes the report and exports files?
+
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+
+### What should I do after a timeout or uncertain result?
+
+Preserve the original request ID and inspect its outcome before another call. A missing final response does not prove that it was uncharged; do not automatically replay an uncertain request.
 
 ## Error Handling & Retries
 

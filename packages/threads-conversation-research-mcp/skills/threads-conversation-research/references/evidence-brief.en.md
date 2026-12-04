@@ -1,17 +1,19 @@
-# Threads Conversation Research: evidence brief
+# threads-conversation-research-mcp: evidence brief
 
-Use the available outputs of `search_posts`, `get_post`, `get_profile`. Start from collected evidence and ask before spending beyond the agreed scope. No additional request is required to write this brief.
+Write from collected outputs of `search_posts`, `get_post`, `get_profile` or supplied records. Do not fetch again merely to write.
 
 ## Deliverable
 
-1. Research question, platform/region, collection date and sample coverage.
-2. A table of sources and observed values, retaining identifiers and missing fields.
-3. Three to five observations, each linked to evidence. Separate hypotheses from observed facts.
-4. Limitations and unresolved questions. Avoid population estimates from small samples.
-5. Suggested next steps and the precise additional data needed, if any.
+A conversation-evidence brief with attributed problems and follow-up questions.
 
-If drafting content, use confirmed product facts and write original material; sampled opinions are not verified product claims. The client controls writing and local exports.
+## Contents
 
-## Domain limits
+1. Research question: Research public Threads conversations about a supplied product problem.
+2. Method and coverage: Search a query, inspect selected post URLs and confirm known profile handles. Keep original post context, profile identity and any backup sample differences visible. State which checks ran and which were skipped.
+3. Evidence table: Post URL | Handle | Query / source | Attributed statement | Problem hypothesis | Coverage.
+4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
+5. The client writes original prose and exports Markdown/CSV only with its file tools.
 
-Research public Threads posts and known handles. Search dates constrain the sample; post URLs and profile handles are different identifiers. Do not publish, message or infer full conversation coverage.
+## Scope
+
+ Research public Threads posts and known handles. Search dates constrain the sample; post URLs and profile handles are different identifiers. Do not publish, message or infer full conversation coverage.

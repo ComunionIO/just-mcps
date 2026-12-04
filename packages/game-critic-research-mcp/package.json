@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/game-critic-research-mcp",
   "version": "0.1.0",
-  "description": "Research game metadata, regional prices and professional critic reviews. Powered by OpenAny.",
+  "description": "Research game metadata, regional prices and professional critic reviews. Bilingual MCP guides for game editors and review researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,18 +28,20 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "steam",
-    "game-research",
-    "critic-reviews",
-    "game-reviews",
-    "regional-pricing",
     "mcp",
     "mcp-server",
     "model-context-protocol",
     "openany",
     "ai-agents",
+    "steam",
+    "game-research",
+    "critic-reviews",
+    "game-reviews",
+    "regional-pricing",
     "claude",
-    "cursor"
+    "cursor",
+    "opencritic",
+    "game-metadata"
   ],
   "repository": {
     "type": "git",

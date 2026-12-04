@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/hiring-signal-research-mcp",
   "version": "0.1.0",
-  "description": "Research company hiring signals and available public business changes. Powered by OpenAny.",
+  "description": "Research company hiring signals and available public business changes. Bilingual MCP guides for company researchers and B2B analysts; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,17 +28,20 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "hiring-signals",
-    "company-research",
-    "job-data",
-    "sales-intelligence",
     "mcp",
     "mcp-server",
     "model-context-protocol",
     "openany",
     "ai-agents",
+    "hiring-signals",
+    "company-research",
+    "job-data",
+    "sales-intelligence",
     "claude",
-    "cursor"
+    "cursor",
+    "company-events",
+    "b2b-research",
+    "company-intelligence"
   ],
   "repository": {
     "type": "git",

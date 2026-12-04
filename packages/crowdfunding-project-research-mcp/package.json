@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/crowdfunding-project-research-mcp",
   "version": "0.1.0",
-  "description": "Research crowdfunding projects and available campaign information. Powered by OpenAny.",
+  "description": "Research crowdfunding projects and available campaign information. Bilingual MCP guides for project and market researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,17 +28,19 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "kickstarter",
-    "crowdfunding",
-    "product-discovery",
-    "campaign-research",
     "mcp",
     "mcp-server",
     "model-context-protocol",
     "openany",
     "ai-agents",
+    "kickstarter",
+    "crowdfunding",
+    "product-discovery",
+    "campaign-research",
     "claude",
-    "cursor"
+    "cursor",
+    "project-updates",
+    "product-research"
   ],
   "repository": {
     "type": "git",

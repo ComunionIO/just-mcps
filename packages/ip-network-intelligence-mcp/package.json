@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/ip-network-intelligence-mcp",
   "version": "0.1.0",
-  "description": "Look up supplied public IP and ASN records and parse User-Agent strings for network research. Powered by OpenAny.",
+  "description": "Look up supplied public IP and ASN records and parse User-Agent strings for network research. Bilingual MCP guides for network analysts and technical-support teams; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,20 +28,20 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "ai-agents",
     "ip-intelligence",
     "asn",
     "network-research",
     "user-agent",
     "ip-geolocation",
-    "mcp",
-    "mcp-server",
-    "model-context-protocol",
-    "openany",
     "claude",
     "cursor",
     "asn-lookup",
-    "user-agent-parser",
-    "ai-agents"
+    "user-agent-parser"
   ],
   "repository": {
     "type": "git",

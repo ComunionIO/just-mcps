@@ -1,17 +1,19 @@
-# Nft Collection Research: evidence brief
+# nft-collection-research-mcp: evidence brief
 
-Use the available outputs of `get_nft_metadata`, `list_contract_nfts`, `get_collection_owners`. Start from collected evidence and ask before spending beyond the agreed scope. No additional request is required to write this brief.
+Write from collected outputs of `get_nft_metadata`, `list_contract_nfts`, `get_collection_owners` or supplied records. Do not fetch again merely to write.
 
 ## Deliverable
 
-1. Research question, platform/region, collection date and sample coverage.
-2. A table of sources and observed values, retaining identifiers and missing fields.
-3. Three to five observations, each linked to evidence. Separate hypotheses from observed facts.
-4. Limitations and unresolved questions. Avoid population estimates from small samples.
-5. Suggested next steps and the precise additional data needed, if any.
+An NFT/collection evidence table with identity and metadata gaps.
 
-If drafting content, use confirmed product facts and write original material; sampled opinions are not verified product claims. The client controls writing and local exports.
+## Contents
 
-## Domain limits
+1. Research question: Research NFT metadata and collection records for a supplied contract.
+2. Method and coverage: Confirm chain, contract and token IDs before reading metadata or collection records. Preserve observation time and distinguish token, collection and owner-address records. State which checks ran and which were skipped.
+3. Evidence table: Chain / contract | Token ID | Record type | Metadata source | Observation time | Missing context.
+4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
+5. The client writes original prose and exports Markdown/CSV only with its file tools.
 
-Read NFT token metadata, a contract's token sample and ownership records on the configured network. Match contract, token, chain context and page tokens. Metadata/ownership do not grant media rights or establish trading activity; no minting or transfers.
+## Scope
+
+ Read NFT token metadata, a contract's token sample and ownership records on the configured network. Match contract, token, chain context and page tokens. Metadata/ownership do not grant media rights or establish trading activity; no minting or transfers.

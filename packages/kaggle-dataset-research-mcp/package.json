@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/kaggle-dataset-research-mcp",
   "version": "0.1.0",
-  "description": "Research Kaggle dataset metadata and available dataset descriptions. Powered by OpenAny.",
+  "description": "Research Kaggle dataset metadata and available dataset descriptions. Bilingual MCP guides for data scientists and dataset curators; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,14 +28,20 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "ai-agents",
     "kaggle",
     "dataset-discovery",
     "dataset-research",
     "machine-learning",
-    "mcp",
-    "mcp-server",
-    "model-context-protocol",
-    "openany"
+    "dataset-metadata",
+    "data-science",
+    "data-curation",
+    "claude",
+    "cursor"
   ],
   "repository": {
     "type": "git",

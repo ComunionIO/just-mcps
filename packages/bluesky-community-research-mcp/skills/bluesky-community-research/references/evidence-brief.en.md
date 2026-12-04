@@ -1,17 +1,19 @@
-# Bluesky Community Research: evidence brief
+# bluesky-community-research-mcp: evidence brief
 
-Use the available outputs of `get_profile`, `list_user_posts`, `get_post`. Start from collected evidence and ask before spending beyond the agreed scope. No additional request is required to write this brief.
+Write from collected outputs of `get_profile`, `list_user_posts`, `get_post` or supplied records. Do not fetch again merely to write.
 
 ## Deliverable
 
-1. Research question, platform/region, collection date and sample coverage.
-2. A table of sources and observed values, retaining identifiers and missing fields.
-3. Three to five observations, each linked to evidence. Separate hypotheses from observed facts.
-4. Limitations and unresolved questions. Avoid population estimates from small samples.
-5. Suggested next steps and the precise additional data needed, if any.
+An account/community brief with attributed posts and coverage limits.
 
-If drafting content, use confirmed product facts and write original material; sampled opinions are not verified product claims. The client controls writing and local exports.
+## Contents
 
-## Domain limits
+1. Research question: Research a known Bluesky account's posts and selected public discussions.
+2. Method and coverage: Start from a supplied handle, inspect its public profile and post sample, then read exact post URLs. Keep DID, handle and post URI distinct; this package does not provide platform-wide topic discovery. State which checks ran and which were skipped.
+3. Evidence table: Handle / DID | Post URI / URL | Available date | Statement | Source identity | Coverage.
+4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
+5. The client writes original prose and exports Markdown/CSV only with its file tools.
 
-Known Bluesky handles and exact post URLs only; there is no platform-wide discovery tool. Keep author DID, handle and post URI distinct. No posting, private feeds or account automation.
+## Scope
+
+ Known Bluesky handles and exact post URLs only; there is no platform-wide discovery tool. Keep author DID, handle and post URI distinct. No posting, private feeds or account automation.

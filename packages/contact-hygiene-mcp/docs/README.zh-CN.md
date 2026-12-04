@@ -12,13 +12,16 @@
 
 本包包含 3 个只读数据工具和三个免费辅助工具。邮箱验证在确认安全且未收费的失败后最多回退一次，其他工具执行单次请求；采样、分页、标识衔接和下一步由客户端决定。
 
-**适合 / 不适合**
+分别检查指定邮箱的验证状态和临时邮箱标志。电话格式使用不带加号的数字，国内号码需提供文档规定的国家格式；保留未知和 catch-all 结果。
 
-- 适合指定平台范围内带来源的记录比较。
-- 适合使用 Claude、Cursor 等客户端整理证据表和调研简报。
-- 适合仅分析用户提供的已有结果。
-- 不适合账号运营、发布、购买或隐藏的多请求编排。
-- 不适合用小样本推断全平台统计或承诺未经核实的结果。
+区分验证、临时邮箱标志与号码格式的联系人质量表。
+
+**适合 / 不适合**
+- **适合：**CRM 维护与联系人数据团队。
+- **适合：**检查用户提供的邮箱和电话记录的数据质量。
+- **适合：**不把格式正确解释为电话可接通，也不把邮箱状态当作外联许可。
+- **适合：**仅分析用户提供的已有材料，保留来源与缺失字段。
+- **不适合：**超出工具表的操作、未开放的筛选，或将返回样本当作完整覆盖；具体领域限制见 FAQ。
 
 ## 目录
 
@@ -75,36 +78,35 @@
 
 ## 核心特性
 
-- 3 个原子数据工具，具体能力见下表。
-- 调用前通过 `get_tool_info` 查看当前参数和价格。
-- 调研与证据简报两套中英文指南。
-- 附带与指南文本同步的可选 companion Skill。
-- 分页、比较及可用的 CSV/Markdown 导出由客户端决定。
-- 通过 OpenAny 通用目录发现包外能力。
+- **验证指定邮箱：**通过 `verify_email` 独立读取；输入和可用字段见工具参考。
+- **检查临时邮箱标志：**通过 `check_disposable_email` 独立读取；输入和可用字段见工具参考。
+- **校验电话格式：**通过 `validate_phone_format` 独立读取；输入和可用字段见工具参考。
+- **领域方法：**分别检查指定邮箱的验证状态和临时邮箱标志。电话格式使用不带加号的数字，国内号码需提供文档规定的国家格式；保留未知和 catch-all 结果。
+- **一次一决策：**先查当前参数和费用，再决定每个请求；超时或未知状态不自动重放。
+- **双语任务指南：**内置采集和简报指南；客户端使用自己的模型完成分析和可用的本地导出。
 
 ## 示例提示词
 
-- “核验我提供的邮箱及一次性邮箱标记；用不带+的国际号码数字校验电话，保留未知和catch-all结果。”
-- “比较相关工具返回的记录，保留标识、日期和缺失字段。”
-- “将已有样本整理成证据简报，区分观察和假设。”
-- “仅使用我提供的结果，不新增数据调用，输出比较表。”
+- “检查用户提供的邮箱和电话记录的数据质量。”
+- “检查我提供的邮箱并规范电话格式，不发送任何消息。”
+- “不把格式正确解释为电话可接通，也不把邮箱状态当作外联许可。”
+- “只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。”
 
 ## 为什么选择本 MCP
 
 | 关注点 | 处理方式 | 用户价值 |
 | --- | --- | --- |
-| 明确范围 | 单一调研领域的只读工具 | 工具集合小且可检查 |
-| 控制费用 | 每次请求前查价 | 对每次付费调用作明确决定 |
-| 可追溯证据 | 保留原记录与样本边界 | 便于复核比较与简报 |
-| 灵活交付 | 客户端模型分析和写作 | 使用自己的模型及文件工具 |
+| 验证指定邮箱 | 使用 `verify_email`，按当前契约提供 `email` | 保留验证不确定性而不编造可投递性 |
+| 检查临时邮箱标志 | 使用 `check_disposable_email`，按当前契约提供 `email` | 区分临时邮箱信号与投递状态 |
+| 校验电话格式 | 使用 `validate_phone_format`，按当前契约提供 `request` | 规范电话格式而不暗示实时接通验证 |
 
 ## 可以构建与交付什么
 
 | 场景 | 客户端执行方式 | 交付物 |
 | --- | --- | --- |
-| 来源采集 | 选择相关工具并读取受控样本 | 带链接的证据表 |
-| 对比研究 | 对齐记录对象及范围 | 比较表与缺失字段 |
-| 证据简报 | 使用 `evidence_brief` 分析已有输出 | Markdown 简报及后续问题 |
+| 完成本次领域研究 | 检查用户提供的邮箱和电话记录的数据质量。 | 区分验证、临时邮箱标志与号码格式的联系人质量表。 |
+| 复核记录差异 | 不把格式正确解释为电话可接通，也不把邮箱状态当作外联许可。 | 指定联系方式  /  检查类型  /  返回状态  /  未知 / catch-all  /  来源时间  /  后续处理 |
+| 形成下一步行动 | 保留验证不确定性而不编造可投递性；区分临时邮箱信号与投递状态；规范电话格式而不暗示实时接通验证 | 有来源的观察、反例和待核查项 |
 
 ## 工具参考
 
@@ -116,15 +118,27 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `verify_email` | `email` (string, required); `max_cost_usd` (string, optional); `allow_fallback` (boolean, optional, default true); `max_total_cost_usd` (positive USD decimal string, optional) | Verify an email address | `email`, `status`, `catchAll`, `disposable`, `domain`, `score`, `certainty`；字段取决于接口，部分字段可能缺失。 |
-| `check_disposable_email` | `email` (string, required) | Check disposable email | `is_disposable_email`, `is_free_email`；字段取决于接口，部分字段可能缺失。 |
-| `validate_phone_format` | `request` (object, required) | Validate phone formatting | `detected_telephone_number`, `formatted_telephone_number`, `telephone_number_type`, `original_network_details`；字段取决于接口，部分字段可能缺失。 |
+| `verify_email` | `email` (string, required); `max_cost_usd` (string, optional); `allow_fallback` (boolean, optional, default true); `max_total_cost_usd` (positive USD decimal string, optional) | 验证指定邮箱 | `email`, `status`, `catchAll`, `disposable`, `domain`, `score`, `certainty`；字段取决于接口，部分字段可能缺失。 |
+| `check_disposable_email` | `email` (string, required) | 检查临时邮箱标志 | `is_disposable_email`, `is_free_email`；字段取决于接口，部分字段可能缺失。 |
+| `validate_phone_format` | `request` (object, required) | 校验电话格式 | `detected_telephone_number`, `formatted_telephone_number`, `telephone_number_type`, `original_network_details`；字段取决于接口，部分字段可能缺失。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 
-只核验用户提供的联系方式，不发现联系人或发消息。一次性邮箱标记与可投递性分开，电话格式与实时可达性分开；未知和catch-all保持未确定。
+只核验用户提供的联系方式，不发现联系人或发消息。一次性邮箱标记与可投递性分开，电话格式与实时可达性分开；未知和 catch-all 保持未确定。
 
-validate_phone_format的request.telephone_number仅接受不带+的数字；国内格式需request.input_format指定ISO3国家码，request.output_format可为E164、PLUS_E164、NATIONAL或ISO3国家格式。verify_email可传max_cost_usd，运行时还提供allow_fallback（布尔，默认true）和max_total_cost_usd（正USD十进制字符串，最多6位小数）。get_tool_info同时检查主备报价。仅确认安全且未收费的失败可回退一次；超时、状态未知或成功空结果均不切换。主备字段与状态词可能不同。
+validate_phone_format 的 request.telephone_number 仅接受不带+的数字；国内格式需 request.input_format 指定 ISO3 国家码，request.output_format 可为 E164、PLUS_E164、NATIONAL 或 ISO3 国家格式。verify_email 可传 max_cost_usd，运行时还提供 allow_fallback（布尔，默认 true）和 max_total_cost_usd（正 USD 十进制字符串，最多6 位小数）。get_tool_info 同时检查主备报价。仅确认安全且未收费的失败可回退一次；超时、状态未知或成功空结果均不切换。主备字段与状态词可能不同。
+
+#### 嵌套请求结构
+
+字段路径表示实际嵌套位置，不应改成顶层参数。数组使用 `[]` 表示元素；必填性按所属对象判断，其他条件以当前 `get_tool_info` 为准。
+
+**validate_phone_format**
+
+| 嵌套字段 | 必填性 | 类型 / 约束 |
+| --- | --- | --- |
+| `request.input_format` | 可选 | string |
+| `request.output_format` | 可选 | string |
+| `request.telephone_number` | 所属对象内必填 | string; ^[0-9]+$ (长度 1–…) |
 
 ### 免费辅助工具
 
@@ -136,56 +150,66 @@ validate_phone_format的request.telephone_number仅接受不带+的数字；国�
 
 ## 内置工作流指南
 
-`get_workflow` 返回客户端使用的说明和模板，本身不调用数据、模型，也不直接生成报告。
+get_workflow 返回供客户端使用的说明，本身不调用数据或模型。英文指南传 language: "en"。
 
 | 指南 ID | 适用任务 | 内容 |
 | --- | --- | --- |
-| `research` | 规划和收集样本 | 工具选择、标识核对与证据表 |
-| `evidence_brief` | 根据已有记录撰写简报 | 来源、发现、缺口与后续问题 |
+| research | 检查用户提供的邮箱和电话记录的数据质量。 | 分别检查指定邮箱的验证状态和临时邮箱标志。电话格式使用不带加号的数字，国内号码需提供文档规定的国家格式；保留未知和 catch-all 结果。 |
+| evidence_brief | 区分验证、临时邮箱标志与号码格式的联系人质量表。 | 指定联系方式  /  检查类型  /  返回状态  /  未知 / catch-all  /  来源时间  /  后续处理 |
 
 ### 可选 companion Skill
 
-[领域 Skill](../skills/contact-hygiene/SKILL.md) 包含相同双语指南；仅在客户端支持 Skill 时安装该目录。不安装仍可使用 MCP 内置指南。
+[领域 Skill](../skills/contact-hygiene/SKILL.md) 包含相同双语指南。仅在客户端支持 Skill 时安装；不安装仍可使用 MCP 指南。
 
 ## 完整示例
 
-**提示词：**“核验我提供的邮箱及一次性邮箱标记；用不带+的国际号码数字校验电话，保留未知和catch-all结果。”
+**提示词：**“检查我提供的邮箱并规范电话格式，不发送任何消息。”
 
-1. 加载 `research`，明确问题、标识和预算。
-2. 通过 `get_tool_info` 检查每个目标数据工具。
-3. 执行已批准的独立请求，检查真实结果后再复用标识。
-4. 保留来源和未知字段，使用 `evidence_brief` 整理观察与假设。
-5. 客户端具备文件工具时再导出 Markdown 或 CSV。
+**客户端执行方式：**
+
+1. 加载 research，明确对象、范围和预算，选择实际需要的工具：`verify_email`, `check_disposable_email`, `validate_phone_format`。
+2. 通过 get_tool_info 核对当前 Schema 和价格。只有标识与必填字段齐全时才发起已获授权的调用；不要编造标识或自动追加页面。
+3. 分别检查指定邮箱的验证状态和临时邮箱标志。电话格式使用不带加号的数字，国内号码需提供文档规定的国家格式；保留未知和 catch-all 结果。
+4. 按以下列保留证据：指定联系方式 | 检查类型 | 返回状态 | 未知 / catch-all | 来源时间 | 后续处理。缺失字段标未知。
+5. 加载 evidence_brief，完成区分验证、临时邮箱标志与号码格式的联系人质量表。客户端具备文件工具时再导出 Markdown / CSV。
 
 ## 常见问题
 
+### 这个包适合解决什么问题？
+
+检查用户提供的邮箱和电话记录的数据质量。 分别检查指定邮箱的验证状态和临时邮箱标志。电话格式使用不带加号的数字，国内号码需提供文档规定的国家格式；保留未知和 catch-all 结果。
+
+### 应保留哪些证据？
+
+指定联系方式 | 检查类型 | 返回状态 | 未知 / catch-all | 来源时间 | 后续处理。区分验证、临时邮箱标志与号码格式的联系人质量表。
+
+### 有哪些领域范围限制？
+
+只核验用户提供的联系方式，不发现联系人或发消息。一次性邮箱标记与可投递性分开，电话格式与实时可达性分开；未知和 catch-all 保持未确定。
+
 ### 使用费用是多少？
 
-Apache-2.0 软件包免费，3 个辅助工具免费免 Key；3 个数据工具按 OpenAny 当前 API 定价计费。调用前用 `get_tool_info` 查价，客户端模型费用另计。
+Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 个数据工具按 OpenAny 当前价格计费，调用前通过 get_tool_info 查看。客户端模型费用另计。
 
-### 支持 Cursor、Claude Desktop 和 Claude Code 吗？
+### 需要目标平台账号或 Cookie 吗？
 
-支持标准本地 stdio MCP。上述 JSON 适用于采用 mcpServers 格式的宿主，其他客户端使用各自设置注册相同启动命令。
+本包的数据调用使用 OPENANY_API_KEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。
 
-### 无 Key 可以体验吗？
+### 支持哪些客户端，无 Key 能做什么？
 
-可以，三个辅助工具可读取参数、指南和能力候选；数据请求需要 OPENANY_API_KEY。
+支持标准本地 stdio MCP。配置 JSON 适用于采用 mcpServers 的宿主；其他客户端注册相同命令。无 Key 时可查看工具信息、读取指南和发现相关能力。
 
-### MCP 会直接撰写最终报告吗？
+### 可以把缺失字段当作零，或推断全量结果吗？
 
-报告由客户端 Agent 撰写。get_workflow 提供指南和模板，数据工具提供证据。
+不能。保留对象、来源、筛选和采样范围；缺失值标未知，结果不代表未采集到的记录。
 
-### 会自动分页或重试吗？
+### 谁负责报告与文件导出？
 
-分页由客户端控制；邮箱验证可在确认安全且未收费的失败后最多回退一次。成功、空结果及执行或收费不明都不触发备用。
+客户端 Agent 负责分析和写作，导出 Markdown / CSV 需要其文件工具。MCP 返回数据和指南，不直接生成报告。包外能力可通过 search_openany_capabilities 或 OpenAny 通用 MCP 查找。
 
-### 缺少能力怎么办？
+### 超时或执行状态不明怎么办？
 
-使用 search_openany_capabilities 或连接 [OpenAny 通用 MCP](https://mcp.openany.si/)。目录发现不会自动调用或安装另一个服务。
-
-### 超时如何处理？
-
-保留请求 ID，先核对原请求再决定下一次调用；缺少最终响应不代表未收费。
+保留原请求 ID，先核查结果再决定后续调用；未收到最终结果不代表未收费，不自动重放未知请求。
 
 ## 错误处理与重试
 
@@ -198,7 +222,7 @@ Apache-2.0 软件包免费，3 个辅助工具免费免 Key；3 个数据工具�
 ## 范围、数据与计费
 
 - **执行和计费：**逐次检查并执行；空结果也可能按所选规则收费。
-- **采样边界：**只核验用户提供的联系方式，不发现联系人或发消息。一次性邮箱标记与可投递性分开，电话格式与实时可达性分开；未知和catch-all保持未确定。
+- **采样边界：**只核验用户提供的联系方式，不发现联系人或发消息。一次性邮箱标记与可投递性分开，电话格式与实时可达性分开；未知和 catch-all 保持未确定。
 - **报告规范：**区分原始数据、观察、假设与草稿；缺失事实标未知。
 - **网络和隐私：**服务在本地运行，目录查询和业务输入会发送到 OpenAny。
 

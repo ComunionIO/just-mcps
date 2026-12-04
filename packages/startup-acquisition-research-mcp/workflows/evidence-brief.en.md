@@ -1,17 +1,19 @@
-# Startup Acquisition Research: evidence brief
+# startup-acquisition-research-mcp: evidence brief
 
-Use the available outputs of `search_businesses`, `get_acquisition_listing`. Start from collected evidence and ask before spending beyond the agreed scope. No additional request is required to write this brief.
+Write from collected outputs of `search_businesses`, `get_acquisition_listing` or supplied records. Do not fetch again merely to write.
 
 ## Deliverable
 
-1. Research question, platform/region, collection date and sample coverage.
-2. A table of sources and observed values, retaining identifiers and missing fields.
-3. Three to five observations, each linked to evidence. Separate hypotheses from observed facts.
-4. Limitations and unresolved questions. Avoid population estimates from small samples.
-5. Suggested next steps and the precise additional data needed, if any.
+A listing comparison with seller claims and due-diligence questions.
 
-If drafting content, use confirmed product facts and write original material; sampled opinions are not verified product claims. The client controls writing and local exports.
+## Contents
 
-## Domain limits
+1. Research question: Build a research shortlist from business-acquisition listings.
+2. Method and coverage: Search available business listings, confirm listing identity, and inspect chosen detail records. Attribute financial and operating claims to their sources. State which checks ran and which were skipped.
+3. Evidence table: Listing ID / URL | Business context | Seller claim | Available date | Evidence gap | Follow-up.
+4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
+5. The client writes original prose and exports Markdown/CSV only with its file tools.
 
-Research website and company-for-sale listings. Separate asking price, reported revenue, profit, period and seller claims. Discovery and exact/explicitly latest acquisition listings are separate tools; no valuation certification, negotiation or purchase.
+## Scope
+
+ Research website and company-for-sale listings. Separate asking price, reported revenue, profit, period and seller claims. Discovery and exact/explicitly latest acquisition listings are separate tools; no valuation certification, negotiation or purchase.

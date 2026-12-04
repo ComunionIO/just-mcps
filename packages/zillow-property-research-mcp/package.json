@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/zillow-property-research-mcp",
   "version": "0.1.0",
-  "description": "Research Zillow property listings and available property details. Powered by OpenAny.",
+  "description": "Research Zillow property listings and available property details. Bilingual MCP guides for property researchers and housing analysts; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,14 +28,21 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "ai-agents",
     "zillow",
     "real-estate",
     "property-research",
     "housing",
-    "mcp",
-    "mcp-server",
-    "model-context-protocol",
-    "openany"
+    "housing-research",
+    "property-listings",
+    "rental-research",
+    "real-estate-data",
+    "claude",
+    "cursor"
   ],
   "repository": {
     "type": "git",

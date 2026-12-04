@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/course-catalog-research-mcp",
   "version": "0.1.0",
-  "description": "Research public course catalogues and available course details. Powered by OpenAny.",
+  "description": "Research public course catalogues and available course details. Bilingual MCP guides for learning planners and course researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,17 +28,19 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "course-search",
-    "udemy",
-    "coursera",
-    "learning-research",
     "mcp",
     "mcp-server",
     "model-context-protocol",
     "openany",
     "ai-agents",
+    "course-search",
+    "udemy",
+    "coursera",
+    "learning-research",
     "claude",
-    "cursor"
+    "cursor",
+    "course-discovery",
+    "course-comparison"
   ],
   "repository": {
     "type": "git",

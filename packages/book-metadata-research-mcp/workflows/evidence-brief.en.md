@@ -1,17 +1,19 @@
-# Book Metadata Research: evidence brief
+# book-metadata-research-mcp: evidence brief
 
-Use the available outputs of `search_books`, `get_book_by_isbn`, `get_edition`. Start from collected evidence and ask before spending beyond the agreed scope. No additional request is required to write this brief.
+Write from collected outputs of `search_books`, `get_book_by_isbn`, `get_edition` or supplied records. Do not fetch again merely to write.
 
 ## Deliverable
 
-1. Research question, platform/region, collection date and sample coverage.
-2. A table of sources and observed values, retaining identifiers and missing fields.
-3. Three to five observations, each linked to evidence. Separate hypotheses from observed facts.
-4. Limitations and unresolved questions. Avoid population estimates from small samples.
-5. Suggested next steps and the precise additional data needed, if any.
+An edition-aware bibliography with source links and unresolved matches.
 
-If drafting content, use confirmed product facts and write original material; sampled opinions are not verified product claims. The client controls writing and local exports.
+## Contents
 
-## Domain limits
+1. Research question: Research a book's works, editions and ISBN-specific metadata.
+2. Method and coverage: Search bibliographic candidates, confirm whether an identifier denotes a work or edition, and inspect ISBN/edition records separately. Preserve language, publisher and publication dates. State which checks ran and which were skipped.
+3. Evidence table: Work / edition / ISBN | Author | Language | Publisher / date | Source | Match confidence.
+4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
+5. The client writes original prose and exports Markdown/CSV only with its file tools.
 
-Bibliographic discovery, ISBN lookup and edition IDs identify different levels of a work. Distinguish work, edition, author and publication date; this package does not download or reproduce full books.
+## Scope
+
+ Bibliographic discovery, ISBN lookup and edition IDs identify different levels of a work. Distinguish work, edition, author and publication date; this package does not download or reproduce full books.

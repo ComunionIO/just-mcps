@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/academic-paper-research-mcp",
   "version": "0.1.0",
-  "description": "Research scholarly paper metadata, references, public peer reviews and research-data records for sourced literature briefs. Powered by OpenAny.",
+  "description": "Research scholarly paper metadata, references, public peer reviews and research-data records for sourced literature briefs. Bilingual MCP guides for researchers and literature-review teams; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,6 +28,11 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "ai-agents",
     "paper-research",
     "literature-review",
     "arxiv",
@@ -36,10 +41,11 @@
     "zenodo",
     "research-data",
     "doi",
-    "mcp",
-    "mcp-server",
-    "model-context-protocol",
-    "openany"
+    "academic-research",
+    "citations",
+    "peer-review",
+    "claude",
+    "cursor"
   ],
   "repository": {
     "type": "git",

@@ -1,17 +1,19 @@
-# Github Repository Research: evidence brief
+# github-repository-research-mcp: evidence brief
 
-Use the available outputs of `get_repository`, `list_trending_repositories`, `list_user_repositories`. Start from collected evidence and ask before spending beyond the agreed scope. No additional request is required to write this brief.
+Write from collected outputs of `get_repository`, `list_trending_repositories`, `list_user_repositories` or supplied records. Do not fetch again merely to write.
 
 ## Deliverable
 
-1. Research question, platform/region, collection date and sample coverage.
-2. A table of sources and observed values, retaining identifiers and missing fields.
-3. Three to five observations, each linked to evidence. Separate hypotheses from observed facts.
-4. Limitations and unresolved questions. Avoid population estimates from small samples.
-5. Suggested next steps and the precise additional data needed, if any.
+A repository shortlist with source metadata and evaluation gaps.
 
-If drafting content, use confirmed product facts and write original material; sampled opinions are not verified product claims. The client controls writing and local exports.
+## Contents
 
-## Domain limits
+1. Research question: Compare public GitHub repositories and their available activity metadata.
+2. Method and coverage: Read exact repository URLs, inspect trending samples or a known user's repositories as separate operations. Preserve collection time and identity when interpreting activity. State which checks ran and which were skipped.
+3. Evidence table: Repository URL | Owner | Observation date | Activity metadata | Source | Open evaluation.
+4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
+5. The client writes original prose and exports Markdown/CSV only with its file tools.
 
-Read a known public repository, a dated trending sample or a user's repository page. Repository URLs, owners and pagination remain distinct. Stars and trending rank are not downloads, quality, security or adoption proof.
+## Scope
+
+ Read a known public repository, a dated trending sample or a user's repository page. Repository URLs, owners and pagination remain distinct. Stars and trending rank are not downloads, quality, security or adoption proof.

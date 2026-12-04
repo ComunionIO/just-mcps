@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/wikipedia-source-research-mcp",
   "version": "0.1.0",
-  "description": "Research Wikipedia articles and available reference links for background briefs. Powered by OpenAny.",
+  "description": "Research Wikipedia articles and available reference links for background briefs. Bilingual MCP guides for editors and reference researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,17 +28,20 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "wikipedia",
-    "encyclopedia",
-    "background-research",
-    "source-research",
     "mcp",
     "mcp-server",
     "model-context-protocol",
     "openany",
     "ai-agents",
+    "wikipedia",
+    "encyclopedia",
+    "background-research",
+    "source-research",
     "claude",
-    "cursor"
+    "cursor",
+    "reference-research",
+    "external-links",
+    "source-discovery"
   ],
   "repository": {
     "type": "git",

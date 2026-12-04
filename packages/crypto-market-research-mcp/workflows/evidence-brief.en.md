@@ -1,17 +1,19 @@
-# Crypto Market Research: evidence brief
+# crypto-market-research-mcp: evidence brief
 
-Use the available outputs of `list_coin_markets`, `get_coin`, `get_coin_chart`. Start from collected evidence and ask before spending beyond the agreed scope. No additional request is required to write this brief.
+Write from collected outputs of `list_coin_markets`, `get_coin`, `get_coin_chart` or supplied records. Do not fetch again merely to write.
 
 ## Deliverable
 
-1. Research question, platform/region, collection date and sample coverage.
-2. A table of sources and observed values, retaining identifiers and missing fields.
-3. Three to five observations, each linked to evidence. Separate hypotheses from observed facts.
-4. Limitations and unresolved questions. Avoid population estimates from small samples.
-5. Suggested next steps and the precise additional data needed, if any.
+An asset comparison with identifiers, quote currency, historical scope and missing values.
 
-If drafting content, use confirmed product facts and write original material; sampled opinions are not verified product claims. The client controls writing and local exports.
+## Contents
 
-## Domain limits
+1. Research question: Compare market observations for identified crypto assets in one quote currency.
+2. Method and coverage: Confirm coin IDs, select vs_currency and the requested chart period, then keep market lists, asset metadata and chart observations separate. Retain collection time and quote-currency units. State which checks ran and which were skipped.
+3. Evidence table: Coin ID | Quote currency | Observation / collection time | Market or chart scope | Values | Missing fields.
+4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
+5. The client writes original prose and exports Markdown/CSV only with its file tools.
 
-Market lists, coin metadata and chart observations are separate operations. Match asset IDs, quote currency, time and exchange coverage. No trading, investment recommendation or return guarantee is included.
+## Scope
+
+ Market lists, coin metadata and chart observations are separate operations. Match asset IDs, quote currency, time and exchange coverage. No trading, investment recommendation or return guarantee is included.

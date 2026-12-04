@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/3d-print-model-research-mcp",
   "version": "0.1.0",
-  "description": "Research physical-print examples and available metadata for known 3D-print models. Powered by OpenAny.",
+  "description": "Research physical-print examples and available metadata for known 3D-print models. Bilingual MCP guides for 3D-print researchers and makers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,18 +28,20 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "3d-printing",
-    "thingiverse",
-    "makerworld",
-    "print-examples",
-    "model-metadata",
     "mcp",
     "mcp-server",
     "model-context-protocol",
     "openany",
     "ai-agents",
+    "3d-printing",
+    "thingiverse",
+    "makerworld",
+    "print-examples",
+    "model-metadata",
     "claude",
-    "cursor"
+    "cursor",
+    "model-research",
+    "print-makes"
   ],
   "repository": {
     "type": "git",

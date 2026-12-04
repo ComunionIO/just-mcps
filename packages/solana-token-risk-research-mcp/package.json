@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/solana-token-risk-research-mcp",
   "version": "0.1.0",
-  "description": "Research Solana token-security flags and available token risk reports. Powered by OpenAny.",
+  "description": "Research Solana token-security flags and available token risk reports. Bilingual MCP guides for Solana data researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,17 +28,20 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "solana",
-    "token-security",
-    "contract-research",
-    "risk-reports",
     "mcp",
     "mcp-server",
     "model-context-protocol",
     "openany",
     "ai-agents",
+    "solana",
+    "token-security",
+    "contract-research",
+    "risk-reports",
     "claude",
-    "cursor"
+    "cursor",
+    "token-research",
+    "mint-analysis",
+    "risk-signals"
   ],
   "repository": {
     "type": "git",

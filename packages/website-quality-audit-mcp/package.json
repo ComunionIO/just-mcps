@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/website-quality-audit-mcp",
   "version": "0.1.0",
-  "description": "Discover sitemap URLs and inspect individual pages with technical and Lighthouse audit data. Powered by OpenAny.",
+  "description": "Discover sitemap URLs and inspect individual pages with technical and Lighthouse audit data. Bilingual MCP guides for website owners and technical SEO teams; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,20 +28,22 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "ai-agents",
     "website-audit",
     "lighthouse",
     "technical-seo",
     "sitemap",
     "web-performance",
-    "mcp",
-    "mcp-server",
-    "model-context-protocol",
-    "openany",
     "claude",
     "cursor",
     "page-audit",
     "lighthouse-audit",
-    "ai-agents"
+    "page-performance",
+    "sitemap-discovery"
   ],
   "repository": {
     "type": "git",

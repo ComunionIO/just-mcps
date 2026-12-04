@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/stackoverflow-question-research-mcp",
   "version": "0.1.0",
-  "description": "Search Stack Overflow questions by tag for sourced technical problem research. Powered by OpenAny.",
+  "description": "Search Stack Overflow questions by tag for sourced technical problem research. Bilingual MCP guides for developers and technical-support researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,17 +28,19 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "stackoverflow",
-    "question-search",
-    "technical-research",
-    "developer-tools",
     "mcp",
     "mcp-server",
     "model-context-protocol",
     "openany",
     "ai-agents",
+    "stackoverflow",
+    "question-search",
+    "technical-research",
+    "developer-tools",
     "claude",
-    "cursor"
+    "cursor",
+    "error-research",
+    "developer-support"
   ],
   "repository": {
     "type": "git",

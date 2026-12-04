@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/book-metadata-research-mcp",
   "version": "0.1.0",
-  "description": "Research book metadata, editions and available public-domain catalogues. Powered by OpenAny.",
+  "description": "Research book metadata, editions and available public-domain catalogues. Bilingual MCP guides for book researchers and librarians; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,17 +28,20 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "books",
-    "isbn",
-    "book-research",
-    "public-domain",
     "mcp",
     "mcp-server",
     "model-context-protocol",
     "openany",
     "ai-agents",
+    "books",
+    "isbn",
+    "book-research",
+    "public-domain",
     "claude",
-    "cursor"
+    "cursor",
+    "bibliography",
+    "edition-research",
+    "book-metadata"
   ],
   "repository": {
     "type": "git",

@@ -1,17 +1,19 @@
-# Crowdfunding Project Research: evidence brief
+# crowdfunding-project-research-mcp: evidence brief
 
-Use the available outputs of `search_projects`, `list_project_updates`. Start from collected evidence and ask before spending beyond the agreed scope. No additional request is required to write this brief.
+Write from collected outputs of `search_projects`, `list_project_updates` or supplied records. Do not fetch again merely to write.
 
 ## Deliverable
 
-1. Research question, platform/region, collection date and sample coverage.
-2. A table of sources and observed values, retaining identifiers and missing fields.
-3. Three to five observations, each linked to evidence. Separate hypotheses from observed facts.
-4. Limitations and unresolved questions. Avoid population estimates from small samples.
-5. Suggested next steps and the precise additional data needed, if any.
+A campaign brief with dated updates and unresolved delivery questions.
 
-If drafting content, use confirmed product facts and write original material; sampled opinions are not verified product claims. The client controls writing and local exports.
+## Contents
 
-## Domain limits
+1. Research question: Research crowdfunding project records and their published updates.
+2. Method and coverage: Search projects, confirm actual project IDs, then inspect their update lists. Separate campaign claims, funding observations and evidence of delivery. State which checks ran and which were skipped.
+3. Evidence table: Project ID / source | Campaign claim | Funding observation | Update date | Delivery evidence | Questions.
+4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
+5. The client writes original prose and exports Markdown/CSV only with its file tools.
 
-Research crowdfunding discovery and public project updates. Project slug, funding target, pledged amount, campaign state and update date remain distinct; sample pledges do not establish future delivery or investment returns.
+## Scope
+
+ Research crowdfunding discovery and public project updates. Project slug, funding target, pledged amount, campaign state and update date remain distinct; sample pledges do not establish future delivery or investment returns.

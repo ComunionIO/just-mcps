@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/aliexpress-product-research-mcp",
   "version": "0.1.0",
-  "description": "Research AliExpress product search results and available product information. Powered by OpenAny.",
+  "description": "Research AliExpress product search results and available product information. Bilingual MCP guides for cross-border product researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,13 +28,20 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "aliexpress",
-    "aliexpress-mcp",
-    "product-research",
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany"
+    "openany",
+    "ai-agents",
+    "aliexpress",
+    "aliexpress-mcp",
+    "product-research",
+    "速卖通",
+    "cross-border-ecommerce",
+    "product-comparison",
+    "sourcing",
+    "claude",
+    "cursor"
   ],
   "repository": {
     "type": "git",

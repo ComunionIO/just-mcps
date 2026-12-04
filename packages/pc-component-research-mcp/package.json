@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/pc-component-research-mcp",
   "version": "0.1.0",
-  "description": "Research PC component listings and available specification information. Powered by OpenAny.",
+  "description": "Research PC component listings and available specification information. Bilingual MCP guides for PC-component researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,17 +28,18 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "pcpartpicker",
-    "pc-components",
-    "hardware-research",
-    "pc-building",
     "mcp",
     "mcp-server",
     "model-context-protocol",
     "openany",
     "ai-agents",
+    "pcpartpicker",
+    "pc-components",
+    "hardware-research",
+    "pc-building",
     "claude",
-    "cursor"
+    "cursor",
+    "component-specifications"
   ],
   "repository": {
     "type": "git",

@@ -1,17 +1,19 @@
-# Vehicle Research: evidence brief
+# vehicle-research-mcp: evidence brief
 
-Use the available outputs of `search_vehicles`, `get_vehicle`, `decode_vin`, `list_vehicle_models`, `search_parts`. Start from collected evidence and ask before spending beyond the agreed scope. No additional request is required to write this brief.
+Write from collected outputs of `search_vehicles`, `get_vehicle`, `decode_vin`, `list_vehicle_models`, `search_parts` or supplied records. Do not fetch again merely to write.
 
 ## Deliverable
 
-1. Research question, platform/region, collection date and sample coverage.
-2. A table of sources and observed values, retaining identifiers and missing fields.
-3. Three to five observations, each linked to evidence. Separate hypotheses from observed facts.
-4. Limitations and unresolved questions. Avoid population estimates from small samples.
-5. Suggested next steps and the precise additional data needed, if any.
+A vehicle evidence shortlist with specification and fitment questions.
 
-If drafting content, use confirmed product facts and write original material; sampled opinions are not verified product claims. The client controls writing and local exports.
+## Contents
 
-## Domain limits
+1. Research question: Compare vehicle listings and supplied VIN or parts references.
+2. Method and coverage: Inspect listings, VIN metadata, model directories and parts searches as distinct tasks. Preserve model year, trim, market and units; VIN decoding is not accident/ownership verification. State which checks ran and which were skipped.
+3. Evidence table: Listing / VIN | Market / model year / trim | Units | Source date | Observed fact | Verification gap.
+4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
+5. The client writes original prose and exports Markdown/CSV only with its file tools.
 
-Vehicle listing searches, an exact or explicitly latest vehicle listing, VIN decoding, model directories and parts searches are separate operations. Preserve market, model year, trim and units. VIN metadata is not ownership/accident verification, and a parts search does not establish vehicle fitment.
+## Scope
+
+ Vehicle listing searches, an exact or explicitly latest vehicle listing, VIN decoding, model directories and parts searches are separate operations. Preserve market, model year, trim and units. VIN metadata is not ownership/accident verification, and a parts search does not establish vehicle fitment.

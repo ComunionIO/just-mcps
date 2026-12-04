@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/collectibles-price-research-mcp",
   "version": "0.1.0",
-  "description": "Research collectible and trading-card metadata with available price observations. Powered by OpenAny.",
+  "description": "Research collectible and trading-card metadata with available price observations. Bilingual MCP guides for collectible and trading-card researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,17 +28,19 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "collectibles",
-    "trading-cards",
-    "pricecharting",
-    "price-research",
     "mcp",
     "mcp-server",
     "model-context-protocol",
     "openany",
     "ai-agents",
+    "collectibles",
+    "trading-cards",
+    "pricecharting",
+    "price-research",
     "claude",
-    "cursor"
+    "cursor",
+    "price-observations",
+    "edition-research"
   ],
   "repository": {
     "type": "git",

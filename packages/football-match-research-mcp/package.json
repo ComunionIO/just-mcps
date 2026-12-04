@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/football-match-research-mcp",
   "version": "0.1.0",
-  "description": "Research football fixtures and available team or match statistics. Powered by OpenAny.",
+  "description": "Research football fixtures and available team or match statistics. Bilingual MCP guides for sports editors and football-data researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,17 +28,19 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "football",
-    "soccer",
-    "fotmob",
-    "match-research",
     "mcp",
     "mcp-server",
     "model-context-protocol",
     "openany",
     "ai-agents",
+    "football",
+    "soccer",
+    "fotmob",
+    "match-research",
     "claude",
-    "cursor"
+    "cursor",
+    "football-data",
+    "fixtures"
   ],
   "repository": {
     "type": "git",

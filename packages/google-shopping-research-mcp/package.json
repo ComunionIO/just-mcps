@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/google-shopping-research-mcp",
   "version": "0.1.0",
-  "description": "Research Google Shopping product offers for sourced shopping comparisons. Powered by OpenAny.",
+  "description": "Research Google Shopping product offers for sourced shopping comparisons. Bilingual MCP guides for retail price researchers and ecommerce teams; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,17 +28,20 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "google-shopping",
-    "shopping-mcp",
-    "price-comparison",
-    "product-research",
     "mcp",
     "mcp-server",
     "model-context-protocol",
     "openany",
     "ai-agents",
+    "google-shopping",
+    "shopping-mcp",
+    "price-comparison",
+    "product-research",
     "claude",
-    "cursor"
+    "cursor",
+    "offer-comparison",
+    "retail-price-research",
+    "shopping-search"
   ],
   "repository": {
     "type": "git",

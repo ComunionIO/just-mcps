@@ -1,23 +1,30 @@
-# Prediction Market Research: research
+# prediction-market-research-mcp: domain research
 
-1. Clarify the question, supplied identifiers, marketplace or jurisdiction, dates, sample limits and spending cap.
-2. Inspect the relevant tools: `get_market`, `list_markets`, `get_order_books`. Select only the calls needed for this question.
-3. Run the discovery tool when available, or ask for the exact identifier required by a lookup. Inspect actual records before reusing an ID or URL. Never substitute account, content and product identifiers for one another.
-4. Request one page or record at a time. Carry a cursor only into the same tool and query context. Do not infer additional input parameters from response metadata.
-5. Compare like-for-like records. Keep source links, dates, sample counts and unavailable fields. Use supplied materials without new calls when the user requests it.
-6. Produce a sourced comparison table and an observation-led brief. The client model performs all analysis and writes local CSV/Markdown only when it has file tools.
+## Task
 
-## Evidence table
+Research a prediction market and its available order-book observations.
 
-| Record / source link | Identifier | Collected / source date | Observed facts | Missing fields | Research implication |
-| --- | --- | --- | --- | --- | --- |
+## Method
+
+Confirm market identity and outcomes, then use actual clobTokenIds for order-book requests. Preserve outcome mapping, observation time and settlement context.
+
+1. Establish supplied identifiers, market/time context, required evidence and budget. Relevant tools: `get_market`, `list_markets`, `get_order_books`; not every task needs all of them.
+2. Inspect get_tool_info for current inputs, nested shapes and pricing. Use confirmed or actually returned identifiers rather than matching names by assumption.
+3. Execute only needed, authorized requests. Continue only with a real cursor accepted by that same tool. Reuse supplied materials without fresh calls when sufficient.
+4. Align object, units and filters before interpretation. Mark absent values unknown and separate source records from client inferences.
+
+## Evidence columns
+
+Market ID | Outcome / token ID | Observation time | Order-book scope | Settlement context | Gaps
+
+## Deliverable
+
+An outcome-specific market brief with source identity and liquidity caveats.
 
 ## Stop conditions
 
-Stop on missing required input, an unaffordable quote, an uncertain execution or a mismatched identifier. Do not retry to conceal an empty or partial sample. Request missing inputs or use the general OpenAny catalog for capabilities outside this package.
+Stop on missing required input, mismatched identity, unaffordable cost or uncertain execution/billing. Preserve the original request ID; do not retry to conceal an empty sample.
 
-## Package scope
+## Domain scope
 
-Research prediction-market events, prices and available order-book data.
-
-Market discovery, a known market ID and public order-book token IDs are distinct. Preserve outcomes, market state, bid/ask direction and timestamps; market prices are not calibrated probabilities or investment advice. No orders or bets.
+ Market discovery, a known market ID and public order-book token IDs are distinct. Preserve outcomes, market state, bid/ask direction and timestamps; market prices are not calibrated probabilities or investment advice. No orders or bets.

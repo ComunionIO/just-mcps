@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/gpu-rental-price-research-mcp",
   "version": "0.1.0",
-  "description": "Read GPU rental-price snapshots and historical series for reference compute-budget research. Powered by OpenAny.",
+  "description": "Read GPU rental-price snapshots and historical series for reference compute-budget research. Bilingual MCP guides for compute-budget and infrastructure researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,6 +28,11 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "ai-agents",
     "gpu-pricing",
     "gpu-rental",
     "compute-cost",
@@ -35,16 +40,13 @@
     "h200",
     "b200",
     "b300",
-    "mcp",
-    "mcp-server",
-    "model-context-protocol",
-    "openany",
     "claude",
     "cursor",
     "gpu-price-index",
     "gpu-hour",
     "cloud-compute-pricing",
-    "ai-agents"
+    "compute-budget",
+    "price-index"
   ],
   "repository": {
     "type": "git",

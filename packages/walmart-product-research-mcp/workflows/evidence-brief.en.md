@@ -1,29 +1,19 @@
-# Walmart Product Research: evidence brief
+# walmart-product-research-mcp: evidence brief
 
-Use the available outputs of `search_products`, `get_product`. Start from collected evidence and ask before spending beyond the agreed scope. No additional request is required to write this brief.
+Write from collected outputs of `search_products`, `get_product` or supplied records. Do not fetch again merely to write.
 
 ## Deliverable
 
-1. Research question, platform/region, collection date and sample coverage.
-2. A table of sources and observed values, retaining identifiers and missing fields.
-3. Three to five observations, each linked to evidence. Separate hypotheses from observed facts.
-4. Limitations and unresolved questions. Avoid population estimates from small samples.
-5. Suggested next steps and the precise additional data needed, if any.
+A retail comparison table with product sources, variants and availability caveats.
 
-If drafting content, use confirmed product facts and write original material; sampled opinions are not verified product claims. The client controls writing and local exports.
+## Contents
 
-## Domain limits
+1. Research question: Compare Walmart product listings and available detail records.
+2. Method and coverage: Search a retail keyword, confirm product references and inspect selected details. Keep variants, displayed price and collection date together, including any disclosed detail-backup differences. State which checks ran and which were skipped.
+3. Evidence table: Product ID / URL | Variant | Displayed price | Source date | Availability context.
+4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
+5. The client writes original prose and exports Markdown/CSV only with its file tools.
 
-Search products and read a known product URL. Compare seller, shipping destination, variants and observation time; no review tool or checkout is included.
+## Scope
 
-## Fallback decision
-
-A compatible backup is enabled by default for `get_product`. `get_tool_info` inspects both current contracts and prices. A request makes at most two physical attempts, and switches only after a confirmed safe, uncharged failure. Unknown execution or billing, timeouts, input/authentication errors, and successful empty or partial responses do not switch routes.
-
-| Tool | Supported backup scope |
-| --- | --- |
-| `get_product` | The same Walmart product URL; product identifier is verified and original fields remain route-dependent. |
-
-For these tools only, `allow_fallback` is an optional boolean (default `true`); `max_total_cost_usd` is an optional positive decimal USD string with at most six decimal places. The default total ceiling is the larger inspected route quote. An existing `max_cost_usd` remains a stricter cap. Set `allow_fallback: false` to use only the primary route.
-
-Backup payload layouts and sampling may differ. The response preserves the original source payload and labels the backup sample. Use the presented sample and its stated scope; do not move cursors between routes or treat a different page as equivalent coverage.
+ Search products and read a known product URL. Compare seller, shipping destination, variants and observation time; no review tool or checkout is included.

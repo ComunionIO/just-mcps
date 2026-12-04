@@ -1,19 +1,19 @@
-# TikTok Content Research: evidence brief
+# tiktok-content-research-mcp: evidence brief
 
-Use the available outputs of `get_video_comments`, `search_videos`. Start from collected evidence and ask before spending beyond the agreed scope. No additional request is required to write this brief.
+Write from collected outputs of `get_video_comments`, `search_videos` or supplied records. Do not fetch again merely to write.
 
 ## Deliverable
 
-1. Research question, platform/region, collection date and sample coverage.
-2. A table of sources and observed values, retaining identifiers and missing fields.
-3. Three to five observations, each linked to evidence. Separate hypotheses from observed facts.
-4. Limitations and unresolved questions. Avoid population estimates from small samples.
-5. Suggested next steps and the precise additional data needed, if any.
+A topic reference board with sourced video examples, viewer questions and original-content hypotheses.
 
-If drafting content, use confirmed product facts and write original material; sampled opinions are not verified product claims. The client controls writing and local exports.
+## Contents
 
-## Domain limits
+1. Research question: Research international TikTok video angles and audience questions for a topic.
+2. Method and coverage: Search the topic with the supported region and ordering, verify returned video IDs, and read comments only for selected videos. Keep search and comment samples distinct from TikTok Shop data. State which checks ran and which were skipped.
+3. Evidence table: Video ID / source | Region / ordering | Sample date | Viewer question | Content hypothesis | Coverage.
+4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
+5. The client writes original prose and exports Markdown/CSV only with its file tools.
 
-These tools target international TikTok, with keyword search and video-comment samples only. Video IDs must be verified from actual results. No Shop sales data, transcripts, creator demographics or publishing are included.
+## Scope
 
-Use the returned video URL and exact string ID for comment reads. Search cursors are strings; comment cursors are integers and cannot be interchanged. The search region controls the proxy location, not the origin of every result.
+ These tools target international TikTok, with keyword search and video-comment samples only. Video IDs must be verified from actual results. No Shop sales data, transcripts, creator demographics or publishing are included.

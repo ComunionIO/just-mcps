@@ -1,27 +1,30 @@
-# Taobao Product Research: research
+# taobao-product-research-mcp: domain research
 
-1. Clarify the question, supplied identifiers, marketplace or jurisdiction, dates, sample limits and spending cap.
-2. Inspect the relevant tools: `search_products`, `get_product`, `get_product_reviews`. Select only the calls needed for this question.
-3. Run the discovery tool when available, or ask for the exact identifier required by a lookup. Inspect actual records before reusing an ID or URL. Never substitute account, content and product identifiers for one another.
-4. For `search_products`, provide `query` and optional `page` starting at 1. Use exact returned `item_id` strings for `get_product` and `get_product_reviews`; check product/review identifiers before combining records. Review pagination uses `page`, with optional `order` of `feedbackdate` or `general`. Never pass a search page as a review continuation.
-5. Compare like-for-like records. Keep source links, dates, sample counts and unavailable fields. Use supplied materials without new calls when the user requests it.
-6. Produce a sourced comparison table and an observation-led brief. The client model performs all analysis and writes local CSV/Markdown only when it has file tools.
+## Task
 
-## Evidence table
+Compare Taobao and Tmall product records with available customer feedback.
 
-| Record / source link | Identifier | Collected / source date | Observed facts | Missing fields | Research implication |
-| --- | --- | --- | --- | --- | --- |
+## Method
+
+Search by keyword and page, confirm item IDs, then choose detail or review reads for those items. Keep variants, price dates and review ordering explicit; do not add unsupported search filters.
+
+1. Establish supplied identifiers, market/time context, required evidence and budget. Relevant tools: `search_products`, `get_product`, `get_product_reviews`; not every task needs all of them.
+2. Inspect get_tool_info for current inputs, nested shapes and pricing. Use confirmed or actually returned identifiers rather than matching names by assumption.
+3. Execute only needed, authorized requests. Continue only with a real cursor accepted by that same tool. Reuse supplied materials without fresh calls when sufficient.
+4. Align object, units and filters before interpretation. Mark absent values unknown and separate source records from client inferences.
+
+## Evidence columns
+
+Item ID / URL | Variant | Observed price / date | Review ordering | Feedback evidence | Missing fields
+
+## Deliverable
+
+A product-and-feedback comparison with source links and missing specification notes.
 
 ## Stop conditions
 
-Stop on missing required input, an unaffordable quote, an uncertain execution or a mismatched identifier. Do not retry to conceal an empty or partial sample. Request missing inputs or use the general OpenAny catalog for capabilities outside this package.
+Stop on missing required input, mismatched identity, unaffordable cost or uncertain execution/billing. Preserve the original request ID; do not retry to conceal an empty sample.
 
-## Package scope
+## Domain scope
 
-Research Taobao and Tmall products and available review samples.
-
-Keep product variants, price dates and marketplace context explicit. Review samples do not establish actual sales, return rates or product quality.
-
-## Search and identifier boundaries
-
-Search supports `query` and `page` only. Sorting, price-range and Tmall-only search filters are unavailable; reject those arguments rather than ignoring them. Your client may filter the collected sample, labeling it as sample analysis. Preserve string `item_id` values and source links. Do not substitute a fixture or another product ID when an identifier is missing.
+ Search accepts keyword and page only. Compare prices and variants within the returned sample; sorting, price-range and Tmall-only search filters are unavailable. Keep product variants, price dates and marketplace context explicit. Review samples do not establish actual sales, return rates or product quality.

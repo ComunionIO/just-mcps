@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/china-tender-bid-mcp",
   "version": "0.1.0",
-  "description": "Research Chinese tender participants and company tender or award records for procurement research. Powered by OpenAny.",
+  "description": "Research Chinese tender participants and company tender or award records for procurement research. Bilingual MCP guides for supplier researchers and business-development analysts; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,14 +28,22 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "ai-agents",
     "china-tender",
     "bidding-research",
     "company-research",
     "procurement",
-    "mcp",
-    "mcp-server",
-    "model-context-protocol",
-    "openany"
+    "china-tenders",
+    "招投标",
+    "supplier-research",
+    "company-participation",
+    "procurement-intelligence",
+    "claude",
+    "cursor"
   ],
   "repository": {
     "type": "git",

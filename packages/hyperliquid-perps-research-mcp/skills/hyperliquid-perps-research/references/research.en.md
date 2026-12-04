@@ -1,23 +1,30 @@
-# Hyperliquid Perps Research: research
+# hyperliquid-perps-research-mcp: domain research
 
-1. Clarify the question, supplied identifiers, marketplace or jurisdiction, dates, sample limits and spending cap.
-2. Inspect the relevant tools: `get_perpetual_metadata`, `get_candles`, `get_funding_history`. Select only the calls needed for this question.
-3. Run the discovery tool when available, or ask for the exact identifier required by a lookup. Inspect actual records before reusing an ID or URL. Never substitute account, content and product identifiers for one another.
-4. Request one page or record at a time. Carry a cursor only into the same tool and query context. Do not infer additional input parameters from response metadata.
-5. Compare like-for-like records. Keep source links, dates, sample counts and unavailable fields. Use supplied materials without new calls when the user requests it.
-6. Produce a sourced comparison table and an observation-led brief. The client model performs all analysis and writes local CSV/Markdown only when it has file tools.
+## Task
 
-## Evidence table
+Compare Hyperliquid perpetual metadata, candles and funding observations.
 
-| Record / source link | Identifier | Collected / source date | Observed facts | Missing fields | Research implication |
-| --- | --- | --- | --- | --- | --- |
+## Method
+
+Choose the exact request.type for each tool. Candles use nested req with coin, interval and epoch-millisecond start/end times; funding history uses its own coin and startTime fields.
+
+1. Establish supplied identifiers, market/time context, required evidence and budget. Relevant tools: `get_perpetual_metadata`, `get_candles`, `get_funding_history`; not every task needs all of them.
+2. Inspect get_tool_info for current inputs, nested shapes and pricing. Use confirmed or actually returned identifiers rather than matching names by assumption.
+3. Execute only needed, authorized requests. Continue only with a real cursor accepted by that same tool. Reuse supplied materials without fresh calls when sufficient.
+4. Align object, units and filters before interpretation. Mark absent values unknown and separate source records from client inferences.
+
+## Evidence columns
+
+Coin / dex | Request type | Interval | Epoch-ms range | Observation | Source context
+
+## Deliverable
+
+A symbol-aligned market table with interval and time-unit context.
 
 ## Stop conditions
 
-Stop on missing required input, an unaffordable quote, an uncertain execution or a mismatched identifier. Do not retry to conceal an empty or partial sample. Request missing inputs or use the general OpenAny catalog for capabilities outside this package.
+Stop on missing required input, mismatched identity, unaffordable cost or uncertain execution/billing. Preserve the original request ID; do not retry to conceal an empty sample.
 
-## Package scope
+## Domain scope
 
-Research Hyperliquid perpetual-market metadata, candles and historical funding rates.
-
-Read perpetual-market metadata, candle snapshots and historical funding through their distinct read-only request types. Use epoch milliseconds and verified asset symbols; OHLCV and funding observations are not positions, orders or forecasts.
+ Read perpetual-market metadata, candle snapshots and historical funding through their distinct read-only request types. Use epoch milliseconds and verified asset symbols; OHLCV and funding observations are not positions, orders or forecasts.

@@ -12,13 +12,16 @@
 
 本包包含 5 个只读数据工具和三个免费辅助工具。每个数据工具执行一个独立请求，采样、分页、标识衔接和下一步由客户端决定。
 
-**适合 / 不适合**
+将挂牌、VIN 元数据、车型目录和配件搜索作为独立任务，保留年款、配置、市场与单位；VIN 解码不等于事故或所有权核实。
 
-- 适合指定平台范围内带来源的记录比较。
-- 适合使用 Claude、Cursor 等客户端整理证据表和调研简报。
-- 适合仅分析用户提供的已有结果。
-- 不适合账号运营、发布、购买或隐藏的多请求编排。
-- 不适合用小样本推断全平台统计或承诺未经核实的结果。
+含规格与适配问题的车辆证据清单。
+
+**适合 / 不适合**
+- **适合：**车辆与配件研究人员。
+- **适合：**比较车辆挂牌与指定 VIN 或配件参考。
+- **适合：**不把配件搜索匹配当作车辆适配确认。
+- **适合：**仅分析用户提供的已有材料，保留来源与缺失字段。
+- **不适合：**超出工具表的操作、未开放的筛选，或将返回样本当作完整覆盖；具体领域限制见 FAQ。
 
 ## 目录
 
@@ -75,36 +78,36 @@
 
 ## 核心特性
 
-- 5 个原子数据工具，具体能力见下表。
-- 调用前通过 `get_tool_info` 查看当前参数和价格。
-- 调研与证据简报两套中英文指南。
-- 附带与指南文本同步的可选 companion Skill。
-- 分页、比较及可用的 CSV/Markdown 导出由客户端决定。
-- 通过 OpenAny 通用目录发现包外能力。
+- **搜索车辆挂牌：**通过 `search_vehicles` 独立读取；输入和可用字段见工具参考。
+- **读取车辆详情：**通过 `get_vehicle` 独立读取；输入和可用字段见工具参考。
+- **解析 VIN 元数据：**通过 `decode_vin` 独立读取；输入和可用字段见工具参考。
+- **扩展记录核查：**其余 2 个数据工具见工具表，按研究问题选择。
+- **领域方法：**将挂牌、VIN 元数据、车型目录和配件搜索作为独立任务，保留年款、配置、市场与单位；VIN 解码不等于事故或所有权核实。
+- **一次一决策：**先查当前参数和费用，再决定每个请求；超时或未知状态不自动重放。
+- **双语任务指南：**内置采集和简报指南；客户端使用自己的模型完成分析和可用的本地导出。
 
 ## 示例提示词
 
-- “先加载调研指南，围绕我的问题制定带来源的采样方案，调用前查价。”
-- “比较相关工具返回的记录，保留标识、日期和缺失字段。”
-- “将已有样本整理成证据简报，区分观察和假设。”
-- “仅使用我提供的结果，不新增数据调用，输出比较表。”
+- “比较车辆挂牌与指定 VIN 或配件参考。”
+- “按市场和预算搜索车辆，查看选中挂牌后再比较指定 VIN。”
+- “不把配件搜索匹配当作车辆适配确认。”
+- “只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。”
 
 ## 为什么选择本 MCP
 
 | 关注点 | 处理方式 | 用户价值 |
 | --- | --- | --- |
-| 明确范围 | 单一调研领域的只读工具 | 工具集合小且可检查 |
-| 控制费用 | 每次请求前查价 | 对每次付费调用作明确决定 |
-| 可追溯证据 | 保留原记录与样本边界 | 便于复核比较与简报 |
-| 灵活交付 | 客户端模型分析和写作 | 使用自己的模型及文件工具 |
+| 搜索车辆挂牌 | 使用 `search_vehicles`，按当前契约提供  | 按指定条件发现挂牌 |
+| 读取车辆详情 | 使用 `get_vehicle`，按当前契约提供  | 核查精确车辆标识 |
+| 解析 VIN 元数据 | 使用 `decode_vin`，按当前契约提供 `vin`, `format` | 读取身份元数据而不声称历史认证 |
 
 ## 可以构建与交付什么
 
 | 场景 | 客户端执行方式 | 交付物 |
 | --- | --- | --- |
-| 来源采集 | 选择相关工具并读取受控样本 | 带链接的证据表 |
-| 对比研究 | 对齐记录对象及范围 | 比较表与缺失字段 |
-| 证据简报 | 使用 `evidence_brief` 分析已有输出 | Markdown 简报及后续问题 |
+| 完成本次领域研究 | 比较车辆挂牌与指定 VIN 或配件参考。 | 含规格与适配问题的车辆证据清单。 |
+| 复核记录差异 | 不把配件搜索匹配当作车辆适配确认。 | 挂牌 / VIN  /  市场 / 年款 / 配置  /  单位  /  来源日期  /  观察事实  /  核实缺口 |
+| 形成下一步行动 | 按指定条件发现挂牌；核查精确车辆标识；读取身份元数据而不声称历史认证 | 有来源的观察、反例和待核查项 |
 
 ## 工具参考
 
@@ -116,11 +119,11 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `search_vehicles` | `body_style` (string, optional); `clean_title` (boolean, optional); `condition` (string, optional; used, new, certified); `drive_type` (string, optional); `exterior_color` (string, optional); `fuel` (string, optional); `make` (string, optional); `max_mileage` (integer, optional); `max_price` (integer, optional); `max_year` (integer, optional); `min_price` (integer, optional); `min_year` (integer, optional); `model` (string, optional); `no_accidents` (boolean, optional); `one_owner` (boolean, optional); `output` (string, optional; json); `page` (integer, optional); `radius` (string, optional; 0, 10, 25, 50, 75, 100, 200, 300, 500); `seller_type` (string, optional; dealer, private); `sort` (string, optional; relevance, price_asc, price_desc, mileage_asc, year_desc, year_asc, newest, distance); `transmission` (string, optional); `zip` (string, optional) | Search vehicles | `id`, `make`, `model`, `year`, `price`；字段与完整性取决于实际来源。 |
-| `get_vehicle` | `id` (string, optional); `latest` (boolean, optional); `make` (string, optional); `output` (string, optional; json); `url` (string, optional); `zip` (string, optional) | Get vehicle | `id`, `make`, `model`, `vin`, `url`；字段与完整性取决于实际来源。 |
-| `decode_vin` | `format` (string, required; json); `modelyear` (integer, optional); `vin` (string, required) | Decode vin | `Variable`, `VariableId`；字段与完整性取决于实际来源。 |
-| `list_vehicle_models` | `format` (string, required; json); `make_id` (integer, required); `modelyear` (integer, required); `vehicle_type` (string, required) | List vehicle models | `Make_ID`, `Model_ID`, `Model_Name`, `VehicleTypeName`；字段与完整性取决于实际来源。 |
-| `search_parts` | `facet` (string, optional); `output` (string, optional; json); `query` (string, required) | Search parts | `id`, `brand`, `name`, `url`；字段与完整性取决于实际来源。 |
+| `search_vehicles` | `body_style` (string, optional); `clean_title` (boolean, optional); `condition` (string, optional; used, new, certified); `drive_type` (string, optional); `exterior_color` (string, optional); `fuel` (string, optional); `make` (string, optional); `max_mileage` (integer, optional); `max_price` (integer, optional); `max_year` (integer, optional); `min_price` (integer, optional); `min_year` (integer, optional); `model` (string, optional); `no_accidents` (boolean, optional); `one_owner` (boolean, optional); `output` (string, optional; json); `page` (integer, optional); `radius` (string, optional; 0, 10, 25, 50, 75, 100, 200, 300, 500); `seller_type` (string, optional; dealer, private); `sort` (string, optional; relevance, price_asc, price_desc, mileage_asc, year_desc, year_asc, newest, distance); `transmission` (string, optional); `zip` (string, optional) | 搜索车辆挂牌 | `id`, `make`, `model`, `year`, `price`；字段与完整性取决于实际来源。 |
+| `get_vehicle` | `id` (string, optional); `latest` (boolean, optional); `make` (string, optional); `output` (string, optional; json); `url` (string, optional); `zip` (string, optional) | 读取车辆详情 | `id`, `make`, `model`, `vin`, `url`；字段与完整性取决于实际来源。 |
+| `decode_vin` | `format` (string, required; json); `modelyear` (integer, optional); `vin` (string, required) | 解析 VIN 元数据 | `Variable`, `VariableId`；字段与完整性取决于实际来源。 |
+| `list_vehicle_models` | `format` (string, required; json); `make_id` (integer, required); `modelyear` (integer, required); `vehicle_type` (string, required) | 列出车型 | `Make_ID`, `Model_ID`, `Model_Name`, `VehicleTypeName`；字段与完整性取决于实际来源。 |
+| `search_parts` | `facet` (string, optional); `output` (string, optional; json); `query` (string, required) | 搜索配件 | `id`, `brand`, `name`, `url`；字段与完整性取决于实际来源。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 
@@ -136,56 +139,66 @@
 
 ## 内置工作流指南
 
-`get_workflow` 返回客户端使用的说明和模板，本身不调用数据、模型，也不直接生成报告。
+get_workflow 返回供客户端使用的说明，本身不调用数据或模型。英文指南传 language: "en"。
 
 | 指南 ID | 适用任务 | 内容 |
 | --- | --- | --- |
-| `research` | 规划和收集样本 | 工具选择、标识核对与证据表 |
-| `evidence_brief` | 根据已有记录撰写简报 | 来源、发现、缺口与后续问题 |
+| research | 比较车辆挂牌与指定 VIN 或配件参考。 | 将挂牌、VIN 元数据、车型目录和配件搜索作为独立任务，保留年款、配置、市场与单位；VIN 解码不等于事故或所有权核实。 |
+| evidence_brief | 含规格与适配问题的车辆证据清单。 | 挂牌 / VIN  /  市场 / 年款 / 配置  /  单位  /  来源日期  /  观察事实  /  核实缺口 |
 
 ### 可选 companion Skill
 
-[领域 Skill](../skills/vehicle-research/SKILL.md) 包含相同双语指南；仅在客户端支持 Skill 时安装该目录。不安装仍可使用 MCP 内置指南。
+[领域 Skill](../skills/vehicle-research/SKILL.md) 包含相同双语指南。仅在客户端支持 Skill 时安装；不安装仍可使用 MCP 指南。
 
 ## 完整示例
 
-**提示词：**“围绕我的二手车挂牌比较、VIN 识别与配件目录查询问题，每个相关工具只采集一个小样本，输出比较表和证据简报。”
+**提示词：**“按市场和预算搜索车辆，查看选中挂牌后再比较指定 VIN。”
 
-1. 加载 `research`，明确问题、标识和预算。
-2. 通过 `get_tool_info` 检查每个目标数据工具。
-3. 执行已批准的独立请求，检查真实结果后再复用标识。
-4. 保留来源和未知字段，使用 `evidence_brief` 整理观察与假设。
-5. 客户端具备文件工具时再导出 Markdown 或 CSV。
+**客户端执行方式：**
+
+1. 加载 research，明确对象、范围和预算，选择实际需要的工具：`search_vehicles`, `get_vehicle`, `decode_vin`, `list_vehicle_models`, `search_parts`。
+2. 通过 get_tool_info 核对当前 Schema 和价格。只有标识与必填字段齐全时才发起已获授权的调用；不要编造标识或自动追加页面。
+3. 将挂牌、VIN 元数据、车型目录和配件搜索作为独立任务，保留年款、配置、市场与单位；VIN 解码不等于事故或所有权核实。
+4. 按以下列保留证据：挂牌 / VIN | 市场 / 年款 / 配置 | 单位 | 来源日期 | 观察事实 | 核实缺口。缺失字段标未知。
+5. 加载 evidence_brief，完成含规格与适配问题的车辆证据清单。客户端具备文件工具时再导出 Markdown / CSV。
 
 ## 常见问题
 
+### 这个包适合解决什么问题？
+
+比较车辆挂牌与指定 VIN 或配件参考。 将挂牌、VIN 元数据、车型目录和配件搜索作为独立任务，保留年款、配置、市场与单位；VIN 解码不等于事故或所有权核实。
+
+### 应保留哪些证据？
+
+挂牌 / VIN | 市场 / 年款 / 配置 | 单位 | 来源日期 | 观察事实 | 核实缺口。含规格与适配问题的车辆证据清单。
+
+### 有哪些领域范围限制？
+
+挂牌、VIN 与配件搜索保持独立原子工具；未验证返回标识前不自动串联；不提供事故车史或 VIN 配件适配保证。
+
 ### 使用费用是多少？
 
-Apache-2.0 软件包免费，3 个辅助工具免费免 Key；5 个数据工具按 OpenAny 当前 API 定价计费。调用前用 `get_tool_info` 查价，客户端模型费用另计。
+Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；5 个数据工具按 OpenAny 当前价格计费，调用前通过 get_tool_info 查看。客户端模型费用另计。
 
-### 支持 Cursor、Claude Desktop 和 Claude Code 吗？
+### 需要目标平台账号或 Cookie 吗？
 
-支持标准本地 stdio MCP。上述 JSON 适用于采用 mcpServers 格式的宿主，其他客户端使用各自设置注册相同启动命令。
+本包的数据调用使用 OPENANY_API_KEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。
 
-### 无 Key 可以体验吗？
+### 支持哪些客户端，无 Key 能做什么？
 
-可以，三个辅助工具可读取参数、指南和能力候选；数据请求需要 OPENANY_API_KEY。
+支持标准本地 stdio MCP。配置 JSON 适用于采用 mcpServers 的宿主；其他客户端注册相同命令。无 Key 时可查看工具信息、读取指南和发现相关能力。
 
-### MCP 会直接撰写最终报告吗？
+### 可以把缺失字段当作零，或推断全量结果吗？
 
-报告由客户端 Agent 撰写。get_workflow 提供指南和模板，数据工具提供证据。
+不能。保留对象、来源、筛选和采样范围；缺失值标未知，结果不代表未采集到的记录。
 
-### 会自动分页或重试吗？
+### 谁负责报告与文件导出？
 
-不会。客户端选择每一页，执行不明的请求不会自动重放。游标必须与原工具和查询条件匹配。
+客户端 Agent 负责分析和写作，导出 Markdown / CSV 需要其文件工具。MCP 返回数据和指南，不直接生成报告。包外能力可通过 search_openany_capabilities 或 OpenAny 通用 MCP 查找。
 
-### 缺少能力怎么办？
+### 超时或执行状态不明怎么办？
 
-使用 search_openany_capabilities 或连接 [OpenAny 通用 MCP](https://mcp.openany.si/)。目录发现不会自动调用或安装另一个服务。
-
-### 超时如何处理？
-
-保留请求 ID，先核对原请求再决定下一次调用；缺少最终响应不代表未收费。
+保留原请求 ID，先核查结果再决定后续调用；未收到最终结果不代表未收费，不自动重放未知请求。
 
 ## 错误处理与重试
 

@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/import-supply-chain-research-mcp",
   "version": "0.1.0",
-  "description": "Research ImportYeti company and shipment-related data for sourcing briefs. Powered by OpenAny.",
+  "description": "Research ImportYeti company and shipment-related data for sourcing briefs. Bilingual MCP guides for sourcing analysts and trade researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,14 +28,20 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "ai-agents",
     "importyeti",
     "supply-chain",
     "import-research",
     "supplier-research",
-    "mcp",
-    "mcp-server",
-    "model-context-protocol",
-    "openany"
+    "import-export",
+    "trade-data",
+    "sourcing",
+    "claude",
+    "cursor"
   ],
   "repository": {
     "type": "git",

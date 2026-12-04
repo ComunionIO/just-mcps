@@ -1,17 +1,19 @@
-# Huggingface Model Research: evidence brief
+# huggingface-model-research-mcp: evidence brief
 
-Use the available outputs of `search_models`, `get_model`, `get_dataset`. Start from collected evidence and ask before spending beyond the agreed scope. No additional request is required to write this brief.
+Write from collected outputs of `search_models`, `get_model`, `get_dataset` or supplied records. Do not fetch again merely to write.
 
 ## Deliverable
 
-1. Research question, platform/region, collection date and sample coverage.
-2. A table of sources and observed values, retaining identifiers and missing fields.
-3. Three to five observations, each linked to evidence. Separate hypotheses from observed facts.
-4. Limitations and unresolved questions. Avoid population estimates from small samples.
-5. Suggested next steps and the precise additional data needed, if any.
+A model/data shortlist with metadata and suitability questions.
 
-If drafting content, use confirmed product facts and write original material; sampled opinions are not verified product claims. The client controls writing and local exports.
+## Contents
 
-## Domain limits
+1. Research question: Research model and dataset metadata for an ML shortlist.
+2. Method and coverage: Search models, confirm namespace-qualified IDs and inspect selected model or dataset records. Preserve licenses, versions and task context without assuming benchmark execution. State which checks ran and which were skipped.
+3. Evidence table: Model / dataset ID | Task | License | Available version / date | Metadata | Gaps.
+4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
+5. The client writes original prose and exports Markdown/CSV only with its file tools.
 
-Model and dataset metadata use separate repository IDs. Preserve revision, license, gating and card context; metadata does not grant download access, establish commercial rights or benchmark performance.
+## Scope
+
+ Model and dataset metadata use separate repository IDs. Preserve revision, license, gating and card context; metadata does not grant download access, establish commercial rights or benchmark performance.

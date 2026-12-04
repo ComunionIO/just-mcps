@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/wechat-article-research-mcp",
   "version": "0.1.0",
-  "description": "Research WeChat public-account articles and available account information. Powered by OpenAny.",
+  "description": "Research WeChat public-account articles and available account information. Bilingual MCP guides for Chinese editorial and industry-research teams; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,14 +28,21 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "ai-agents",
     "wechat",
     "wechat-mcp",
     "public-account",
     "article-research",
-    "mcp",
-    "mcp-server",
-    "model-context-protocol",
-    "openany"
+    "weixin",
+    "公众号",
+    "source-comparison",
+    "editorial-research",
+    "claude",
+    "cursor"
   ],
   "repository": {
     "type": "git",

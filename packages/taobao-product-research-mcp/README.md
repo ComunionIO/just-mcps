@@ -12,13 +12,16 @@ English | [简体中文](docs/README.zh-CN.md)
 
 Research Taobao and Tmall products and available review samples. The server provides 3 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Search by keyword and page, then reuse exact item IDs for details and reviews; each data call remains independent.
 
-**Best For / Not For**
+Search by keyword and page, confirm item IDs, then choose detail or review reads for those items. Keep variants, price dates and review ordering explicit; do not add unsupported search filters.
 
-- **Best For:** sourced comparisons within the supported platform and task scope.
-- **Best For:** turning available records into an evidence table and research brief in Claude, Cursor or another MCP client.
-- **Best For:** analyzing supplied outputs without additional data calls.
-- **Not For:** account automation, publishing, purchases or hidden multi-request workflows.
-- **Not For:** complete population statistics or claims unsupported by the collected sample.
+A product-and-feedback comparison with source links and missing specification notes.
+
+**Best For / Not For**
+- **Best For:** ecommerce researchers and product teams.
+- **Best For:** Compare Taobao and Tmall product records with available customer feedback.
+- **Best For:** Compare selected products' review themes while keeping variants and observed prices separate; do not infer sales or return rates.
+- **Best For:** analyzing supplied records with sources and missing fields retained.
+- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
 
 ## Table of Contents
 
@@ -75,36 +78,35 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 ## Key Features
 
-- 3 atomic tools for the operations listed below.
-- Current parameters and prices available through `get_tool_info`.
-- Two English/Chinese workflow guides for research and evidence briefs.
-- A packaged optional companion Skill using the same guide texts.
-- Client-controlled pagination, comparisons and supported CSV/Markdown exports.
-- Broader capability discovery through the OpenAny catalog.
+- **Search Taobao and Tmall products:** use `search_products` as an independent operation; inspect its inputs and available fields below.
+- **Read Taobao or Tmall product details:** use `get_product` as an independent operation; inspect its inputs and available fields below.
+- **Read Taobao or Tmall product reviews:** use `get_product_reviews` as an independent operation; inspect its inputs and available fields below.
+- **Research method:** Search by keyword and page, confirm item IDs, then choose detail or review reads for those items. Keep variants, price dates and review ordering explicit; do not add unsupported search filters.
+- **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
+- **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 
 ## Example Prompts
 
-- "Use the research guide to plan a sourced taobao product research task. Inspect prices before collecting a small sample."
-- "Compare the records returned by the relevant tools; keep identifiers, dates and missing values."
-- "Turn the collected sample into an evidence brief. Separate observations from hypotheses."
-- "Use only the results I provide. Make no new data calls; organize them into a comparison table."
+- "Compare Taobao and Tmall product records with available customer feedback."
+- "Search my product keyword, show the returned item IDs, and inspect details for the products I choose."
+- "Compare selected products' review themes while keeping variants and observed prices separate; do not infer sales or return rates."
+- "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
 
 ## Why taobao-product-research-mcp?
 
 | What You Care About | How We Handle It | Value to You |
 | --- | --- | --- |
-| Focused scope | Read-only tools for one research domain | A small, inspectable tool set |
-| Spending control | Read current pricing before individual requests | Explicit decisions about each paid call |
-| Evidence quality | Preserve source records and sample limits | Reviewable comparisons and briefs |
-| Flexible reporting | Your client performs analysis and writing | Use your chosen model and file tools |
+| Search Taobao and Tmall products | Use `search_products` with `query` | Discover products within the exposed keyword search |
+| Read Taobao or Tmall product details | Use `get_product` with `item_id` | Check variant and price context before comparing |
+| Read Taobao or Tmall product reviews | Use `get_product_reviews` with `item_id` | Retain buyer feedback without inventing product-quality statistics |
 
 ## What You Can Build & Deliver
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Source collection | Select the relevant tools and request a bounded sample | Linked evidence table |
-| Comparative research | Compare matching records and their scope | Comparison table with missing fields |
-| Evidence brief | Load `evidence_brief` and analyze existing outputs | Markdown brief and next questions |
+| Answer the research question | Compare Taobao and Tmall product records with available customer feedback. | A product-and-feedback comparison with source links and missing specification notes. |
+| Check differences between records | Compare selected products' review themes while keeping variants and observed prices separate; do not infer sales or return rates. | Item ID / URL  /  Variant  /  Observed price / date  /  Review ordering  /  Feedback evidence  /  Missing fields |
+| Plan the next verification | Discover products within the exposed keyword search; Check variant and price context before comparing; Retain buyer feedback without inventing product-quality statistics | Sourced observations, counterexamples and open checks |
 
 ## Tools Reference
 
@@ -132,67 +134,66 @@ Search accepts keyword and page only. Compare prices and variants within the ret
 
 ## Built-in Workflow Guides
 
-`get_workflow` returns instructions and templates for your client. It makes no data or model call and does not itself generate a report.
+get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| `research` | Planning and collecting a scoped sample | Call selection, identifier checks and an evidence-table template |
-| `evidence_brief` | Reporting from collected or supplied records | Sourced findings, gaps and next questions |
+| research | Compare Taobao and Tmall product records with available customer feedback. | Search by keyword and page, confirm item IDs, then choose detail or review reads for those items. Keep variants, price dates and review ordering explicit; do not add unsupported search filters. |
+| evidence_brief | A product-and-feedback comparison with source links and missing specification notes. | Item ID / URL  /  Variant  /  Observed price / date  /  Review ordering  /  Feedback evidence  /  Missing fields |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/taobao-product-research/SKILL.md) contains the same bilingual guides. Install that directory only if your client supports Skills. The MCP guides remain usable independently.
+The [companion Skill](skills/taobao-product-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
-**Prompt:** "Research camping drinkware on Taobao and Tmall. Search one page, then inspect one returned item and its review sample after checking prices. Return a sourced comparison and evidence brief."
+**Prompt:** "Search my product keyword, show the returned item IDs, and inspect details for the products I choose."
 
 **How the Agent Executes:**
 
-1. Load `research` with `language: "en"` and clarify the question, identifiers and budget.
-2. Inspect `get_tool_info` for each selected data tool.
-3. Call `search_products` with a keyword in `query` and `page: 1`. Keep returned `item_id` values as strings.
-4. For one selected item, call `get_product` and `get_product_reviews` with that exact `item_id`. Compare the returned product and review identifiers before combining evidence.
-5. Preserve sources and missing fields, then load `evidence_brief` to summarize observations and hypotheses.
-6. Write Markdown or CSV locally if the client provides file tools.
+1. Load research, establish identifiers, scope and budget, and select the needed tools: `search_products`, `get_product`, `get_product_reviews`.
+2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+3. Search by keyword and page, confirm item IDs, then choose detail or review reads for those items. Keep variants, price dates and review ordering explicit; do not add unsupported search filters.
+4. Retain evidence using these columns: Item ID / URL | Variant | Observed price / date | Review ordering | Feedback evidence | Missing fields. Mark absent fields unknown.
+5. Load evidence_brief and produce the deliverable: A product-and-feedback comparison with source links and missing specification notes. Export Markdown/CSV only when the client has file tools.
 
 ## FAQ
 
-### How much does taobao-product-research-mcp cost?
+### What research question does this package support?
 
-The Apache-2.0 package is free to use. The 3 utility tools are free and keyless; the 3 data tools follow current OpenAny API pricing. Inspect `get_tool_info` before calling. Your client's model costs are separate.
+Compare Taobao and Tmall product records with available customer feedback. Search by keyword and page, confirm item IDs, then choose detail or review reads for those items. Keep variants, price dates and review ordering explicit; do not add unsupported search filters.
 
-### Does it work with Cursor, Claude Desktop and Claude Code?
+### What evidence should I retain?
 
-Yes, it uses standard local `stdio` MCP. The JSON above applies to hosts using `mcpServers`; other clients register the same launch command through their own settings.
+Item ID / URL | Variant | Observed price / date | Review ordering | Feedback evidence | Missing fields. A product-and-feedback comparison with source links and missing specification notes.
 
-### Can I try it without an API key?
+### What are the domain-specific scope limits?
 
-Yes. Use the three utility tools to read parameters, guides and capability candidates. Data requests require `OPENANY_API_KEY`.
+Search accepts keyword and page only. Compare prices and variants within the returned sample; sorting, price-range and Tmall-only search filters are unavailable. Keep product variants, price dates and marketplace context explicit. Review samples do not establish actual sales, return rates or product quality.
 
-### Does the MCP write the final report?
+### How much does this MCP cost?
 
-Your client agent writes the report. `get_workflow` supplies instructions and a template; data tools supply the evidence.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
 
-### Does it paginate or retry automatically?
+### Do I need a platform account or browser cookies?
 
-No. The client selects each subsequent page, and uncertain requests are not replayed automatically. Keep cursors within their original operation and query context.
+Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
-### Can I sort searches or filter by price or Tmall?
+### Which clients work, and what can I try without a key?
 
-Search supports `query` and `page` only. Compare or filter the collected sample in your client; this does not create a platform-wide ranking or a server-side filtered search. Unsupported arguments are rejected.
+Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
-### What happens when collection fails?
+### Can I treat missing fields as zero or infer complete coverage?
 
-The tool returns an error while preserving the original request information. A failed collection is separate from an empty sample; inspect the outcome before deciding on another call.
+No. Preserve object identity, source, filters and sample scope. Mark missing values unknown; the returned sample does not represent uncollected records.
 
-### What if I need another capability?
+### Who writes the report and exports files?
 
-Use `search_openany_capabilities` or connect the general [OpenAny MCP](https://mcp.openany.si/). Discovery does not automatically execute or install another service.
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
 
-### How should I handle timeouts?
+### What should I do after a timeout or uncertain result?
 
-Keep the request ID and check the original outcome before another call. A missing final response does not prove that the request was uncharged.
+Preserve the original request ID and inspect its outcome before another call. A missing final response does not prove that it was uncharged; do not automatically replay an uncertain request.
 
 ## Error Handling & Retries
 

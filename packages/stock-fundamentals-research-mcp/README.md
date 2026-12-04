@@ -12,13 +12,16 @@ English | [简体中文](docs/README.zh-CN.md)
 
 Research company facts, financial statements and disclosed institutional holdings for sourced stock research. The server provides 6 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
 
-**Best For / Not For**
+Confirm the ticker and market, align statement periods and currencies, and inspect ownership disclosures separately using filing dates. Keep company facts, financial statements and lagged disclosures in distinct evidence groups.
 
-- **Best For:** sourced comparisons within the supported platform and task scope.
-- **Best For:** turning available records into an evidence table and research brief in Claude, Cursor or another MCP client.
-- **Best For:** analyzing supplied outputs without additional data calls.
-- **Not For:** account automation, publishing, purchases or hidden multi-request workflows.
-- **Not For:** complete population statistics or claims unsupported by the collected sample.
+A period-aligned company-data brief with disclosure dates, units and missing values.
+
+**Best For / Not For**
+- **Best For:** financial-data researchers and reporting analysts.
+- **Best For:** Compare a supplied company's financial statements and disclosed ownership records.
+- **Best For:** Compare two supplied reporting periods; distinguish statement changes from the timing of institutional or insider disclosures.
+- **Best For:** analyzing supplied records with sources and missing fields retained.
+- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
 
 ## Table of Contents
 
@@ -75,36 +78,36 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 ## Key Features
 
-- 6 atomic tools for the operations listed below.
-- Current parameters and prices available through `get_tool_info`.
-- Two English/Chinese workflow guides for research and evidence briefs.
-- A packaged optional companion Skill using the same guide texts.
-- Client-controlled pagination, comparisons and supported CSV/Markdown exports.
-- Broader capability discovery through the OpenAny catalog.
+- **Read company facts for a ticker:** use `get_company_facts` as an independent operation; inspect its inputs and available fields below.
+- **Read income statements for a ticker and period:** use `get_income_statements` as an independent operation; inspect its inputs and available fields below.
+- **Read balance sheets for a ticker and period:** use `get_balance_sheets` as an independent operation; inspect its inputs and available fields below.
+- **Additional record checks:** select the other 3 data tools from Tools Reference when the question needs them.
+- **Research method:** Confirm the ticker and market, align statement periods and currencies, and inspect ownership disclosures separately using filing dates. Keep company facts, financial statements and lagged disclosures in distinct evidence groups.
+- **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
+- **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 
 ## Example Prompts
 
-- "Use the research guide to plan a sourced stock fundamentals research task. Inspect prices before collecting a small sample."
-- "Compare the records returned by the relevant tools; keep identifiers, dates and missing values."
-- "Turn the collected sample into an evidence brief. Separate observations from hypotheses."
-- "Use only the results I provide. Make no new data calls; organize them into a comparison table."
+- "Compare a supplied company's financial statements and disclosed ownership records."
+- "For my ticker, compare income and balance-sheet records for matching periods before summarizing disclosed ownership."
+- "Compare two supplied reporting periods; distinguish statement changes from the timing of institutional or insider disclosures."
+- "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
 
 ## Why stock-fundamentals-research-mcp?
 
 | What You Care About | How We Handle It | Value to You |
 | --- | --- | --- |
-| Focused scope | Read-only tools for one research domain | A small, inspectable tool set |
-| Spending control | Read current pricing before individual requests | Explicit decisions about each paid call |
-| Evidence quality | Preserve source records and sample limits | Reviewable comparisons and briefs |
-| Flexible reporting | Your client performs analysis and writing | Use your chosen model and file tools |
+| Read company facts for a ticker | Use `get_company_facts` with `ticker` | Establish the company and market context |
+| Read income statements for a ticker and period | Use `get_income_statements` with `ticker`, `period` | Compare income records on matched periods |
+| Read balance sheets for a ticker and period | Use `get_balance_sheets` with `ticker`, `period` | Check assets and liabilities without mixing reporting units |
 
 ## What You Can Build & Deliver
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Source collection | Select the relevant tools and request a bounded sample | Linked evidence table |
-| Comparative research | Compare matching records and their scope | Comparison table with missing fields |
-| Evidence brief | Load `evidence_brief` and analyze existing outputs | Markdown brief and next questions |
+| Answer the research question | Compare a supplied company's financial statements and disclosed ownership records. | A period-aligned company-data brief with disclosure dates, units and missing values. |
+| Check differences between records | Compare two supplied reporting periods; distinguish statement changes from the timing of institutional or insider disclosures. | Ticker / market  /  Statement or disclosure  /  Period / filing date  /  Currency / units  /  Observed value  /  Missing context |
+| Plan the next verification | Establish the company and market context; Compare income records on matched periods; Check assets and liabilities without mixing reporting units | Sourced observations, counterexamples and open checks |
 
 ## Tools Reference
 
@@ -135,58 +138,66 @@ Keep statement periods, currencies, markets, filing dates and disclosed holdings
 
 ## Built-in Workflow Guides
 
-`get_workflow` returns instructions and templates for your client. It makes no data or model call and does not itself generate a report.
+get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| `research` | Planning and collecting a scoped sample | Call selection, identifier checks and an evidence-table template |
-| `evidence_brief` | Reporting from collected or supplied records | Sourced findings, gaps and next questions |
+| research | Compare a supplied company's financial statements and disclosed ownership records. | Confirm the ticker and market, align statement periods and currencies, and inspect ownership disclosures separately using filing dates. Keep company facts, financial statements and lagged disclosures in distinct evidence groups. |
+| evidence_brief | A period-aligned company-data brief with disclosure dates, units and missing values. | Ticker / market  /  Statement or disclosure  /  Period / filing date  /  Currency / units  /  Observed value  /  Missing context |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/stock-fundamentals-research/SKILL.md) contains the same bilingual guides. Install that directory only if your client supports Skills. The MCP guides remain usable independently.
+The [companion Skill](skills/stock-fundamentals-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
-**Prompt:** "Research my supplied stock fundamentals research question using one small sample per relevant tool. Return a comparison table and an evidence brief."
+**Prompt:** "For my ticker, compare income and balance-sheet records for matching periods before summarizing disclosed ownership."
 
 **How the Agent Executes:**
 
-1. Load `research` with `language: "en"` and clarify the question, identifiers and budget.
-2. Inspect `get_tool_info` for each selected data tool.
-3. Make the approved individual calls. Reuse identifiers only after inspecting the actual returned records.
-4. Preserve sources and missing fields, then load `evidence_brief` to summarize observations and hypotheses.
-5. Write Markdown or CSV locally if the client provides file tools.
+1. Load research, establish identifiers, scope and budget, and select the needed tools: `get_company_facts`, `get_income_statements`, `get_balance_sheets`, `get_institutional_holdings`, `get_beneficial_ownership`, `get_insider_ownership`.
+2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+3. Confirm the ticker and market, align statement periods and currencies, and inspect ownership disclosures separately using filing dates. Keep company facts, financial statements and lagged disclosures in distinct evidence groups.
+4. Retain evidence using these columns: Ticker / market | Statement or disclosure | Period / filing date | Currency / units | Observed value | Missing context. Mark absent fields unknown.
+5. Load evidence_brief and produce the deliverable: A period-aligned company-data brief with disclosure dates, units and missing values. Export Markdown/CSV only when the client has file tools.
 
 ## FAQ
 
-### How much does stock-fundamentals-research-mcp cost?
+### What research question does this package support?
 
-The Apache-2.0 package is free to use. The 3 utility tools are free and keyless; the 6 data tools follow current OpenAny API pricing. Inspect `get_tool_info` before calling. Your client's model costs are separate.
+Compare a supplied company's financial statements and disclosed ownership records. Confirm the ticker and market, align statement periods and currencies, and inspect ownership disclosures separately using filing dates. Keep company facts, financial statements and lagged disclosures in distinct evidence groups.
 
-### Does it work with Cursor, Claude Desktop and Claude Code?
+### What evidence should I retain?
 
-Yes, it uses standard local `stdio` MCP. The JSON above applies to hosts using `mcpServers`; other clients register the same launch command through their own settings.
+Ticker / market | Statement or disclosure | Period / filing date | Currency / units | Observed value | Missing context. A period-aligned company-data brief with disclosure dates, units and missing values.
 
-### Can I try it without an API key?
+### What are the domain-specific scope limits?
 
-Yes. Use the three utility tools to read parameters, guides and capability candidates. Data requests require `OPENANY_API_KEY`.
+Keep statement periods, currencies, markets, filing dates and disclosed holdings distinct. Ownership records are lagged disclosures, not live positions. These read-only tools do not provide investment recommendations or place trades.
 
-### Does the MCP write the final report?
+### How much does this MCP cost?
 
-Your client agent writes the report. `get_workflow` supplies instructions and a template; data tools supply the evidence.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 6 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
 
-### Does it paginate or retry automatically?
+### Do I need a platform account or browser cookies?
 
-No. The client selects each subsequent page, and uncertain requests are not replayed automatically. Keep cursors within their original operation and query context.
+Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
-### What if I need another capability?
+### Which clients work, and what can I try without a key?
 
-Use `search_openany_capabilities` or connect the general [OpenAny MCP](https://mcp.openany.si/). Discovery does not automatically execute or install another service.
+Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
-### How should I handle timeouts?
+### Can I treat missing fields as zero or infer complete coverage?
 
-Keep the request ID and check the original outcome before another call. A missing final response does not prove that the request was uncharged.
+No. Preserve object identity, source, filters and sample scope. Mark missing values unknown; the returned sample does not represent uncollected records.
+
+### Who writes the report and exports files?
+
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+
+### What should I do after a timeout or uncertain result?
+
+Preserve the original request ID and inspect its outcome before another call. A missing final response does not prove that it was uncharged; do not automatically replay an uncertain request.
 
 ## Error Handling & Retries
 

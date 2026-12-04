@@ -1,17 +1,19 @@
-# YouTube Content Research: evidence brief
+# youtube-content-research-mcp: evidence brief
 
-Use the available outputs of `search_videos`, `list_channel_videos`, `get_video_comments`. Start from collected evidence and ask before spending beyond the agreed scope. No additional request is required to write this brief.
+Write from collected outputs of `search_videos`, `list_channel_videos`, `get_video_comments` or supplied records. Do not fetch again merely to write.
 
 ## Deliverable
 
-1. Research question, platform/region, collection date and sample coverage.
-2. A table of sources and observed values, retaining identifiers and missing fields.
-3. Three to five observations, each linked to evidence. Separate hypotheses from observed facts.
-4. Limitations and unresolved questions. Avoid population estimates from small samples.
-5. Suggested next steps and the precise additional data needed, if any.
+A content-angle brief with video references, viewer questions and gaps to investigate.
 
-If drafting content, use confirmed product facts and write original material; sampled opinions are not verified product claims. The client controls writing and local exports.
+## Contents
 
-## Domain limits
+1. Research question: Research how videos about home coffee brewing address viewer questions.
+2. Method and coverage: Search a topic, inspect uploads for a supplied channel handle, and read comments from confirmed video URLs. Keep search rankings, channel uploads and comment samples as separate evidence. State which checks ran and which were skipped.
+3. Evidence table: Video URL / channel | Selection context | Published date when available | Viewer question | Evidence | Coverage.
+4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
+5. The client writes original prose and exports Markdown/CSV only with its file tools.
 
-Video search, known-channel uploads and comment samples are separate operations. This package does not retrieve transcripts or predict video performance.
+## Scope
+
+ Video search, known-channel uploads and comment samples are separate operations. This package does not retrieve transcripts or predict video performance.

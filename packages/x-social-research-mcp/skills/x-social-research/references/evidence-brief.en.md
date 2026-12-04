@@ -1,17 +1,19 @@
-# X Social Research: evidence brief
+# x-social-research-mcp: evidence brief
 
-Use the available outputs of `search_posts`, `get_profile`, `get_thread`. Start from collected evidence and ask before spending beyond the agreed scope. No additional request is required to write this brief.
+Write from collected outputs of `search_posts`, `get_profile`, `get_thread` or supplied records. Do not fetch again merely to write.
 
 ## Deliverable
 
-1. Research question, platform/region, collection date and sample coverage.
-2. A table of sources and observed values, retaining identifiers and missing fields.
-3. Three to five observations, each linked to evidence. Separate hypotheses from observed facts.
-4. Limitations and unresolved questions. Avoid population estimates from small samples.
-5. Suggested next steps and the precise additional data needed, if any.
+A sourced discussion brief with reported friction, context and counterexamples.
 
-If drafting content, use confirmed product facts and write original material; sampled opinions are not verified product claims. The client controls writing and local exports.
+## Contents
 
-## Domain limits
+1. Research question: Investigate public X discussions about an API product's onboarding experience.
+2. Method and coverage: Search a specific query and ordering, inspect known public profiles when relevant, and read selected post threads by URL. Keep search samples and thread context separate rather than treating them as a complete listening archive. State which checks ran and which were skipped.
+3. Evidence table: Post / thread URL | Query / ordering | Account context | Reported friction | Counterexample | Coverage.
+4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
+5. The client writes original prose and exports Markdown/CSV only with its file tools.
 
-Search results, known public profiles and a supplied post thread are separate samples. Results do not represent complete social listening or historical archives.
+## Scope
+
+ Search results, known public profiles and a supplied post thread are separate samples. Results do not represent complete social listening or historical archives.

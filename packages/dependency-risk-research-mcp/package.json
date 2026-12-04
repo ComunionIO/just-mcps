@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/dependency-risk-research-mcp",
   "version": "0.1.0",
-  "description": "Research package metadata, releases and known vulnerability records for dependency risk reviews. Powered by OpenAny.",
+  "description": "Research package metadata, releases and known vulnerability records for dependency risk reviews. Bilingual MCP guides for software maintainers and dependency reviewers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,16 +28,24 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "ai-agents",
     "dependency-risk",
     "package-research",
     "npm",
     "pypi",
     "vulnerability-research",
     "security-advisories",
-    "mcp",
-    "mcp-server",
-    "model-context-protocol",
-    "openany"
+    "dependency-security",
+    "package-metadata",
+    "osv",
+    "maven",
+    "software-supply-chain",
+    "claude",
+    "cursor"
   ],
   "repository": {
     "type": "git",

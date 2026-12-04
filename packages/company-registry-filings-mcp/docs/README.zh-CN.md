@@ -12,13 +12,16 @@
 
 本包包含 4 个只读数据工具和三个免费辅助工具。每个数据工具执行一个独立请求，采样、分页、标识衔接和下一步由客户端决定。
 
-**适合 / 不适合**
+确认辖区与字符串 company_number 或精确来源 URL，保留前导零；备案详情使用实际列表 ID，并区分同名主体。
 
-- 适合指定平台范围内带来源的记录比较。
-- 适合使用 Claude、Cursor 等客户端整理证据表和调研简报。
-- 适合仅分析用户提供的已有结果。
-- 不适合账号运营、发布、购买或隐藏的多请求编排。
-- 不适合用小样本推断全平台统计或承诺未经核实的结果。
+含备案来源和日期缺口的注册主体简报。
+
+**适合 / 不适合**
+- **适合：**公司研究与尽调团队。
+- **适合：**研究注册公司身份与可用备案元数据。
+- **适合：**区分备案元数据与原件全文，以及注册与当前经营状态。
+- **适合：**仅分析用户提供的已有材料，保留来源与缺失字段。
+- **不适合：**超出工具表的操作、未开放的筛选，或将返回样本当作完整覆盖；具体领域限制见 FAQ。
 
 ## 目录
 
@@ -75,36 +78,36 @@
 
 ## 核心特性
 
-- 4 个原子数据工具，具体能力见下表。
-- 调用前通过 `get_tool_info` 查看当前参数和价格。
-- 调研与证据简报两套中英文指南。
-- 附带与指南文本同步的可选 companion Skill。
-- 分页、比较及可用的 CSV/Markdown 导出由客户端决定。
-- 通过 OpenAny 通用目录发现包外能力。
+- **搜索注册公司：**通过 `search_registered_companies` 独立读取；输入和可用字段见工具参考。
+- **读取注册公司记录：**通过 `get_registered_company` 独立读取；输入和可用字段见工具参考。
+- **列出公司备案：**通过 `list_company_filings` 独立读取；输入和可用字段见工具参考。
+- **扩展记录核查：**其余 1 个数据工具见工具表，按研究问题选择。
+- **领域方法：**确认辖区与字符串 company_number 或精确来源 URL，保留前导零；备案详情使用实际列表 ID，并区分同名主体。
+- **一次一决策：**先查当前参数和费用，再决定每个请求；超时或未知状态不自动重放。
+- **双语任务指南：**内置采集和简报指南；客户端使用自己的模型完成分析和可用的本地导出。
 
 ## 示例提示词
 
-- “按我提供的公司名称和辖区定位主体，确认登记号，并从实际备案列表中选择一条整理详情。”
-- “比较相关工具返回的记录，保留标识、日期和缺失字段。”
-- “将已有样本整理成证据简报，区分观察和假设。”
-- “仅使用我提供的结果，不新增数据调用，输出比较表。”
+- “研究注册公司身份与可用备案元数据。”
+- “在指定辖区查找我提供的公司，从实际备案列表选择一份并归纳。”
+- “区分备案元数据与原件全文，以及注册与当前经营状态。”
+- “只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。”
 
 ## 为什么选择本 MCP
 
 | 关注点 | 处理方式 | 用户价值 |
 | --- | --- | --- |
-| 明确范围 | 单一调研领域的只读工具 | 工具集合小且可检查 |
-| 控制费用 | 每次请求前查价 | 对每次付费调用作明确决定 |
-| 可追溯证据 | 保留原记录与样本边界 | 便于复核比较与简报 |
-| 灵活交付 | 客户端模型分析和写作 | 使用自己的模型及文件工具 |
+| 搜索注册公司 | 使用 `search_registered_companies`，按当前契约提供 `query` | 在辖区背景内发现注册主体 |
+| 读取注册公司记录 | 使用 `get_registered_company`，按当前契约提供  | 保留前导零并确认精确身份 |
+| 列出公司备案 | 使用 `list_company_filings`，按当前契约提供  | 发现真实备案标识而不猜测 ID |
 
 ## 可以构建与交付什么
 
 | 场景 | 客户端执行方式 | 交付物 |
 | --- | --- | --- |
-| 来源采集 | 选择相关工具并读取受控样本 | 带链接的证据表 |
-| 对比研究 | 对齐记录对象及范围 | 比较表与缺失字段 |
-| 证据简报 | 使用 `evidence_brief` 分析已有输出 | Markdown 简报及后续问题 |
+| 完成本次领域研究 | 研究注册公司身份与可用备案元数据。 | 含备案来源和日期缺口的注册主体简报。 |
+| 复核记录差异 | 区分备案元数据与原件全文，以及注册与当前经营状态。 | 辖区 / 注册号  /  注册名称  /  备案 ID / 来源  /  备案日期  /  记录范围  /  缺口 |
+| 形成下一步行动 | 在辖区背景内发现注册主体；保留前导零并确认精确身份；发现真实备案标识而不猜测 ID | 有来源的观察、反例和待核查项 |
 
 ## 工具参考
 
@@ -116,16 +119,16 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `search_registered_companies` | `query` (string, required); `jurisdiction` (string, optional); `limit` (integer, optional); `page` (integer, optional) | Search registered companies | `name`, `jurisdiction`, `number`, `url`, `next_page`；字段取决于接口，部分字段可能缺失。 |
-| `get_registered_company` | `url` (string, optional); `jurisdiction` (string, optional); `company_number` (string, optional) | Get registered company | `name`, `jurisdiction`, `number`, `status`, `registered_address`, `filings_url`；字段取决于接口，部分字段可能缺失。 |
-| `list_company_filings` | `url` (string, optional); `jurisdiction` (string, optional); `company_number` (string, optional); `page` (integer, optional) | List company filings | `filings`, `id`, `date`, `description`, `url`, `next_page`；字段取决于接口，部分字段可能缺失。 |
-| `get_filing` | `filing_id` (string, required) | Get filing metadata | `id`, `filing_date`, `filing_code`, `description`, `company`, `url`；字段取决于接口，部分字段可能缺失。 |
+| `search_registered_companies` | `query` (string, required); `jurisdiction` (string, optional); `limit` (integer, optional); `page` (integer, optional) | 搜索注册公司 | `name`, `jurisdiction`, `number`, `url`, `next_page`；字段取决于接口，部分字段可能缺失。 |
+| `get_registered_company` | `url` (string, optional); `jurisdiction` (string, optional); `company_number` (string, optional) | 读取注册公司记录 | `name`, `jurisdiction`, `number`, `status`, `registered_address`, `filings_url`；字段取决于接口，部分字段可能缺失。 |
+| `list_company_filings` | `url` (string, optional); `jurisdiction` (string, optional); `company_number` (string, optional); `page` (integer, optional) | 列出公司备案 | `filings`, `id`, `date`, `description`, `url`, `next_page`；字段取决于接口，部分字段可能缺失。 |
+| `get_filing` | `filing_id` (string, required) | 读取备案元数据 | `id`, `filing_date`, `filing_code`, `description`, `company`, `url`；字段取决于接口，部分字段可能缺失。 |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 
-用辖区与字符串登记号或准确来源URL定位主体，保留前导零并区分同名企业。备案元数据不等同完整原文；登记存在不证明当前经营活动。
+用辖区与字符串登记号或准确来源 URL 定位主体，保留前导零并区分同名企业。备案元数据不等同完整原文；登记存在不证明当前经营活动。
 
-主体记录必填url或jurisdiction与字符串company_number。get_filing需要实际备案列表中的filing_id。保留登记号前导零及来源日期；返回的历史备案不一定是最新备案。
+主体记录必填 url 或 jurisdiction 与字符串 company_number。get_filing 需要实际备案列表中的 filing_id。保留登记号前导零及来源日期；返回的历史备案不一定是最新备案。
 
 ### 免费辅助工具
 
@@ -137,56 +140,66 @@
 
 ## 内置工作流指南
 
-`get_workflow` 返回客户端使用的说明和模板，本身不调用数据、模型，也不直接生成报告。
+get_workflow 返回供客户端使用的说明，本身不调用数据或模型。英文指南传 language: "en"。
 
 | 指南 ID | 适用任务 | 内容 |
 | --- | --- | --- |
-| `research` | 规划和收集样本 | 工具选择、标识核对与证据表 |
-| `evidence_brief` | 根据已有记录撰写简报 | 来源、发现、缺口与后续问题 |
+| research | 研究注册公司身份与可用备案元数据。 | 确认辖区与字符串 company_number 或精确来源 URL，保留前导零；备案详情使用实际列表 ID，并区分同名主体。 |
+| evidence_brief | 含备案来源和日期缺口的注册主体简报。 | 辖区 / 注册号  /  注册名称  /  备案 ID / 来源  /  备案日期  /  记录范围  /  缺口 |
 
 ### 可选 companion Skill
 
-[领域 Skill](../skills/company-registry-filings/SKILL.md) 包含相同双语指南；仅在客户端支持 Skill 时安装该目录。不安装仍可使用 MCP 内置指南。
+[领域 Skill](../skills/company-registry-filings/SKILL.md) 包含相同双语指南。仅在客户端支持 Skill 时安装；不安装仍可使用 MCP 指南。
 
 ## 完整示例
 
-**提示词：**“按我提供的公司名称和辖区定位主体，确认登记号，并从实际备案列表中选择一条整理详情。”
+**提示词：**“在指定辖区查找我提供的公司，从实际备案列表选择一份并归纳。”
 
-1. 加载 `research`，明确问题、标识和预算。
-2. 通过 `get_tool_info` 检查每个目标数据工具。
-3. 执行已批准的独立请求，检查真实结果后再复用标识。
-4. 保留来源和未知字段，使用 `evidence_brief` 整理观察与假设。
-5. 客户端具备文件工具时再导出 Markdown 或 CSV。
+**客户端执行方式：**
+
+1. 加载 research，明确对象、范围和预算，选择实际需要的工具：`search_registered_companies`, `get_registered_company`, `list_company_filings`, `get_filing`。
+2. 通过 get_tool_info 核对当前 Schema 和价格。只有标识与必填字段齐全时才发起已获授权的调用；不要编造标识或自动追加页面。
+3. 确认辖区与字符串 company_number 或精确来源 URL，保留前导零；备案详情使用实际列表 ID，并区分同名主体。
+4. 按以下列保留证据：辖区 / 注册号 | 注册名称 | 备案 ID / 来源 | 备案日期 | 记录范围 | 缺口。缺失字段标未知。
+5. 加载 evidence_brief，完成含备案来源和日期缺口的注册主体简报。客户端具备文件工具时再导出 Markdown / CSV。
 
 ## 常见问题
 
+### 这个包适合解决什么问题？
+
+研究注册公司身份与可用备案元数据。 确认辖区与字符串 company_number 或精确来源 URL，保留前导零；备案详情使用实际列表 ID，并区分同名主体。
+
+### 应保留哪些证据？
+
+辖区 / 注册号 | 注册名称 | 备案 ID / 来源 | 备案日期 | 记录范围 | 缺口。含备案来源和日期缺口的注册主体简报。
+
+### 有哪些领域范围限制？
+
+用辖区与字符串登记号或准确来源 URL 定位主体，保留前导零并区分同名企业。备案元数据不等同完整原文；登记存在不证明当前经营活动。
+
 ### 使用费用是多少？
 
-Apache-2.0 软件包免费，3 个辅助工具免费免 Key；4 个数据工具按 OpenAny 当前 API 定价计费。调用前用 `get_tool_info` 查价，客户端模型费用另计。
+Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；4 个数据工具按 OpenAny 当前价格计费，调用前通过 get_tool_info 查看。客户端模型费用另计。
 
-### 支持 Cursor、Claude Desktop 和 Claude Code 吗？
+### 需要目标平台账号或 Cookie 吗？
 
-支持标准本地 stdio MCP。上述 JSON 适用于采用 mcpServers 格式的宿主，其他客户端使用各自设置注册相同启动命令。
+本包的数据调用使用 OPENANY_API_KEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。
 
-### 无 Key 可以体验吗？
+### 支持哪些客户端，无 Key 能做什么？
 
-可以，三个辅助工具可读取参数、指南和能力候选；数据请求需要 OPENANY_API_KEY。
+支持标准本地 stdio MCP。配置 JSON 适用于采用 mcpServers 的宿主；其他客户端注册相同命令。无 Key 时可查看工具信息、读取指南和发现相关能力。
 
-### MCP 会直接撰写最终报告吗？
+### 可以把缺失字段当作零，或推断全量结果吗？
 
-报告由客户端 Agent 撰写。get_workflow 提供指南和模板，数据工具提供证据。
+不能。保留对象、来源、筛选和采样范围；缺失值标未知，结果不代表未采集到的记录。
 
-### 会自动分页或重试吗？
+### 谁负责报告与文件导出？
 
-不会。客户端选择每一页，执行不明的请求不会自动重放。游标必须与原工具和查询条件匹配。
+客户端 Agent 负责分析和写作，导出 Markdown / CSV 需要其文件工具。MCP 返回数据和指南，不直接生成报告。包外能力可通过 search_openany_capabilities 或 OpenAny 通用 MCP 查找。
 
-### 缺少能力怎么办？
+### 超时或执行状态不明怎么办？
 
-使用 search_openany_capabilities 或连接 [OpenAny 通用 MCP](https://mcp.openany.si/)。目录发现不会自动调用或安装另一个服务。
-
-### 超时如何处理？
-
-保留请求 ID，先核对原请求再决定下一次调用；缺少最终响应不代表未收费。
+保留原请求 ID，先核查结果再决定后续调用；未收到最终结果不代表未收费，不自动重放未知请求。
 
 ## 错误处理与重试
 
@@ -199,7 +212,7 @@ Apache-2.0 软件包免费，3 个辅助工具免费免 Key；4 个数据工具�
 ## 范围、数据与计费
 
 - **执行和计费：**逐次检查并执行；空结果也可能按所选规则收费。
-- **采样边界：**用辖区与字符串登记号或准确来源URL定位主体，保留前导零并区分同名企业。备案元数据不等同完整原文；登记存在不证明当前经营活动。
+- **采样边界：**用辖区与字符串登记号或准确来源 URL 定位主体，保留前导零并区分同名企业。备案元数据不等同完整原文；登记存在不证明当前经营活动。
 - **报告规范：**区分原始数据、观察、假设与草稿；缺失事实标未知。
 - **网络和隐私：**服务在本地运行，目录查询和业务输入会发送到 OpenAny。
 

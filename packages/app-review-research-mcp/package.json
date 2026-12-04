@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/app-review-research-mcp",
   "version": "0.1.0",
-  "description": "Research App Store and Google Play app details and review samples. Powered by OpenAny.",
+  "description": "MCP server for Apple App Store app discovery and App Store / Google Play review samples. Research user complaints, feature requests and competitor feedback with bilingual guides in Claude, Cursor and other AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,14 +28,26 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "ai-agents",
     "app-store",
     "google-play",
     "app-reviews",
     "feature-requests",
-    "mcp",
-    "mcp-server",
-    "model-context-protocol",
-    "openany"
+    "apple-app-store",
+    "play-store",
+    "review-analysis",
+    "user-feedback",
+    "competitor-research",
+    "product-discovery",
+    "voice-of-customer",
+    "claude",
+    "cursor",
+    "应用商店",
+    "用户反馈"
   ],
   "repository": {
     "type": "git",

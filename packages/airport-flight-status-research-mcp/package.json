@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/airport-flight-status-research-mcp",
   "version": "0.1.0",
-  "description": "Research airline airborne-flight lists and available airport flight-board information. Powered by OpenAny.",
+  "description": "Research airline airborne-flight lists and available airport flight-board information. Bilingual MCP guides for travel operations and aviation researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,14 +28,20 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "ai-agents",
     "airport-data",
     "flight-status",
     "airline-flights",
     "aviation",
-    "mcp",
-    "mcp-server",
-    "model-context-protocol",
-    "openany"
+    "aviation-data",
+    "airport-board",
+    "airline-research",
+    "claude",
+    "cursor"
   ],
   "repository": {
     "type": "git",

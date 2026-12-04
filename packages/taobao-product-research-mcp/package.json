@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/taobao-product-research-mcp",
   "version": "0.1.0",
-  "description": "Research Taobao and Tmall products and available review samples. Powered by OpenAny.",
+  "description": "Research Taobao and Tmall products and available review samples. Bilingual MCP guides for ecommerce researchers and product teams; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,14 +28,22 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "ai-agents",
     "taobao",
     "tmall",
     "taobao-mcp",
     "product-research",
-    "mcp",
-    "mcp-server",
-    "model-context-protocol",
-    "openany"
+    "淘宝",
+    "天猫",
+    "product-comparison",
+    "review-analysis",
+    "ecommerce-research",
+    "claude",
+    "cursor"
   ],
   "repository": {
     "type": "git",

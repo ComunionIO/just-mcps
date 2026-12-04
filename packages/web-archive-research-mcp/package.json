@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/web-archive-research-mcp",
   "version": "0.1.0",
-  "description": "Research historical web captures and available archived page content. Powered by OpenAny.",
+  "description": "Research historical web captures and available archived page content. Bilingual MCP guides for web historians and evidence researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,14 +28,19 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "ai-agents",
     "wayback-machine",
     "web-archive",
     "historical-research",
     "website-history",
-    "mcp",
-    "mcp-server",
-    "model-context-protocol",
-    "openany"
+    "web-history",
+    "snapshot-research",
+    "claude",
+    "cursor"
   ],
   "repository": {
     "type": "git",

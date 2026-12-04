@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/linkedin-research-mcp",
   "version": "0.1.0",
-  "description": "Search LinkedIn companies and research public company profiles and posts for sourced business briefs. Powered by OpenAny.",
+  "description": "Search LinkedIn companies and research public company profiles and posts for sourced business briefs. Bilingual MCP guides for B2B analysts and company-research teams; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,15 +28,19 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "ai-agents",
     "linkedin",
     "linkedin-mcp",
     "company-research",
     "b2b-research",
     "company-posts",
-    "mcp",
-    "mcp-server",
-    "model-context-protocol",
-    "openany"
+    "account-research",
+    "claude",
+    "cursor"
   ],
   "repository": {
     "type": "git",

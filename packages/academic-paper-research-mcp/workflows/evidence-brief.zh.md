@@ -1,17 +1,19 @@
-# 学术论文与研究数据调研：证据简报
+# academic-paper-research-mcp：证据简报
 
-使用 `search_arxiv_papers`, `search_papers`, `get_references`, `search_research_data`, `get_research_record`, `get_citation`, `search_peer_review_papers`, `get_public_reviews`, `get_peer_review_paper` 的已有输出。先用已采集证据，超过已批准范围的开销需另行确认；撰写本简报无需新增请求。
+基于 `search_arxiv_papers`, `search_papers`, `get_references`, `search_research_data`, `get_research_record`, `get_citation`, `search_peer_review_papers`, `get_public_reviews`, `get_peer_review_paper` 的已采集结果或用户提供材料撰写。仅为写简报不新增请求。
 
-## 交付结构
+## 目标交付
 
-1. 问题、平台或地区、采集日期与样本范围。
-2. 带来源的观察值表，保留标识及缺失字段。
-3. 三到五项有证据支持的观察，明确区分假设与事实。
-4. 局限与未解决问题，不用小样本推断总体规模。
-5. 下一步及所需的具体新增数据。
+区分论文说法、参考文献、公开评审及支持数据记录的文献图谱。
 
-内容草稿只使用已确认的产品事实并保持原创；评论中的意见不是已核实产品承诺。写作及本地导出由客户端控制。
+## 内容
 
-## 领域边界
+1. 研究问题：结合论文、引用和公开评审记录，为研究主题撰写带来源的文献简报。
+2. 方法与范围：搜索相关论文或研究数据目录，核对其标识，分别选择参考文献、引用元数据或公开评审。综合发现前确认 DOI、记录版本和评审场所。说明实际执行和跳过的检查。
+3. 证据表：论文 / DOI / 记录 ID | 版本 / 场所 | 证据类型 | 有归属的说法 | 引用 / 评审来源 | 缺口。
+4. 将主要观察逐项关联到记录；分别标注假设、反例、缺失字段和下一步验证。
+5. 客户端负责原创写作；有文件工具时导出 Markdown / CSV。
+
+## 范围
 
 论文、审稿与研究数据使用独立工具组；元数据不等于全文，DOI/数据版本不等于论文结论；保留来源和标识，不编造引用。

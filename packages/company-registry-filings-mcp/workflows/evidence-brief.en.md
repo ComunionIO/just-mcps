@@ -1,23 +1,19 @@
-# Company Registry and Filings Research: evidence brief
+# company-registry-filings-mcp: evidence brief
 
-Use the available outputs of `search_registered_companies`, `get_registered_company`, `list_company_filings`, `get_filing`. Start from collected evidence and ask before spending beyond the agreed scope. No additional request is required to write this brief.
+Write from collected outputs of `search_registered_companies`, `get_registered_company`, `list_company_filings`, `get_filing` or supplied records. Do not fetch again merely to write.
 
 ## Deliverable
 
-1. Research question, platform/region, collection date and sample coverage.
-2. A table of sources and observed values, retaining identifiers and missing fields.
-3. Three to five observations, each linked to evidence. Separate hypotheses from observed facts.
-4. Limitations and unresolved questions. Avoid population estimates from small samples.
-5. Suggested next steps and the precise additional data needed, if any.
+A registered-entity brief with filing provenance and date gaps.
 
-If drafting content, use confirmed product facts and write original material; sampled opinions are not verified product claims. The client controls writing and local exports.
+## Contents
 
-## Domain limits
+1. Research question: Research registered-company identity and available filing metadata.
+2. Method and coverage: Resolve jurisdiction and a string company_number or exact source URL. Preserve leading zeros; use actual filing-list IDs for filing reads and distinguish namesakes. State which checks ran and which were skipped.
+3. Evidence table: Jurisdiction / company number | Registered name | Filing ID / source | Filing date | Record scope | Gaps.
+4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
+5. The client writes original prose and exports Markdown/CSV only with its file tools.
 
-Resolve a registered entity by jurisdiction and a string company number, or its exact source URL. Preserve leading zeros and distinguish namesakes. Filing metadata is distinct from a complete original document; incorporation does not prove current trading activity.
+## Scope
 
-## Domain report columns
-
-legal name | jurisdiction | company number | filing ID/date | observed record | source URL
-
-Resolve a registered entity by jurisdiction and a string company number, or its exact source URL. Preserve leading zeros and distinguish namesakes. Filing metadata is distinct from a complete original document; incorporation does not prove current trading activity.
+ Resolve a registered entity by jurisdiction and a string company number, or its exact source URL. Preserve leading zeros and distinguish namesakes. Filing metadata is distinct from a complete original document; incorporation does not prove current trading activity.

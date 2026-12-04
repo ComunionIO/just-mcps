@@ -1,17 +1,19 @@
-# Collectibles Price Research: evidence brief
+# collectibles-price-research-mcp: evidence brief
 
-Use the available outputs of `search_collectibles`, `get_collectible`, `search_cards`. Start from collected evidence and ask before spending beyond the agreed scope. No additional request is required to write this brief.
+Write from collected outputs of `search_collectibles`, `get_collectible`, `search_cards` or supplied records. Do not fetch again merely to write.
 
 ## Deliverable
 
-1. Research question, platform/region, collection date and sample coverage.
-2. A table of sources and observed values, retaining identifiers and missing fields.
-3. Three to five observations, each linked to evidence. Separate hypotheses from observed facts.
-4. Limitations and unresolved questions. Avoid population estimates from small samples.
-5. Suggested next steps and the precise additional data needed, if any.
+An edition-aware reference table with price-evidence limits.
 
-If drafting content, use confirmed product facts and write original material; sampled opinions are not verified product claims. The client controls writing and local exports.
+## Contents
 
-## Domain limits
+1. Research question: Compare collectible price observations and trading-card metadata.
+2. Method and coverage: Search the intended category and region, verify exact item or card identities, and preserve edition, condition and transaction type. Card metadata is distinct from realized-sale evidence. State which checks ran and which were skipped.
+3. Evidence table: Item / card ID | Edition / region | Condition | Asking or sale | Currency / date | Source.
+4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
+5. The client writes original prose and exports Markdown/CSV only with its file tools.
 
-Collectible price listings and trading-card metadata are different records. Match edition, set, region, condition and transaction type; asking prices are not realized sale prices or guaranteed resale value. No purchase or valuation certification.
+## Scope
+
+ Collectible price listings and trading-card metadata are different records. Match edition, set, region, condition and transaction type; asking prices are not realized sale prices or guaranteed resale value. No purchase or valuation certification.

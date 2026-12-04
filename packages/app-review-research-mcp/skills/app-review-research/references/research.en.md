@@ -1,23 +1,30 @@
-# App Review Research: research
+# app-review-research-mcp: domain research
 
-1. Clarify the question, supplied identifiers, marketplace or jurisdiction, dates, sample limits and spending cap.
-2. Inspect the relevant tools: `search_apps`, `get_app_store_reviews`, `get_google_play_reviews`. Select only the calls needed for this question.
-3. Run the discovery tool when available, or ask for the exact identifier required by a lookup. Inspect actual records before reusing an ID or URL. Never substitute account, content and product identifiers for one another.
-4. Request one page or record at a time. Carry a cursor only into the same tool and query context. Do not infer additional input parameters from response metadata.
-5. Compare like-for-like records. Keep source links, dates, sample counts and unavailable fields. Use supplied materials without new calls when the user requests it.
-6. Produce a sourced comparison table and an observation-led brief. The client model performs all analysis and writes local CSV/Markdown only when it has file tools.
+## Task
 
-## Evidence table
+Investigate onboarding complaints and feature requests for the iOS and Android apps I identify.
 
-| Record / source link | Identifier | Collected / source date | Observed facts | Missing fields | Research implication |
-| --- | --- | --- | --- | --- | --- |
+## Method
+
+Search Apple apps by keyword or developer, confirm the numeric app ID, and request one review sample for the chosen storefront. For Google Play, start from a supplied Android package name or supported store URL. Compare themes with separate store identities and sample counts.
+
+1. Establish supplied identifiers, market/time context, required evidence and budget. Relevant tools: `search_apps`, `get_app_store_reviews`, `get_google_play_reviews`; not every task needs all of them.
+2. Inspect get_tool_info for current inputs, nested shapes and pricing. Use confirmed or actually returned identifiers rather than matching names by assumption.
+3. Execute only needed, authorized requests. Continue only with a real cursor accepted by that same tool. Reuse supplied materials without fresh calls when sufficient.
+4. Align object, units and filters before interpretation. Mark absent values unknown and separate source records from client inferences.
+
+## Evidence columns
+
+Store / app identifier | Storefront / filters | Review evidence | Available date / version | Issue or request | Missing context
+
+## Deliverable
+
+A store-separated feedback brief linking reported issues to available reviews, missing context and product hypotheses.
 
 ## Stop conditions
 
-Stop on missing required input, an unaffordable quote, an uncertain execution or a mismatched identifier. Do not retry to conceal an empty or partial sample. Request missing inputs or use the general OpenAny catalog for capabilities outside this package.
+Stop on missing required input, mismatched identity, unaffordable cost or uncertain execution/billing. Preserve the original request ID; do not retry to conceal an empty sample.
 
-## Package scope
+## Domain scope
 
-Research App Store and Google Play app details and review samples.
-
-Apple app search takes a request object. Google Play review reads require a supplied Android package ID or supported store URL; this package has no Google Play discovery tool. Do not combine store ratings.
+Apple-only app discovery; Apple reviews accept a cursor, while Google Play reviews do not. Neither review tool exposes date, app-version or device filtering. Similar titles do not establish that an iOS and Android app are the same product; samples do not establish total demand or defect rates.

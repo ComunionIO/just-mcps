@@ -12,13 +12,16 @@
 
 本包包含 3 个只读数据工具和三个免费辅助工具。每个数据工具执行一个独立请求，采样、分页、标识衔接和下一步由客户端决定。
 
-**适合 / 不适合**
+明确城市、查询和语言，检查商家标识，区分普通商家搜索与两种高级单任务请求。高级请求使用仅一个元素的数组，提供 keyword、language_code 与 location_name。
 
-- 适合指定平台范围内带来源的记录比较。
-- 适合使用 Claude、Cursor 等客户端整理证据表和调研简报。
-- 适合仅分析用户提供的已有结果。
-- 不适合账号运营、发布、购买或隐藏的多请求编排。
-- 不适合用小样本推断全平台统计或承诺未经核实的结果。
+含公开联系字段、来源链接与覆盖说明的本地商家清单。
+
+**适合 / 不适合**
+- **适合：**本地市场研究与销售分析人员。
+- **适合：**研究指定城市的公开咖啡店记录。
+- **适合：**在相同地理范围内比较指定商家，不把样本当作完整商家名录。
+- **适合：**仅分析用户提供的已有材料，保留来源与缺失字段。
+- **不适合：**超出工具表的操作、未开放的筛选，或将返回样本当作完整覆盖；具体领域限制见 FAQ。
 
 ## 目录
 
@@ -75,36 +78,35 @@
 
 ## 核心特性
 
-- 3 个原子数据工具，具体能力见下表。
-- 调用前通过 `get_tool_info` 查看当前参数和价格。
-- 调研与证据简报两套中英文指南。
-- 附带与指南文本同步的可选 companion Skill。
-- 分页、比较及可用的 CSV/Markdown 导出由客户端决定。
-- 通过 OpenAny 通用目录发现包外能力。
+- **搜索 Google Maps 商家：**通过 `search_businesses` 独立读取；输入和可用字段见工具参考。
+- **读取单任务商家信息：**通过 `get_business_info` 独立读取；输入和可用字段见工具参考。
+- **读取单任务地图结果：**通过 `search_map_results` 独立读取；输入和可用字段见工具参考。
+- **领域方法：**明确城市、查询和语言，检查商家标识，区分普通商家搜索与两种高级单任务请求。高级请求使用仅一个元素的数组，提供 keyword、language_code 与 location_name。
+- **一次一决策：**先查当前参数和费用，再决定每个请求；超时或未知状态不自动重放。
+- **双语任务指南：**内置采集和简报指南；客户端使用自己的模型完成分析和可用的本地导出。
 
 ## 示例提示词
 
-- “先加载调研指南，围绕我的问题制定带来源的采样方案，调用前查价。”
-- “比较相关工具返回的记录，保留标识、日期和缺失字段。”
-- “将已有样本整理成证据简报，区分观察和假设。”
-- “仅使用我提供的结果，不新增数据调用，输出比较表。”
+- “研究指定城市的公开咖啡店记录。”
+- “在我的城市查找限定数量的咖啡店，保留返回的地点标识和可用官网。”
+- “在相同地理范围内比较指定商家，不把样本当作完整商家名录。”
+- “只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。”
 
 ## 为什么选择本 MCP
 
 | 关注点 | 处理方式 | 用户价值 |
 | --- | --- | --- |
-| 明确范围 | 单一调研领域的只读工具 | 工具集合小且可检查 |
-| 控制费用 | 每次请求前查价 | 对每次付费调用作明确决定 |
-| 可追溯证据 | 保留原记录与样本边界 | 便于复核比较与简报 |
-| 灵活交付 | 客户端模型分析和写作 | 使用自己的模型及文件工具 |
+| 搜索 Google Maps 商家 | 使用 `search_businesses`，按当前契约提供 `query` | 发现目标地理范围内的商家候选 |
+| 读取单任务商家信息 | 使用 `get_business_info`，按当前契约提供 `request` | 检查一个明确的商家信息任务 |
+| 读取单任务地图结果 | 使用 `search_map_results`，按当前契约提供 `request` | 建立清单前核对地图结果背景 |
 
 ## 可以构建与交付什么
 
 | 场景 | 客户端执行方式 | 交付物 |
 | --- | --- | --- |
-| 来源采集 | 选择相关工具并读取受控样本 | 带链接的证据表 |
-| 对比研究 | 对齐记录对象及范围 | 比较表与缺失字段 |
-| 证据简报 | 使用 `evidence_brief` 分析已有输出 | Markdown 简报及后续问题 |
+| 完成本次领域研究 | 研究指定城市的公开咖啡店记录。 | 含公开联系字段、来源链接与覆盖说明的本地商家清单。 |
+| 复核记录差异 | 在相同地理范围内比较指定商家，不把样本当作完整商家名录。 | 地点 ID / 来源  /  地区  /  返回的公开官网 / 联系方式  /  评分背景  /  覆盖范围 |
+| 形成下一步行动 | 发现目标地理范围内的商家候选；检查一个明确的商家信息任务；建立清单前核对地图结果背景 | 有来源的观察、反例和待核查项 |
 
 ## 工具参考
 
@@ -116,13 +118,36 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `search_businesses` | `query` (string, required); `country` (string, optional); `language` (string, optional); `max_results` (integer, optional); `page` (integer, optional); `location` (object, optional) | Search Google Maps business listings | `address`, `cid`, `description`, `name`, `phone`, `place_id`, `rating`, `website`; provider-dependent. |
-| `get_business_info` | `request` (array, required) | Read Google business information for one task | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
-| `search_map_results` | `request` (array, required) | Read Google Maps search results for one task | `address`, `cid`, `phone`, `place_id`, `rating`, `title`, `url`; provider-dependent. |
+| `search_businesses` | `query` (string, required); `country` (string, optional); `language` (string, optional); `max_results` (integer, optional); `page` (integer, optional); `location` (object, optional) | 搜索 Google Maps 商家 | `address`, `cid`, `description`, `name`, `phone`, `place_id`, `rating`, `website`; provider-dependent. |
+| `get_business_info` | `request` (array, required) | 读取单任务商家信息 | 原始响应；字段和完整性取决于实际数据接口（provider-dependent）。 |
+| `search_map_results` | `request` (array, required) | 读取单任务地图结果 | `address`, `cid`, `phone`, `place_id`, `rating`, `title`, `url`; provider-dependent. |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 
 不把地图列表视为完整商家库；不含私有经营数据
+
+#### 嵌套请求结构
+
+字段路径表示实际嵌套位置，不应改成顶层参数。数组使用 `[]` 表示元素；必填性按所属对象判断，其他条件以当前 `get_tool_info` 为准。
+
+**get_business_info** — `request` 数组元素数：1–1
+
+| 嵌套字段 | 必填性 | 类型 / 约束 |
+| --- | --- | --- |
+| `request[].keyword` | 所属对象内必填 | string |
+| `request[].language_code` | 所属对象内必填 | string |
+| `request[].location_code` | 可选 | integer |
+| `request[].location_name` | 所属对象内必填 | string |
+
+**search_map_results** — `request` 数组元素数：1–1
+
+| 嵌套字段 | 必填性 | 类型 / 约束 |
+| --- | --- | --- |
+| `request[].depth` | 可选 | integer / null (…–700) |
+| `request[].keyword` | 所属对象内必填 | string |
+| `request[].language_code` | 所属对象内必填 | string |
+| `request[].location_code` | 可选 | integer |
+| `request[].location_name` | 所属对象内必填 | string |
 
 ### 免费辅助工具
 
@@ -134,56 +159,66 @@
 
 ## 内置工作流指南
 
-`get_workflow` 返回客户端使用的说明和模板，本身不调用数据、模型，也不直接生成报告。
+get_workflow 返回供客户端使用的说明，本身不调用数据或模型。英文指南传 language: "en"。
 
 | 指南 ID | 适用任务 | 内容 |
 | --- | --- | --- |
-| `research` | 规划和收集样本 | 工具选择、标识核对与证据表 |
-| `evidence_brief` | 根据已有记录撰写简报 | 来源、发现、缺口与后续问题 |
+| research | 研究指定城市的公开咖啡店记录。 | 明确城市、查询和语言，检查商家标识，区分普通商家搜索与两种高级单任务请求。高级请求使用仅一个元素的数组，提供 keyword、language_code 与 location_name。 |
+| evidence_brief | 含公开联系字段、来源链接与覆盖说明的本地商家清单。 | 地点 ID / 来源  /  地区  /  返回的公开官网 / 联系方式  /  评分背景  /  覆盖范围 |
 
 ### 可选 companion Skill
 
-[领域 Skill](../skills/google-maps-business-research/SKILL.md) 包含相同双语指南；仅在客户端支持 Skill 时安装该目录。不安装仍可使用 MCP 内置指南。
+[领域 Skill](../skills/google-maps-business-research/SKILL.md) 包含相同双语指南。仅在客户端支持 Skill 时安装；不安装仍可使用 MCP 指南。
 
 ## 完整示例
 
-**提示词：**“围绕我的Google Maps 商家调研问题，每个相关工具只采集一个小样本，输出比较表和证据简报。”
+**提示词：**“在我的城市查找限定数量的咖啡店，保留返回的地点标识和可用官网。”
 
-1. 加载 `research`，明确问题、标识和预算。
-2. 通过 `get_tool_info` 检查每个目标数据工具。
-3. 执行已批准的独立请求，检查真实结果后再复用标识。
-4. 保留来源和未知字段，使用 `evidence_brief` 整理观察与假设。
-5. 客户端具备文件工具时再导出 Markdown 或 CSV。
+**客户端执行方式：**
+
+1. 加载 research，明确对象、范围和预算，选择实际需要的工具：`search_businesses`, `get_business_info`, `search_map_results`。
+2. 通过 get_tool_info 核对当前 Schema 和价格。只有标识与必填字段齐全时才发起已获授权的调用；不要编造标识或自动追加页面。
+3. 明确城市、查询和语言，检查商家标识，区分普通商家搜索与两种高级单任务请求。高级请求使用仅一个元素的数组，提供 keyword、language_code 与 location_name。
+4. 按以下列保留证据：地点 ID / 来源 | 地区 | 返回的公开官网 / 联系方式 | 评分背景 | 覆盖范围。缺失字段标未知。
+5. 加载 evidence_brief，完成含公开联系字段、来源链接与覆盖说明的本地商家清单。客户端具备文件工具时再导出 Markdown / CSV。
 
 ## 常见问题
 
+### 这个包适合解决什么问题？
+
+研究指定城市的公开咖啡店记录。 明确城市、查询和语言，检查商家标识，区分普通商家搜索与两种高级单任务请求。高级请求使用仅一个元素的数组，提供 keyword、language_code 与 location_name。
+
+### 应保留哪些证据？
+
+地点 ID / 来源 | 地区 | 返回的公开官网 / 联系方式 | 评分背景 | 覆盖范围。含公开联系字段、来源链接与覆盖说明的本地商家清单。
+
+### 有哪些领域范围限制？
+
+不把地图列表视为完整商家库；不含私有经营数据
+
 ### 使用费用是多少？
 
-Apache-2.0 软件包免费，3 个辅助工具免费免 Key；3 个数据工具按 OpenAny 当前 API 定价计费。调用前用 `get_tool_info` 查价，客户端模型费用另计。
+Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 个数据工具按 OpenAny 当前价格计费，调用前通过 get_tool_info 查看。客户端模型费用另计。
 
-### 支持 Cursor、Claude Desktop 和 Claude Code 吗？
+### 需要目标平台账号或 Cookie 吗？
 
-支持标准本地 stdio MCP。上述 JSON 适用于采用 mcpServers 格式的宿主，其他客户端使用各自设置注册相同启动命令。
+本包的数据调用使用 OPENANY_API_KEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。
 
-### 无 Key 可以体验吗？
+### 支持哪些客户端，无 Key 能做什么？
 
-可以，三个辅助工具可读取参数、指南和能力候选；数据请求需要 OPENANY_API_KEY。
+支持标准本地 stdio MCP。配置 JSON 适用于采用 mcpServers 的宿主；其他客户端注册相同命令。无 Key 时可查看工具信息、读取指南和发现相关能力。
 
-### MCP 会直接撰写最终报告吗？
+### 可以把缺失字段当作零，或推断全量结果吗？
 
-报告由客户端 Agent 撰写。get_workflow 提供指南和模板，数据工具提供证据。
+不能。保留对象、来源、筛选和采样范围；缺失值标未知，结果不代表未采集到的记录。
 
-### 会自动分页或重试吗？
+### 谁负责报告与文件导出？
 
-不会。客户端选择每一页，执行不明的请求不会自动重放。游标必须与原工具和查询条件匹配。
+客户端 Agent 负责分析和写作，导出 Markdown / CSV 需要其文件工具。MCP 返回数据和指南，不直接生成报告。包外能力可通过 search_openany_capabilities 或 OpenAny 通用 MCP 查找。
 
-### 缺少能力怎么办？
+### 超时或执行状态不明怎么办？
 
-使用 search_openany_capabilities 或连接 [OpenAny 通用 MCP](https://mcp.openany.si/)。目录发现不会自动调用或安装另一个服务。
-
-### 超时如何处理？
-
-保留请求 ID，先核对原请求再决定下一次调用；缺少最终响应不代表未收费。
+保留原请求 ID，先核查结果再决定后续调用；未收到最终结果不代表未收费，不自动重放未知请求。
 
 ## 错误处理与重试
 

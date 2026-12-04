@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/weather-location-research-mcp",
   "version": "0.1.0",
-  "description": "Retrieve location-based weather forecasts and available public weather data. Powered by OpenAny.",
+  "description": "Retrieve location-based weather forecasts and available public weather data. Bilingual MCP guides for location-data and travel researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,17 +28,21 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "weather",
-    "open-meteo",
-    "weather-forecast",
-    "location-data",
     "mcp",
     "mcp-server",
     "model-context-protocol",
     "openany",
     "ai-agents",
+    "weather",
+    "open-meteo",
+    "weather-forecast",
+    "location-data",
     "claude",
-    "cursor"
+    "cursor",
+    "weather-data",
+    "location-forecast",
+    "hourly-forecast",
+    "geospatial-research"
   ],
   "repository": {
     "type": "git",

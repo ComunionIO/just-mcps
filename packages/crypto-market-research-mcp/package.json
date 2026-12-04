@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/crypto-market-research-mcp",
   "version": "0.1.0",
-  "description": "Research cryptocurrency market metadata and available historical observations. Powered by OpenAny.",
+  "description": "Research cryptocurrency market metadata and available historical observations. Bilingual MCP guides for digital-asset data researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,14 +28,21 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "ai-agents",
     "coingecko",
     "crypto-market",
     "crypto-research",
     "market-data",
-    "mcp",
-    "mcp-server",
-    "model-context-protocol",
-    "openany"
+    "crypto-market-data",
+    "coin-research",
+    "market-snapshots",
+    "historical-prices",
+    "claude",
+    "cursor"
   ],
   "repository": {
     "type": "git",

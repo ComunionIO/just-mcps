@@ -12,13 +12,16 @@ English | [简体中文](docs/README.zh-CN.md)
 
 Research prediction-market events, prices and available order-book data. The server provides 3 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
 
-**Best For / Not For**
+Confirm market identity and outcomes, then use actual clobTokenIds for order-book requests. Preserve outcome mapping, observation time and settlement context.
 
-- **Best For:** sourced comparisons within the supported platform and task scope.
-- **Best For:** turning available records into an evidence table and research brief in Claude, Cursor or another MCP client.
-- **Best For:** analyzing supplied outputs without additional data calls.
-- **Not For:** account automation, publishing, purchases or hidden multi-request workflows.
-- **Not For:** complete population statistics or claims unsupported by the collected sample.
+An outcome-specific market brief with source identity and liquidity caveats.
+
+**Best For / Not For**
+- **Best For:** market-data and event researchers.
+- **Best For:** Research a prediction market and its available order-book observations.
+- **Best For:** Keep prices, implied-probability interpretations and verified event outcomes separate.
+- **Best For:** analyzing supplied records with sources and missing fields retained.
+- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
 
 ## Table of Contents
 
@@ -75,36 +78,35 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 ## Key Features
 
-- 3 atomic tools for the operations listed below.
-- Current parameters and prices available through `get_tool_info`.
-- Two English/Chinese workflow guides for research and evidence briefs.
-- A packaged optional companion Skill using the same guide texts.
-- Client-controlled pagination, comparisons and supported CSV/Markdown exports.
-- Broader capability discovery through the OpenAny catalog.
+- **Get market:** use `get_market` as an independent operation; inspect its inputs and available fields below.
+- **List markets:** use `list_markets` as an independent operation; inspect its inputs and available fields below.
+- **Get order books:** use `get_order_books` as an independent operation; inspect its inputs and available fields below.
+- **Research method:** Confirm market identity and outcomes, then use actual clobTokenIds for order-book requests. Preserve outcome mapping, observation time and settlement context.
+- **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
+- **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 
 ## Example Prompts
 
-- "Use the research guide to plan a sourced prediction market research task. Inspect prices before collecting a small sample."
-- "Compare the records returned by the relevant tools; keep identifiers, dates and missing values."
-- "Turn the collected sample into an evidence brief. Separate observations from hypotheses."
-- "Use only the results I provide. Make no new data calls; organize them into a comparison table."
+- "Research a prediction market and its available order-book observations."
+- "Read my market ID and verify outcome/token mapping before an order-book lookup."
+- "Keep prices, implied-probability interpretations and verified event outcomes separate."
+- "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
 
 ## Why prediction-market-research-mcp?
 
 | What You Care About | How We Handle It | Value to You |
 | --- | --- | --- |
-| Focused scope | Read-only tools for one research domain | A small, inspectable tool set |
-| Spending control | Read current pricing before individual requests | Explicit decisions about each paid call |
-| Evidence quality | Preserve source records and sample limits | Reviewable comparisons and briefs |
-| Flexible reporting | Your client performs analysis and writing | Use your chosen model and file tools |
+| Get market | Use `get_market` with `id` | Confirm the exact event market |
+| List markets | Use `list_markets` with  | Discover candidates within the exposed listing scope |
+| Get order books | Use `get_order_books` with `request` | Tie book observations to the correct outcome token |
 
 ## What You Can Build & Deliver
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Source collection | Select the relevant tools and request a bounded sample | Linked evidence table |
-| Comparative research | Compare matching records and their scope | Comparison table with missing fields |
-| Evidence brief | Load `evidence_brief` and analyze existing outputs | Markdown brief and next questions |
+| Answer the research question | Research a prediction market and its available order-book observations. | An outcome-specific market brief with source identity and liquidity caveats. |
+| Check differences between records | Keep prices, implied-probability interpretations and verified event outcomes separate. | Market ID  /  Outcome / token ID  /  Observation time  /  Order-book scope  /  Settlement context  /  Gaps |
+| Plan the next verification | Confirm the exact event market; Discover candidates within the exposed listing scope; Tie book observations to the correct outcome token | Sourced observations, counterexamples and open checks |
 
 ## Tools Reference
 
@@ -122,6 +124,17 @@ Responses are passed through rather than normalized into an invented common busi
 
 Market discovery, a known market ID and public order-book token IDs are distinct. Preserve outcomes, market state, bid/ask direction and timestamps; market prices are not calibrated probabilities or investment advice. No orders or bets.
 
+#### Nested Request Shapes
+
+Paths show actual nesting; do not send nested fields at the tool top level. `[]` denotes an array item. Required markers apply within the containing object; inspect `get_tool_info` for conditional alternatives.
+
+**get_order_books**
+
+| Nested field | Requirement | Type / constraints |
+| --- | --- | --- |
+| `request[].side` | Optional | "BUY", "SELL" |
+| `request[].token_id` | Required within parent | string |
+
 ### Utility Tools (Free, No API Key Required)
 
 | Tool | Parameters | Behavior |
@@ -132,58 +145,66 @@ Market discovery, a known market ID and public order-book token IDs are distinct
 
 ## Built-in Workflow Guides
 
-`get_workflow` returns instructions and templates for your client. It makes no data or model call and does not itself generate a report.
+get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| `research` | Planning and collecting a scoped sample | Call selection, identifier checks and an evidence-table template |
-| `evidence_brief` | Reporting from collected or supplied records | Sourced findings, gaps and next questions |
+| research | Research a prediction market and its available order-book observations. | Confirm market identity and outcomes, then use actual clobTokenIds for order-book requests. Preserve outcome mapping, observation time and settlement context. |
+| evidence_brief | An outcome-specific market brief with source identity and liquidity caveats. | Market ID  /  Outcome / token ID  /  Observation time  /  Order-book scope  /  Settlement context  /  Gaps |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/prediction-market-research/SKILL.md) contains the same bilingual guides. Install that directory only if your client supports Skills. The MCP guides remain usable independently.
+The [companion Skill](skills/prediction-market-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
-**Prompt:** "Research my supplied prediction market research question using one small sample per relevant tool. Return a comparison table and an evidence brief."
+**Prompt:** "Read my market ID and verify outcome/token mapping before an order-book lookup."
 
 **How the Agent Executes:**
 
-1. Load `research` with `language: "en"` and clarify the question, identifiers and budget.
-2. Inspect `get_tool_info` for each selected data tool.
-3. Make the approved individual calls. Reuse identifiers only after inspecting the actual returned records.
-4. Preserve sources and missing fields, then load `evidence_brief` to summarize observations and hypotheses.
-5. Write Markdown or CSV locally if the client provides file tools.
+1. Load research, establish identifiers, scope and budget, and select the needed tools: `get_market`, `list_markets`, `get_order_books`.
+2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+3. Confirm market identity and outcomes, then use actual clobTokenIds for order-book requests. Preserve outcome mapping, observation time and settlement context.
+4. Retain evidence using these columns: Market ID | Outcome / token ID | Observation time | Order-book scope | Settlement context | Gaps. Mark absent fields unknown.
+5. Load evidence_brief and produce the deliverable: An outcome-specific market brief with source identity and liquidity caveats. Export Markdown/CSV only when the client has file tools.
 
 ## FAQ
 
-### How much does prediction-market-research-mcp cost?
+### What research question does this package support?
 
-The Apache-2.0 package is free to use. The 3 utility tools are free and keyless; the 3 data tools follow current OpenAny API pricing. Inspect `get_tool_info` before calling. Your client's model costs are separate.
+Research a prediction market and its available order-book observations. Confirm market identity and outcomes, then use actual clobTokenIds for order-book requests. Preserve outcome mapping, observation time and settlement context.
 
-### Does it work with Cursor, Claude Desktop and Claude Code?
+### What evidence should I retain?
 
-Yes, it uses standard local `stdio` MCP. The JSON above applies to hosts using `mcpServers`; other clients register the same launch command through their own settings.
+Market ID | Outcome / token ID | Observation time | Order-book scope | Settlement context | Gaps. An outcome-specific market brief with source identity and liquidity caveats.
 
-### Can I try it without an API key?
+### What are the domain-specific scope limits?
 
-Yes. Use the three utility tools to read parameters, guides and capability candidates. Data requests require `OPENANY_API_KEY`.
+Market discovery, a known market ID and public order-book token IDs are distinct. Preserve outcomes, market state, bid/ask direction and timestamps; market prices are not calibrated probabilities or investment advice. No orders or bets.
 
-### Does the MCP write the final report?
+### How much does this MCP cost?
 
-Your client agent writes the report. `get_workflow` supplies instructions and a template; data tools supply the evidence.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
 
-### Does it paginate or retry automatically?
+### Do I need a platform account or browser cookies?
 
-No. The client selects each subsequent page, and uncertain requests are not replayed automatically. Keep cursors within their original operation and query context.
+Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
-### What if I need another capability?
+### Which clients work, and what can I try without a key?
 
-Use `search_openany_capabilities` or connect the general [OpenAny MCP](https://mcp.openany.si/). Discovery does not automatically execute or install another service.
+Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
-### How should I handle timeouts?
+### Can I treat missing fields as zero or infer complete coverage?
 
-Keep the request ID and check the original outcome before another call. A missing final response does not prove that the request was uncharged.
+No. Preserve object identity, source, filters and sample scope. Mark missing values unknown; the returned sample does not represent uncollected records.
+
+### Who writes the report and exports files?
+
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+
+### What should I do after a timeout or uncertain result?
+
+Preserve the original request ID and inspect its outcome before another call. A missing final response does not prove that it was uncharged; do not automatically replay an uncertain request.
 
 ## Error Handling & Retries
 

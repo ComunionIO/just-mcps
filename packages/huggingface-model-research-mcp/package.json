@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/huggingface-model-research-mcp",
   "version": "0.1.0",
-  "description": "Research Hugging Face model and dataset metadata for model selection briefs. Powered by OpenAny.",
+  "description": "Research Hugging Face model and dataset metadata for model selection briefs. Bilingual MCP guides for ML engineers and model researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,17 +28,21 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "huggingface",
-    "model-research",
-    "model-cards",
-    "datasets",
     "mcp",
     "mcp-server",
     "model-context-protocol",
     "openany",
     "ai-agents",
+    "huggingface",
+    "model-research",
+    "model-cards",
+    "datasets",
     "claude",
-    "cursor"
+    "cursor",
+    "model-discovery",
+    "model-metadata",
+    "dataset-research",
+    "ml-research"
   ],
   "repository": {
     "type": "git",

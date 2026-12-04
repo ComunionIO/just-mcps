@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/instagram-content-research-mcp",
   "version": "0.1.0",
-  "description": "Research public Instagram profiles, posts and Reels for content comparisons. Powered by OpenAny.",
+  "description": "Research public Instagram profiles, posts and Reels for content comparisons. Bilingual MCP guides for brand researchers and social content editors; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,14 +28,20 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "ai-agents",
     "instagram",
     "instagram-mcp",
     "reels",
     "content-research",
-    "mcp",
-    "mcp-server",
-    "model-context-protocol",
-    "openany"
+    "instagram-research",
+    "creator-research",
+    "comment-analysis",
+    "claude",
+    "cursor"
   ],
   "repository": {
     "type": "git",

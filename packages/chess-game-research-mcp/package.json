@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/chess-game-research-mcp",
   "version": "0.1.0",
-  "description": "Research chess player records and available games with PGN data. Powered by OpenAny.",
+  "description": "Research chess player records and available games with PGN data. Bilingual MCP guides for chess researchers and study editors; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,17 +28,18 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "chess",
-    "chesscom",
-    "lichess",
-    "pgn",
     "mcp",
     "mcp-server",
     "model-context-protocol",
     "openany",
     "ai-agents",
+    "chess",
+    "chesscom",
+    "lichess",
+    "pgn",
     "claude",
-    "cursor"
+    "cursor",
+    "game-records"
   ],
   "repository": {
     "type": "git",

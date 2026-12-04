@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/commercial-property-research-mcp",
   "version": "0.1.0",
-  "description": "Research commercial property listings and available details for supplied criteria. Powered by OpenAny.",
+  "description": "Research commercial property listings and available details for supplied criteria. Bilingual MCP guides for commercial-property researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,17 +28,19 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "commercial-real-estate",
-    "crexi",
-    "property-research",
-    "listing-search",
     "mcp",
     "mcp-server",
     "model-context-protocol",
     "openany",
     "ai-agents",
+    "commercial-real-estate",
+    "crexi",
+    "property-research",
+    "listing-search",
     "claude",
-    "cursor"
+    "cursor",
+    "property-listings",
+    "market-research"
   ],
   "repository": {
     "type": "git",

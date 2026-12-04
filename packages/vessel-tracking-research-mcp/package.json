@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/vessel-tracking-research-mcp",
   "version": "0.1.0",
-  "description": "Research vessel profiles, positions and available port information. Powered by OpenAny.",
+  "description": "Research vessel profiles, positions and available port information. Bilingual MCP guides for maritime researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,17 +28,21 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "vessel-tracking",
-    "maritime",
-    "port-research",
-    "shipping-data",
     "mcp",
     "mcp-server",
     "model-context-protocol",
     "openany",
     "ai-agents",
+    "vessel-tracking",
+    "maritime",
+    "port-research",
+    "shipping-data",
     "claude",
-    "cursor"
+    "cursor",
+    "maritime-data",
+    "vessel-research",
+    "port-data",
+    "shipping-research"
   ],
   "repository": {
     "type": "git",

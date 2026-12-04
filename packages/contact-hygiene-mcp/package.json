@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/contact-hygiene-mcp",
   "version": "0.1.0",
-  "description": "Check supplied email addresses, disposable-email flags and phone-number formatting for contact data quality. Powered by OpenAny.",
+  "description": "Check supplied email addresses, disposable-email flags and phone-number formatting for contact data quality. Bilingual MCP guides for CRM maintainers and contact-data teams; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,21 +28,24 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "ai-agents",
     "contact-hygiene",
     "email-verification",
     "disposable-email",
     "phone-validation",
     "crm-data-quality",
-    "mcp",
-    "mcp-server",
-    "model-context-protocol",
-    "openany",
     "claude",
     "cursor",
     "email-validation",
     "phone-number-validation",
     "contact-validation",
-    "ai-agents"
+    "phone-formatting",
+    "contact-data-quality",
+    "crm-hygiene"
   ],
   "repository": {
     "type": "git",

@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/youtube-content-research-mcp",
   "version": "0.1.0",
-  "description": "Research YouTube videos, channel uploads and available comments for sourced content briefs. Powered by OpenAny.",
+  "description": "Research YouTube videos, channel uploads and available comments for sourced content briefs. Bilingual MCP guides for video strategists and creator teams; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,14 +28,20 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "ai-agents",
     "youtube",
     "youtube-research",
     "video-research",
     "comment-analysis",
-    "mcp",
-    "mcp-server",
-    "model-context-protocol",
-    "openany"
+    "youtube-mcp",
+    "creator-research",
+    "content-planning",
+    "claude",
+    "cursor"
   ],
   "repository": {
     "type": "git",

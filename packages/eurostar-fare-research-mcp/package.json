@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/eurostar-fare-research-mcp",
   "version": "0.1.0",
-  "description": "Research Eurostar journeys and available fare quotes for supplied travel criteria. Powered by OpenAny.",
+  "description": "Research Eurostar journeys and available fare quotes for supplied travel criteria. Bilingual MCP guides for rail-trip researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,17 +28,19 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "eurostar",
-    "train-travel",
-    "rail-fares",
-    "journey-research",
     "mcp",
     "mcp-server",
     "model-context-protocol",
     "openany",
     "ai-agents",
+    "eurostar",
+    "train-travel",
+    "rail-fares",
+    "journey-research",
     "claude",
-    "cursor"
+    "cursor",
+    "train-research",
+    "route-comparison"
   ],
   "repository": {
     "type": "git",

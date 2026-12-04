@@ -1,17 +1,19 @@
-# Commercial Property Research: evidence brief
+# commercial-property-research-mcp: evidence brief
 
-Use the available outputs of `search_listings`, `get_listing`. Start from collected evidence and ask before spending beyond the agreed scope. No additional request is required to write this brief.
+Write from collected outputs of `search_listings`, `get_listing` or supplied records. Do not fetch again merely to write.
 
 ## Deliverable
 
-1. Research question, platform/region, collection date and sample coverage.
-2. A table of sources and observed values, retaining identifiers and missing fields.
-3. Three to five observations, each linked to evidence. Separate hypotheses from observed facts.
-4. Limitations and unresolved questions. Avoid population estimates from small samples.
-5. Suggested next steps and the precise additional data needed, if any.
+A dated listing shortlist with missing commercial terms.
 
-If drafting content, use confirmed product facts and write original material; sampled opinions are not verified product claims. The client controls writing and local exports.
+## Contents
 
-## Domain limits
+1. Research question: Research commercial-property listings in a supplied market.
+2. Method and coverage: Search listings with supported criteria and inspect an exact listing reference. Preserve listing type, area units, asking terms and observation date. State which checks ran and which were skipped.
+3. Evidence table: Listing ID / URL | Market / type | Area / units | Asking terms | Date | Gaps.
+4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
+5. The client writes original prose and exports Markdown/CSV only with its file tools.
 
-Research commercial property listing samples. A known listing ID/URL and an explicitly requested latest matching listing are different selectors; retain geography, listing time and quoted units. Listing facts are not an appraisal or investment advice.
+## Scope
+
+ Research commercial property listing samples. A known listing ID/URL and an explicitly requested latest matching listing are different selectors; retain geography, listing time and quoted units. Listing facts are not an appraisal or investment advice.

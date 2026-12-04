@@ -12,13 +12,16 @@ English | [简体中文](docs/README.zh-CN.md)
 
 Research Solana token-security flags and available token risk reports. The server provides 2 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
 
-**Best For / Not For**
+Use the exact mint in both tools and preserve each report's methodology and time. Keep flags, missing values and differing conclusions separate.
 
-- **Best For:** sourced comparisons within the supported platform and task scope.
-- **Best For:** turning available records into an evidence table and research brief in Claude, Cursor or another MCP client.
-- **Best For:** analyzing supplied outputs without additional data calls.
-- **Not For:** account automation, publishing, purchases or hidden multi-request workflows.
-- **Not For:** complete population statistics or claims unsupported by the collected sample.
+A two-source risk-evidence brief without a safety verdict.
+
+**Best For / Not For**
+- **Best For:** Solana data researchers.
+- **Best For:** Compare available risk observations for a supplied Solana mint.
+- **Best For:** Treat absent flags as missing evidence rather than proof of token safety.
+- **Best For:** analyzing supplied records with sources and missing fields retained.
+- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
 
 ## Table of Contents
 
@@ -75,36 +78,34 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 ## Key Features
 
-- 2 atomic tools for the operations listed below.
-- Current parameters and prices available through `get_tool_info`.
-- Two English/Chinese workflow guides for research and evidence briefs.
-- A packaged optional companion Skill using the same guide texts.
-- Client-controlled pagination, comparisons and supported CSV/Markdown exports.
-- Broader capability discovery through the OpenAny catalog.
+- **Get token security:** use `get_token_security` as an independent operation; inspect its inputs and available fields below.
+- **Get token report:** use `get_token_report` as an independent operation; inspect its inputs and available fields below.
+- **Research method:** Use the exact mint in both tools and preserve each report's methodology and time. Keep flags, missing values and differing conclusions separate.
+- **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
+- **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
+- **Related capability discovery:** inspect the OpenAny catalog when this domain needs another operation; discovery does not execute or install it.
 
 ## Example Prompts
 
-- "Use the research guide to plan a sourced solana token risk research task. Inspect prices before collecting a small sample."
-- "Compare the records returned by the relevant tools; keep identifiers, dates and missing values."
-- "Turn the collected sample into an evidence brief. Separate observations from hypotheses."
-- "Use only the results I provide. Make no new data calls; organize them into a comparison table."
+- "Compare available risk observations for a supplied Solana mint."
+- "Inspect my Solana mint and show where the two report methodologies differ."
+- "Treat absent flags as missing evidence rather than proof of token safety."
+- "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
 
 ## Why solana-token-risk-research-mcp?
 
 | What You Care About | How We Handle It | Value to You |
 | --- | --- | --- |
-| Focused scope | Read-only tools for one research domain | A small, inspectable tool set |
-| Spending control | Read current pricing before individual requests | Explicit decisions about each paid call |
-| Evidence quality | Preserve source records and sample limits | Reviewable comparisons and briefs |
-| Flexible reporting | Your client performs analysis and writing | Use your chosen model and file tools |
+| Get token security | Use `get_token_security` with `contract_addresses` | Inspect security signals for the exact mint |
+| Get token report | Use `get_token_report` with `id` | Compare a distinct report without merging methodologies |
 
 ## What You Can Build & Deliver
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Source collection | Select the relevant tools and request a bounded sample | Linked evidence table |
-| Comparative research | Compare matching records and their scope | Comparison table with missing fields |
-| Evidence brief | Load `evidence_brief` and analyze existing outputs | Markdown brief and next questions |
+| Answer the research question | Compare available risk observations for a supplied Solana mint. | A two-source risk-evidence brief without a safety verdict. |
+| Check differences between records | Treat absent flags as missing evidence rather than proof of token safety. | Mint  /  Report source / time  /  Method  /  Flag  /  Missing value  /  Unresolved issue |
+| Plan the next verification | Inspect security signals for the exact mint; Compare a distinct report without merging methodologies | Sourced observations, counterexamples and open checks |
 
 ## Tools Reference
 
@@ -119,7 +120,7 @@ The server exposes **5 tools**: 2 data tools and 3 free keyless utilities. Each 
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 
-Solana token-address reports from two distinct methodologies remain separate tools. Absence of a flagged risk is not proof of safety; match the exact mint and report time. No wallet interaction or token transaction.
+Solana token-address reports from two distinct methodologies remain separate tools. Report unflagged fields as unflagged, leaving safety unresolved; match the exact mint and report time. No wallet interaction or token transaction.
 
 ### Utility Tools (Free, No API Key Required)
 
@@ -131,58 +132,66 @@ Solana token-address reports from two distinct methodologies remain separate too
 
 ## Built-in Workflow Guides
 
-`get_workflow` returns instructions and templates for your client. It makes no data or model call and does not itself generate a report.
+get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| `research` | Planning and collecting a scoped sample | Call selection, identifier checks and an evidence-table template |
-| `evidence_brief` | Reporting from collected or supplied records | Sourced findings, gaps and next questions |
+| research | Compare available risk observations for a supplied Solana mint. | Use the exact mint in both tools and preserve each report's methodology and time. Keep flags, missing values and differing conclusions separate. |
+| evidence_brief | A two-source risk-evidence brief without a safety verdict. | Mint  /  Report source / time  /  Method  /  Flag  /  Missing value  /  Unresolved issue |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/solana-token-risk-research/SKILL.md) contains the same bilingual guides. Install that directory only if your client supports Skills. The MCP guides remain usable independently.
+The [companion Skill](skills/solana-token-risk-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
-**Prompt:** "Research my supplied solana token risk research question using one small sample per relevant tool. Return a comparison table and an evidence brief."
+**Prompt:** "Inspect my Solana mint and show where the two report methodologies differ."
 
 **How the Agent Executes:**
 
-1. Load `research` with `language: "en"` and clarify the question, identifiers and budget.
-2. Inspect `get_tool_info` for each selected data tool.
-3. Make the approved individual calls. Reuse identifiers only after inspecting the actual returned records.
-4. Preserve sources and missing fields, then load `evidence_brief` to summarize observations and hypotheses.
-5. Write Markdown or CSV locally if the client provides file tools.
+1. Load research, establish identifiers, scope and budget, and select the needed tools: `get_token_security`, `get_token_report`.
+2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+3. Use the exact mint in both tools and preserve each report's methodology and time. Keep flags, missing values and differing conclusions separate.
+4. Retain evidence using these columns: Mint | Report source / time | Method | Flag | Missing value | Unresolved issue. Mark absent fields unknown.
+5. Load evidence_brief and produce the deliverable: A two-source risk-evidence brief without a safety verdict. Export Markdown/CSV only when the client has file tools.
 
 ## FAQ
 
-### How much does solana-token-risk-research-mcp cost?
+### What research question does this package support?
 
-The Apache-2.0 package is free to use. The 3 utility tools are free and keyless; the 2 data tools follow current OpenAny API pricing. Inspect `get_tool_info` before calling. Your client's model costs are separate.
+Compare available risk observations for a supplied Solana mint. Use the exact mint in both tools and preserve each report's methodology and time. Keep flags, missing values and differing conclusions separate.
 
-### Does it work with Cursor, Claude Desktop and Claude Code?
+### What evidence should I retain?
 
-Yes, it uses standard local `stdio` MCP. The JSON above applies to hosts using `mcpServers`; other clients register the same launch command through their own settings.
+Mint | Report source / time | Method | Flag | Missing value | Unresolved issue. A two-source risk-evidence brief without a safety verdict.
 
-### Can I try it without an API key?
+### What are the domain-specific scope limits?
 
-Yes. Use the three utility tools to read parameters, guides and capability candidates. Data requests require `OPENANY_API_KEY`.
+Solana token-address reports from two distinct methodologies remain separate tools. Report unflagged fields as unflagged, leaving safety unresolved; match the exact mint and report time. No wallet interaction or token transaction.
 
-### Does the MCP write the final report?
+### How much does this MCP cost?
 
-Your client agent writes the report. `get_workflow` supplies instructions and a template; data tools supply the evidence.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
 
-### Does it paginate or retry automatically?
+### Do I need a platform account or browser cookies?
 
-No. The client selects each subsequent page, and uncertain requests are not replayed automatically. Keep cursors within their original operation and query context.
+Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
-### What if I need another capability?
+### Which clients work, and what can I try without a key?
 
-Use `search_openany_capabilities` or connect the general [OpenAny MCP](https://mcp.openany.si/). Discovery does not automatically execute or install another service.
+Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
-### How should I handle timeouts?
+### Can I treat missing fields as zero or infer complete coverage?
 
-Keep the request ID and check the original outcome before another call. A missing final response does not prove that the request was uncharged.
+No. Preserve object identity, source, filters and sample scope. Mark missing values unknown; the returned sample does not represent uncollected records.
+
+### Who writes the report and exports files?
+
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+
+### What should I do after a timeout or uncertain result?
+
+Preserve the original request ID and inspect its outcome before another call. A missing final response does not prove that it was uncharged; do not automatically replay an uncertain request.
 
 ## Error Handling & Retries
 
@@ -195,7 +204,7 @@ Keep the request ID and check the original outcome before another call. A missin
 ## Scope, Data & Billing Notes
 
 - **Execution & Billing:** Each call is inspected and executed separately. Empty results may incur a charge when the selected rule applies.
-- **Sampling & Data Boundaries:** Solana token-address reports from two distinct methodologies remain separate tools. Absence of a flagged risk is not proof of safety; match the exact mint and report time. No wallet interaction or token transaction.
+- **Sampling & Data Boundaries:** Solana token-address reports from two distinct methodologies remain separate tools. Report unflagged fields as unflagged, leaving safety unresolved; match the exact mint and report time. No wallet interaction or token transaction.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
 

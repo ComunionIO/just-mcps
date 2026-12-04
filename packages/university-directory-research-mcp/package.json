@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/university-directory-research-mcp",
   "version": "0.1.0",
-  "description": "Research university directory records and available ranking information. Powered by OpenAny.",
+  "description": "Research university directory records and available ranking information. Bilingual MCP guides for education researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,17 +28,19 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "university-directory",
-    "universities",
-    "university-research",
-    "education",
     "mcp",
     "mcp-server",
     "model-context-protocol",
     "openany",
     "ai-agents",
+    "university-directory",
+    "universities",
+    "university-research",
+    "education",
     "claude",
-    "cursor"
+    "cursor",
+    "education-research",
+    "ranking-data"
   ],
   "repository": {
     "type": "git",

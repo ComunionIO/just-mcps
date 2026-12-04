@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/zhihu-answer-research-mcp",
   "version": "0.1.0",
-  "description": "Research Zhihu questions, answers and available comments for sourced insight briefs. Powered by OpenAny.",
+  "description": "Research Zhihu questions, answers and available comments for sourced insight briefs. Bilingual MCP guides for content researchers and product-discovery teams; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,14 +28,21 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "ai-agents",
     "zhihu",
     "zhihu-mcp",
     "question-answering",
     "audience-research",
-    "mcp",
-    "mcp-server",
-    "model-context-protocol",
-    "openany"
+    "知乎",
+    "answer-research",
+    "customer-problems",
+    "content-research",
+    "claude",
+    "cursor"
   ],
   "repository": {
     "type": "git",

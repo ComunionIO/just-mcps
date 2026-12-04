@@ -1,29 +1,30 @@
-# GPU Rental Price Index Research: research
+# gpu-rental-price-research-mcp: domain research
 
-1. Clarify the question, supplied identifiers, marketplace or jurisdiction, dates, sample limits and spending cap.
-2. Inspect the relevant tools: `get_gpu_price_snapshot`, `get_gpu_price_history`. Select only the calls needed for this question.
-3. Run the discovery tool when available, or ask for the exact identifier required by a lookup. Inspect actual records before reusing an ID or URL. Never substitute account, content and product identifiers for one another.
-4. Request one page or record at a time. Carry a cursor only into the same tool and query context. Do not infer additional input parameters from response metadata.
-5. Compare like-for-like records. Keep source links, dates, sample counts and unavailable fields. Use supplied materials without new calls when the user requests it.
-6. Produce a sourced comparison table and an observation-led brief. The client model performs all analysis and writes local CSV/Markdown only when it has file tools.
+## Task
 
-## Evidence table
+Compare GPU rental-price index snapshots and history for a supplied series.
 
-| Record / source link | Identifier | Collected / source date | Observed facts | Missing fields | Research implication |
-| --- | --- | --- | --- | --- | --- |
+## Method
+
+Choose h100, h200, b200 or b300, compare snapshot/history for the same series, and retain USD per GPU-hour, as_of and attribution. A history cursor stays with its original series.
+
+1. Establish supplied identifiers, market/time context, required evidence and budget. Relevant tools: `get_gpu_price_snapshot`, `get_gpu_price_history`; not every task needs all of them.
+2. Inspect get_tool_info for current inputs, nested shapes and pricing. Use confirmed or actually returned identifiers rather than matching names by assumption.
+3. Execute only needed, authorized requests. Continue only with a real cursor accepted by that same tool. Reuse supplied materials without fresh calls when sufficient.
+4. Align object, units and filters before interpretation. Mark absent values unknown and separate source records from client inferences.
+
+## Evidence columns
+
+Series | Observation date | USD/GPU-hour | as_of | Price dispersion | Attribution
+
+## Deliverable
+
+An index-based compute-budget reference with dates and price-dispersion context.
 
 ## Stop conditions
 
-Stop on missing required input, an unaffordable quote, an uncertain execution or a mismatched identifier. Do not retry to conceal an empty or partial sample. Request missing inputs or use the general OpenAny catalog for capabilities outside this package.
+Stop on missing required input, mismatched identity, unaffordable cost or uncertain execution/billing. Preserve the original request ID; do not retry to conceal an empty sample.
 
-## Package scope
+## Domain scope
 
-Read GPU rental-price snapshots and historical series for reference compute-budget research.
-
-Reference index series are h100, h200, b200 and b300, in USD per GPU-hour. Keep observation date, as_of and attribution. stability_band is the standard deviation of provider prices, not a min/max range. No stock, booking or supplier quote is offered.
-
-## Task-specific method
-
-Select the requested GPU series and period. Compare snapshot and history only for the same series and units. Preserve series when sending a cursor copied from that history query; never construct a cursor. Use as_of for freshness and preserve attribution. Report cost scenarios as index-based estimates.
-
-series | observation date | USD/GPU-hour | as_of | price dispersion | attribution
+ Reference index series are h100, h200, b200 and b300, in USD per GPU-hour. Keep observation date, as_of and attribution. stability_band is the standard deviation of provider prices, not a min/max range. No stock, booking or supplier quote is offered.

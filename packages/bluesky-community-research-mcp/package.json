@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/bluesky-community-research-mcp",
   "version": "0.1.0",
-  "description": "Research known Bluesky profiles and their public posts for community analysis. Powered by OpenAny.",
+  "description": "Research known Bluesky profiles and their public posts for community analysis. Bilingual MCP guides for community researchers and social editors; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,17 +28,20 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "bluesky",
-    "bluesky-mcp",
-    "community-research",
-    "social-media",
     "mcp",
     "mcp-server",
     "model-context-protocol",
     "openany",
     "ai-agents",
+    "bluesky",
+    "bluesky-mcp",
+    "community-research",
+    "social-media",
     "claude",
-    "cursor"
+    "cursor",
+    "atproto",
+    "public-posts",
+    "social-research"
   ],
   "repository": {
     "type": "git",

@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/remote-job-research-mcp",
   "version": "0.1.0",
-  "description": "Research public remote-job listings for supplied role and location criteria. Powered by OpenAny.",
+  "description": "Research public remote-job listings for supplied role and location criteria. Bilingual MCP guides for job-market researchers and career analysts; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,14 +28,19 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "ai-agents",
     "remote-jobs",
     "remoteok",
     "job-search",
     "career-research",
-    "mcp",
-    "mcp-server",
-    "model-context-protocol",
-    "openany"
+    "job-market-research",
+    "weworkremotely",
+    "claude",
+    "cursor"
   ],
   "repository": {
     "type": "git",

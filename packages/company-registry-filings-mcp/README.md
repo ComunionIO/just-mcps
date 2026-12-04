@@ -12,13 +12,16 @@ English | [简体中文](docs/README.zh-CN.md)
 
 Resolve registered company identities and research available company records and filing metadata. The server provides 4 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
 
-**Best For / Not For**
+Resolve jurisdiction and a string company_number or exact source URL. Preserve leading zeros; use actual filing-list IDs for filing reads and distinguish namesakes.
 
-- **Best For:** sourced comparisons within the supported platform and task scope.
-- **Best For:** turning available records into an evidence table and research brief in Claude, Cursor or another MCP client.
-- **Best For:** analyzing supplied outputs without additional data calls.
-- **Not For:** account automation, publishing, purchases or hidden multi-request workflows.
-- **Not For:** complete population statistics or claims unsupported by the collected sample.
+A registered-entity brief with filing provenance and date gaps.
+
+**Best For / Not For**
+- **Best For:** company researchers and due-diligence teams.
+- **Best For:** Research registered-company identity and available filing metadata.
+- **Best For:** Distinguish filing metadata from original document text and incorporation from current trading status.
+- **Best For:** analyzing supplied records with sources and missing fields retained.
+- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
 
 ## Table of Contents
 
@@ -75,36 +78,36 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 ## Key Features
 
-- 4 atomic tools for the operations listed below.
-- Current parameters and prices available through `get_tool_info`.
-- Two English/Chinese workflow guides for research and evidence briefs.
-- A packaged optional companion Skill using the same guide texts.
-- Client-controlled pagination, comparisons and supported CSV/Markdown exports.
-- Broader capability discovery through the OpenAny catalog.
+- **Search registered companies:** use `search_registered_companies` as an independent operation; inspect its inputs and available fields below.
+- **Get registered company:** use `get_registered_company` as an independent operation; inspect its inputs and available fields below.
+- **List company filings:** use `list_company_filings` as an independent operation; inspect its inputs and available fields below.
+- **Additional record checks:** select the other 1 data tools from Tools Reference when the question needs them.
+- **Research method:** Resolve jurisdiction and a string company_number or exact source URL. Preserve leading zeros; use actual filing-list IDs for filing reads and distinguish namesakes.
+- **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
+- **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 
 ## Example Prompts
 
-- "Find the company name I supply in its jurisdiction, confirm its registration number, and summarize one filing from its actual filing list."
-- "Compare the records returned by the relevant tools; keep identifiers, dates and missing values."
-- "Turn the collected sample into an evidence brief. Separate observations from hypotheses."
-- "Use only the results I provide. Make no new data calls; organize them into a comparison table."
+- "Research registered-company identity and available filing metadata."
+- "Find my supplied company in its jurisdiction and summarize one filing selected from its actual filing list."
+- "Distinguish filing metadata from original document text and incorporation from current trading status."
+- "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
 
 ## Why company-registry-filings-mcp?
 
 | What You Care About | How We Handle It | Value to You |
 | --- | --- | --- |
-| Focused scope | Read-only tools for one research domain | A small, inspectable tool set |
-| Spending control | Read current pricing before individual requests | Explicit decisions about each paid call |
-| Evidence quality | Preserve source records and sample limits | Reviewable comparisons and briefs |
-| Flexible reporting | Your client performs analysis and writing | Use your chosen model and file tools |
+| Search registered companies | Use `search_registered_companies` with `query` | Discover registered entities in jurisdiction context |
+| Get registered company | Use `get_registered_company` with  | Confirm exact identity without losing leading zeros |
+| List company filings | Use `list_company_filings` with  | Find actual filing references rather than guessing IDs |
 
 ## What You Can Build & Deliver
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Source collection | Select the relevant tools and request a bounded sample | Linked evidence table |
-| Comparative research | Compare matching records and their scope | Comparison table with missing fields |
-| Evidence brief | Load `evidence_brief` and analyze existing outputs | Markdown brief and next questions |
+| Answer the research question | Research registered-company identity and available filing metadata. | A registered-entity brief with filing provenance and date gaps. |
+| Check differences between records | Distinguish filing metadata from original document text and incorporation from current trading status. | Jurisdiction / company number  /  Registered name  /  Filing ID / source  /  Filing date  /  Record scope  /  Gaps |
+| Plan the next verification | Discover registered entities in jurisdiction context; Confirm exact identity without losing leading zeros; Find actual filing references rather than guessing IDs | Sourced observations, counterexamples and open checks |
 
 ## Tools Reference
 
@@ -137,58 +140,66 @@ Company records require `url` or both `jurisdiction` and string `company_number`
 
 ## Built-in Workflow Guides
 
-`get_workflow` returns instructions and templates for your client. It makes no data or model call and does not itself generate a report.
+get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| `research` | Planning and collecting a scoped sample | Call selection, identifier checks and an evidence-table template |
-| `evidence_brief` | Reporting from collected or supplied records | Sourced findings, gaps and next questions |
+| research | Research registered-company identity and available filing metadata. | Resolve jurisdiction and a string company_number or exact source URL. Preserve leading zeros; use actual filing-list IDs for filing reads and distinguish namesakes. |
+| evidence_brief | A registered-entity brief with filing provenance and date gaps. | Jurisdiction / company number  /  Registered name  /  Filing ID / source  /  Filing date  /  Record scope  /  Gaps |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/company-registry-filings/SKILL.md) contains the same bilingual guides. Install that directory only if your client supports Skills. The MCP guides remain usable independently.
+The [companion Skill](skills/company-registry-filings/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
-**Prompt:** "Find the company name I supply in its jurisdiction, confirm its registration number, and summarize one filing from its actual filing list."
+**Prompt:** "Find my supplied company in its jurisdiction and summarize one filing selected from its actual filing list."
 
 **How the Agent Executes:**
 
-1. Load `research` with `language: "en"` and clarify the question, identifiers and budget.
-2. Inspect `get_tool_info` for each selected data tool.
-3. Make the approved individual calls. Reuse identifiers only after inspecting the actual returned records.
-4. Preserve sources and missing fields, then load `evidence_brief` to summarize observations and hypotheses.
-5. Write Markdown or CSV locally if the client provides file tools.
+1. Load research, establish identifiers, scope and budget, and select the needed tools: `search_registered_companies`, `get_registered_company`, `list_company_filings`, `get_filing`.
+2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+3. Resolve jurisdiction and a string company_number or exact source URL. Preserve leading zeros; use actual filing-list IDs for filing reads and distinguish namesakes.
+4. Retain evidence using these columns: Jurisdiction / company number | Registered name | Filing ID / source | Filing date | Record scope | Gaps. Mark absent fields unknown.
+5. Load evidence_brief and produce the deliverable: A registered-entity brief with filing provenance and date gaps. Export Markdown/CSV only when the client has file tools.
 
 ## FAQ
 
-### How much does company-registry-filings-mcp cost?
+### What research question does this package support?
 
-The Apache-2.0 package is free to use. The 3 utility tools are free and keyless; the 4 data tools follow current OpenAny API pricing. Inspect `get_tool_info` before calling. Your client's model costs are separate.
+Research registered-company identity and available filing metadata. Resolve jurisdiction and a string company_number or exact source URL. Preserve leading zeros; use actual filing-list IDs for filing reads and distinguish namesakes.
 
-### Does it work with Cursor, Claude Desktop and Claude Code?
+### What evidence should I retain?
 
-Yes, it uses standard local `stdio` MCP. The JSON above applies to hosts using `mcpServers`; other clients register the same launch command through their own settings.
+Jurisdiction / company number | Registered name | Filing ID / source | Filing date | Record scope | Gaps. A registered-entity brief with filing provenance and date gaps.
 
-### Can I try it without an API key?
+### What are the domain-specific scope limits?
 
-Yes. Use the three utility tools to read parameters, guides and capability candidates. Data requests require `OPENANY_API_KEY`.
+Resolve a registered entity by jurisdiction and a string company number, or its exact source URL. Preserve leading zeros and distinguish namesakes. Filing metadata is distinct from a complete original document; incorporation does not prove current trading activity.
 
-### Does the MCP write the final report?
+### How much does this MCP cost?
 
-Your client agent writes the report. `get_workflow` supplies instructions and a template; data tools supply the evidence.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 4 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
 
-### Does it paginate or retry automatically?
+### Do I need a platform account or browser cookies?
 
-No. The client selects each subsequent page, and uncertain requests are not replayed automatically. Keep cursors within their original operation and query context.
+Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
-### What if I need another capability?
+### Which clients work, and what can I try without a key?
 
-Use `search_openany_capabilities` or connect the general [OpenAny MCP](https://mcp.openany.si/). Discovery does not automatically execute or install another service.
+Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
-### How should I handle timeouts?
+### Can I treat missing fields as zero or infer complete coverage?
 
-Keep the request ID and check the original outcome before another call. A missing final response does not prove that the request was uncharged.
+No. Preserve object identity, source, filters and sample scope. Mark missing values unknown; the returned sample does not represent uncollected records.
+
+### Who writes the report and exports files?
+
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+
+### What should I do after a timeout or uncertain result?
+
+Preserve the original request ID and inspect its outcome before another call. A missing final response does not prove that it was uncharged; do not automatically replay an uncertain request.
 
 ## Error Handling & Retries
 

@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/movie-streaming-research-mcp",
   "version": "0.1.0",
-  "description": "Research film metadata and available regional streaming listings. Powered by OpenAny.",
+  "description": "Research film metadata and available regional streaming listings. Bilingual MCP guides for entertainment editors and catalogue researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,17 +28,18 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "imdb",
-    "justwatch",
-    "movie-research",
-    "streaming-availability",
     "mcp",
     "mcp-server",
     "model-context-protocol",
     "openany",
     "ai-agents",
+    "imdb",
+    "justwatch",
+    "movie-research",
+    "streaming-availability",
     "claude",
-    "cursor"
+    "cursor",
+    "viewing-options"
   ],
   "repository": {
     "type": "git",

@@ -1,17 +1,19 @@
-# Eurostar Fare Research: evidence brief
+# eurostar-fare-research-mcp: evidence brief
 
-Use the available outputs of `search_trains`. Start from collected evidence and ask before spending beyond the agreed scope. No additional request is required to write this brief.
+Write from collected outputs of `search_trains` or supplied records. Do not fetch again merely to write.
 
 ## Deliverable
 
-1. Research question, platform/region, collection date and sample coverage.
-2. A table of sources and observed values, retaining identifiers and missing fields.
-3. Three to five observations, each linked to evidence. Separate hypotheses from observed facts.
-4. Limitations and unresolved questions. Avoid population estimates from small samples.
-5. Suggested next steps and the precise additional data needed, if any.
+A route-specific train comparison with price assumptions.
 
-If drafting content, use confirmed product facts and write original material; sampled opinions are not verified product claims. The client controls writing and local exports.
+## Contents
 
-## Domain limits
+1. Research question: Compare Eurostar fare observations for a supplied route.
+2. Method and coverage: Supply from/to and the supported trip conditions. Retain dates, passengers and currency when comparing returned train options. State which checks ran and which were skipped.
+3. Evidence table: Route | Trip date | Passenger context | Train / time | Fare / currency | Observation date.
+4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
+5. The client writes original prose and exports Markdown/CSV only with its file tools.
 
-Research Eurostar passenger services for supplied origins, destinations and travel dates. Stations, passenger ages, travel class, currency and availability are distinct. No booking or price lock is performed.
+## Scope
+
+ Research Eurostar passenger services for supplied origins, destinations and travel dates. Stations, passenger ages, travel class, currency and availability are distinct. No booking or price lock is performed.

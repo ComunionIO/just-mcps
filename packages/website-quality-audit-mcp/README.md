@@ -12,13 +12,16 @@ English | [简体中文](docs/README.zh-CN.md)
 
 Discover sitemap URLs and inspect individual pages with technical and Lighthouse audit data. The server provides 3 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
 
-**Best For / Not For**
+Discover URLs, select a same-host HTML page, then submit exactly one page in each audit tasks array. Preserve device/run context and inspect task-level success before interpreting findings.
 
-- **Best For:** sourced comparisons within the supported platform and task scope.
-- **Best For:** turning available records into an evidence table and research brief in Claude, Cursor or another MCP client.
-- **Best For:** analyzing supplied outputs without additional data calls.
-- **Not For:** account automation, publishing, purchases or hidden multi-request workflows.
-- **Not For:** complete population statistics or claims unsupported by the collected sample.
+A prioritized page-fix brief with audit evidence and scope notes.
+
+**Best For / Not For**
+- **Best For:** website owners and technical SEO teams.
+- **Best For:** Inspect selected website pages and compare technical checks with Lighthouse observations.
+- **Best For:** Keep laboratory Lighthouse results separate from field Core Web Vitals and whole-site coverage.
+- **Best For:** analyzing supplied records with sources and missing fields retained.
+- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
 
 ## Table of Contents
 
@@ -75,36 +78,35 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 ## Key Features
 
-- 3 atomic tools for the operations listed below.
-- Current parameters and prices available through `get_tool_info`.
-- Two English/Chinese workflow guides for research and evidence briefs.
-- A packaged optional companion Skill using the same guide texts.
-- Client-controlled pagination, comparisons and supported CSV/Markdown exports.
-- Broader capability discovery through the OpenAny catalog.
+- **Discover sitemap URLs:** use `list_sitemap_urls` as an independent operation; inspect its inputs and available fields below.
+- **Inspect one page:** use `inspect_page` as an independent operation; inspect its inputs and available fields below.
+- **Run one Lighthouse audit:** use `run_lighthouse` as an independent operation; inspect its inputs and available fields below.
+- **Research method:** Discover URLs, select a same-host HTML page, then submit exactly one page in each audit tasks array. Preserve device/run context and inspect task-level success before interpreting findings.
+- **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
+- **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 
 ## Example Prompts
 
-- "Discover links for my website, choose one relevant HTML page, and compare its technical checks with a desktop Lighthouse audit. Return prioritized fixes with evidence."
-- "Compare the records returned by the relevant tools; keep identifiers, dates and missing values."
-- "Turn the collected sample into an evidence brief. Separate observations from hypotheses."
-- "Use only the results I provide. Make no new data calls; organize them into a comparison table."
+- "Inspect selected website pages and compare technical checks with Lighthouse observations."
+- "Discover links for my website, select one HTML page, and compare its technical checks with a desktop Lighthouse audit."
+- "Keep laboratory Lighthouse results separate from field Core Web Vitals and whole-site coverage."
+- "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
 
 ## Why website-quality-audit-mcp?
 
 | What You Care About | How We Handle It | Value to You |
 | --- | --- | --- |
-| Focused scope | Read-only tools for one research domain | A small, inspectable tool set |
-| Spending control | Read current pricing before individual requests | Explicit decisions about each paid call |
-| Evidence quality | Preserve source records and sample limits | Reviewable comparisons and briefs |
-| Flexible reporting | Your client performs analysis and writing | Use your chosen model and file tools |
+| Discover sitemap URLs | Use `list_sitemap_urls` with `url` | Select a real HTML page before spending on an audit |
+| Inspect one page | Use `inspect_page` with `tasks` | Inspect page-specific technical evidence |
+| Run one Lighthouse audit | Use `run_lighthouse` with `tasks` | Compare laboratory performance within explicit device context |
 
 ## What You Can Build & Deliver
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Source collection | Select the relevant tools and request a bounded sample | Linked evidence table |
-| Comparative research | Compare matching records and their scope | Comparison table with missing fields |
-| Evidence brief | Load `evidence_brief` and analyze existing outputs | Markdown brief and next questions |
+| Answer the research question | Inspect selected website pages and compare technical checks with Lighthouse observations. | A prioritized page-fix brief with audit evidence and scope notes. |
+| Check differences between records | Keep laboratory Lighthouse results separate from field Core Web Vitals and whole-site coverage. | Page URL  /  Audit / task status  /  Device / run time  /  Observed issue  /  Evidence  /  Priority hypothesis |
+| Plan the next verification | Select a real HTML page before spending on an audit; Inspect page-specific technical evidence; Compare laboratory performance within explicit device context | Sourced observations, counterexamples and open checks |
 
 ## Tools Reference
 
@@ -126,6 +128,29 @@ Each audit `tasks` array must contain exactly one item with a non-empty `url`.
 
 `list_sitemap_urls` accepts required `url` and optional `type` (`sitemap` or `all`). Inspect returned links, keep the intended host, and select an HTML page rather than passing a sitemap file into an audit. Audit `tasks` must contain exactly one object with required `url`. `inspect_page` also accepts `enable_javascript`, `browser_preset` and `accept_language` inside that object; `run_lighthouse` accepts `for_mobile`, `categories`, `audits` and `language_code`.
 
+#### Nested Request Shapes
+
+Paths show actual nesting; do not send nested fields at the tool top level. `[]` denotes an array item. Required markers apply within the containing object; inspect `get_tool_info` for conditional alternatives.
+
+**inspect_page** — `tasks` array item count: 1–1
+
+| Nested field | Requirement | Type / constraints |
+| --- | --- | --- |
+| `tasks[].accept_language` | Optional | string / null |
+| `tasks[].browser_preset` | Optional | string / null |
+| `tasks[].enable_javascript` | Optional | boolean / null |
+| `tasks[].url` | Required within parent | string (length 1–…) |
+
+**run_lighthouse** — `tasks` array item count: 1–1
+
+| Nested field | Requirement | Type / constraints |
+| --- | --- | --- |
+| `tasks[].audits` | Optional | array / null |
+| `tasks[].categories` | Optional | array / null |
+| `tasks[].for_mobile` | Optional | boolean / null |
+| `tasks[].language_code` | Optional | string / null |
+| `tasks[].url` | Required within parent | string (length 1–…) |
+
 ### Utility Tools (Free, No API Key Required)
 
 | Tool | Parameters | Behavior |
@@ -136,58 +161,66 @@ Each audit `tasks` array must contain exactly one item with a non-empty `url`.
 
 ## Built-in Workflow Guides
 
-`get_workflow` returns instructions and templates for your client. It makes no data or model call and does not itself generate a report.
+get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| `research` | Planning and collecting a scoped sample | Call selection, identifier checks and an evidence-table template |
-| `evidence_brief` | Reporting from collected or supplied records | Sourced findings, gaps and next questions |
+| research | Inspect selected website pages and compare technical checks with Lighthouse observations. | Discover URLs, select a same-host HTML page, then submit exactly one page in each audit tasks array. Preserve device/run context and inspect task-level success before interpreting findings. |
+| evidence_brief | A prioritized page-fix brief with audit evidence and scope notes. | Page URL  /  Audit / task status  /  Device / run time  /  Observed issue  /  Evidence  /  Priority hypothesis |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/website-quality-audit/SKILL.md) contains the same bilingual guides. Install that directory only if your client supports Skills. The MCP guides remain usable independently.
+The [companion Skill](skills/website-quality-audit/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
-**Prompt:** "Discover links for my website, choose one relevant HTML page, and compare its technical checks with a desktop Lighthouse audit. Return prioritized fixes with evidence."
+**Prompt:** "Discover links for my website, select one HTML page, and compare its technical checks with a desktop Lighthouse audit."
 
 **How the Agent Executes:**
 
-1. Load `research` with `language: "en"` and clarify the question, identifiers and budget.
-2. Inspect `get_tool_info` for each selected data tool.
-3. Make the approved individual calls. Reuse identifiers only after inspecting the actual returned records.
-4. Preserve sources and missing fields, then load `evidence_brief` to summarize observations and hypotheses.
-5. Write Markdown or CSV locally if the client provides file tools.
+1. Load research, establish identifiers, scope and budget, and select the needed tools: `list_sitemap_urls`, `inspect_page`, `run_lighthouse`.
+2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+3. Discover URLs, select a same-host HTML page, then submit exactly one page in each audit tasks array. Preserve device/run context and inspect task-level success before interpreting findings.
+4. Retain evidence using these columns: Page URL | Audit / task status | Device / run time | Observed issue | Evidence | Priority hypothesis. Mark absent fields unknown.
+5. Load evidence_brief and produce the deliverable: A prioritized page-fix brief with audit evidence and scope notes. Export Markdown/CSV only when the client has file tools.
 
 ## FAQ
 
-### How much does website-quality-audit-mcp cost?
+### What research question does this package support?
 
-The Apache-2.0 package is free to use. The 3 utility tools are free and keyless; the 3 data tools follow current OpenAny API pricing. Inspect `get_tool_info` before calling. Your client's model costs are separate.
+Inspect selected website pages and compare technical checks with Lighthouse observations. Discover URLs, select a same-host HTML page, then submit exactly one page in each audit tasks array. Preserve device/run context and inspect task-level success before interpreting findings.
 
-### Does it work with Cursor, Claude Desktop and Claude Code?
+### What evidence should I retain?
 
-Yes, it uses standard local `stdio` MCP. The JSON above applies to hosts using `mcpServers`; other clients register the same launch command through their own settings.
+Page URL | Audit / task status | Device / run time | Observed issue | Evidence | Priority hypothesis. A prioritized page-fix brief with audit evidence and scope notes.
 
-### Can I try it without an API key?
+### What are the domain-specific scope limits?
 
-Yes. Use the three utility tools to read parameters, guides and capability candidates. Data requests require `OPENANY_API_KEY`.
+Discover URLs, then audit selected pages individually. Each tasks array contains exactly one page. Check task-level success and retain run/device context. Lighthouse is a laboratory measurement, not field Core Web Vitals or an automatic whole-site audit.
 
-### Does the MCP write the final report?
+### How much does this MCP cost?
 
-Your client agent writes the report. `get_workflow` supplies instructions and a template; data tools supply the evidence.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
 
-### Does it paginate or retry automatically?
+### Do I need a platform account or browser cookies?
 
-No. The client selects each subsequent page, and uncertain requests are not replayed automatically. Keep cursors within their original operation and query context.
+Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
-### What if I need another capability?
+### Which clients work, and what can I try without a key?
 
-Use `search_openany_capabilities` or connect the general [OpenAny MCP](https://mcp.openany.si/). Discovery does not automatically execute or install another service.
+Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
-### How should I handle timeouts?
+### Can I treat missing fields as zero or infer complete coverage?
 
-Keep the request ID and check the original outcome before another call. A missing final response does not prove that the request was uncharged.
+No. Preserve object identity, source, filters and sample scope. Mark missing values unknown; the returned sample does not represent uncollected records.
+
+### Who writes the report and exports files?
+
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+
+### What should I do after a timeout or uncertain result?
+
+Preserve the original request ID and inspect its outcome before another call. A missing final response does not prove that it was uncharged; do not automatically replay an uncertain request.
 
 ## Error Handling & Retries
 

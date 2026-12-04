@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/news-source-research-mcp",
   "version": "0.1.0",
-  "description": "Research news search results and RSS sources for evidence-based briefs. Powered by OpenAny.",
+  "description": "Research news search results and RSS sources for evidence-based briefs. Bilingual MCP guides for journalists and industry-research editors; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,14 +28,19 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "ai-agents",
     "news-research",
     "rss",
     "news-search",
     "source-verification",
-    "mcp",
-    "mcp-server",
-    "model-context-protocol",
-    "openany"
+    "media-research",
+    "event-research",
+    "claude",
+    "cursor"
   ],
   "repository": {
     "type": "git",

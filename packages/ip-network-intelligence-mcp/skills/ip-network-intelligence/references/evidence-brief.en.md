@@ -1,23 +1,19 @@
-# IP and Network Intelligence: evidence brief
+# ip-network-intelligence-mcp: evidence brief
 
-Use the available outputs of `lookup_ip`, `lookup_asn`, `parse_user_agent`. Start from collected evidence and ask before spending beyond the agreed scope. No additional request is required to write this brief.
+Write from collected outputs of `lookup_ip`, `lookup_asn`, `parse_user_agent` or supplied records. Do not fetch again merely to write.
 
 ## Deliverable
 
-1. Research question, platform/region, collection date and sample coverage.
-2. A table of sources and observed values, retaining identifiers and missing fields.
-3. Three to five observations, each linked to evidence. Separate hypotheses from observed facts.
-4. Limitations and unresolved questions. Avoid population estimates from small samples.
-5. Suggested next steps and the precise additional data needed, if any.
+A network-context brief with source signals and identity limitations.
 
-If drafting content, use confirmed product facts and write original material; sampled opinions are not verified product claims. The client controls writing and local exports.
+## Contents
 
-## Domain limits
+1. Research question: Research a supplied public IP, ASN and User-Agent context.
+2. Method and coverage: Look up the supplied public IP, inspect a confirmed AS-prefixed ASN, and parse the full supplied User-Agent string independently. Separate approximate network location from personal identity. State which checks ran and which were skipped.
+3. Evidence table: Public IP / ASN | Query time | Network signal | Approximate location | User-Agent claim | Limitations.
+4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
+5. The client writes original prose and exports Markdown/CSV only with its file tools.
 
-Supplied public IP, ASN and User-Agent queries are separate operations. Approximate network location is not a personal address. A parsed User-Agent describes a string, not a verified device. No scanning or account access is included.
+## Scope
 
-## Domain report columns
-
-supplied object | returned identity | network/browser context | approximate region | uncertainty
-
-Supplied public IP, ASN and User-Agent queries are separate operations. Approximate network location is not a personal address. A parsed User-Agent describes a string, not a verified device. No scanning or account access is included.
+ Supplied public IP, ASN and User-Agent queries are separate operations. Approximate network location is not a personal address. A parsed User-Agent describes a string, not a verified device. No scanning or account access is included.

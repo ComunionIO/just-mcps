@@ -1,17 +1,19 @@
-# Chess Game Research: evidence brief
+# chess-game-research-mcp: evidence brief
 
-Use the available outputs of `get_player`, `get_player_games`, `get_tournament`. Start from collected evidence and ask before spending beyond the agreed scope. No additional request is required to write this brief.
+Write from collected outputs of `get_player`, `get_player_games`, `get_tournament` or supplied records. Do not fetch again merely to write.
 
 ## Deliverable
 
-1. Research question, platform/region, collection date and sample coverage.
-2. A table of sources and observed values, retaining identifiers and missing fields.
-3. Three to five observations, each linked to evidence. Separate hypotheses from observed facts.
-4. Limitations and unresolved questions. Avoid population estimates from small samples.
-5. Suggested next steps and the precise additional data needed, if any.
+A sourced game-study table with time-control and rating-pool context.
 
-If drafting content, use confirmed product facts and write original material; sampled opinions are not verified product claims. The client controls writing and local exports.
+## Contents
 
-## Domain limits
+1. Research question: Research a known player's game records and available PGN data.
+2. Method and coverage: Use site plus username for player identity and the accepted time controls/date fields for game samples. Treat tournament IDs as source-specific and preserve PGN availability. State which checks ran and which were skipped.
+3. Evidence table: Site / username | Game / tournament ID | Date | Time control / rating pool | PGN available | Source.
+4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
+5. The client writes original prose and exports Markdown/CSV only with its file tools.
 
-Known player profiles, supplied-player game samples and tournament details use source-specific IDs. Preserve site, time control, rating pool, dates and PGN availability; no engine analysis, live play or account actions.
+## Scope
+
+ Known player profiles, supplied-player game samples and tournament details use source-specific IDs. Preserve site, time control, rating pool, dates and PGN availability; no engine analysis, live play or account actions.

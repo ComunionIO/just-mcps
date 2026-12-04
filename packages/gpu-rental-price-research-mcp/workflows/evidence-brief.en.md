@@ -1,23 +1,19 @@
-# GPU Rental Price Index Research: evidence brief
+# gpu-rental-price-research-mcp: evidence brief
 
-Use the available outputs of `get_gpu_price_snapshot`, `get_gpu_price_history`. Start from collected evidence and ask before spending beyond the agreed scope. No additional request is required to write this brief.
+Write from collected outputs of `get_gpu_price_snapshot`, `get_gpu_price_history` or supplied records. Do not fetch again merely to write.
 
 ## Deliverable
 
-1. Research question, platform/region, collection date and sample coverage.
-2. A table of sources and observed values, retaining identifiers and missing fields.
-3. Three to five observations, each linked to evidence. Separate hypotheses from observed facts.
-4. Limitations and unresolved questions. Avoid population estimates from small samples.
-5. Suggested next steps and the precise additional data needed, if any.
+An index-based compute-budget reference with dates and price-dispersion context.
 
-If drafting content, use confirmed product facts and write original material; sampled opinions are not verified product claims. The client controls writing and local exports.
+## Contents
 
-## Domain limits
+1. Research question: Compare GPU rental-price index snapshots and history for a supplied series.
+2. Method and coverage: Choose h100, h200, b200 or b300, compare snapshot/history for the same series, and retain USD per GPU-hour, as_of and attribution. A history cursor stays with its original series. State which checks ran and which were skipped.
+3. Evidence table: Series | Observation date | USD/GPU-hour | as_of | Price dispersion | Attribution.
+4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
+5. The client writes original prose and exports Markdown/CSV only with its file tools.
 
-Reference index series are h100, h200, b200 and b300, in USD per GPU-hour. Keep observation date, as_of and attribution. stability_band is the standard deviation of provider prices, not a min/max range. No stock, booking or supplier quote is offered.
+## Scope
 
-## Domain report columns
-
-series | observation date | USD/GPU-hour | as_of | price dispersion | attribution
-
-Reference index series are h100, h200, b200 and b300, in USD per GPU-hour. Keep observation date, as_of and attribution. stability_band is the standard deviation of provider prices, not a min/max range. No stock, booking or supplier quote is offered.
+ Reference index series are h100, h200, b200 and b300, in USD per GPU-hour. Keep observation date, as_of and attribution. stability_band is the standard deviation of provider prices, not a min/max range. No stock, booking or supplier quote is offered.

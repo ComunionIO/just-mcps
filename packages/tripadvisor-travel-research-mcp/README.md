@@ -12,13 +12,16 @@ English | [简体中文](docs/README.zh-CN.md)
 
 Research Tripadvisor travel listings and available reviews for destination briefs. The server provides 3 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
 
-**Best For / Not For**
+Search the destination and chosen place types, confirm the returned place identity, then inspect details or review samples. Preserve language, currency and sampling differences between supported routes.
 
-- **Best For:** sourced comparisons within the supported platform and task scope.
-- **Best For:** turning available records into an evidence table and research brief in Claude, Cursor or another MCP client.
-- **Best For:** analyzing supplied outputs without additional data calls.
-- **Not For:** account automation, publishing, purchases or hidden multi-request workflows.
-- **Not For:** complete population statistics or claims unsupported by the collected sample.
+A sourced place shortlist with traveler feedback and questions to verify before planning.
+
+**Best For / Not For**
+- **Best For:** travel researchers and itinerary editors.
+- **Best For:** Compare places and review samples for a destination research brief.
+- **Best For:** Compare selected places' review themes with the same language and currency context; do not imply booking availability.
+- **Best For:** analyzing supplied records with sources and missing fields retained.
+- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
 
 ## Table of Contents
 
@@ -76,36 +79,35 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 ## Key Features
 
-- 3 atomic tools for the operations listed below.
-- Current parameters and prices available through `get_tool_info`.
-- Two English/Chinese workflow guides for research and evidence briefs.
-- A packaged optional companion Skill using the same guide texts.
-- Client-controlled pagination, comparisons and supported CSV/Markdown exports.
-- Broader capability discovery through the OpenAny catalog.
+- **Search places:** use `search_places` as an independent operation; inspect its inputs and available fields below.
+- **Get place:** use `get_place` as an independent operation; inspect its inputs and available fields below.
+- **Get place reviews:** use `get_place_reviews` as an independent operation; inspect its inputs and available fields below.
+- **Research method:** Search the destination and chosen place types, confirm the returned place identity, then inspect details or review samples. Preserve language, currency and sampling differences between supported routes.
+- **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
+- **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 
 ## Example Prompts
 
-- "Use the research guide to plan a sourced tripadvisor travel research task. Inspect prices before collecting a small sample."
-- "Compare the records returned by the relevant tools; keep identifiers, dates and missing values."
-- "Turn the collected sample into an evidence brief. Separate observations from hypotheses."
-- "Use only the results I provide. Make no new data calls; organize them into a comparison table."
+- "Compare places and review samples for a destination research brief."
+- "Find a small sample of restaurants or attractions in my destination and show the returned place references first."
+- "Compare selected places' review themes with the same language and currency context; do not imply booking availability."
+- "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
 
 ## Why tripadvisor-travel-research-mcp?
 
 | What You Care About | How We Handle It | Value to You |
 | --- | --- | --- |
-| Focused scope | Read-only tools for one research domain | A small, inspectable tool set |
-| Spending control | Read current pricing before individual requests | Explicit decisions about each paid call |
-| Evidence quality | Preserve source records and sample limits | Reviewable comparisons and briefs |
-| Flexible reporting | Your client performs analysis and writing | Use your chosen model and file tools |
+| Search places | Use `search_places` with `query` | Find places matching the destination task |
+| Get place | Use `get_place` with `request` | Confirm a place before comparing its attributes |
+| Get place reviews | Use `get_place_reviews` with `url` | Use review evidence without claiming complete traveler opinion |
 
 ## What You Can Build & Deliver
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Source collection | Select the relevant tools and request a bounded sample | Linked evidence table |
-| Comparative research | Compare matching records and their scope | Comparison table with missing fields |
-| Evidence brief | Load `evidence_brief` and analyze existing outputs | Markdown brief and next questions |
+| Answer the research question | Compare places and review samples for a destination research brief. | A sourced place shortlist with traveler feedback and questions to verify before planning. |
+| Check differences between records | Compare selected places' review themes with the same language and currency context; do not imply booking availability. | Place reference  /  Type / destination  /  Language / currency  /  Review evidence  /  Source date  /  Planning question |
+| Plan the next verification | Find places matching the destination task; Confirm a place before comparing its attributes; Use review evidence without claiming complete traveler opinion | Sourced observations, counterexamples and open checks |
 
 ## Tools Reference
 
@@ -123,6 +125,20 @@ Responses are passed through rather than normalized into an invented common busi
 
 Place discovery, known-place details and review samples use matching place identities. Travel prices, hours and availability require current confirmation; no booking is performed.
 
+#### Nested Request Shapes
+
+Paths show actual nesting; do not send nested fields at the tool top level. `[]` denotes an array item. Required markers apply within the containing object; inspect `get_tool_info` for conditional alternatives.
+
+**get_place**
+
+| Nested field | Requirement | Type / constraints |
+| --- | --- | --- |
+| `request.currency` | Optional | string |
+| `request.geo_id` | Optional | integer or null |
+| `request.locale` | Optional | string |
+| `request.place_id` | Required within parent | integer |
+| `request.tripadvisor_domain` | Optional | string |
+
 ### Utility Tools (Free, No API Key Required)
 
 | Tool | Parameters | Behavior |
@@ -130,7 +146,6 @@ Place discovery, known-place details and review samples use matching place ident
 | `get_tool_info` | Required `tool_name` from the data-tool names above | Read current parameters, pricing and limits |
 | `get_workflow` | Required `workflow`; optional `language` (`zh` or `en`, default `zh`) | Return a guide; use `language: "en"` for English |
 | `search_openany_capabilities` | Required `query` (1-256 characters); optional `limit` (1-10, default 5) | Search related capabilities without executing them |
-
 
 ## Compatible Fallbacks
 
@@ -147,58 +162,66 @@ Backup payload layouts and sampling may differ. The response preserves the origi
 
 ## Built-in Workflow Guides
 
-`get_workflow` returns instructions and templates for your client. It makes no data or model call and does not itself generate a report.
+get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| `research` | Planning and collecting a scoped sample | Call selection, identifier checks and an evidence-table template |
-| `evidence_brief` | Reporting from collected or supplied records | Sourced findings, gaps and next questions |
+| research | Compare places and review samples for a destination research brief. | Search the destination and chosen place types, confirm the returned place identity, then inspect details or review samples. Preserve language, currency and sampling differences between supported routes. |
+| evidence_brief | A sourced place shortlist with traveler feedback and questions to verify before planning. | Place reference  /  Type / destination  /  Language / currency  /  Review evidence  /  Source date  /  Planning question |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/tripadvisor-travel-research/SKILL.md) contains the same bilingual guides. Install that directory only if your client supports Skills. The MCP guides remain usable independently.
+The [companion Skill](skills/tripadvisor-travel-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
-**Prompt:** "Research my supplied tripadvisor travel research question using one small sample per relevant tool. Return a comparison table and an evidence brief."
+**Prompt:** "Find a small sample of restaurants or attractions in my destination and show the returned place references first."
 
 **How the Agent Executes:**
 
-1. Load `research` with `language: "en"` and clarify the question, identifiers and budget.
-2. Inspect `get_tool_info` for each selected data tool.
-3. Make the approved individual calls. Reuse identifiers only after inspecting the actual returned records.
-4. Preserve sources and missing fields, then load `evidence_brief` to summarize observations and hypotheses.
-5. Write Markdown or CSV locally if the client provides file tools.
+1. Load research, establish identifiers, scope and budget, and select the needed tools: `search_places`, `get_place`, `get_place_reviews`.
+2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+3. Search the destination and chosen place types, confirm the returned place identity, then inspect details or review samples. Preserve language, currency and sampling differences between supported routes.
+4. Retain evidence using these columns: Place reference | Type / destination | Language / currency | Review evidence | Source date | Planning question. Mark absent fields unknown.
+5. Load evidence_brief and produce the deliverable: A sourced place shortlist with traveler feedback and questions to verify before planning. Export Markdown/CSV only when the client has file tools.
 
 ## FAQ
 
-### How much does tripadvisor-travel-research-mcp cost?
+### What research question does this package support?
 
-The Apache-2.0 package is free to use. The 3 utility tools are free and keyless; the 3 data tools follow current OpenAny API pricing. Inspect `get_tool_info` before calling. Your client's model costs are separate.
+Compare places and review samples for a destination research brief. Search the destination and chosen place types, confirm the returned place identity, then inspect details or review samples. Preserve language, currency and sampling differences between supported routes.
 
-### Does it work with Cursor, Claude Desktop and Claude Code?
+### What evidence should I retain?
 
-Yes, it uses standard local `stdio` MCP. The JSON above applies to hosts using `mcpServers`; other clients register the same launch command through their own settings.
+Place reference | Type / destination | Language / currency | Review evidence | Source date | Planning question. A sourced place shortlist with traveler feedback and questions to verify before planning.
 
-### Can I try it without an API key?
+### What are the domain-specific scope limits?
 
-Yes. Use the three utility tools to read parameters, guides and capability candidates. Data requests require `OPENANY_API_KEY`.
+Place discovery, known-place details and review samples use matching place identities. Travel prices, hours and availability require current confirmation; no booking is performed.
 
-### Does the MCP write the final report?
+### How much does this MCP cost?
 
-Your client agent writes the report. `get_workflow` supplies instructions and a template; data tools supply the evidence.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
 
-### Does it paginate or retry automatically?
+### Do I need a platform account or browser cookies?
 
-The client chooses subsequent pages. Eligible tools can use one compatible backup after a confirmed safe, uncharged failure; uncertain requests are never replayed. Keep cursors within their original route and query context.
+Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
-### What if I need another capability?
+### Which clients work, and what can I try without a key?
 
-Use `search_openany_capabilities` or connect the general [OpenAny MCP](https://mcp.openany.si/). Discovery does not automatically execute or install another service.
+Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
-### How should I handle timeouts?
+### Can I treat missing fields as zero or infer complete coverage?
 
-Keep the request ID and check the original outcome before another call. A missing final response does not prove that the request was uncharged.
+No. Preserve object identity, source, filters and sample scope. Mark missing values unknown; the returned sample does not represent uncollected records.
+
+### Who writes the report and exports files?
+
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+
+### What should I do after a timeout or uncertain result?
+
+Preserve the original request ID and inspect its outcome before another call. A missing final response does not prove that it was uncharged; do not automatically replay an uncertain request.
 
 ## Error Handling & Retries
 

@@ -1,29 +1,19 @@
-# Aliexpress Product Research: evidence brief
+# aliexpress-product-research-mcp: evidence brief
 
-Use the available outputs of `search_products`, `get_product`. Start from collected evidence and ask before spending beyond the agreed scope. No additional request is required to write this brief.
+Write from collected outputs of `search_products`, `get_product` or supplied records. Do not fetch again merely to write.
 
 ## Deliverable
 
-1. Research question, platform/region, collection date and sample coverage.
-2. A table of sources and observed values, retaining identifiers and missing fields.
-3. Three to five observations, each linked to evidence. Separate hypotheses from observed facts.
-4. Limitations and unresolved questions. Avoid population estimates from small samples.
-5. Suggested next steps and the precise additional data needed, if any.
+A variant-aware product shortlist with price context and missing specifications.
 
-If drafting content, use confirmed product facts and write original material; sampled opinions are not verified product claims. The client controls writing and local exports.
+## Contents
 
-## Domain limits
+1. Research question: Compare AliExpress product candidates for a specified sourcing need.
+2. Method and coverage: Search products, select exact returned product references, and inspect details. Retain marketplace, variant, currency and collection time; compatible search backup coverage is disclosed separately. State which checks ran and which were skipped.
+3. Evidence table: Product reference | Market / variant | Price / currency | Collection time | Specification gaps.
+4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
+5. The client writes original prose and exports Markdown/CSV only with its file tools.
 
-Product search and known-product details only. Keep market, currency, variants and collection time separate; no reviews, verified sales or profit projections are included.
+## Scope
 
-## Fallback decision
-
-A compatible backup is enabled by default for `search_products`. `get_tool_info` inspects both current contracts and prices. A request makes at most two physical attempts, and switches only after a confirmed safe, uncharged failure. Unknown execution or billing, timeouts, input/authentication errors, and successful empty or partial responses do not switch routes.
-
-| Tool | Supported backup scope |
-| --- | --- |
-| `search_products` | First-page keyword product search; currency, delivery and listing coverage may differ. |
-
-For these tools only, `allow_fallback` is an optional boolean (default `true`); `max_total_cost_usd` is an optional positive decimal USD string with at most six decimal places. The default total ceiling is the larger inspected route quote. An existing `max_cost_usd` remains a stricter cap. Set `allow_fallback: false` to use only the primary route.
-
-Backup payload layouts and sampling may differ. The response preserves the original source payload and labels the backup sample. Use the presented sample and its stated scope; do not move cursors between routes or treat a different page as equivalent coverage.
+ Product search and known-product details only. Keep market, currency, variants and collection time separate; no reviews, verified sales or profit projections are included.

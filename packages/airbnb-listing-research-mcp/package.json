@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/airbnb-listing-research-mcp",
   "version": "0.1.0",
-  "description": "Research available Airbnb search results for supplied travel criteria. Powered by OpenAny.",
+  "description": "Research available Airbnb search results for supplied travel criteria. Bilingual MCP guides for accommodation researchers and travel planners; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,14 +28,20 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "openany",
+    "ai-agents",
     "airbnb",
     "airbnb-mcp",
     "accommodation",
     "listing-research",
-    "mcp",
-    "mcp-server",
-    "model-context-protocol",
-    "openany"
+    "stay-research",
+    "accommodation-comparison",
+    "travel-planning",
+    "claude",
+    "cursor"
   ],
   "repository": {
     "type": "git",
