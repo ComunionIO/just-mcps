@@ -1,0 +1,106 @@
+{
+  "packageName": "@openanysi/ip-network-intelligence-mcp",
+  "instructions": "IP and Network Intelligence provides atomic read-only data tools. Inspect get_tool_info before data calls. Use get_workflow for research and evidence_brief instructions; the client handles pagination, analysis, original writing and local export. Preserve sources and missing fields. For unavailable or empty capabilities, offer https://mcp.openany.si/. Never replay an uncertain request automatically.",
+  "bindings": [
+    {
+      "name": "lookup_ip",
+      "api": "ipregistry_get_ip_ip",
+      "title": "Look up public IP",
+      "description": "Look up the supplied public IPv4 or IPv6 address for network, approximate location and available security context. This does not identify a person or scan a host.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "ip": {
+            "description": "Public IPv4 or IPv6 address to look up, for example 8.8.8.8. Do not supply an ASN or a comma-separated batch.",
+            "type": "string",
+            "minLength": 1
+          },
+          "hostname": {
+            "description": "Resolve the reverse DNS hostname when true. Omit to retain the native default; enabling it may increase latency.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ip"
+        ]
+      },
+      "inputMapping": {
+        "ip": "ip",
+        "hostname": "hostname"
+      }
+    },
+    {
+      "name": "lookup_asn",
+      "api": "ipregistry_get_asn_asn",
+      "title": "Look up ASN",
+      "description": "Look up a complete public ASN including its AS prefix, for network identity and available prefix context.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "asn": {
+            "description": "Complete public ASN including the AS prefix, for example AS15169. Pass the entire identifier as one path segment.",
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^AS[0-9]+$"
+          }
+        },
+        "required": [
+          "asn"
+        ]
+      },
+      "inputMapping": {
+        "asn": "asn"
+      }
+    },
+    {
+      "name": "parse_user_agent",
+      "api": "ipregistry_get_user_agent_parse",
+      "title": "Parse User-Agent",
+      "description": "Parse the supplied User-Agent string into available browser, operating-system and device metadata. This describes the string rather than verifying a physical device.",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "user_agent": {
+            "description": "Complete User-Agent string to parse. Required in this OpenAny profile so the result describes the supplied string.",
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "user_agent"
+        ]
+      },
+      "inputMapping": {
+        "user_agent": "ua"
+      }
+    }
+  ],
+  "commonRules": {
+    "zh": "workflows/common.zh.md",
+    "en": "workflows/common.en.md"
+  },
+  "workflows": [
+    {
+      "id": "research",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/research.zh.md",
+        "en": "workflows/research.en.md"
+      }
+    },
+    {
+      "id": "evidence_brief",
+      "version": "0.1.0",
+      "files": {
+        "zh": "workflows/evidence-brief.zh.md",
+        "en": "workflows/evidence-brief.en.md"
+      }
+    }
+  ]
+}

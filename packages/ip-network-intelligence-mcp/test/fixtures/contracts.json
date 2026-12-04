@@ -1,0 +1,195 @@
+[
+  {
+    "tool": "lookup_ip",
+    "input": {
+      "ip": "8.8.8.8"
+    },
+    "contract": {
+      "api": "ipregistry_get_ip_ip",
+      "api_version": "92d58e39752e2dabddfa45f3423c81bc8d95dd30edecf8453dd241d4480adc98",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "fields": {
+            "description": "Optional native response-field selector. Omit it to receive the full response. See https://ipregistry.co/docs/filtering.",
+            "type": "string"
+          },
+          "hostname": {
+            "description": "Resolve the reverse DNS hostname when true. Omit to retain the native default; enabling it may increase latency.",
+            "type": "boolean"
+          },
+          "ip": {
+            "description": "Public IPv4 or IPv6 address to look up, for example 8.8.8.8. Do not supply an ASN or a comma-separated batch.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ip"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "667",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.000667",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.000667 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-04. Public examples are static fixtures, not evidence of upstream business success."
+  },
+  {
+    "tool": "lookup_asn",
+    "input": {
+      "asn": "AS15169"
+    },
+    "contract": {
+      "api": "ipregistry_get_asn_asn",
+      "api_version": "97faa10a9442a18d382921ef2d29292c5493f790c8dbd5b2cbb5acb5e9aa20ca",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "asn": {
+            "description": "Complete public ASN including the AS prefix, for example AS15169. Pass the entire identifier as one path segment.",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Optional native response-field selector. Omit it to receive the full response. See https://ipregistry.co/docs/filtering.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "asn"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "667",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.000667",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.000667 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-04. Public examples are static fixtures, not evidence of upstream business success."
+  },
+  {
+    "tool": "parse_user_agent",
+    "input": {
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:128.0) Gecko/20100101 Firefox/128.0"
+    },
+    "contract": {
+      "api": "ipregistry_get_user_agent_parse",
+      "api_version": "6305e4cfe8337651dd6a5f139560dcf23491fba60786cd4dc87debaf43d2a163",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "fields": {
+            "description": "Optional native response-field selector. Omit it to receive the full response. See https://ipregistry.co/docs/filtering.",
+            "type": "string"
+          },
+          "ua": {
+            "description": "Complete User-Agent string to parse. Required in this OpenAny profile so the result describes the supplied string.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ua"
+        ],
+        "type": "object"
+      },
+      "pricing": {
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "currency": "USD",
+        "mode": "fixed",
+        "price_micro_usd": "667",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "price_summary": {
+        "amount_usd": "0.000667",
+        "charge_condition": {
+          "op": "eq",
+          "pointer": null,
+          "source": "http_status",
+          "value": 200
+        },
+        "description": "USD 0.000667 per 1 call; actual charge follows pricing.charge_condition and gateway settlement.",
+        "is_quote": false,
+        "mode": "fixed",
+        "settlement": "gateway",
+        "status": "available",
+        "unit": "call"
+      },
+      "limitations": null,
+      "examples": {
+        "status": "available"
+      }
+    },
+    "evidence_kind": "catalog_snapshot",
+    "contract_source": "Anonymous OpenAny get_api refreshed 2026-12-04. Public examples are static fixtures, not evidence of upstream business success."
+  }
+]
