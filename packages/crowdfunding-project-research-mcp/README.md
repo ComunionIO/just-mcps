@@ -10,18 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Research crowdfunding projects and available campaign information. The server provides 2 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
+Use this MCP to research crowdfunding projects and available campaign information.
 
-Search projects, confirm actual project IDs, then inspect their update lists. Separate campaign claims, funding observations and evidence of delivery.
-
-A campaign brief with dated updates and unresolved delivery questions.
+Designed for project and market researchers, it supplies evidence your agent can turn into a campaign brief with dated updates and unresolved delivery questions.
 
 **Best For / Not For**
-- **Best For:** project and market researchers.
-- **Best For:** Research crowdfunding project records and their published updates.
-- **Best For:** Do not interpret funding totals as product quality or fulfillment guarantees.
-- **Best For:** analyzing supplied records with sources and missing fields retained.
-- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
+
+- **Best For:** Search projects to discover campaign candidates.
+- **Best For:** List project updates to check dated statements from the selected project.
+- **Best For:** comparing collected records with their object, time and field-coverage context.
+- **Best For:** analyzing supplied material without collecting again merely to write a report.
+- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
 
 ## Table of Contents
 
@@ -80,7 +79,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 - **Search projects:** use `search_projects` as an independent operation; inspect its inputs and available fields below.
 - **List project updates:** use `list_project_updates` as an independent operation; inspect its inputs and available fields below.
-- **Research method:** Search projects, confirm actual project IDs, then inspect their update lists. Separate campaign claims, funding observations and evidence of delivery.
+- **Comparable evidence:** retain Project ID / source; Campaign claim; Funding observation; mark missing fields unknown.
 - **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
 - **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 - **Related capability discovery:** inspect the OpenAny catalog when this domain needs another operation; discovery does not execute or install it.
@@ -96,16 +95,16 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 | What You Care About | How We Handle It | Value to You |
 | --- | --- | --- |
-| Search projects | Use `search_projects` with  | Discover campaign candidates |
+| Search projects | Use `search_projects` with | Discover campaign candidates |
 | List project updates | Use `list_project_updates` with `id` | Check dated statements from the selected project |
 
 ## What You Can Build & Deliver
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Answer the research question | Research crowdfunding project records and their published updates. | A campaign brief with dated updates and unresolved delivery questions. |
-| Check differences between records | Do not interpret funding totals as product quality or fulfillment guarantees. | Project ID / source  /  Campaign claim  /  Funding observation  /  Update date  /  Delivery evidence  /  Questions |
-| Plan the next verification | Discover campaign candidates; Check dated statements from the selected project | Sourced observations, counterexamples and open checks |
+| Search projects | Choose `search_projects` with the identifiers and inputs required by its current contract. | Sourced evidence to help discover campaign candidates. |
+| List project updates | Choose `list_project_updates` with the identifiers and inputs required by its current contract. | Sourced evidence to help check dated statements from the selected project. |
+| Crowdfunding Project brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
 
 ## Tools Reference
 
@@ -115,7 +114,7 @@ The server exposes **5 tools**: 2 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `search_projects` | `category_id` (integer, optional); `goal` (integer, optional); `location_id` (integer, optional); `output` (string, optional; json); `page` (integer, optional); `pledged` (integer, optional); `query` (string, optional); `raised` (integer, optional); `seed` (integer, optional); `sort` (string, optional; magic, popularity, newest, end_date, most_funded, most_backed); `staff_picks` (boolean, optional); `state` (string, optional) | Search projects | `id`, `name`, `url`, `goal`, `pledged`, `currency`; fields and completeness are provider-dependent. |
+| `search_projects` | `category_id` (integer, optional); `goal` (integer, optional); `location_id` (integer, optional); `output` (string, optional; json); `page` (integer, optional); `pledged` (integer, optional); `query` (string, optional); `raised` (integer, optional); `seed` (integer, optional); `sort` (string, optional; magic, popularity, newest, `end_date`, `most_funded`, `most_backed`); `staff_picks` (boolean, optional); `state` (string, optional) | Search projects | `id`, `name`, `url`, `goal`, `pledged`, `currency`; fields and completeness are provider-dependent. |
 | `list_project_updates` | `cursor` (string, optional); `id` (string, required); `limit` (integer, optional); `output` (string, optional; json) | List project updates | `id`, `title`, `url`, `published_at`; fields and completeness are provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
@@ -132,16 +131,16 @@ Research crowdfunding discovery and public project updates. Project slug, fundin
 
 ## Built-in Workflow Guides
 
-get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
+`get_workflow` returns instructions for your client without calling data tools or a model. Select `language: "en"` for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| research | Research crowdfunding project records and their published updates. | Search projects, confirm actual project IDs, then inspect their update lists. Separate campaign claims, funding observations and evidence of delivery. |
-| evidence_brief | A campaign brief with dated updates and unresolved delivery questions. | Project ID / source  /  Campaign claim  /  Funding observation  /  Update date  /  Delivery evidence  /  Questions |
+| `research` | Planning crowdfunding project research | A tool/identifier checklist and a scoped collection method. |
+| `evidence_brief` | Reporting from collected crowdfunding project research records | Source attribution, comparison context, missing information and follow-up questions. |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/crowdfunding-project-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
+The [companion Skill](skills/crowdfunding-project-research/SKILL.md) contains the same bilingual guides. Install it only if your client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
@@ -149,21 +148,21 @@ The [companion Skill](skills/crowdfunding-project-research/SKILL.md) contains th
 
 **How the Agent Executes:**
 
-1. Load research, establish identifiers, scope and budget, and select the needed tools: `search_projects`, `list_project_updates`.
-2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+1. Load `research`, establish identifiers, scope and budget, and select the needed tools: `search_projects`, `list_project_updates`.
+2. Inspect `get_tool_info` for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
 3. Search projects, confirm actual project IDs, then inspect their update lists. Separate campaign claims, funding observations and evidence of delivery.
 4. Retain evidence using these columns: Project ID / source | Campaign claim | Funding observation | Update date | Delivery evidence | Questions. Mark absent fields unknown.
-5. Load evidence_brief and produce the deliverable: A campaign brief with dated updates and unresolved delivery questions. Export Markdown/CSV only when the client has file tools.
+5. Load `evidence_brief`, write evidence-linked findings and open questions, and export Markdown/CSV only when client file tools are available.
 
 ## FAQ
 
-### What research question does this package support?
+### Which inputs should I confirm before starting?
 
-Research crowdfunding project records and their published updates. Search projects, confirm actual project IDs, then inspect their update lists. Separate campaign claims, funding observations and evidence of delivery.
+`search_projects` requires a deliberate choice of the supported inputs; `list_project_updates` requires `id`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
 
-### What evidence should I retain?
+### How should I compare the returned records?
 
-Project ID / source | Campaign claim | Funding observation | Update date | Delivery evidence | Questions. A campaign brief with dated updates and unresolved delivery questions.
+Align Project ID / source; Campaign claim; Funding observation before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
 
 ### What are the domain-specific scope limits?
 
@@ -171,15 +170,15 @@ Research crowdfunding discovery and public project updates. Project slug, fundin
 
 ### How much does this MCP cost?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
 
 ### Do I need a platform account or browser cookies?
 
-Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
 ### Which clients work, and what can I try without a key?
 
-Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
+Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
 ### Can I treat missing fields as zero or infer complete coverage?
 
@@ -187,7 +186,7 @@ No. Preserve object identity, source, filters and sample scope. Mark missing val
 
 ### Who writes the report and exports files?
 
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
 
 ### What should I do after a timeout or uncertain result?
 

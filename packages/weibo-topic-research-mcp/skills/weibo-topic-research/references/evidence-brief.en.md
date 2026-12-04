@@ -1,19 +1,19 @@
-# weibo-topic-research-mcp: evidence brief
+# Weibo Topic Research: evidence brief
 
-Write from collected outputs of `search_posts`, `get_post`, `get_post_comments` or supplied records. Do not fetch again merely to write.
+Write from existing outputs of `search_posts`, `get_post`, `get_post_comments` or supplied material. Do not collect again merely to write.
 
-## Deliverable
+## Research scope
 
-A dated topic-evidence table and a brief of questions, reactions and coverage gaps.
+Research Weibo posts, topics and comment samples with preserved sources. State the user's question, the checks actually performed and the remaining coverage gaps.
 
 ## Contents
 
-1. Research question: Research how a launch topic was discussed on Weibo during an explicit time window.
-2. Method and coverage: Set start/end dates and hours before searching. Reuse actual post IDs for detail and comment reads, preserve the chosen sorting, and report only the collected window and sample. State which checks ran and which were skipped.
-3. Evidence table: Post ID / source | Search window / ordering | Source date | Reaction or question | Evidence | Gaps.
-4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
-5. The client writes original prose and exports Markdown/CSV only with its file tools.
+1. Identify the question, objects, sources and collection dates.
+2. Organize records using these evidence columns: Post ID / source | Search window / ordering | Source date | Reaction or question | Evidence | Gaps.
+3. Align identities and comparison context before linking observations to sources.
+4. Separate hypotheses, counterexamples, missing fields and the specific follow-up evidence needed.
+5. Use the client's model for original writing; export Markdown/CSV only with its file tools.
 
-## Scope
+## Domain scope
 
- Search requires explicit start/end dates and hours. Post IDs must come from actual results or supplied links; keyword samples are not platform-wide trending statistics.
+Search requires explicit start/end dates and hours. Post IDs must come from actual results or supplied links; keyword samples are not platform-wide trending statistics.

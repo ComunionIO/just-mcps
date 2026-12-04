@@ -1,19 +1,19 @@
-# x-social-research-mcp: evidence brief
+# X Social Research: evidence brief
 
-Write from collected outputs of `search_posts`, `get_profile`, `get_thread` or supplied records. Do not fetch again merely to write.
+Write from existing outputs of `search_posts`, `get_profile`, `get_thread` or supplied material. Do not collect again merely to write.
 
-## Deliverable
+## Research scope
 
-A sourced discussion brief with reported friction, context and counterexamples.
+Research X posts and public profiles for sourced conversation analysis. State the user's question, the checks actually performed and the remaining coverage gaps.
 
 ## Contents
 
-1. Research question: Investigate public X discussions about an API product's onboarding experience.
-2. Method and coverage: Search a specific query and ordering, inspect known public profiles when relevant, and read selected post threads by URL. Keep search samples and thread context separate rather than treating them as a complete listening archive. State which checks ran and which were skipped.
-3. Evidence table: Post / thread URL | Query / ordering | Account context | Reported friction | Counterexample | Coverage.
-4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
-5. The client writes original prose and exports Markdown/CSV only with its file tools.
+1. Identify the question, objects, sources and collection dates.
+2. Organize records using these evidence columns: Post / thread URL | Query / ordering | Account context | Reported friction | Counterexample | Coverage.
+3. Align identities and comparison context before linking observations to sources.
+4. Separate hypotheses, counterexamples, missing fields and the specific follow-up evidence needed.
+5. Use the client's model for original writing; export Markdown/CSV only with its file tools.
 
-## Scope
+## Domain scope
 
- Search results, known public profiles and a supplied post thread are separate samples. Results do not represent complete social listening or historical archives.
+Search results, known public profiles and a supplied post thread are separate samples. Results do not represent complete social listening or historical archives.

@@ -1,19 +1,19 @@
-# website-quality-audit-mcp: evidence brief
+# Website Quality Audit: evidence brief
 
-Write from collected outputs of `list_sitemap_urls`, `inspect_page`, `run_lighthouse` or supplied records. Do not fetch again merely to write.
+Write from existing outputs of `list_sitemap_urls`, `inspect_page`, `run_lighthouse` or supplied material. Do not collect again merely to write.
 
-## Deliverable
+## Research scope
 
-A prioritized page-fix brief with audit evidence and scope notes.
+Discover sitemap URLs and inspect individual pages with technical and Lighthouse audit data. State the user's question, the checks actually performed and the remaining coverage gaps.
 
 ## Contents
 
-1. Research question: Inspect selected website pages and compare technical checks with Lighthouse observations.
-2. Method and coverage: Discover URLs, select a same-host HTML page, then submit exactly one page in each audit tasks array. Preserve device/run context and inspect task-level success before interpreting findings. State which checks ran and which were skipped.
-3. Evidence table: Page URL | Audit / task status | Device / run time | Observed issue | Evidence | Priority hypothesis.
-4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
-5. The client writes original prose and exports Markdown/CSV only with its file tools.
+1. Identify the question, objects, sources and collection dates.
+2. Organize records using these evidence columns: Page URL | Audit / task status | Device / run time | Observed issue | Evidence | Priority hypothesis.
+3. Align identities and comparison context before linking observations to sources.
+4. Separate hypotheses, counterexamples, missing fields and the specific follow-up evidence needed.
+5. Use the client's model for original writing; export Markdown/CSV only with its file tools.
 
-## Scope
+## Domain scope
 
- Discover URLs, then audit selected pages individually. Each tasks array contains exactly one page. Check task-level success and retain run/device context. Lighthouse is a laboratory measurement, not field Core Web Vitals or an automatic whole-site audit.
+Discover URLs, then audit selected pages individually. Each tasks array contains exactly one page. Check task-level success and retain run/device context. Lighthouse is a laboratory measurement, not field Core Web Vitals or an automatic whole-site audit.

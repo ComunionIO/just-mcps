@@ -1,19 +1,19 @@
-# biodiversity-observation-research-mcp: evidence brief
+# Biodiversity Observation Research: evidence brief
 
-Write from collected outputs of `search_occurrences`, `get_species_media`, `get_observation` or supplied records. Do not fetch again merely to write.
+Write from existing outputs of `search_occurrences`, `get_species_media`, `get_observation` or supplied material. Do not collect again merely to write.
 
-## Deliverable
+## Research scope
 
-An observation evidence table with taxonomy and sampling limitations.
+Research biodiversity records and available species observations. State the user's question, the checks actually performed and the remaining coverage gaps.
 
 ## Contents
 
-1. Research question: Research occurrence and observation records for a supplied biodiversity question.
-2. Method and coverage: Inspect occurrence samples, species-media keys and observation IDs as separate source identities. Retain taxonomic context, dates and location precision. State which checks ran and which were skipped.
-3. Evidence table: Taxon / source ID | Observation date | Location precision | Record type | Evidence | Sampling gap.
-4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
-5. The client writes original prose and exports Markdown/CSV only with its file tools.
+1. Identify the question, objects, sources and collection dates.
+2. Organize records using these evidence columns: Taxon / source ID | Observation date | Location precision | Record type | Evidence | Sampling gap.
+3. Align identities and comparison context before linking observations to sources.
+4. Separate hypotheses, counterexamples, missing fields and the specific follow-up evidence needed.
+5. Use the client's model for original writing; export Markdown/CSV only with its file tools.
 
-## Scope
+## Domain scope
 
- Occurrence samples, species media and an individual observation are separate records. Preserve taxon, coordinates, date, license and geographic uncertainty. An observation is not proof of absence elsewhere or unrestricted media reuse.
+Occurrence samples, species media and an individual observation are separate records. Preserve taxon, coordinates, date, license and geographic uncertainty. Coverage is limited to observed records; verify absence elsewhere and media reuse conditions separately.

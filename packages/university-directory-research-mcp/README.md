@@ -10,18 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Research university directory records and available ranking information. The server provides 2 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
+Use this MCP to research university directory records and available ranking information.
 
-Search institutions with supported name/country criteria and inspect rankings separately. Confirm namesakes, ranking year and source methodology before comparison.
-
-An institution shortlist with verified references and ranking context.
+Designed for education researchers, it supplies evidence your agent can turn into an institution shortlist with verified references and ranking context.
 
 **Best For / Not For**
-- **Best For:** education researchers.
-- **Best For:** Compare university directory and ranking records for a supplied country or institution.
-- **Best For:** Keep ranking observations separate from admission chances or program quality claims.
-- **Best For:** analyzing supplied records with sources and missing fields retained.
-- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
+
+- **Best For:** Search universities to find institutions by actual directory identity.
+- **Best For:** Get rankings to compare ranking records in their own year and methodology.
+- **Best For:** comparing collected records with their object, time and field-coverage context.
+- **Best For:** analyzing supplied material without collecting again merely to write a report.
+- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
 
 ## Table of Contents
 
@@ -80,7 +79,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 - **Search universities:** use `search_universities` as an independent operation; inspect its inputs and available fields below.
 - **Get rankings:** use `get_rankings` as an independent operation; inspect its inputs and available fields below.
-- **Research method:** Search institutions with supported name/country criteria and inspect rankings separately. Confirm namesakes, ranking year and source methodology before comparison.
+- **Comparable evidence:** retain Institution / country; Domain / webpage; Ranking source / year; mark missing fields unknown.
 - **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
 - **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 - **Related capability discovery:** inspect the OpenAny catalog when this domain needs another operation; discovery does not execute or install it.
@@ -96,16 +95,16 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 | What You Care About | How We Handle It | Value to You |
 | --- | --- | --- |
-| Search universities | Use `search_universities` with  | Find institutions by actual directory identity |
-| Get rankings | Use `get_rankings` with  | Compare ranking records in their own year and methodology |
+| Search universities | Use `search_universities` with | Find institutions by actual directory identity |
+| Get rankings | Use `get_rankings` with | Compare ranking records in their own year and methodology |
 
 ## What You Can Build & Deliver
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Answer the research question | Compare university directory and ranking records for a supplied country or institution. | An institution shortlist with verified references and ranking context. |
-| Check differences between records | Keep ranking observations separate from admission chances or program quality claims. | Institution / country  /  Domain / webpage  /  Ranking source / year  /  Method context  /  Identity gap |
-| Plan the next verification | Find institutions by actual directory identity; Compare ranking records in their own year and methodology | Sourced observations, counterexamples and open checks |
+| Search universities | Choose `search_universities` with the identifiers and inputs required by its current contract. | Sourced evidence to help find institutions by actual directory identity. |
+| Get rankings | Choose `get_rankings` with the identifiers and inputs required by its current contract. | Sourced evidence to help compare ranking records in their own year and methodology. |
+| University Directory brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
 
 ## Tools Reference
 
@@ -132,16 +131,16 @@ University directory records and ranking tables are separate data sets. Preserve
 
 ## Built-in Workflow Guides
 
-get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
+`get_workflow` returns instructions for your client without calling data tools or a model. Select `language: "en"` for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| research | Compare university directory and ranking records for a supplied country or institution. | Search institutions with supported name/country criteria and inspect rankings separately. Confirm namesakes, ranking year and source methodology before comparison. |
-| evidence_brief | An institution shortlist with verified references and ranking context. | Institution / country  /  Domain / webpage  /  Ranking source / year  /  Method context  /  Identity gap |
+| `research` | Planning university directory research | A tool/identifier checklist and a scoped collection method. |
+| `evidence_brief` | Reporting from collected university directory research records | Source attribution, comparison context, missing information and follow-up questions. |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/university-directory-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
+The [companion Skill](skills/university-directory-research/SKILL.md) contains the same bilingual guides. Install it only if your client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
@@ -149,21 +148,21 @@ The [companion Skill](skills/university-directory-research/SKILL.md) contains th
 
 **How the Agent Executes:**
 
-1. Load research, establish identifiers, scope and budget, and select the needed tools: `search_universities`, `get_rankings`.
-2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+1. Load `research`, establish identifiers, scope and budget, and select the needed tools: `search_universities`, `get_rankings`.
+2. Inspect `get_tool_info` for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
 3. Search institutions with supported name/country criteria and inspect rankings separately. Confirm namesakes, ranking year and source methodology before comparison.
 4. Retain evidence using these columns: Institution / country | Domain / webpage | Ranking source / year | Method context | Identity gap. Mark absent fields unknown.
-5. Load evidence_brief and produce the deliverable: An institution shortlist with verified references and ranking context. Export Markdown/CSV only when the client has file tools.
+5. Load `evidence_brief`, write evidence-linked findings and open questions, and export Markdown/CSV only when client file tools are available.
 
 ## FAQ
 
-### What research question does this package support?
+### Which inputs should I confirm before starting?
 
-Compare university directory and ranking records for a supplied country or institution. Search institutions with supported name/country criteria and inspect rankings separately. Confirm namesakes, ranking year and source methodology before comparison.
+`search_universities` requires a deliberate choice of the supported inputs; `get_rankings` requires a deliberate choice of the supported inputs. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
 
-### What evidence should I retain?
+### How should I compare the returned records?
 
-Institution / country | Domain / webpage | Ranking source / year | Method context | Identity gap. An institution shortlist with verified references and ranking context.
+Align Institution / country; Domain / webpage; Ranking source / year before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
 
 ### What are the domain-specific scope limits?
 
@@ -171,15 +170,15 @@ University directory records and ranking tables are separate data sets. Preserve
 
 ### How much does this MCP cost?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
 
 ### Do I need a platform account or browser cookies?
 
-Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
 ### Which clients work, and what can I try without a key?
 
-Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
+Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
 ### Can I treat missing fields as zero or infer complete coverage?
 
@@ -187,7 +186,7 @@ No. Preserve object identity, source, filters and sample scope. Mark missing val
 
 ### Who writes the report and exports files?
 
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
 
 ### What should I do after a timeout or uncertain result?
 

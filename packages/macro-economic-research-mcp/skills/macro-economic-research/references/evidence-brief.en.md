@@ -1,19 +1,19 @@
-# macro-economic-research-mcp: evidence brief
+# Macroeconomic Research: evidence brief
 
-Write from collected outputs of `search_series`, `get_observations`, `get_vintage_dates` or supplied records. Do not fetch again merely to write.
+Write from existing outputs of `search_series`, `get_observations`, `get_vintage_dates` or supplied material. Do not collect again merely to write.
 
-## Deliverable
+## Research scope
 
-A series evidence table with observation, release/vintage context and revision questions.
+Research economic series, observations and vintage metadata with date and unit context. State the user's question, the checks actually performed and the remaining coverage gaps.
 
 ## Contents
 
-1. Research question: Research an economic series and distinguish its observations from later revisions.
-2. Method and coverage: Discover the actual series ID, pass format=json, then inspect observations and vintage dates independently. Align units, frequency and seasonal adjustment before comparing values or discussing revisions. State which checks ran and which were skipped.
-3. Evidence table: Series ID | Units / frequency / adjustment | Observation date | Vintage date | Value | Revision context.
-4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
-5. The client writes original prose and exports Markdown/CSV only with its file tools.
+1. Identify the question, objects, sources and collection dates.
+2. Organize records using these evidence columns: Series ID | Units / frequency / adjustment | Observation date | Vintage date | Value | Revision context.
+3. Align identities and comparison context before linking observations to sources.
+4. Separate hypotheses, counterexamples, missing fields and the specific follow-up evidence needed.
+5. Use the client's model for original writing; export Markdown/CSV only with its file tools.
 
-## Scope
+## Domain scope
 
- Pass format="json" explicitly. Distinguish observation dates, publication dates and vintage dates; compare units and frequencies before interpreting changes. No automatic forecasting is included.
+Pass format="json" explicitly. Distinguish observation dates, publication dates and vintage dates; compare units and frequencies before interpreting changes. No automatic forecasting is included.

@@ -10,18 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Research company hiring signals and available public business changes. The server provides 2 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
+Use this MCP to research company hiring signals and available public business changes.
 
-Search supported job criteria and confirm company_id_or_domain before reading company events. Retain posting and event dates; hiring activity is an observed signal rather than proof of growth or purchasing intent.
-
-A company-signal brief with job evidence, dated events and hypotheses to verify.
+Designed for company researchers and B2B analysts, it supplies evidence your agent can turn into a company-signal brief with job evidence, dated events and hypotheses to verify.
 
 **Best For / Not For**
-- **Best For:** company researchers and B2B analysts.
-- **Best For:** Compare job-listing observations with a supplied company's public events.
-- **Best For:** Separate new postings, duplicates and company events before suggesting follow-up research.
-- **Best For:** analyzing supplied records with sources and missing fields retained.
-- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
+
+- **Best For:** Search jobs to locate relevant observed hiring records.
+- **Best For:** Get company events to check a confirmed company's dated public events.
+- **Best For:** comparing collected records with their object, time and field-coverage context.
+- **Best For:** analyzing supplied material without collecting again merely to write a report.
+- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
 
 ## Table of Contents
 
@@ -80,7 +79,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 - **Search jobs:** use `search_jobs` as an independent operation; inspect its inputs and available fields below.
 - **Get company events:** use `get_company_events` as an independent operation; inspect its inputs and available fields below.
-- **Research method:** Search supported job criteria and confirm company_id_or_domain before reading company events. Retain posting and event dates; hiring activity is an observed signal rather than proof of growth or purchasing intent.
+- **Comparable evidence:** retain Company ID / domain; Job or event source; Date; mark missing fields unknown.
 - **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
 - **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 - **Related capability discovery:** inspect the OpenAny catalog when this domain needs another operation; discovery does not execute or install it.
@@ -96,16 +95,16 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 | What You Care About | How We Handle It | Value to You |
 | --- | --- | --- |
-| Search jobs | Use `search_jobs` with  | Locate relevant observed hiring records |
+| Search jobs | Use `search_jobs` with | Locate relevant observed hiring records |
 | Get company events | Use `get_company_events` with `company_id_or_domain` | Check a confirmed company's dated public events |
 
 ## What You Can Build & Deliver
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Answer the research question | Compare job-listing observations with a supplied company's public events. | A company-signal brief with job evidence, dated events and hypotheses to verify. |
-| Check differences between records | Separate new postings, duplicates and company events before suggesting follow-up research. | Company ID / domain  /  Job or event source  /  Date  /  Observed signal  /  Alternative explanation  /  Gaps |
-| Plan the next verification | Locate relevant observed hiring records; Check a confirmed company's dated public events | Sourced observations, counterexamples and open checks |
+| Search jobs | Choose `search_jobs` with the identifiers and inputs required by its current contract. | Sourced evidence to help locate relevant observed hiring records. |
+| Get company events | Choose `get_company_events` with the identifiers and inputs required by its current contract. | Sourced evidence to help check a confirmed company's dated public events. |
+| Hiring Signal brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
 
 ## Tools Reference
 
@@ -132,16 +131,16 @@ LinkedIn job postings and classified company news are separate signals; LinkedIn
 
 ## Built-in Workflow Guides
 
-get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
+`get_workflow` returns instructions for your client without calling data tools or a model. Select `language: "en"` for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| research | Compare job-listing observations with a supplied company's public events. | Search supported job criteria and confirm company_id_or_domain before reading company events. Retain posting and event dates; hiring activity is an observed signal rather than proof of growth or purchasing intent. |
-| evidence_brief | A company-signal brief with job evidence, dated events and hypotheses to verify. | Company ID / domain  /  Job or event source  /  Date  /  Observed signal  /  Alternative explanation  /  Gaps |
+| `research` | Planning hiring signal research | A tool/identifier checklist and a scoped collection method. |
+| `evidence_brief` | Reporting from collected hiring signal research records | Source attribution, comparison context, missing information and follow-up questions. |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/hiring-signal-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
+The [companion Skill](skills/hiring-signal-research/SKILL.md) contains the same bilingual guides. Install it only if your client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
@@ -149,21 +148,21 @@ The [companion Skill](skills/hiring-signal-research/SKILL.md) contains the same 
 
 **How the Agent Executes:**
 
-1. Load research, establish identifiers, scope and budget, and select the needed tools: `search_jobs`, `get_company_events`.
-2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
-3. Search supported job criteria and confirm company_id_or_domain before reading company events. Retain posting and event dates; hiring activity is an observed signal rather than proof of growth or purchasing intent.
+1. Load `research`, establish identifiers, scope and budget, and select the needed tools: `search_jobs`, `get_company_events`.
+2. Inspect `get_tool_info` for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+3. Search supported job criteria and confirm `company_id_or_domain` before reading company events. Retain posting and event dates; hiring activity is an observed signal rather than proof of growth or purchasing intent.
 4. Retain evidence using these columns: Company ID / domain | Job or event source | Date | Observed signal | Alternative explanation | Gaps. Mark absent fields unknown.
-5. Load evidence_brief and produce the deliverable: A company-signal brief with job evidence, dated events and hypotheses to verify. Export Markdown/CSV only when the client has file tools.
+5. Load `evidence_brief`, write evidence-linked findings and open questions, and export Markdown/CSV only when client file tools are available.
 
 ## FAQ
 
-### What research question does this package support?
+### Which inputs should I confirm before starting?
 
-Compare job-listing observations with a supplied company's public events. Search supported job criteria and confirm company_id_or_domain before reading company events. Retain posting and event dates; hiring activity is an observed signal rather than proof of growth or purchasing intent.
+`search_jobs` requires a deliberate choice of the supported inputs; `get_company_events` requires `company_id_or_domain`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
 
-### What evidence should I retain?
+### How should I compare the returned records?
 
-Company ID / domain | Job or event source | Date | Observed signal | Alternative explanation | Gaps. A company-signal brief with job evidence, dated events and hypotheses to verify.
+Align Company ID / domain; Job or event source; Date before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
 
 ### What are the domain-specific scope limits?
 
@@ -171,15 +170,15 @@ LinkedIn job postings and classified company news are separate signals; LinkedIn
 
 ### How much does this MCP cost?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
 
 ### Do I need a platform account or browser cookies?
 
-Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
 ### Which clients work, and what can I try without a key?
 
-Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
+Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
 ### Can I treat missing fields as zero or infer complete coverage?
 
@@ -187,7 +186,7 @@ No. Preserve object identity, source, filters and sample scope. Mark missing val
 
 ### Who writes the report and exports files?
 
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
 
 ### What should I do after a timeout or uncertain result?
 

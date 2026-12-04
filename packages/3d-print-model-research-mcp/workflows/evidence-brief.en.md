@@ -1,19 +1,19 @@
-# 3d-print-model-research-mcp: evidence brief
+# 3D Print Model Research: evidence brief
 
-Write from collected outputs of `search_print_makes`, `get_makerworld_model`, `get_thingiverse_model` or supplied records. Do not fetch again merely to write.
+Write from existing outputs of `search_print_makes`, `get_makerworld_model`, `get_thingiverse_model` or supplied material. Do not collect again merely to write.
 
-## Deliverable
+## Research scope
 
-A print-reference board with model provenance and license questions.
+Research physical-print examples and available metadata for known 3D-print models. State the user's question, the checks actually performed and the remaining coverage gaps.
 
 ## Contents
 
-1. Research question: Research printed examples and supplied 3D-model records.
-2. Method and coverage: Search Thingiverse makes as user-shared print examples, then inspect known MakerWorld or Thingiverse model IDs in their own namespaces. Preserve creator, license and print context. State which checks ran and which were skipped.
-3. Evidence table: Make / model ID | Platform | Creator | License | Print context | Source.
-4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
-5. The client writes original prose and exports Markdown/CSV only with its file tools.
+1. Identify the question, objects, sources and collection dates.
+2. Organize records using these evidence columns: Make / model ID | Platform | Creator | License | Print context | Source.
+3. Align identities and comparison context before linking observations to sources.
+4. Separate hypotheses, counterexamples, missing fields and the specific follow-up evidence needed.
+5. Use the client's model for original writing; export Markdown/CSV only with its file tools.
 
-## Scope
+## Domain scope
 
- Thingiverse makes are user-shared printed examples, not a model catalogue. Known Thingiverse and MakerWorld model IDs are separate namespaces. Preserve authors, licenses, model links and print context; no file download, slicing or license assumption.
+Thingiverse makes are user-shared printed examples, not a model catalogue. Known Thingiverse and MakerWorld model IDs are separate namespaces. Preserve authors, licenses, model links and print context; no file download, slicing or license assumption.

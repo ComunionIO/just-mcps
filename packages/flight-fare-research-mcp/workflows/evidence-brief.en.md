@@ -1,19 +1,19 @@
-# flight-fare-research-mcp: evidence brief
+# Flight Fare Research: evidence brief
 
-Write from collected outputs of `search_flights` or supplied records. Do not fetch again merely to write.
+Write from existing outputs of `search_flights` or supplied material. Do not collect again merely to write.
 
-## Deliverable
+## Research scope
 
-An itinerary table showing route, timing, stops and observed fare context.
+Research available Google Flights itineraries and fare quotes for supplied routes and dates. State the user's question, the checks actually performed and the remaining coverage gaps.
 
 ## Contents
 
-1. Research question: Compare flight-search observations for a supplied route and departure date.
-2. Method and coverage: Supply origin, destination and depart, then set currency, cabin and passenger context explicitly when needed. Compare returned itineraries under the same conditions and timestamp. State which checks ran and which were skipped.
-3. Evidence table: Route / dates | Passenger / cabin assumptions | Departure / arrival | Stops | Observed fare / currency | Collection time.
-4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
-5. The client writes original prose and exports Markdown/CSV only with its file tools.
+1. Identify the question, objects, sources and collection dates.
+2. Organize records using these evidence columns: Route / dates | Passenger / cabin assumptions | Departure / arrival | Stops | Observed fare / currency | Collection time.
+3. Align identities and comparison context before linking observations to sources.
+4. Separate hypotheses, counterexamples, missing fields and the specific follow-up evidence needed.
+5. Use the client's model for original writing; export Markdown/CSV only with its file tools.
 
-## Scope
+## Domain scope
 
- Search a supplied route and travel dates. Compare passenger counts, cabin, currency and taxes; displayed fares are observations and may not be bookable. No purchase or reservation is performed.
+Search a supplied route and travel dates. Compare passenger counts, cabin, currency and taxes; displayed fares are observations and may not be bookable. No purchase or reservation is performed.

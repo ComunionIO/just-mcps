@@ -10,18 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Check supplied email addresses, disposable-email flags and phone-number formatting for contact data quality. The server provides 3 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
+Use this MCP to check supplied email addresses, disposable-email flags and phone-number formatting for contact data quality.
 
-Verify supplied email addresses and disposable flags separately. Phone formatting uses digits without a leading plus; a national number needs the documented country format. Preserve unknown and catch-all outcomes.
-
-A contact-quality table separating verification, disposable flags and number formatting.
+Designed for CRM maintainers and contact-data teams, it supplies evidence your agent can turn into a contact-quality table separating verification, disposable flags and number formatting.
 
 **Best For / Not For**
-- **Best For:** CRM maintainers and contact-data teams.
-- **Best For:** Check supplied email and phone records for contact-data quality.
-- **Best For:** Do not interpret formatting as phone reachability or an email status as permission for outreach.
-- **Best For:** analyzing supplied records with sources and missing fields retained.
-- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
+
+- **Best For:** Verify an email address to preserve verification uncertainty rather than inventing deliverability.
+- **Best For:** Check disposable email to separate disposable-email signals from delivery status.
+- **Best For:** Validate phone formatting to normalize documented phone formats without implying live checks.
+- **Best For:** analyzing supplied material without collecting again merely to write a report.
+- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
 
 ## Table of Contents
 
@@ -81,7 +80,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 - **Verify an email address:** use `verify_email` as an independent operation; inspect its inputs and available fields below.
 - **Check disposable email:** use `check_disposable_email` as an independent operation; inspect its inputs and available fields below.
 - **Validate phone formatting:** use `validate_phone_format` as an independent operation; inspect its inputs and available fields below.
-- **Research method:** Verify supplied email addresses and disposable flags separately. Phone formatting uses digits without a leading plus; a national number needs the documented country format. Preserve unknown and catch-all outcomes.
+- **Comparable evidence:** retain Supplied contact; Check type; Returned status; mark missing fields unknown.
 - **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
 - **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 
@@ -104,9 +103,9 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Answer the research question | Check supplied email and phone records for contact-data quality. | A contact-quality table separating verification, disposable flags and number formatting. |
-| Check differences between records | Do not interpret formatting as phone reachability or an email status as permission for outreach. | Supplied contact  /  Check type  /  Returned status  /  Unknown / catch-all  /  Source time  /  Follow-up |
-| Plan the next verification | Preserve verification uncertainty rather than inventing deliverability; Separate disposable-email signals from delivery status; Normalize documented phone formats without implying live checks | Sourced observations, counterexamples and open checks |
+| Verify an email address | Choose `verify_email` with the identifiers and inputs required by its current contract. | Sourced evidence to help preserve verification uncertainty rather than inventing deliverability. |
+| Check disposable email | Choose `check_disposable_email` with the identifiers and inputs required by its current contract. | Sourced evidence to help separate disposable-email signals from delivery status. |
+| Email and Phone Validation brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
 
 ## Tools Reference
 
@@ -130,7 +129,7 @@ For `validate_phone_format`, `request.telephone_number` must contain digits with
 
 Paths show actual nesting; do not send nested fields at the tool top level. `[]` denotes an array item. Required markers apply within the containing object; inspect `get_tool_info` for conditional alternatives.
 
-**validate_phone_format**
+**`validate_phone_format`**
 
 | Nested field | Requirement | Type / constraints |
 | --- | --- | --- |
@@ -148,16 +147,16 @@ Paths show actual nesting; do not send nested fields at the tool top level. `[]`
 
 ## Built-in Workflow Guides
 
-get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
+`get_workflow` returns instructions for your client without calling data tools or a model. Select `language: "en"` for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| research | Check supplied email and phone records for contact-data quality. | Verify supplied email addresses and disposable flags separately. Phone formatting uses digits without a leading plus; a national number needs the documented country format. Preserve unknown and catch-all outcomes. |
-| evidence_brief | A contact-quality table separating verification, disposable flags and number formatting. | Supplied contact  /  Check type  /  Returned status  /  Unknown / catch-all  /  Source time  /  Follow-up |
+| `research` | Planning email and phone validation | A tool/identifier checklist and a scoped collection method. |
+| `evidence_brief` | Reporting from collected email and phone validation records | Source attribution, comparison context, missing information and follow-up questions. |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/contact-hygiene/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
+The [companion Skill](skills/contact-hygiene/SKILL.md) contains the same bilingual guides. Install it only if your client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
@@ -165,21 +164,21 @@ The [companion Skill](skills/contact-hygiene/SKILL.md) contains the same bilingu
 
 **How the Agent Executes:**
 
-1. Load research, establish identifiers, scope and budget, and select the needed tools: `verify_email`, `check_disposable_email`, `validate_phone_format`.
-2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+1. Load `research`, establish identifiers, scope and budget, and select the needed tools: `verify_email`, `check_disposable_email`, `validate_phone_format`.
+2. Inspect `get_tool_info` for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
 3. Verify supplied email addresses and disposable flags separately. Phone formatting uses digits without a leading plus; a national number needs the documented country format. Preserve unknown and catch-all outcomes.
 4. Retain evidence using these columns: Supplied contact | Check type | Returned status | Unknown / catch-all | Source time | Follow-up. Mark absent fields unknown.
-5. Load evidence_brief and produce the deliverable: A contact-quality table separating verification, disposable flags and number formatting. Export Markdown/CSV only when the client has file tools.
+5. Load `evidence_brief`, write evidence-linked findings and open questions, and export Markdown/CSV only when client file tools are available.
 
 ## FAQ
 
-### What research question does this package support?
+### Which inputs should I confirm before starting?
 
-Check supplied email and phone records for contact-data quality. Verify supplied email addresses and disposable flags separately. Phone formatting uses digits without a leading plus; a national number needs the documented country format. Preserve unknown and catch-all outcomes.
+`verify_email` requires `email`; `check_disposable_email` requires `email`; `validate_phone_format` requires `request`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
 
-### What evidence should I retain?
+### How should I compare the returned records?
 
-Supplied contact | Check type | Returned status | Unknown / catch-all | Source time | Follow-up. A contact-quality table separating verification, disposable flags and number formatting.
+Align Supplied contact; Check type; Returned status before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
 
 ### What are the domain-specific scope limits?
 
@@ -187,15 +186,15 @@ Check contacts supplied by the user; this package does not discover contacts or 
 
 ### How much does this MCP cost?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
 
 ### Do I need a platform account or browser cookies?
 
-Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
 ### Which clients work, and what can I try without a key?
 
-Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
+Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
 ### Can I treat missing fields as zero or infer complete coverage?
 
@@ -203,7 +202,7 @@ No. Preserve object identity, source, filters and sample scope. Mark missing val
 
 ### Who writes the report and exports files?
 
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
 
 ### What should I do after a timeout or uncertain result?
 

@@ -10,18 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Research book metadata, editions and available public-domain catalogues. The server provides 3 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
+Use this MCP to research book metadata, editions and available public-domain catalogues.
 
-Search bibliographic candidates, confirm whether an identifier denotes a work or edition, and inspect ISBN/edition records separately. Preserve language, publisher and publication dates.
-
-An edition-aware bibliography with source links and unresolved matches.
+Designed for book researchers and librarians, it supplies evidence your agent can turn into an edition-aware bibliography with source links and unresolved matches.
 
 **Best For / Not For**
-- **Best For:** book researchers and librarians.
-- **Best For:** Research a book's works, editions and ISBN-specific metadata.
-- **Best For:** Do not treat similar titles or different editions as identical texts.
-- **Best For:** analyzing supplied records with sources and missing fields retained.
-- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
+
+- **Best For:** Search books to discover bibliographic candidates.
+- **Best For:** Get book by isbn to check ISBN-specific metadata.
+- **Best For:** Get edition to preserve edition identity instead of merging all versions.
+- **Best For:** analyzing supplied material without collecting again merely to write a report.
+- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
 
 ## Table of Contents
 
@@ -81,7 +80,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 - **Search books:** use `search_books` as an independent operation; inspect its inputs and available fields below.
 - **Get book by isbn:** use `get_book_by_isbn` as an independent operation; inspect its inputs and available fields below.
 - **Get edition:** use `get_edition` as an independent operation; inspect its inputs and available fields below.
-- **Research method:** Search bibliographic candidates, confirm whether an identifier denotes a work or edition, and inspect ISBN/edition records separately. Preserve language, publisher and publication dates.
+- **Comparable evidence:** retain Work / edition / ISBN; Author; Language; mark missing fields unknown.
 - **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
 - **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 
@@ -96,7 +95,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 | What You Care About | How We Handle It | Value to You |
 | --- | --- | --- |
-| Search books | Use `search_books` with  | Discover bibliographic candidates |
+| Search books | Use `search_books` with | Discover bibliographic candidates |
 | Get book by isbn | Use `get_book_by_isbn` with `isbn` | Check ISBN-specific metadata |
 | Get edition | Use `get_edition` with `id` | Preserve edition identity instead of merging all versions |
 
@@ -104,9 +103,9 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Answer the research question | Research a book's works, editions and ISBN-specific metadata. | An edition-aware bibliography with source links and unresolved matches. |
-| Check differences between records | Do not treat similar titles or different editions as identical texts. | Work / edition / ISBN  /  Author  /  Language  /  Publisher / date  /  Source  /  Match confidence |
-| Plan the next verification | Discover bibliographic candidates; Check ISBN-specific metadata; Preserve edition identity instead of merging all versions | Sourced observations, counterexamples and open checks |
+| Search books | Choose `search_books` with the identifiers and inputs required by its current contract. | Sourced evidence to help discover bibliographic candidates. |
+| Get book by isbn | Choose `get_book_by_isbn` with the identifiers and inputs required by its current contract. | Sourced evidence to help check ISBN-specific metadata. |
+| Book Metadata brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
 
 ## Tools Reference
 
@@ -134,16 +133,16 @@ Bibliographic discovery, ISBN lookup and edition IDs identify different levels o
 
 ## Built-in Workflow Guides
 
-get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
+`get_workflow` returns instructions for your client without calling data tools or a model. Select `language: "en"` for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| research | Research a book's works, editions and ISBN-specific metadata. | Search bibliographic candidates, confirm whether an identifier denotes a work or edition, and inspect ISBN/edition records separately. Preserve language, publisher and publication dates. |
-| evidence_brief | An edition-aware bibliography with source links and unresolved matches. | Work / edition / ISBN  /  Author  /  Language  /  Publisher / date  /  Source  /  Match confidence |
+| `research` | Planning book metadata research | A tool/identifier checklist and a scoped collection method. |
+| `evidence_brief` | Reporting from collected book metadata research records | Source attribution, comparison context, missing information and follow-up questions. |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/book-metadata-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
+The [companion Skill](skills/book-metadata-research/SKILL.md) contains the same bilingual guides. Install it only if your client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
@@ -151,21 +150,21 @@ The [companion Skill](skills/book-metadata-research/SKILL.md) contains the same 
 
 **How the Agent Executes:**
 
-1. Load research, establish identifiers, scope and budget, and select the needed tools: `search_books`, `get_book_by_isbn`, `get_edition`.
-2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+1. Load `research`, establish identifiers, scope and budget, and select the needed tools: `search_books`, `get_book_by_isbn`, `get_edition`.
+2. Inspect `get_tool_info` for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
 3. Search bibliographic candidates, confirm whether an identifier denotes a work or edition, and inspect ISBN/edition records separately. Preserve language, publisher and publication dates.
 4. Retain evidence using these columns: Work / edition / ISBN | Author | Language | Publisher / date | Source | Match confidence. Mark absent fields unknown.
-5. Load evidence_brief and produce the deliverable: An edition-aware bibliography with source links and unresolved matches. Export Markdown/CSV only when the client has file tools.
+5. Load `evidence_brief`, write evidence-linked findings and open questions, and export Markdown/CSV only when client file tools are available.
 
 ## FAQ
 
-### What research question does this package support?
+### Which inputs should I confirm before starting?
 
-Research a book's works, editions and ISBN-specific metadata. Search bibliographic candidates, confirm whether an identifier denotes a work or edition, and inspect ISBN/edition records separately. Preserve language, publisher and publication dates.
+`search_books` requires a deliberate choice of the supported inputs; `get_book_by_isbn` requires `isbn`; `get_edition` requires `id`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
 
-### What evidence should I retain?
+### How should I compare the returned records?
 
-Work / edition / ISBN | Author | Language | Publisher / date | Source | Match confidence. An edition-aware bibliography with source links and unresolved matches.
+Align Work / edition / ISBN; Author; Language before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
 
 ### What are the domain-specific scope limits?
 
@@ -173,15 +172,15 @@ Bibliographic discovery, ISBN lookup and edition IDs identify different levels o
 
 ### How much does this MCP cost?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
 
 ### Do I need a platform account or browser cookies?
 
-Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
 ### Which clients work, and what can I try without a key?
 
-Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
+Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
 ### Can I treat missing fields as zero or infer complete coverage?
 
@@ -189,7 +188,7 @@ No. Preserve object identity, source, filters and sample scope. Mark missing val
 
 ### Who writes the report and exports files?
 
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
 
 ### What should I do after a timeout or uncertain result?
 

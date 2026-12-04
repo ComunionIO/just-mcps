@@ -1,19 +1,19 @@
-# hiring-signal-research-mcp: evidence brief
+# Hiring Signal Research: evidence brief
 
-Write from collected outputs of `search_jobs`, `get_company_events` or supplied records. Do not fetch again merely to write.
+Write from existing outputs of `search_jobs`, `get_company_events` or supplied material. Do not collect again merely to write.
 
-## Deliverable
+## Research scope
 
-A company-signal brief with job evidence, dated events and hypotheses to verify.
+Research company hiring signals and available public business changes. State the user's question, the checks actually performed and the remaining coverage gaps.
 
 ## Contents
 
-1. Research question: Compare job-listing observations with a supplied company's public events.
-2. Method and coverage: Search supported job criteria and confirm company_id_or_domain before reading company events. Retain posting and event dates; hiring activity is an observed signal rather than proof of growth or purchasing intent. State which checks ran and which were skipped.
-3. Evidence table: Company ID / domain | Job or event source | Date | Observed signal | Alternative explanation | Gaps.
-4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
-5. The client writes original prose and exports Markdown/CSV only with its file tools.
+1. Identify the question, objects, sources and collection dates.
+2. Organize records using these evidence columns: Company ID / domain | Job or event source | Date | Observed signal | Alternative explanation | Gaps.
+3. Align identities and comparison context before linking observations to sources.
+4. Separate hypotheses, counterexamples, missing fields and the specific follow-up evidence needed.
+5. Use the client's model for original writing; export Markdown/CSV only with its file tools.
 
-## Scope
+## Domain scope
 
- LinkedIn job postings and classified company news are separate signals; LinkedIn company IDs and company-event domains are different namespaces and are never resolved implicitly; a posting is not proof of growth, headcount or hiring intent. Match the supplied company domain, date window and job location. Contact discovery and outreach are excluded.
+LinkedIn job postings and classified company news are separate signals; LinkedIn company IDs and company-event domains are different namespaces and are never resolved implicitly; a posting describes an advertised role; growth, headcount and actual hiring intent remain unverified. Match the supplied company domain, date window and job location. Contact discovery and outreach are excluded.

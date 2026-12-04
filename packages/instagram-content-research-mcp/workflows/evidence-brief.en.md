@@ -1,19 +1,19 @@
-# instagram-content-research-mcp: evidence brief
+# Instagram Content Research: evidence brief
 
-Write from collected outputs of `get_profile`, `list_reels`, `get_post_comments` or supplied records. Do not fetch again merely to write.
+Write from existing outputs of `get_profile`, `list_reels`, `get_post_comments` or supplied material. Do not collect again merely to write.
 
-## Deliverable
+## Research scope
 
-An account content brief with sourced Reel references and comment themes.
+Research public Instagram profiles, posts and Reels for content comparisons. State the user's question, the checks actually performed and the remaining coverage gaps.
 
 ## Contents
 
-1. Research question: Review a known Instagram account's public Reels and audience questions.
-2. Method and coverage: Use the supplied user ID for profile reads and the handle for Reels. Read comments from an exact public URL or shortcode; keep long identifiers as strings and verify that records belong to the intended account. State which checks ran and which were skipped.
-3. Evidence table: Account ID / handle | Reel URL | Collection date | Content observation | Comment evidence | Missing fields.
-4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
-5. The client writes original prose and exports Markdown/CSV only with its file tools.
+1. Identify the question, objects, sources and collection dates.
+2. Organize records using these evidence columns: Account ID / handle | Reel URL | Collection date | Content observation | Comment evidence | Missing fields.
+3. Align identities and comparison context before linking observations to sources.
+4. Separate hypotheses, counterexamples, missing fields and the specific follow-up evidence needed.
+5. Use the client's model for original writing; export Markdown/CSV only with its file tools.
 
-## Scope
+## Domain scope
 
- Profiles require a user ID; Reels use a supplied handle; comments accept a public post/Reel URL or exact shortcode. Keep long identifiers as strings; do not reconstruct them from rounded numbers. No keyword-wide account discovery, private content or audience demographic inference is included.
+Profiles require a user ID; Reels use a supplied handle; comments accept a public post/Reel URL or exact shortcode. Keep long identifiers as strings; do not reconstruct them from rounded numbers. No keyword-wide account discovery, private content or audience demographic inference is included.

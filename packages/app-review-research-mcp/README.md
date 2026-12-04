@@ -10,18 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Research what users say about an app before writing a product brief or choosing a feature to investigate. Search Apple App Store apps by keyword or developer, confirm the app identity, and request a bounded review sample. For Google Play, supply a known Android package name or supported store URL; this package does not search Google Play.
+Use this MCP to discover Apple App Store apps and inspect separate App Store and Google Play review samples.
 
-Search Apple apps by keyword or developer, confirm the numeric app ID, and request one review sample for the chosen storefront. For Google Play, start from a supplied Android package name or supported store URL. Compare themes with separate store identities and sample counts.
-
-A store-separated feedback brief linking reported issues to available reviews, missing context and product hypotheses.
+Designed for product managers and independent app teams, it supplies evidence your agent can turn into a store-separated feedback brief linking reported issues to available reviews, missing context and product hypotheses.
 
 **Best For / Not For**
-- **Best For:** product managers and independent app teams.
-- **Best For:** Investigate onboarding complaints and feature requests for the iOS and Android apps I identify.
-- **Best For:** For my Android package name, request a small sample of one-star English reviews mentioning sync or login. Explain the filters and sample limits before grouping complaints.
-- **Best For:** analyzing supplied records with sources and missing fields retained.
-- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
+
+- **Best For:** Discovering Apple App Store candidates by topic or developer before confirming numeric app IDs.
+- **Best For:** Investigating complaints or feature requests in separate App Store and Google Play samples.
+- **Best For:** Comparing user-supplied apps while retaining storefront, filters and sample sizes.
+- **Best For:** analyzing supplied material without collecting again merely to write a report.
+- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
 
 ## Table of Contents
 
@@ -81,7 +80,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 - **Search Apple App Store apps:** use `search_apps` as an independent operation; inspect its inputs and available fields below.
 - **Read Apple App Store review samples:** use `get_app_store_reviews` as an independent operation; inspect its inputs and available fields below.
 - **Read Google Play review samples:** use `get_google_play_reviews` as an independent operation; inspect its inputs and available fields below.
-- **Research method:** Search Apple apps by keyword or developer, confirm the numeric app ID, and request one review sample for the chosen storefront. For Google Play, start from a supplied Android package name or supported store URL. Compare themes with separate store identities and sample counts.
+- **Comparable evidence:** retain Store / app identifier; Storefront / filters; Review evidence; mark missing fields unknown.
 - **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
 - **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 
@@ -129,7 +128,7 @@ Apple app search takes a request object. Google Play review reads require a supp
 
 Paths show actual nesting; do not send nested fields at the tool top level. `[]` denotes an array item. Required markers apply within the containing object; inspect `get_tool_info` for conditional alternatives.
 
-**search_apps**
+**`search_apps`**
 
 | Nested field | Requirement | Type / constraints |
 | --- | --- | --- |
@@ -169,16 +168,16 @@ All Apple search fields belong inside `request`. Set `property: "developer"` for
 
 ## Built-in Workflow Guides
 
-get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
+`get_workflow` returns instructions for your client without calling data tools or a model. Select `language: "en"` for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| research | Investigate onboarding complaints and feature requests for the iOS and Android apps I identify. | Search Apple apps by keyword or developer, confirm the numeric app ID, and request one review sample for the chosen storefront. For Google Play, start from a supplied Android package name or supported store URL. Compare themes with separate store identities and sample counts. |
-| evidence_brief | A store-separated feedback brief linking reported issues to available reviews, missing context and product hypotheses. | Store / app identifier  /  Storefront / filters  /  Review evidence  /  Available date / version  /  Issue or request  /  Missing context |
+| `research` | Planning app store & google play review research | A tool/identifier checklist and a scoped collection method. |
+| `evidence_brief` | Reporting from collected app store & google play review research records | Source attribution, comparison context, missing information and follow-up questions. |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/app-review-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
+The [companion Skill](skills/app-review-research/SKILL.md) contains the same bilingual guides. Install it only if your client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
@@ -186,21 +185,21 @@ The [companion Skill](skills/app-review-research/SKILL.md) contains the same bil
 
 **How the Agent Executes:**
 
-1. Load research, establish identifiers, scope and budget, and select the needed tools: `search_apps`, `get_app_store_reviews`, `get_google_play_reviews`.
-2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+1. Load `research`, establish identifiers, scope and budget, and select the needed tools: `search_apps`, `get_app_store_reviews`, `get_google_play_reviews`.
+2. Inspect `get_tool_info` for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
 3. Search Apple apps by keyword or developer, confirm the numeric app ID, and request one review sample for the chosen storefront. For Google Play, start from a supplied Android package name or supported store URL. Compare themes with separate store identities and sample counts.
 4. Retain evidence using these columns: Store / app identifier | Storefront / filters | Review evidence | Available date / version | Issue or request | Missing context. Mark absent fields unknown.
-5. Load evidence_brief and produce the deliverable: A store-separated feedback brief linking reported issues to available reviews, missing context and product hypotheses. Export Markdown/CSV only when the client has file tools.
+5. Load `evidence_brief`, write evidence-linked findings and open questions, and export Markdown/CSV only when client file tools are available.
 
 ## FAQ
 
-### What research question does this package support?
+### Which inputs should I confirm before starting?
 
-Investigate onboarding complaints and feature requests for the iOS and Android apps I identify. Search Apple apps by keyword or developer, confirm the numeric app ID, and request one review sample for the chosen storefront. For Google Play, start from a supplied Android package name or supported store URL. Compare themes with separate store identities and sample counts.
+`search_apps` requires `request`; `get_app_store_reviews` requires `app_id`; `get_google_play_reviews` requires `app_id`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
 
-### What evidence should I retain?
+### How should I compare the returned records?
 
-Store / app identifier | Storefront / filters | Review evidence | Available date / version | Issue or request | Missing context. A store-separated feedback brief linking reported issues to available reviews, missing context and product hypotheses.
+Align Store / app identifier; Storefront / filters; Review evidence before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
 
 ### What are the domain-specific scope limits?
 
@@ -208,15 +207,15 @@ Apple-only app discovery; Apple reviews accept a cursor, while Google Play revie
 
 ### How much does this MCP cost?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
 
 ### Do I need a platform account or browser cookies?
 
-Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
 ### Which clients work, and what can I try without a key?
 
-Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
+Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
 ### Can I treat missing fields as zero or infer complete coverage?
 
@@ -224,7 +223,7 @@ No. Preserve object identity, source, filters and sample scope. Mark missing val
 
 ### Who writes the report and exports files?
 
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
 
 ### What should I do after a timeout or uncertain result?
 

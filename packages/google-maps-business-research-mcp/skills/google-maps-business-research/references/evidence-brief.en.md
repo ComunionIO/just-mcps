@@ -1,19 +1,19 @@
-# google-maps-business-research-mcp: evidence brief
+# Google Maps Business Research: evidence brief
 
-Write from collected outputs of `search_businesses`, `get_business_info`, `search_map_results` or supplied records. Do not fetch again merely to write.
+Write from existing outputs of `search_businesses`, `get_business_info`, `search_map_results` or supplied material. Do not collect again merely to write.
 
-## Deliverable
+## Research scope
 
-A local-business shortlist with public contact fields, source links and coverage notes.
+Research Google Maps business listings and available place details for local-market briefs. State the user's question, the checks actually performed and the remaining coverage gaps.
 
 ## Contents
 
-1. Research question: Research public coffee-shop listings in a specified city.
-2. Method and coverage: Choose a city, query and language, inspect listing identifiers, and keep the simple listing search separate from the two advanced one-task requests. Advanced requests use a one-element array with keyword, language_code and location_name. State which checks ran and which were skipped.
-3. Evidence table: Place ID / source | Location | Public website / contact when returned | Rating context | Coverage.
-4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
-5. The client writes original prose and exports Markdown/CSV only with its file tools.
+1. Identify the question, objects, sources and collection dates.
+2. Organize records using these evidence columns: Place ID / source | Location | Public website / contact when returned | Rating context | Coverage.
+3. Align identities and comparison context before linking observations to sources.
+4. Separate hypotheses, counterexamples, missing fields and the specific follow-up evidence needed.
+5. Use the client's model for original writing; export Markdown/CSV only with its file tools.
 
-## Scope
+## Domain scope
 
- The two advanced tools accept one-element request arrays with keyword, language_code and location_name. Listings are samples, not a complete local-business database; no private operating data is returned.
+The two advanced tools accept one-element request arrays with keyword, `language_code` and `location_name`. Listings are samples, not a complete local-business database; no private operating data is returned.

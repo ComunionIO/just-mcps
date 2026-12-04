@@ -1,19 +1,19 @@
-# walmart-product-research-mcp: evidence brief
+# Walmart Product Research: evidence brief
 
-Write from collected outputs of `search_products`, `get_product` or supplied records. Do not fetch again merely to write.
+Write from existing outputs of `search_products`, `get_product` or supplied material. Do not collect again merely to write.
 
-## Deliverable
+## Research scope
 
-A retail comparison table with product sources, variants and availability caveats.
+Research Walmart product search results and available product information. State the user's question, the checks actually performed and the remaining coverage gaps.
 
 ## Contents
 
-1. Research question: Compare Walmart product listings and available detail records.
-2. Method and coverage: Search a retail keyword, confirm product references and inspect selected details. Keep variants, displayed price and collection date together, including any disclosed detail-backup differences. State which checks ran and which were skipped.
-3. Evidence table: Product ID / URL | Variant | Displayed price | Source date | Availability context.
-4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
-5. The client writes original prose and exports Markdown/CSV only with its file tools.
+1. Identify the question, objects, sources and collection dates.
+2. Organize records using these evidence columns: Product ID / URL | Variant | Displayed price | Source date | Availability context.
+3. Align identities and comparison context before linking observations to sources.
+4. Separate hypotheses, counterexamples, missing fields and the specific follow-up evidence needed.
+5. Use the client's model for original writing; export Markdown/CSV only with its file tools.
 
-## Scope
+## Domain scope
 
- Search products and read a known product URL. Compare seller, shipping destination, variants and observation time; no review tool or checkout is included.
+Search products and read a known product URL. Compare seller, shipping destination, variants and observation time; no review tool or checkout is included.

@@ -1,19 +1,19 @@
-# airport-flight-status-research-mcp: evidence brief
+# Airport Flight Status Research: evidence brief
 
-Write from collected outputs of `list_airline_airborne_flights`, `get_airport_board` or supplied records. Do not fetch again merely to write.
+Write from existing outputs of `list_airline_airborne_flights`, `get_airport_board` or supplied material. Do not collect again merely to write.
 
-## Deliverable
+## Research scope
 
-A flight-status evidence table with code context, timestamps and coverage limits.
+Research airline airborne-flight lists and available airport flight-board information. State the user's question, the checks actually performed and the remaining coverage gaps.
 
 ## Contents
 
-1. Research question: Inspect an airline's airborne-flight sample and a selected airport board.
-2. Method and coverage: Verify the exact airline or airport code accepted by the selected tool. Keep airline airborne records and airport-board entries separate, preserving timestamps, direction and source scope. State which checks ran and which were skipped.
-3. Evidence table: Flight / code | Airline or airport context | Direction | Observed status / time | Source scope.
-4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
-5. The client writes original prose and exports Markdown/CSV only with its file tools.
+1. Identify the question, objects, sources and collection dates.
+2. Organize records using these evidence columns: Flight / code | Airline or airport context | Direction | Observed status / time | Source scope.
+3. Align identities and comparison context before linking observations to sources.
+4. Separate hypotheses, counterexamples, missing fields and the specific follow-up evidence needed.
+5. Use the client's model for original writing; export Markdown/CSV only with its file tools.
 
-## Scope
+## Domain scope
 
- List airborne flights for an airline ICAO code or read an airport board by IATA/ICAO code. Coverage and delay vary; these tools do not provide every flight trajectory or operational flight-safety guidance.
+List airborne flights for an airline ICAO code or read an airport board by IATA/ICAO code. Coverage and delay vary; these tools do not provide every flight trajectory or operational flight-safety guidance.

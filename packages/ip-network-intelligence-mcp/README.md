@@ -10,18 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Look up supplied public IP and ASN records and parse User-Agent strings for network research. The server provides 3 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
+Use this MCP to look up supplied public IP and ASN records and parse User-Agent strings for network research.
 
-Look up the supplied public IP, inspect a confirmed AS-prefixed ASN, and parse the full supplied User-Agent string independently. Separate approximate network location from personal identity.
-
-A network-context brief with source signals and identity limitations.
+Designed for network analysts and technical-support teams, it supplies evidence your agent can turn into a network-context brief with source signals and identity limitations.
 
 **Best For / Not For**
-- **Best For:** network analysts and technical-support teams.
-- **Best For:** Research a supplied public IP, ASN and User-Agent context.
-- **Best For:** Treat User-Agent parsing as a string description rather than device authentication.
-- **Best For:** analyzing supplied records with sources and missing fields retained.
-- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
+
+- **Best For:** Look up public IP to inspect the supplied IP's available context.
+- **Best For:** Look up ASN to confirm an ASN instead of inferring an operator from location.
+- **Best For:** Parse User-Agent to separate parsed declarations from verified device identity.
+- **Best For:** analyzing supplied material without collecting again merely to write a report.
+- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
 
 ## Table of Contents
 
@@ -81,7 +80,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 - **Look up public IP:** use `lookup_ip` as an independent operation; inspect its inputs and available fields below.
 - **Look up ASN:** use `lookup_asn` as an independent operation; inspect its inputs and available fields below.
 - **Parse User-Agent:** use `parse_user_agent` as an independent operation; inspect its inputs and available fields below.
-- **Research method:** Look up the supplied public IP, inspect a confirmed AS-prefixed ASN, and parse the full supplied User-Agent string independently. Separate approximate network location from personal identity.
+- **Comparable evidence:** retain Public IP / ASN; Query time; Network signal; mark missing fields unknown.
 - **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
 - **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 
@@ -104,9 +103,9 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Answer the research question | Research a supplied public IP, ASN and User-Agent context. | A network-context brief with source signals and identity limitations. |
-| Check differences between records | Treat User-Agent parsing as a string description rather than device authentication. | Public IP / ASN  /  Query time  /  Network signal  /  Approximate location  /  User-Agent claim  /  Limitations |
-| Plan the next verification | Inspect the supplied IP's available context; Confirm an ASN instead of inferring an operator from location; Separate parsed declarations from verified device identity | Sourced observations, counterexamples and open checks |
+| Look up public IP | Choose `lookup_ip` with the identifiers and inputs required by its current contract. | Sourced evidence to help inspect the supplied IP's available context. |
+| Look up ASN | Choose `lookup_asn` with the identifiers and inputs required by its current contract. | Sourced evidence to help confirm an ASN instead of inferring an operator from location. |
+| IP and Network Intelligence brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
 
 ## Tools Reference
 
@@ -136,16 +135,16 @@ Supplied public IP, ASN and User-Agent queries are separate operations. Approxim
 
 ## Built-in Workflow Guides
 
-get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
+`get_workflow` returns instructions for your client without calling data tools or a model. Select `language: "en"` for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| research | Research a supplied public IP, ASN and User-Agent context. | Look up the supplied public IP, inspect a confirmed AS-prefixed ASN, and parse the full supplied User-Agent string independently. Separate approximate network location from personal identity. |
-| evidence_brief | A network-context brief with source signals and identity limitations. | Public IP / ASN  /  Query time  /  Network signal  /  Approximate location  /  User-Agent claim  /  Limitations |
+| `research` | Planning ip and network intelligence | A tool/identifier checklist and a scoped collection method. |
+| `evidence_brief` | Reporting from collected ip and network intelligence records | Source attribution, comparison context, missing information and follow-up questions. |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/ip-network-intelligence/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
+The [companion Skill](skills/ip-network-intelligence/SKILL.md) contains the same bilingual guides. Install it only if your client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
@@ -153,21 +152,21 @@ The [companion Skill](skills/ip-network-intelligence/SKILL.md) contains the same
 
 **How the Agent Executes:**
 
-1. Load research, establish identifiers, scope and budget, and select the needed tools: `lookup_ip`, `lookup_asn`, `parse_user_agent`.
-2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+1. Load `research`, establish identifiers, scope and budget, and select the needed tools: `lookup_ip`, `lookup_asn`, `parse_user_agent`.
+2. Inspect `get_tool_info` for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
 3. Look up the supplied public IP, inspect a confirmed AS-prefixed ASN, and parse the full supplied User-Agent string independently. Separate approximate network location from personal identity.
 4. Retain evidence using these columns: Public IP / ASN | Query time | Network signal | Approximate location | User-Agent claim | Limitations. Mark absent fields unknown.
-5. Load evidence_brief and produce the deliverable: A network-context brief with source signals and identity limitations. Export Markdown/CSV only when the client has file tools.
+5. Load `evidence_brief`, write evidence-linked findings and open questions, and export Markdown/CSV only when client file tools are available.
 
 ## FAQ
 
-### What research question does this package support?
+### Which inputs should I confirm before starting?
 
-Research a supplied public IP, ASN and User-Agent context. Look up the supplied public IP, inspect a confirmed AS-prefixed ASN, and parse the full supplied User-Agent string independently. Separate approximate network location from personal identity.
+`lookup_ip` requires `ip`; `lookup_asn` requires `asn`; `parse_user_agent` requires `user_agent`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
 
-### What evidence should I retain?
+### How should I compare the returned records?
 
-Public IP / ASN | Query time | Network signal | Approximate location | User-Agent claim | Limitations. A network-context brief with source signals and identity limitations.
+Align Public IP / ASN; Query time; Network signal before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
 
 ### What are the domain-specific scope limits?
 
@@ -175,15 +174,15 @@ Supplied public IP, ASN and User-Agent queries are separate operations. Approxim
 
 ### How much does this MCP cost?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
 
 ### Do I need a platform account or browser cookies?
 
-Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
 ### Which clients work, and what can I try without a key?
 
-Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
+Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
 ### Can I treat missing fields as zero or infer complete coverage?
 
@@ -191,7 +190,7 @@ No. Preserve object identity, source, filters and sample scope. Mark missing val
 
 ### Who writes the report and exports files?
 
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
 
 ### What should I do after a timeout or uncertain result?
 

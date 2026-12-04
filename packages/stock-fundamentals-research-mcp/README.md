@@ -10,18 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Research company facts, financial statements and disclosed institutional holdings for sourced stock research. The server provides 6 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
+Use this MCP to research company facts, financial statements and disclosed institutional holdings for sourced stock research.
 
-Confirm the ticker and market, align statement periods and currencies, and inspect ownership disclosures separately using filing dates. Keep company facts, financial statements and lagged disclosures in distinct evidence groups.
-
-A period-aligned company-data brief with disclosure dates, units and missing values.
+Designed for financial-data researchers and reporting analysts, it supplies evidence your agent can turn into a period-aligned company-data brief with disclosure dates, units and missing values.
 
 **Best For / Not For**
-- **Best For:** financial-data researchers and reporting analysts.
-- **Best For:** Compare a supplied company's financial statements and disclosed ownership records.
-- **Best For:** Compare two supplied reporting periods; distinguish statement changes from the timing of institutional or insider disclosures.
-- **Best For:** analyzing supplied records with sources and missing fields retained.
-- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
+
+- **Best For:** Read company facts for a ticker to establish the company and market context.
+- **Best For:** Read income statements for a ticker and period to compare income records on matched periods.
+- **Best For:** Read balance sheets for a ticker and period to check assets and liabilities without mixing reporting units.
+- **Best For:** analyzing supplied material without collecting again merely to write a report.
+- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
 
 ## Table of Contents
 
@@ -82,7 +81,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 - **Read income statements for a ticker and period:** use `get_income_statements` as an independent operation; inspect its inputs and available fields below.
 - **Read balance sheets for a ticker and period:** use `get_balance_sheets` as an independent operation; inspect its inputs and available fields below.
 - **Additional record checks:** select the other 3 data tools from Tools Reference when the question needs them.
-- **Research method:** Confirm the ticker and market, align statement periods and currencies, and inspect ownership disclosures separately using filing dates. Keep company facts, financial statements and lagged disclosures in distinct evidence groups.
+- **Comparable evidence:** retain Ticker / market; Statement or disclosure; Period / filing date; mark missing fields unknown.
 - **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
 - **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 
@@ -105,9 +104,9 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Answer the research question | Compare a supplied company's financial statements and disclosed ownership records. | A period-aligned company-data brief with disclosure dates, units and missing values. |
-| Check differences between records | Compare two supplied reporting periods; distinguish statement changes from the timing of institutional or insider disclosures. | Ticker / market  /  Statement or disclosure  /  Period / filing date  /  Currency / units  /  Observed value  /  Missing context |
-| Plan the next verification | Establish the company and market context; Compare income records on matched periods; Check assets and liabilities without mixing reporting units | Sourced observations, counterexamples and open checks |
+| Read company facts for a ticker | Choose `get_company_facts` with the identifiers and inputs required by its current contract. | Sourced evidence to help establish the company and market context. |
+| Read income statements for a ticker and period | Choose `get_income_statements` with the identifiers and inputs required by its current contract. | Sourced evidence to help compare income records on matched periods. |
+| Stock Fundamentals brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
 
 ## Tools Reference
 
@@ -138,16 +137,16 @@ Keep statement periods, currencies, markets, filing dates and disclosed holdings
 
 ## Built-in Workflow Guides
 
-get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
+`get_workflow` returns instructions for your client without calling data tools or a model. Select `language: "en"` for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| research | Compare a supplied company's financial statements and disclosed ownership records. | Confirm the ticker and market, align statement periods and currencies, and inspect ownership disclosures separately using filing dates. Keep company facts, financial statements and lagged disclosures in distinct evidence groups. |
-| evidence_brief | A period-aligned company-data brief with disclosure dates, units and missing values. | Ticker / market  /  Statement or disclosure  /  Period / filing date  /  Currency / units  /  Observed value  /  Missing context |
+| `research` | Planning stock fundamentals research | A tool/identifier checklist and a scoped collection method. |
+| `evidence_brief` | Reporting from collected stock fundamentals research records | Source attribution, comparison context, missing information and follow-up questions. |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/stock-fundamentals-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
+The [companion Skill](skills/stock-fundamentals-research/SKILL.md) contains the same bilingual guides. Install it only if your client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
@@ -155,21 +154,21 @@ The [companion Skill](skills/stock-fundamentals-research/SKILL.md) contains the 
 
 **How the Agent Executes:**
 
-1. Load research, establish identifiers, scope and budget, and select the needed tools: `get_company_facts`, `get_income_statements`, `get_balance_sheets`, `get_institutional_holdings`, `get_beneficial_ownership`, `get_insider_ownership`.
-2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+1. Load `research`, establish identifiers, scope and budget, and select the needed tools: `get_company_facts`, `get_income_statements`, `get_balance_sheets`, `get_institutional_holdings`, `get_beneficial_ownership`, `get_insider_ownership`.
+2. Inspect `get_tool_info` for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
 3. Confirm the ticker and market, align statement periods and currencies, and inspect ownership disclosures separately using filing dates. Keep company facts, financial statements and lagged disclosures in distinct evidence groups.
 4. Retain evidence using these columns: Ticker / market | Statement or disclosure | Period / filing date | Currency / units | Observed value | Missing context. Mark absent fields unknown.
-5. Load evidence_brief and produce the deliverable: A period-aligned company-data brief with disclosure dates, units and missing values. Export Markdown/CSV only when the client has file tools.
+5. Load `evidence_brief`, write evidence-linked findings and open questions, and export Markdown/CSV only when client file tools are available.
 
 ## FAQ
 
-### What research question does this package support?
+### Which inputs should I confirm before starting?
 
-Compare a supplied company's financial statements and disclosed ownership records. Confirm the ticker and market, align statement periods and currencies, and inspect ownership disclosures separately using filing dates. Keep company facts, financial statements and lagged disclosures in distinct evidence groups.
+`get_company_facts` requires `ticker`; `get_income_statements` requires `ticker`, `period`; `get_balance_sheets` requires `ticker`, `period`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
 
-### What evidence should I retain?
+### How should I compare the returned records?
 
-Ticker / market | Statement or disclosure | Period / filing date | Currency / units | Observed value | Missing context. A period-aligned company-data brief with disclosure dates, units and missing values.
+Align Ticker / market; Statement or disclosure; Period / filing date before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
 
 ### What are the domain-specific scope limits?
 
@@ -177,15 +176,15 @@ Keep statement periods, currencies, markets, filing dates and disclosed holdings
 
 ### How much does this MCP cost?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 6 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 6 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
 
 ### Do I need a platform account or browser cookies?
 
-Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
 ### Which clients work, and what can I try without a key?
 
-Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
+Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
 ### Can I treat missing fields as zero or infer complete coverage?
 
@@ -193,7 +192,7 @@ No. Preserve object identity, source, filters and sample scope. Mark missing val
 
 ### Who writes the report and exports files?
 
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
 
 ### What should I do after a timeout or uncertain result?
 

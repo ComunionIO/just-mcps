@@ -1,17 +1,17 @@
-# crowdfunding-project-research-mcp: domain research
+# Crowdfunding Project Research: research guide
 
 ## Task
 
-Research crowdfunding project records and their published updates.
+Research crowdfunding projects and available campaign information. Select the tools and scope needed for the user's actual question.
 
 ## Method
 
 Search projects, confirm actual project IDs, then inspect their update lists. Separate campaign claims, funding observations and evidence of delivery.
 
-1. Establish supplied identifiers, market/time context, required evidence and budget. Relevant tools: `search_projects`, `list_project_updates`; not every task needs all of them.
-2. Inspect get_tool_info for current inputs, nested shapes and pricing. Use confirmed or actually returned identifiers rather than matching names by assumption.
-3. Execute only needed, authorized requests. Continue only with a real cursor accepted by that same tool. Reuse supplied materials without fresh calls when sufficient.
-4. Align object, units and filters before interpretation. Mark absent values unknown and separate source records from client inferences.
+1. Establish identifiers, comparison context, sample scope and budget. Available tools: `search_projects`, `list_project_updates`; not every question needs all of them.
+2. Use `get_tool_info` for current parameters, nested inputs and prices. Choose follow-up steps from actual records or user-confirmed identifiers.
+3. Execute only needed, authorized requests. Continue with an original-query cursor only when that tool accepts it.
+4. Check object identity, units and timing; retain source records, unknown fields and analysis separately.
 
 ## Evidence columns
 
@@ -19,12 +19,12 @@ Project ID / source | Campaign claim | Funding observation | Update date | Deliv
 
 ## Deliverable
 
-A campaign brief with dated updates and unresolved delivery questions.
+Your agent can prepare a campaign brief with dated updates and unresolved delivery questions.
 
 ## Stop conditions
 
-Stop on missing required input, mismatched identity, unaffordable cost or uncertain execution/billing. Preserve the original request ID; do not retry to conceal an empty sample.
+Stop on missing required inputs, mismatched identity, unaffordable cost or uncertain execution/billing. Preserve the original request ID rather than replaying an empty or uncertain result.
 
 ## Domain scope
 
- Research crowdfunding discovery and public project updates. Project slug, funding target, pledged amount, campaign state and update date remain distinct; sample pledges do not establish future delivery or investment returns.
+Research crowdfunding discovery and public project updates. Project slug, funding target, pledged amount, campaign state and update date remain distinct; sample pledges do not establish future delivery or investment returns.

@@ -10,18 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Research news search results and RSS sources for evidence-based briefs. The server provides 2 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
+Use this MCP to research news search results and RSS sources for evidence-based briefs.
 
-Submit one news-search task with keyword, language_code and location_name, or read a supplied feed URL. Separate publication dates, event dates, original reporting and syndicated copies.
-
-A source comparison with event chronology, duplicate coverage and unresolved claims.
+Designed for journalists and industry-research editors, it supplies evidence your agent can turn into a source comparison with event chronology, duplicate coverage and unresolved claims.
 
 **Best For / Not For**
-- **Best For:** journalists and industry-research editors.
-- **Best For:** Compare news-search samples and RSS entries about a supplied industry event.
-- **Best For:** Group repeated reports by source and event date; do not treat a search snippet as full article text.
-- **Best For:** analyzing supplied records with sources and missing fields retained.
-- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
+
+- **Best For:** Search news to discover source candidates within an explicit market.
+- **Best For:** Read feed to inspect a supplied publication feed without pretending to retrieve full articles.
+- **Best For:** comparing collected records with their object, time and field-coverage context.
+- **Best For:** analyzing supplied material without collecting again merely to write a report.
+- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
 
 ## Table of Contents
 
@@ -81,7 +80,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 - **Search news:** use `search_news` as an independent operation; inspect its inputs and available fields below.
 - **Read feed:** use `read_feed` as an independent operation; inspect its inputs and available fields below.
-- **Research method:** Submit one news-search task with keyword, language_code and location_name, or read a supplied feed URL. Separate publication dates, event dates, original reporting and syndicated copies.
+- **Comparable evidence:** retain Source URL; Publication / event date; Original or syndicated; mark missing fields unknown.
 - **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
 - **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 - **Related capability discovery:** inspect the OpenAny catalog when this domain needs another operation; discovery does not execute or install it.
@@ -104,9 +103,9 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Answer the research question | Compare news-search samples and RSS entries about a supplied industry event. | A source comparison with event chronology, duplicate coverage and unresolved claims. |
-| Check differences between records | Group repeated reports by source and event date; do not treat a search snippet as full article text. | Source URL  /  Publication / event date  /  Original or syndicated  /  Claim  /  Corroboration  /  Missing context |
-| Plan the next verification | Discover source candidates within an explicit market; Inspect a supplied publication feed without pretending to retrieve full articles | Sourced observations, counterexamples and open checks |
+| Search news | Choose `search_news` with the identifiers and inputs required by its current contract. | Sourced evidence to help discover source candidates within an explicit market. |
+| Read feed | Choose `read_feed` with the identifiers and inputs required by its current contract. | Sourced evidence to help inspect a supplied publication feed without pretending to retrieve full articles. |
+| News Source brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
 
 ## Tools Reference
 
@@ -127,7 +126,7 @@ News search returns search-result samples; feed reads return available feed entr
 
 Paths show actual nesting; do not send nested fields at the tool top level. `[]` denotes an array item. Required markers apply within the containing object; inspect `get_tool_info` for conditional alternatives.
 
-**search_news** — `request` array item count: 1–1
+**`search_news`** — `request` array item count: 1–1
 
 | Nested field | Requirement | Type / constraints |
 | --- | --- | --- |
@@ -137,7 +136,7 @@ Paths show actual nesting; do not send nested fields at the tool top level. `[]`
 | `request[].location_code` | Optional | integer |
 | `request[].location_name` | Required within parent | string |
 
-**read_feed**
+**`read_feed`**
 
 | Nested field | Requirement | Type / constraints |
 | --- | --- | --- |
@@ -174,7 +173,7 @@ A compatible backup is enabled by default for `search_news`. `get_tool_info` ins
 
 | Tool | Supported backup scope |
 | --- | --- |
-| `search_news` | One English-US news task using location_name=United States, without location_code; results are a source-dependent news sample. |
+| `search_news` | One English-US news task using `location_name`=United States, without `location_code`; results are a source-dependent news sample. |
 
 For these tools only, `allow_fallback` is an optional boolean (default `true`); `max_total_cost_usd` is an optional positive decimal USD string with at most six decimal places. The default total ceiling is the larger inspected route quote. An existing `max_cost_usd` remains a stricter cap. Set `allow_fallback: false` to use only the primary route.
 
@@ -182,16 +181,16 @@ Backup payload layouts and sampling may differ. The response preserves the origi
 
 ## Built-in Workflow Guides
 
-get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
+`get_workflow` returns instructions for your client without calling data tools or a model. Select `language: "en"` for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| research | Compare news-search samples and RSS entries about a supplied industry event. | Submit one news-search task with keyword, language_code and location_name, or read a supplied feed URL. Separate publication dates, event dates, original reporting and syndicated copies. |
-| evidence_brief | A source comparison with event chronology, duplicate coverage and unresolved claims. | Source URL  /  Publication / event date  /  Original or syndicated  /  Claim  /  Corroboration  /  Missing context |
+| `research` | Planning news source research | A tool/identifier checklist and a scoped collection method. |
+| `evidence_brief` | Reporting from collected news source research records | Source attribution, comparison context, missing information and follow-up questions. |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/news-source-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
+The [companion Skill](skills/news-source-research/SKILL.md) contains the same bilingual guides. Install it only if your client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
@@ -199,21 +198,21 @@ The [companion Skill](skills/news-source-research/SKILL.md) contains the same bi
 
 **How the Agent Executes:**
 
-1. Load research, establish identifiers, scope and budget, and select the needed tools: `search_news`, `read_feed`.
-2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
-3. Submit one news-search task with keyword, language_code and location_name, or read a supplied feed URL. Separate publication dates, event dates, original reporting and syndicated copies.
+1. Load `research`, establish identifiers, scope and budget, and select the needed tools: `search_news`, `read_feed`.
+2. Inspect `get_tool_info` for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+3. Submit one news-search task with keyword, `language_code` and `location_name`, or read a supplied feed URL. Separate publication dates, event dates, original reporting and syndicated copies.
 4. Retain evidence using these columns: Source URL | Publication / event date | Original or syndicated | Claim | Corroboration | Missing context. Mark absent fields unknown.
-5. Load evidence_brief and produce the deliverable: A source comparison with event chronology, duplicate coverage and unresolved claims. Export Markdown/CSV only when the client has file tools.
+5. Load `evidence_brief`, write evidence-linked findings and open questions, and export Markdown/CSV only when client file tools are available.
 
 ## FAQ
 
-### What research question does this package support?
+### Which inputs should I confirm before starting?
 
-Compare news-search samples and RSS entries about a supplied industry event. Submit one news-search task with keyword, language_code and location_name, or read a supplied feed URL. Separate publication dates, event dates, original reporting and syndicated copies.
+`search_news` requires `request`; `read_feed` requires `request`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
 
-### What evidence should I retain?
+### How should I compare the returned records?
 
-Source URL | Publication / event date | Original or syndicated | Claim | Corroboration | Missing context. A source comparison with event chronology, duplicate coverage and unresolved claims.
+Align Source URL; Publication / event date; Original or syndicated before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
 
 ### What are the domain-specific scope limits?
 
@@ -221,15 +220,15 @@ News search returns search-result samples; feed reads return available feed entr
 
 ### How much does this MCP cost?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
 
 ### Do I need a platform account or browser cookies?
 
-Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
 ### Which clients work, and what can I try without a key?
 
-Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
+Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
 ### Can I treat missing fields as zero or infer complete coverage?
 
@@ -237,7 +236,7 @@ No. Preserve object identity, source, filters and sample scope. Mark missing val
 
 ### Who writes the report and exports files?
 
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
 
 ### What should I do after a timeout or uncertain result?
 

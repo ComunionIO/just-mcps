@@ -10,18 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Research music recordings, releases and available artist credits. The server provides 2 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
+Use this MCP to research music recordings, releases and available artist credits.
 
-Keep MusicBrainz recording IDs and Discogs master/version IDs separate. Preserve artist credits, dates and territories when comparing records.
-
-A source-attributed recording/version reference table.
+Designed for music editors and discography researchers, it supplies evidence your agent can turn into a source-attributed recording/version reference table.
 
 **Best For / Not For**
-- **Best For:** music editors and discography researchers.
-- **Best For:** Research recording credits and master-release versions.
-- **Best For:** Separate metadata and credits from audio access or redistribution rights.
-- **Best For:** analyzing supplied records with sources and missing fields retained.
-- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
+
+- **Best For:** Get recording to inspect the exact recording and credits.
+- **Best For:** List master versions to compare release versions without conflating recordings.
+- **Best For:** comparing collected records with their object, time and field-coverage context.
+- **Best For:** analyzing supplied material without collecting again merely to write a report.
+- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
 
 ## Table of Contents
 
@@ -80,7 +79,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 - **Get recording:** use `get_recording` as an independent operation; inspect its inputs and available fields below.
 - **List master versions:** use `list_master_versions` as an independent operation; inspect its inputs and available fields below.
-- **Research method:** Keep MusicBrainz recording IDs and Discogs master/version IDs separate. Preserve artist credits, dates and territories when comparing records.
+- **Comparable evidence:** retain Recording / master ID; Artist credit; Version / territory; mark missing fields unknown.
 - **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
 - **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 - **Related capability discovery:** inspect the OpenAny catalog when this domain needs another operation; discovery does not execute or install it.
@@ -96,16 +95,16 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 | What You Care About | How We Handle It | Value to You |
 | --- | --- | --- |
-| Get recording | Use `get_recording` with  | Inspect the exact recording and credits |
+| Get recording | Use `get_recording` with | Inspect the exact recording and credits |
 | List master versions | Use `list_master_versions` with `id` | Compare release versions without conflating recordings |
 
 ## What You Can Build & Deliver
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Answer the research question | Research recording credits and master-release versions. | A source-attributed recording/version reference table. |
-| Check differences between records | Separate metadata and credits from audio access or redistribution rights. | Recording / master ID  /  Artist credit  /  Version / territory  /  Date  /  Source  /  Identity gap |
-| Plan the next verification | Inspect the exact recording and credits; Compare release versions without conflating recordings | Sourced observations, counterexamples and open checks |
+| Get recording | Choose `get_recording` with the identifiers and inputs required by its current contract. | Sourced evidence to help inspect the exact recording and credits. |
+| List master versions | Choose `list_master_versions` with the identifiers and inputs required by its current contract. | Sourced evidence to help compare release versions without conflating recordings. |
+| Music Credit brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
 
 ## Tools Reference
 
@@ -132,16 +131,16 @@ MusicBrainz recordings and Discogs master-release versions are separate identiti
 
 ## Built-in Workflow Guides
 
-get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
+`get_workflow` returns instructions for your client without calling data tools or a model. Select `language: "en"` for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| research | Research recording credits and master-release versions. | Keep MusicBrainz recording IDs and Discogs master/version IDs separate. Preserve artist credits, dates and territories when comparing records. |
-| evidence_brief | A source-attributed recording/version reference table. | Recording / master ID  /  Artist credit  /  Version / territory  /  Date  /  Source  /  Identity gap |
+| `research` | Planning music credit research | A tool/identifier checklist and a scoped collection method. |
+| `evidence_brief` | Reporting from collected music credit research records | Source attribution, comparison context, missing information and follow-up questions. |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/music-credit-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
+The [companion Skill](skills/music-credit-research/SKILL.md) contains the same bilingual guides. Install it only if your client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
@@ -149,21 +148,21 @@ The [companion Skill](skills/music-credit-research/SKILL.md) contains the same b
 
 **How the Agent Executes:**
 
-1. Load research, establish identifiers, scope and budget, and select the needed tools: `get_recording`, `list_master_versions`.
-2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+1. Load `research`, establish identifiers, scope and budget, and select the needed tools: `get_recording`, `list_master_versions`.
+2. Inspect `get_tool_info` for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
 3. Keep MusicBrainz recording IDs and Discogs master/version IDs separate. Preserve artist credits, dates and territories when comparing records.
 4. Retain evidence using these columns: Recording / master ID | Artist credit | Version / territory | Date | Source | Identity gap. Mark absent fields unknown.
-5. Load evidence_brief and produce the deliverable: A source-attributed recording/version reference table. Export Markdown/CSV only when the client has file tools.
+5. Load `evidence_brief`, write evidence-linked findings and open questions, and export Markdown/CSV only when client file tools are available.
 
 ## FAQ
 
-### What research question does this package support?
+### Which inputs should I confirm before starting?
 
-Research recording credits and master-release versions. Keep MusicBrainz recording IDs and Discogs master/version IDs separate. Preserve artist credits, dates and territories when comparing records.
+`get_recording` requires a deliberate choice of the supported inputs; `list_master_versions` requires `id`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
 
-### What evidence should I retain?
+### How should I compare the returned records?
 
-Recording / master ID | Artist credit | Version / territory | Date | Source | Identity gap. A source-attributed recording/version reference table.
+Align Recording / master ID; Artist credit; Version / territory before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
 
 ### What are the domain-specific scope limits?
 
@@ -171,15 +170,15 @@ MusicBrainz recordings and Discogs master-release versions are separate identiti
 
 ### How much does this MCP cost?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
 
 ### Do I need a platform account or browser cookies?
 
-Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
 ### Which clients work, and what can I try without a key?
 
-Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
+Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
 ### Can I treat missing fields as zero or infer complete coverage?
 
@@ -187,7 +186,7 @@ No. Preserve object identity, source, filters and sample scope. Mark missing val
 
 ### Who writes the report and exports files?
 
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
 
 ### What should I do after a timeout or uncertain result?
 

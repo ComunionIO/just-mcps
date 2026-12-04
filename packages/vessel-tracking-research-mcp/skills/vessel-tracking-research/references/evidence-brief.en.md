@@ -1,19 +1,19 @@
-# vessel-tracking-research-mcp: evidence brief
+# Vessel Tracking Research: evidence brief
 
-Write from collected outputs of `search_vessels`, `get_port`, `get_vessel` or supplied records. Do not fetch again merely to write.
+Write from existing outputs of `search_vessels`, `get_port`, `get_vessel` or supplied material. Do not collect again merely to write.
 
-## Deliverable
+## Research scope
 
-A vessel/port brief with position-time and identity context.
+Research vessel profiles, positions and available port information. State the user's question, the checks actually performed and the remaining coverage gaps.
 
 ## Contents
 
-1. Research question: Research a supplied vessel and related port records.
-2. Method and coverage: Search vessel candidates, confirm source-specific identifiers, and inspect the chosen vessel or port. Keep vessel names, IMO/MMSI and port IDs distinct. State which checks ran and which were skipped.
-3. Evidence table: Vessel identifier | Port ID | Source | Position / observation time | Status | Gaps.
-4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
-5. The client writes original prose and exports Markdown/CSV only with its file tools.
+1. Identify the question, objects, sources and collection dates.
+2. Organize records using these evidence columns: Vessel identifier | Port ID | Source | Position / observation time | Status | Gaps.
+3. Align identities and comparison context before linking observations to sources.
+4. Separate hypotheses, counterexamples, missing fields and the specific follow-up evidence needed.
+5. Use the client's model for original writing; export Markdown/CSV only with its file tools.
 
-## Scope
+## Domain scope
 
- Vessel discovery, port traffic and known-vessel particulars are separate snapshots. Preserve IMO/MMSI and port identifiers, source time and coverage; a sampled position is not continuous live tracking or navigational advice.
+Vessel discovery, port traffic and known-vessel particulars are separate snapshots. Preserve IMO/MMSI and port identifiers, source time and coverage; a sampled position is not continuous live tracking or navigational advice.

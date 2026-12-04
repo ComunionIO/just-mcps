@@ -1,19 +1,19 @@
-# weather-location-research-mcp: evidence brief
+# Weather Location Research: evidence brief
 
-Write from collected outputs of `get_forecast`, `get_us_hourly_forecast` or supplied records. Do not fetch again merely to write.
+Write from existing outputs of `get_forecast`, `get_us_hourly_forecast` or supplied material. Do not collect again merely to write.
 
-## Deliverable
+## Research scope
 
-A location forecast table with units and freshness notes.
+Retrieve location-based weather forecasts and available public weather data. State the user's question, the checks actually performed and the remaining coverage gaps.
 
 ## Contents
 
-1. Research question: Research forecasts for a supplied location with explicit units and time context.
-2. Method and coverage: Use supplied latitude/longitude for the forecast tool; use supplied US office/grid identifiers for the separate hourly tool. Align timezone and forecast issue time. State which checks ran and which were skipped.
-3. Evidence table: Coordinates or office/grid | Issue time | Forecast period | Timezone / units | Value | Gaps.
-4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
-5. The client writes original prose and exports Markdown/CSV only with its file tools.
+1. Identify the question, objects, sources and collection dates.
+2. Organize records using these evidence columns: Coordinates or office/grid | Issue time | Forecast period | Timezone / units | Value | Gaps.
+3. Align identities and comparison context before linking observations to sources.
+4. Separate hypotheses, counterexamples, missing fields and the specific follow-up evidence needed.
+5. Use the client's model for original writing; export Markdown/CSV only with its file tools.
 
-## Scope
+## Domain scope
 
- Coordinate forecasts and US office/grid hourly forecasts are independent inputs. Preserve coordinates, timezone, units, forecast issue time and lead time. The coordinate endpoint is catalogued as a public-test service, not a production uptime guarantee.
+Coordinate forecasts and US office/grid hourly forecasts are independent inputs. Preserve coordinates, timezone, units, forecast issue time and lead time. The coordinate endpoint is catalogued as a public-test service, not a production uptime guarantee.

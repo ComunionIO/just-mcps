@@ -1,19 +1,19 @@
-# tripadvisor-travel-research-mcp: evidence brief
+# Tripadvisor Travel Research: evidence brief
 
-Write from collected outputs of `search_places`, `get_place`, `get_place_reviews` or supplied records. Do not fetch again merely to write.
+Write from existing outputs of `search_places`, `get_place`, `get_place_reviews` or supplied material. Do not collect again merely to write.
 
-## Deliverable
+## Research scope
 
-A sourced place shortlist with traveler feedback and questions to verify before planning.
+Research Tripadvisor travel listings and available reviews for destination briefs. State the user's question, the checks actually performed and the remaining coverage gaps.
 
 ## Contents
 
-1. Research question: Compare places and review samples for a destination research brief.
-2. Method and coverage: Search the destination and chosen place types, confirm the returned place identity, then inspect details or review samples. Preserve language, currency and sampling differences between supported routes. State which checks ran and which were skipped.
-3. Evidence table: Place reference | Type / destination | Language / currency | Review evidence | Source date | Planning question.
-4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
-5. The client writes original prose and exports Markdown/CSV only with its file tools.
+1. Identify the question, objects, sources and collection dates.
+2. Organize records using these evidence columns: Place reference | Type / destination | Language / currency | Review evidence | Source date | Planning question.
+3. Align identities and comparison context before linking observations to sources.
+4. Separate hypotheses, counterexamples, missing fields and the specific follow-up evidence needed.
+5. Use the client's model for original writing; export Markdown/CSV only with its file tools.
 
-## Scope
+## Domain scope
 
- Place discovery, known-place details and review samples use matching place identities. Travel prices, hours and availability require current confirmation; no booking is performed.
+Place discovery, known-place details and review samples use matching place identities. Travel prices, hours and availability require current confirmation; no booking is performed.

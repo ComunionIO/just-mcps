@@ -10,18 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Read GPU rental-price snapshots and historical series for reference compute-budget research. The server provides 2 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
+Use this MCP to read GPU rental-price snapshots and historical series for reference compute-budget research.
 
-Choose h100, h200, b200 or b300, compare snapshot/history for the same series, and retain USD per GPU-hour, as_of and attribution. A history cursor stays with its original series.
-
-An index-based compute-budget reference with dates and price-dispersion context.
+Designed for compute-budget and infrastructure researchers, it supplies evidence your agent can turn into an index-based compute-budget reference with dates and price-dispersion context.
 
 **Best For / Not For**
-- **Best For:** compute-budget and infrastructure researchers.
-- **Best For:** Compare GPU rental-price index snapshots and history for a supplied series.
-- **Best For:** Treat stability_band as dispersion, not a min/max quote or available GPU inventory.
-- **Best For:** analyzing supplied records with sources and missing fields retained.
-- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
+
+- **Best For:** Get GPU price index snapshot to inspect the current reference index for a chosen series.
+- **Best For:** Get GPU price index history to compare its history without mixing units or series.
+- **Best For:** comparing collected records with their object, time and field-coverage context.
+- **Best For:** analyzing supplied material without collecting again merely to write a report.
+- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
 
 ## Table of Contents
 
@@ -80,7 +79,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 - **Get GPU price index snapshot:** use `get_gpu_price_snapshot` as an independent operation; inspect its inputs and available fields below.
 - **Get GPU price index history:** use `get_gpu_price_history` as an independent operation; inspect its inputs and available fields below.
-- **Research method:** Choose h100, h200, b200 or b300, compare snapshot/history for the same series, and retain USD per GPU-hour, as_of and attribution. A history cursor stays with its original series.
+- **Comparable evidence:** retain Series; Observation date; USD/GPU-hour; mark missing fields unknown.
 - **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
 - **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 - **Related capability discovery:** inspect the OpenAny catalog when this domain needs another operation; discovery does not execute or install it.
@@ -89,23 +88,23 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 - "Compare GPU rental-price index snapshots and history for a supplied series."
 - "Compare the H100 index snapshot with the last seven days of available history, retaining units and attribution."
-- "Treat stability_band as dispersion, not a min/max quote or available GPU inventory."
+- "Treat `stability_band` as dispersion, not a min/max quote or available GPU inventory."
 - "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
 
 ## Why gpu-rental-price-research-mcp?
 
 | What You Care About | How We Handle It | Value to You |
 | --- | --- | --- |
-| Get GPU price index snapshot | Use `get_gpu_price_snapshot` with  | Inspect the current reference index for a chosen series |
+| Get GPU price index snapshot | Use `get_gpu_price_snapshot` with | Inspect the current reference index for a chosen series |
 | Get GPU price index history | Use `get_gpu_price_history` with `series` | Compare its history without mixing units or series |
 
 ## What You Can Build & Deliver
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Answer the research question | Compare GPU rental-price index snapshots and history for a supplied series. | An index-based compute-budget reference with dates and price-dispersion context. |
-| Check differences between records | Treat stability_band as dispersion, not a min/max quote or available GPU inventory. | Series  /  Observation date  /  USD/GPU-hour  /  as_of  /  Price dispersion  /  Attribution |
-| Plan the next verification | Inspect the current reference index for a chosen series; Compare its history without mixing units or series | Sourced observations, counterexamples and open checks |
+| Get GPU price index snapshot | Choose `get_gpu_price_snapshot` with the identifiers and inputs required by its current contract. | Sourced evidence to help inspect the current reference index for a chosen series. |
+| Get GPU price index history | Choose `get_gpu_price_history` with the identifiers and inputs required by its current contract. | Sourced evidence to help compare its history without mixing units or series. |
+| GPU Rental Price Index brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
 
 ## Tools Reference
 
@@ -120,7 +119,7 @@ The server exposes **5 tools**: 2 data tools and 3 free keyless utilities. Each 
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 
-Reference index series are h100, h200, b200 and b300, in USD per GPU-hour. Keep observation date, as_of and attribution. stability_band is the standard deviation of provider prices, not a min/max range. No stock, booking or supplier quote is offered.
+Reference index series are h100, h200, b200 and b300, in USD per GPU-hour. Keep observation date, `as_of` and attribution. `stability_band` is the standard deviation of provider prices, not a min/max range. No stock, booking or supplier quote is offered.
 
 `series` supports `h100`, `h200`, `b200` and `b300`. It is optional for a snapshot and required for history. History accepts `start_date` and `end_date` in YYYY-MM-DD format and an opaque `cursor`; keep the same `series` with that cursor. Reports should preserve `as_of`, index attribution and USD/GPU-hour units.
 
@@ -134,16 +133,16 @@ Reference index series are h100, h200, b200 and b300, in USD per GPU-hour. Keep 
 
 ## Built-in Workflow Guides
 
-get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
+`get_workflow` returns instructions for your client without calling data tools or a model. Select `language: "en"` for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| research | Compare GPU rental-price index snapshots and history for a supplied series. | Choose h100, h200, b200 or b300, compare snapshot/history for the same series, and retain USD per GPU-hour, as_of and attribution. A history cursor stays with its original series. |
-| evidence_brief | An index-based compute-budget reference with dates and price-dispersion context. | Series  /  Observation date  /  USD/GPU-hour  /  as_of  /  Price dispersion  /  Attribution |
+| `research` | Planning gpu rental price index research | A tool/identifier checklist and a scoped collection method. |
+| `evidence_brief` | Reporting from collected gpu rental price index research records | Source attribution, comparison context, missing information and follow-up questions. |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/gpu-rental-price-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
+The [companion Skill](skills/gpu-rental-price-research/SKILL.md) contains the same bilingual guides. Install it only if your client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
@@ -151,37 +150,37 @@ The [companion Skill](skills/gpu-rental-price-research/SKILL.md) contains the sa
 
 **How the Agent Executes:**
 
-1. Load research, establish identifiers, scope and budget, and select the needed tools: `get_gpu_price_snapshot`, `get_gpu_price_history`.
-2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
-3. Choose h100, h200, b200 or b300, compare snapshot/history for the same series, and retain USD per GPU-hour, as_of and attribution. A history cursor stays with its original series.
-4. Retain evidence using these columns: Series | Observation date | USD/GPU-hour | as_of | Price dispersion | Attribution. Mark absent fields unknown.
-5. Load evidence_brief and produce the deliverable: An index-based compute-budget reference with dates and price-dispersion context. Export Markdown/CSV only when the client has file tools.
+1. Load `research`, establish identifiers, scope and budget, and select the needed tools: `get_gpu_price_snapshot`, `get_gpu_price_history`.
+2. Inspect `get_tool_info` for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+3. Choose h100, h200, b200 or b300, compare snapshot/history for the same series, and retain USD per GPU-hour, `as_of` and attribution. A history cursor stays with its original series.
+4. Retain evidence using these columns: Series | Observation date | USD/GPU-hour | `as_of` | Price dispersion | Attribution. Mark absent fields unknown.
+5. Load `evidence_brief`, write evidence-linked findings and open questions, and export Markdown/CSV only when client file tools are available.
 
 ## FAQ
 
-### What research question does this package support?
+### Which inputs should I confirm before starting?
 
-Compare GPU rental-price index snapshots and history for a supplied series. Choose h100, h200, b200 or b300, compare snapshot/history for the same series, and retain USD per GPU-hour, as_of and attribution. A history cursor stays with its original series.
+`get_gpu_price_snapshot` requires a deliberate choice of the supported inputs; `get_gpu_price_history` requires `series`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
 
-### What evidence should I retain?
+### How should I compare the returned records?
 
-Series | Observation date | USD/GPU-hour | as_of | Price dispersion | Attribution. An index-based compute-budget reference with dates and price-dispersion context.
+Align Series; Observation date; USD/GPU-hour before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
 
 ### What are the domain-specific scope limits?
 
-Reference index series are h100, h200, b200 and b300, in USD per GPU-hour. Keep observation date, as_of and attribution. stability_band is the standard deviation of provider prices, not a min/max range. No stock, booking or supplier quote is offered.
+Reference index series are h100, h200, b200 and b300, in USD per GPU-hour. Keep observation date, `as_of` and attribution. `stability_band` is the standard deviation of provider prices, not a min/max range. No stock, booking or supplier quote is offered.
 
 ### How much does this MCP cost?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
 
 ### Do I need a platform account or browser cookies?
 
-Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
 ### Which clients work, and what can I try without a key?
 
-Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
+Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
 ### Can I treat missing fields as zero or infer complete coverage?
 
@@ -189,7 +188,7 @@ No. Preserve object identity, source, filters and sample scope. Mark missing val
 
 ### Who writes the report and exports files?
 
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
 
 ### What should I do after a timeout or uncertain result?
 
@@ -206,7 +205,7 @@ Preserve the original request ID and inspect its outcome before another call. A 
 ## Scope, Data & Billing Notes
 
 - **Execution & Billing:** Each call is inspected and executed separately. Empty results may incur a charge when the selected rule applies.
-- **Sampling & Data Boundaries:** Reference index series are h100, h200, b200 and b300, in USD per GPU-hour. Keep observation date, as_of and attribution. stability_band is the standard deviation of provider prices, not a min/max range. No stock, booking or supplier quote is offered.
+- **Sampling & Data Boundaries:** Reference index series are h100, h200, b200 and b300, in USD per GPU-hour. Keep observation date, `as_of` and attribution. `stability_band` is the standard deviation of provider prices, not a min/max range. No stock, booking or supplier quote is offered.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
 

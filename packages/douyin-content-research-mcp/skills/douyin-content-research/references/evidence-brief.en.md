@@ -1,19 +1,19 @@
-# douyin-content-research-mcp: evidence brief
+# Douyin Content Research: evidence brief
 
-Write from collected outputs of `search_videos`, `get_video`, `get_video_comments` or supplied records. Do not fetch again merely to write.
+Write from existing outputs of `search_videos`, `get_video`, `get_video_comments` or supplied material. Do not collect again merely to write.
 
-## Deliverable
+## Research scope
 
-A video-reference table and audience-question brief for original creative planning.
+Research Douyin video search results, details and available audience feedback. State the user's question, the checks actually performed and the remaining coverage gaps.
 
 ## Contents
 
-1. Research question: Compare how Douyin videos present portable-coffee products and what viewers ask.
-2. Method and coverage: Search relevant videos, verify each video ID, then select detail or comment reads for those exact records. Keep interaction snapshots separate from interpretations of creative effectiveness. State which checks ran and which were skipped.
-3. Evidence table: Video ID / source | Video context | Observed interactions | Comment evidence | Creative hypothesis.
-4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
-5. The client writes original prose and exports Markdown/CSV only with its file tools.
+1. Identify the question, objects, sources and collection dates.
+2. Organize records using these evidence columns: Video ID / source | Video context | Observed interactions | Comment evidence | Creative hypothesis.
+3. Align identities and comparison context before linking observations to sources.
+4. Separate hypotheses, counterexamples, missing fields and the specific follow-up evidence needed.
+5. Use the client's model for original writing; export Markdown/CSV only with its file tools.
 
-## Scope
+## Domain scope
 
- Search, details and comments use video IDs. Search coverage and comment coverage can differ; no publishing, account automation or popularity forecasts are included.
+Search, details and comments use video IDs. Search coverage and comment coverage can differ; no publishing, account automation or popularity forecasts are included.

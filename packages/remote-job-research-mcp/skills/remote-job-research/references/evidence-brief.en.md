@@ -1,19 +1,19 @@
-# remote-job-research-mcp: evidence brief
+# Remote Job Research: evidence brief
 
-Write from collected outputs of `search_remoteok_jobs`, `search_weworkremotely_jobs` or supplied records. Do not fetch again merely to write.
+Write from existing outputs of `search_remoteok_jobs`, `search_weworkremotely_jobs` or supplied material. Do not collect again merely to write.
 
-## Deliverable
+## Research scope
 
-A source-separated job shortlist with requirements and application questions.
+Research public remote-job listings for supplied role and location criteria. State the user's question, the checks actually performed and the remaining coverage gaps.
 
 ## Contents
 
-1. Research question: Compare remote-job listing samples for a supplied role or skill.
-2. Method and coverage: Query Remote OK and We Work Remotely through their separate request structures. Preserve source, listing links, location eligibility and available dates; deduplicate only confirmed matching records. State which checks ran and which were skipped.
-3. Evidence table: Job source / URL | Role | Eligibility / location | Available date | Requirements | Duplicate status.
-4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
-5. The client writes original prose and exports Markdown/CSV only with its file tools.
+1. Identify the question, objects, sources and collection dates.
+2. Organize records using these evidence columns: Job source / URL | Role | Eligibility / location | Available date | Requirements | Duplicate status.
+3. Align identities and comparison context before linking observations to sources.
+4. Separate hypotheses, counterexamples, missing fields and the specific follow-up evidence needed.
+5. Use the client's model for original writing; export Markdown/CSV only with its file tools.
 
-## Scope
+## Domain scope
 
- Two independent public job sources provide bounded listing samples. Keep source and application links, geography and publication date. Listings may have closed; no application or employer outreach is performed.
+Two independent public job sources provide bounded listing samples. Keep source and application links, geography and publication date. Listings may have closed; no application or employer outreach is performed.

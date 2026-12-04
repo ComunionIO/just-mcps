@@ -10,18 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Research Chinese tender participants and company tender or award records for procurement research. The server provides 2 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
+Use this MCP to research Chinese tender participants and company tender or award records for procurement research.
 
-Use an exact registered name or credit code for company records, and use the distinct company-discovery request for leads. Preserve notice roles and dates; some responses contain JSON text inside content blocks.
-
-A company participation brief with dated roles, evidence sources and identity questions.
+Designed for supplier researchers and business-development analysts, it supplies evidence your agent can turn into a company participation brief with dated roles, evidence sources and identity questions.
 
 **Best For / Not For**
-- **Best For:** supplier researchers and business-development analysts.
-- **Best For:** Research a known Chinese company's tender participation and related company leads.
-- **Best For:** Compare supplied companies under the same record scope without claiming global notice-fulltext search or procurement execution.
-- **Best For:** analyzing supplied records with sources and missing fields retained.
-- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
+
+- **Best For:** Get company tender records to review a known company's available participation evidence.
+- **Best For:** Search tender companies to find company leads without conflating them with individual notice records.
+- **Best For:** comparing collected records with their object, time and field-coverage context.
+- **Best For:** analyzing supplied material without collecting again merely to write a report.
+- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
 
 ## Table of Contents
 
@@ -80,7 +79,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 - **Get company tender records:** use `get_company_tender_records` as an independent operation; inspect its inputs and available fields below.
 - **Search tender companies:** use `search_tender_companies` as an independent operation; inspect its inputs and available fields below.
-- **Research method:** Use an exact registered name or credit code for company records, and use the distinct company-discovery request for leads. Preserve notice roles and dates; some responses contain JSON text inside content blocks.
+- **Comparable evidence:** retain Registered entity; Notice / source; Participation role; mark missing fields unknown.
 - **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
 - **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 - **Related capability discovery:** inspect the OpenAny catalog when this domain needs another operation; discovery does not execute or install it.
@@ -103,9 +102,9 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Answer the research question | Research a known Chinese company's tender participation and related company leads. | A company participation brief with dated roles, evidence sources and identity questions. |
-| Check differences between records | Compare supplied companies under the same record scope without claiming global notice-fulltext search or procurement execution. | Registered entity  /  Notice / source  /  Participation role  /  Date  /  Record text  /  Identity gap |
-| Plan the next verification | Review a known company's available participation evidence; Find company leads without conflating them with individual notice records | Sourced observations, counterexamples and open checks |
+| Get company tender records | Choose `get_company_tender_records` with the identifiers and inputs required by its current contract. | Sourced evidence to help review a known company's available participation evidence. |
+| Search tender companies | Choose `search_tender_companies` with the identifiers and inputs required by its current contract. | Sourced evidence to help find company leads without conflating them with individual notice records. |
+| China Tender Bid brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
 
 ## Tools Reference
 
@@ -126,15 +125,15 @@ Some business records arrive as JSON text inside content blocks; the client read
 
 Paths show actual nesting; do not send nested fields at the tool top level. `[]` denotes an array item. Required markers apply within the containing object; inspect `get_tool_info` for conditional alternatives.
 
-**get_company_tender_records**
+**`get_company_tender_records`**
 
 | Nested field | Requirement | Type / constraints |
 | --- | --- | --- |
 | `request.date_from` | Optional | string; ^\d{4}-\d{2}-\d{2}$ |
-| `request.role` | Optional | string; accepted values: inspect get_tool_info |
+| `request.role` | Optional | string; accepted values: inspect `get_tool_info` |
 | `request.searchKey` | Required within parent | string |
 
-**search_tender_companies**
+**`search_tender_companies`**
 
 | Nested field | Requirement | Type / constraints |
 | --- | --- | --- |
@@ -154,16 +153,16 @@ Paths show actual nesting; do not send nested fields at the tool top level. `[]`
 
 ## Built-in Workflow Guides
 
-get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
+`get_workflow` returns instructions for your client without calling data tools or a model. Select `language: "en"` for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| research | Research a known Chinese company's tender participation and related company leads. | Use an exact registered name or credit code for company records, and use the distinct company-discovery request for leads. Preserve notice roles and dates; some responses contain JSON text inside content blocks. |
-| evidence_brief | A company participation brief with dated roles, evidence sources and identity questions. | Registered entity  /  Notice / source  /  Participation role  /  Date  /  Record text  /  Identity gap |
+| `research` | Planning china tender bid | A tool/identifier checklist and a scoped collection method. |
+| `evidence_brief` | Reporting from collected china tender bid records | Source attribution, comparison context, missing information and follow-up questions. |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/china-tender-bid/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
+The [companion Skill](skills/china-tender-bid/SKILL.md) contains the same bilingual guides. Install it only if your client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
@@ -171,21 +170,21 @@ The [companion Skill](skills/china-tender-bid/SKILL.md) contains the same biling
 
 **How the Agent Executes:**
 
-1. Load research, establish identifiers, scope and budget, and select the needed tools: `get_company_tender_records`, `search_tender_companies`.
-2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+1. Load `research`, establish identifiers, scope and budget, and select the needed tools: `get_company_tender_records`, `search_tender_companies`.
+2. Inspect `get_tool_info` for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
 3. Use an exact registered name or credit code for company records, and use the distinct company-discovery request for leads. Preserve notice roles and dates; some responses contain JSON text inside content blocks.
 4. Retain evidence using these columns: Registered entity | Notice / source | Participation role | Date | Record text | Identity gap. Mark absent fields unknown.
-5. Load evidence_brief and produce the deliverable: A company participation brief with dated roles, evidence sources and identity questions. Export Markdown/CSV only when the client has file tools.
+5. Load `evidence_brief`, write evidence-linked findings and open questions, and export Markdown/CSV only when client file tools are available.
 
 ## FAQ
 
-### What research question does this package support?
+### Which inputs should I confirm before starting?
 
-Research a known Chinese company's tender participation and related company leads. Use an exact registered name or credit code for company records, and use the distinct company-discovery request for leads. Preserve notice roles and dates; some responses contain JSON text inside content blocks.
+`get_company_tender_records` requires `request`; `search_tender_companies` requires `request`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
 
-### What evidence should I retain?
+### How should I compare the returned records?
 
-Registered entity | Notice / source | Participation role | Date | Record text | Identity gap. A company participation brief with dated roles, evidence sources and identity questions.
+Align Registered entity; Notice / source; Participation role before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
 
 ### What are the domain-specific scope limits?
 
@@ -193,15 +192,15 @@ Some business records arrive as JSON text inside content blocks; the client read
 
 ### How much does this MCP cost?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
 
 ### Do I need a platform account or browser cookies?
 
-Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
 ### Which clients work, and what can I try without a key?
 
-Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
+Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
 ### Can I treat missing fields as zero or infer complete coverage?
 
@@ -209,7 +208,7 @@ No. Preserve object identity, source, filters and sample scope. Mark missing val
 
 ### Who writes the report and exports files?
 
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
 
 ### What should I do after a timeout or uncertain result?
 

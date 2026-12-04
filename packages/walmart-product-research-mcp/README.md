@@ -10,18 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Research Walmart product search results and available product information. The server provides 2 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
+Use this MCP to research Walmart product search results and available product information.
 
-Search a retail keyword, confirm product references and inspect selected details. Keep variants, displayed price and collection date together, including any disclosed detail-backup differences.
-
-A retail comparison table with product sources, variants and availability caveats.
+Designed for retail researchers and merchandising teams, it supplies evidence your agent can turn into a retail comparison table with product sources, variants and availability caveats.
 
 **Best For / Not For**
-- **Best For:** retail researchers and merchandising teams.
-- **Best For:** Compare Walmart product listings and available detail records.
-- **Best For:** Compare like-for-like variants; do not treat a displayed listing as a confirmed purchase offer.
-- **Best For:** analyzing supplied records with sources and missing fields retained.
-- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
+
+- **Best For:** Search products to find retail candidates from a clear query.
+- **Best For:** Get product to check identity and variants before price comparison.
+- **Best For:** comparing collected records with their object, time and field-coverage context.
+- **Best For:** analyzing supplied material without collecting again merely to write a report.
+- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
 
 ## Table of Contents
 
@@ -81,7 +80,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 - **Search products:** use `search_products` as an independent operation; inspect its inputs and available fields below.
 - **Get product:** use `get_product` as an independent operation; inspect its inputs and available fields below.
-- **Research method:** Search a retail keyword, confirm product references and inspect selected details. Keep variants, displayed price and collection date together, including any disclosed detail-backup differences.
+- **Comparable evidence:** retain Product ID / URL; Variant; Displayed price; mark missing fields unknown.
 - **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
 - **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 - **Related capability discovery:** inspect the OpenAny catalog when this domain needs another operation; discovery does not execute or install it.
@@ -104,9 +103,9 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Answer the research question | Compare Walmart product listings and available detail records. | A retail comparison table with product sources, variants and availability caveats. |
-| Check differences between records | Compare like-for-like variants; do not treat a displayed listing as a confirmed purchase offer. | Product ID / URL  /  Variant  /  Displayed price  /  Source date  /  Availability context |
-| Plan the next verification | Find retail candidates from a clear query; Check identity and variants before price comparison | Sourced observations, counterexamples and open checks |
+| Search products | Choose `search_products` with the identifiers and inputs required by its current contract. | Sourced evidence to help find retail candidates from a clear query. |
+| Get product | Choose `get_product` with the identifiers and inputs required by its current contract. | Sourced evidence to help check identity and variants before price comparison. |
+| Walmart Product brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
 
 ## Tools Reference
 
@@ -127,14 +126,14 @@ Search products and read a known product URL. Compare seller, shipping destinati
 
 Paths show actual nesting; do not send nested fields at the tool top level. `[]` denotes an array item. Required markers apply within the containing object; inspect `get_tool_info` for conditional alternatives.
 
-**search_products**
+**`search_products`**
 
 | Nested field | Requirement | Type / constraints |
 | --- | --- | --- |
 | `request.page` | Optional | integer (1–100) |
 | `request.query` | Required within parent | string (length 1–500) |
 
-**get_product**
+**`get_product`**
 
 | Nested field | Requirement | Type / constraints |
 | --- | --- | --- |
@@ -162,16 +161,16 @@ Backup payload layouts and sampling may differ. The response preserves the origi
 
 ## Built-in Workflow Guides
 
-get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
+`get_workflow` returns instructions for your client without calling data tools or a model. Select `language: "en"` for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| research | Compare Walmart product listings and available detail records. | Search a retail keyword, confirm product references and inspect selected details. Keep variants, displayed price and collection date together, including any disclosed detail-backup differences. |
-| evidence_brief | A retail comparison table with product sources, variants and availability caveats. | Product ID / URL  /  Variant  /  Displayed price  /  Source date  /  Availability context |
+| `research` | Planning walmart product research | A tool/identifier checklist and a scoped collection method. |
+| `evidence_brief` | Reporting from collected walmart product research records | Source attribution, comparison context, missing information and follow-up questions. |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/walmart-product-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
+The [companion Skill](skills/walmart-product-research/SKILL.md) contains the same bilingual guides. Install it only if your client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
@@ -179,21 +178,21 @@ The [companion Skill](skills/walmart-product-research/SKILL.md) contains the sam
 
 **How the Agent Executes:**
 
-1. Load research, establish identifiers, scope and budget, and select the needed tools: `search_products`, `get_product`.
-2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+1. Load `research`, establish identifiers, scope and budget, and select the needed tools: `search_products`, `get_product`.
+2. Inspect `get_tool_info` for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
 3. Search a retail keyword, confirm product references and inspect selected details. Keep variants, displayed price and collection date together, including any disclosed detail-backup differences.
 4. Retain evidence using these columns: Product ID / URL | Variant | Displayed price | Source date | Availability context. Mark absent fields unknown.
-5. Load evidence_brief and produce the deliverable: A retail comparison table with product sources, variants and availability caveats. Export Markdown/CSV only when the client has file tools.
+5. Load `evidence_brief`, write evidence-linked findings and open questions, and export Markdown/CSV only when client file tools are available.
 
 ## FAQ
 
-### What research question does this package support?
+### Which inputs should I confirm before starting?
 
-Compare Walmart product listings and available detail records. Search a retail keyword, confirm product references and inspect selected details. Keep variants, displayed price and collection date together, including any disclosed detail-backup differences.
+`search_products` requires `request`; `get_product` requires `request`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
 
-### What evidence should I retain?
+### How should I compare the returned records?
 
-Product ID / URL | Variant | Displayed price | Source date | Availability context. A retail comparison table with product sources, variants and availability caveats.
+Align Product ID / URL; Variant; Displayed price before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
 
 ### What are the domain-specific scope limits?
 
@@ -201,15 +200,15 @@ Search products and read a known product URL. Compare seller, shipping destinati
 
 ### How much does this MCP cost?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
 
 ### Do I need a platform account or browser cookies?
 
-Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
 ### Which clients work, and what can I try without a key?
 
-Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
+Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
 ### Can I treat missing fields as zero or infer complete coverage?
 
@@ -217,7 +216,7 @@ No. Preserve object identity, source, filters and sample scope. Mark missing val
 
 ### Who writes the report and exports files?
 
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
 
 ### What should I do after a timeout or uncertain result?
 

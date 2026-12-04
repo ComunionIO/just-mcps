@@ -1,19 +1,19 @@
-# import-supply-chain-research-mcp: evidence brief
+# Import Supply Chain Research: evidence brief
 
-Write from collected outputs of `search_trade_entities`, `get_supplier` or supplied records. Do not fetch again merely to write.
+Write from existing outputs of `search_trade_entities`, `get_supplier` or supplied material. Do not collect again merely to write.
 
-## Deliverable
+## Research scope
 
-A trade-entity shortlist with relationship evidence and verification questions.
+Research ImportYeti company and shipment-related data for sourcing briefs. State the user's question, the checks actually performed and the remaining coverage gaps.
 
 ## Contents
 
-1. Research question: Find import-company or supplier leads for a specified product category.
-2. Method and coverage: Search companies or suppliers by the exposed name/address mode, confirm the returned identity, and inspect supplier details only with a real supplier slug. Treat customs-derived relationships as dated observations. State which checks ran and which were skipped.
-3. Evidence table: Entity / supplier slug | Address | Source | Relationship date | Observation | Verification question.
-4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
-5. The client writes original prose and exports Markdown/CSV only with its file tools.
+1. Identify the question, objects, sources and collection dates.
+2. Organize records using these evidence columns: Entity / supplier slug | Address | Source | Relationship date | Observation | Verification question.
+3. Align identities and comparison context before linking observations to sources.
+4. Separate hypotheses, counterexamples, missing fields and the specific follow-up evidence needed.
+5. Use the client's model for original writing; export Markdown/CSV only with its file tools.
 
-## Scope
+## Domain scope
 
- Search companies or suppliers; supplier details require a supplier slug. Customs-derived relationships can lag and do not prove a current commercial relationship.
+Search companies or suppliers; supplier details require a supplier slug. Customs-derived relationships can lag and do not prove a current commercial relationship.

@@ -1,19 +1,19 @@
-# hyperliquid-perps-research-mcp: evidence brief
+# Hyperliquid Perps Research: evidence brief
 
-Write from collected outputs of `get_perpetual_metadata`, `get_candles`, `get_funding_history` or supplied records. Do not fetch again merely to write.
+Write from existing outputs of `get_perpetual_metadata`, `get_candles`, `get_funding_history` or supplied material. Do not collect again merely to write.
 
-## Deliverable
+## Research scope
 
-A symbol-aligned market table with interval and time-unit context.
+Research Hyperliquid perpetual-market metadata, candles and historical funding rates. State the user's question, the checks actually performed and the remaining coverage gaps.
 
 ## Contents
 
-1. Research question: Compare Hyperliquid perpetual metadata, candles and funding observations.
-2. Method and coverage: Choose the exact request.type for each tool. Candles use nested req with coin, interval and epoch-millisecond start/end times; funding history uses its own coin and startTime fields. State which checks ran and which were skipped.
-3. Evidence table: Coin / dex | Request type | Interval | Epoch-ms range | Observation | Source context.
-4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
-5. The client writes original prose and exports Markdown/CSV only with its file tools.
+1. Identify the question, objects, sources and collection dates.
+2. Organize records using these evidence columns: Coin / dex | Request type | Interval | Epoch-ms range | Observation | Source context.
+3. Align identities and comparison context before linking observations to sources.
+4. Separate hypotheses, counterexamples, missing fields and the specific follow-up evidence needed.
+5. Use the client's model for original writing; export Markdown/CSV only with its file tools.
 
-## Scope
+## Domain scope
 
- Read perpetual-market metadata, candle snapshots and historical funding through their distinct read-only request types. Use epoch milliseconds and verified asset symbols; OHLCV and funding observations are not positions, orders or forecasts.
+Read perpetual-market metadata, candle snapshots and historical funding through their distinct read-only request types. Use epoch milliseconds and verified asset symbols; OHLCV and funding observations are not positions, orders or forecasts.

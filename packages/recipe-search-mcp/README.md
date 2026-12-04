@@ -10,18 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Research recipe listings, ingredients and available cooking instructions. The server provides 2 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
+Use this MCP to research recipe listings, ingredients and available cooking instructions.
 
-Search recipes with supported filters and inspect only confirmed IDs for the separate detail catalogue. Preserve servings, measurement units and ingredient sources.
-
-A recipe comparison with source links and missing ingredient/nutrition context.
+Designed for recipe editors and meal researchers, it supplies evidence your agent can turn into a recipe comparison with source links and missing ingredient/nutrition context.
 
 **Best For / Not For**
-- **Best For:** recipe editors and meal researchers.
-- **Best For:** Research recipe candidates for a supplied ingredient or cooking goal.
-- **Best For:** Do not invent nutrition or allergen values that the records omit.
-- **Best For:** analyzing supplied records with sources and missing fields retained.
-- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
+
+- **Best For:** Search recipes to find candidates within supported cooking criteria.
+- **Best For:** Get recipe to inspect a verified recipe reference and its units.
+- **Best For:** comparing collected records with their object, time and field-coverage context.
+- **Best For:** analyzing supplied material without collecting again merely to write a report.
+- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
 
 ## Table of Contents
 
@@ -80,7 +79,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 - **Search recipes:** use `search_recipes` as an independent operation; inspect its inputs and available fields below.
 - **Get recipe:** use `get_recipe` as an independent operation; inspect its inputs and available fields below.
-- **Research method:** Search recipes with supported filters and inspect only confirmed IDs for the separate detail catalogue. Preserve servings, measurement units and ingredient sources.
+- **Comparable evidence:** retain Recipe source / ID; Servings; Ingredients / units; mark missing fields unknown.
 - **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
 - **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 - **Related capability discovery:** inspect the OpenAny catalog when this domain needs another operation; discovery does not execute or install it.
@@ -103,9 +102,9 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Answer the research question | Research recipe candidates for a supplied ingredient or cooking goal. | A recipe comparison with source links and missing ingredient/nutrition context. |
-| Check differences between records | Do not invent nutrition or allergen values that the records omit. | Recipe source / ID  /  Servings  /  Ingredients / units  /  Available time  /  Missing nutrition  /  Notes |
-| Plan the next verification | Find candidates within supported cooking criteria; Inspect a verified recipe reference and its units | Sourced observations, counterexamples and open checks |
+| Search recipes | Choose `search_recipes` with the identifiers and inputs required by its current contract. | Sourced evidence to help find candidates within supported cooking criteria. |
+| Get recipe | Choose `get_recipe` with the identifiers and inputs required by its current contract. | Sourced evidence to help inspect a verified recipe reference and its units. |
+| Recipe Search brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
 
 ## Tools Reference
 
@@ -132,16 +131,16 @@ Recipe discovery and a supplied recipe ID use different catalogues. Preserve ser
 
 ## Built-in Workflow Guides
 
-get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
+`get_workflow` returns instructions for your client without calling data tools or a model. Select `language: "en"` for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| research | Research recipe candidates for a supplied ingredient or cooking goal. | Search recipes with supported filters and inspect only confirmed IDs for the separate detail catalogue. Preserve servings, measurement units and ingredient sources. |
-| evidence_brief | A recipe comparison with source links and missing ingredient/nutrition context. | Recipe source / ID  /  Servings  /  Ingredients / units  /  Available time  /  Missing nutrition  /  Notes |
+| `research` | Planning recipe search | A tool/identifier checklist and a scoped collection method. |
+| `evidence_brief` | Reporting from collected recipe search records | Source attribution, comparison context, missing information and follow-up questions. |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/recipe-search/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
+The [companion Skill](skills/recipe-search/SKILL.md) contains the same bilingual guides. Install it only if your client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
@@ -149,21 +148,21 @@ The [companion Skill](skills/recipe-search/SKILL.md) contains the same bilingual
 
 **How the Agent Executes:**
 
-1. Load research, establish identifiers, scope and budget, and select the needed tools: `search_recipes`, `get_recipe`.
-2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+1. Load `research`, establish identifiers, scope and budget, and select the needed tools: `search_recipes`, `get_recipe`.
+2. Inspect `get_tool_info` for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
 3. Search recipes with supported filters and inspect only confirmed IDs for the separate detail catalogue. Preserve servings, measurement units and ingredient sources.
 4. Retain evidence using these columns: Recipe source / ID | Servings | Ingredients / units | Available time | Missing nutrition | Notes. Mark absent fields unknown.
-5. Load evidence_brief and produce the deliverable: A recipe comparison with source links and missing ingredient/nutrition context. Export Markdown/CSV only when the client has file tools.
+5. Load `evidence_brief`, write evidence-linked findings and open questions, and export Markdown/CSV only when client file tools are available.
 
 ## FAQ
 
-### What research question does this package support?
+### Which inputs should I confirm before starting?
 
-Research recipe candidates for a supplied ingredient or cooking goal. Search recipes with supported filters and inspect only confirmed IDs for the separate detail catalogue. Preserve servings, measurement units and ingredient sources.
+`search_recipes` requires `query`; `get_recipe` requires `id`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
 
-### What evidence should I retain?
+### How should I compare the returned records?
 
-Recipe source / ID | Servings | Ingredients / units | Available time | Missing nutrition | Notes. A recipe comparison with source links and missing ingredient/nutrition context.
+Align Recipe source / ID; Servings; Ingredients / units before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
 
 ### What are the domain-specific scope limits?
 
@@ -171,15 +170,15 @@ Recipe discovery and a supplied recipe ID use different catalogues. Preserve ser
 
 ### How much does this MCP cost?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
 
 ### Do I need a platform account or browser cookies?
 
-Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
 ### Which clients work, and what can I try without a key?
 
-Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
+Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
 ### Can I treat missing fields as zero or infer complete coverage?
 
@@ -187,7 +186,7 @@ No. Preserve object identity, source, filters and sample scope. Mark missing val
 
 ### Who writes the report and exports files?
 
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
 
 ### What should I do after a timeout or uncertain result?
 

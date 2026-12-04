@@ -1,19 +1,19 @@
-# stackoverflow-question-research-mcp: evidence brief
+# Stackoverflow Question Research: evidence brief
 
-Write from collected outputs of `search_questions` or supplied records. Do not fetch again merely to write.
+Write from existing outputs of `search_questions` or supplied material. Do not collect again merely to write.
 
-## Deliverable
+## Research scope
 
-A troubleshooting evidence brief with source links and untested suggestions.
+Search Stack Overflow questions by tag for sourced technical problem research. State the user's question, the checks actually performed and the remaining coverage gaps.
 
 ## Contents
 
-1. Research question: Research Stack Overflow discussions for a supplied technical error.
-2. Method and coverage: Build the supported request object, preserve search and tag context, and inspect the returned question references. Match versions before treating an answer as applicable. State which checks ran and which were skipped.
-3. Evidence table: Question URL | Query / tags | Version context | Suggested workaround | Evidence | Untested step.
-4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
-5. The client writes original prose and exports Markdown/CSV only with its file tools.
+1. Identify the question, objects, sources and collection dates.
+2. Organize records using these evidence columns: Question URL | Query / tags | Version context | Suggested workaround | Evidence | Untested step.
+3. Align identities and comparison context before linking observations to sources.
+4. Separate hypotheses, counterexamples, missing fields and the specific follow-up evidence needed.
+5. Use the client's model for original writing; export Markdown/CSV only with its file tools.
 
-## Scope
+## Domain scope
 
- Search public Stack Overflow questions by tag with the declared sort and limit. Returned text may be excerpts; there is no answer/thread-detail tool or automatic code execution.
+Search public Stack Overflow questions by tag with the declared sort and limit. Returned text may be excerpts; there is no answer/thread-detail tool or automatic code execution.

@@ -1,19 +1,19 @@
-# football-match-research-mcp: evidence brief
+# Football Match Research: evidence brief
 
-Write from collected outputs of `get_league_fixtures`, `get_team_matches` or supplied records. Do not fetch again merely to write.
+Write from existing outputs of `get_league_fixtures`, `get_team_matches` or supplied material. Do not collect again merely to write.
 
-## Deliverable
+## Research scope
 
-A fixture/match brief with competition, status and source context.
+Research football fixtures and available team or match statistics. State the user's question, the checks actually performed and the remaining coverage gaps.
 
 ## Contents
 
-1. Research question: Research league fixtures and a known team's match records.
-2. Method and coverage: Confirm source-specific league and team IDs, select season/status context and preserve timezone. Do not assume IDs match across the two operations. State which checks ran and which were skipped.
-3. Evidence table: League / team ID | Season | Match reference | Timezone / time | Status | Source.
-4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
-5. The client writes original prose and exports Markdown/CSV only with its file tools.
+1. Identify the question, objects, sources and collection dates.
+2. Organize records using these evidence columns: League / team ID | Season | Match reference | Timezone / time | Status | Source.
+3. Align identities and comparison context before linking observations to sources.
+4. Separate hypotheses, counterexamples, missing fields and the specific follow-up evidence needed.
+5. Use the client's model for original writing; export Markdown/CSV only with its file tools.
 
-## Scope
+## Domain scope
 
- League fixtures and a known team's matches use separate source IDs. Preserve competition, season, team, status and timezone; no odds, betting or inferred match results.
+League fixtures and a known team's matches use separate source IDs. Preserve competition, season, team, status and timezone; no odds, betting or inferred match results.

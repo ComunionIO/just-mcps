@@ -10,18 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Search international TikTok videos and read available video-comment samples for content research. The server provides 2 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
+Use this MCP to search international TikTok videos and read available video-comment samples for content research.
 
-Search the topic with the supported region and ordering, verify returned video IDs, and read comments only for selected videos. Keep search and comment samples distinct from TikTok Shop data.
-
-A topic reference board with sourced video examples, viewer questions and original-content hypotheses.
+Designed for short-video strategists and content researchers, it supplies evidence your agent can turn into a topic reference board with sourced video examples, viewer questions and original-content hypotheses.
 
 **Best For / Not For**
-- **Best For:** short-video strategists and content researchers.
-- **Best For:** Research international TikTok video angles and audience questions for a topic.
-- **Best For:** Compare selected video comments with the topic search sample; do not invent transcripts, demographics or Shop sales.
-- **Best For:** analyzing supplied records with sources and missing fields retained.
-- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
+
+- **Best For:** Read international TikTok video comments to read feedback for a confirmed video.
+- **Best For:** Search international TikTok videos to discover topic examples before selecting a sample.
+- **Best For:** comparing collected records with their object, time and field-coverage context.
+- **Best For:** analyzing supplied material without collecting again merely to write a report.
+- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
 
 ## Table of Contents
 
@@ -80,7 +79,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 - **Read international TikTok video comments:** use `get_video_comments` as an independent operation; inspect its inputs and available fields below.
 - **Search international TikTok videos:** use `search_videos` as an independent operation; inspect its inputs and available fields below.
-- **Research method:** Search the topic with the supported region and ordering, verify returned video IDs, and read comments only for selected videos. Keep search and comment samples distinct from TikTok Shop data.
+- **Comparable evidence:** retain Video ID / source; Region / ordering; Sample date; mark missing fields unknown.
 - **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
 - **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 - **Related capability discovery:** inspect the OpenAny catalog when this domain needs another operation; discovery does not execute or install it.
@@ -103,9 +102,9 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Answer the research question | Research international TikTok video angles and audience questions for a topic. | A topic reference board with sourced video examples, viewer questions and original-content hypotheses. |
-| Check differences between records | Compare selected video comments with the topic search sample; do not invent transcripts, demographics or Shop sales. | Video ID / source  /  Region / ordering  /  Sample date  /  Viewer question  /  Content hypothesis  /  Coverage |
-| Plan the next verification | Read feedback for a confirmed video; Discover topic examples before selecting a sample | Sourced observations, counterexamples and open checks |
+| Read international TikTok video comments | Choose `get_video_comments` with the identifiers and inputs required by its current contract. | Sourced evidence to help read feedback for a confirmed video. |
+| Search international TikTok videos | Choose `search_videos` with the identifiers and inputs required by its current contract. | Sourced evidence to help discover topic examples before selecting a sample. |
+| TikTok Content brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
 
 ## Tools Reference
 
@@ -132,16 +131,16 @@ These tools target international TikTok, with keyword search and video-comment s
 
 ## Built-in Workflow Guides
 
-get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
+`get_workflow` returns instructions for your client without calling data tools or a model. Select `language: "en"` for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| research | Research international TikTok video angles and audience questions for a topic. | Search the topic with the supported region and ordering, verify returned video IDs, and read comments only for selected videos. Keep search and comment samples distinct from TikTok Shop data. |
-| evidence_brief | A topic reference board with sourced video examples, viewer questions and original-content hypotheses. | Video ID / source  /  Region / ordering  /  Sample date  /  Viewer question  /  Content hypothesis  /  Coverage |
+| `research` | Planning tiktok content research | A tool/identifier checklist and a scoped collection method. |
+| `evidence_brief` | Reporting from collected tiktok content research records | Source attribution, comparison context, missing information and follow-up questions. |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/tiktok-content-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
+The [companion Skill](skills/tiktok-content-research/SKILL.md) contains the same bilingual guides. Install it only if your client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
@@ -149,21 +148,21 @@ The [companion Skill](skills/tiktok-content-research/SKILL.md) contains the same
 
 **How the Agent Executes:**
 
-1. Load research, establish identifiers, scope and budget, and select the needed tools: `get_video_comments`, `search_videos`.
-2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+1. Load `research`, establish identifiers, scope and budget, and select the needed tools: `get_video_comments`, `search_videos`.
+2. Inspect `get_tool_info` for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
 3. Search the topic with the supported region and ordering, verify returned video IDs, and read comments only for selected videos. Keep search and comment samples distinct from TikTok Shop data.
 4. Retain evidence using these columns: Video ID / source | Region / ordering | Sample date | Viewer question | Content hypothesis | Coverage. Mark absent fields unknown.
-5. Load evidence_brief and produce the deliverable: A topic reference board with sourced video examples, viewer questions and original-content hypotheses. Export Markdown/CSV only when the client has file tools.
+5. Load `evidence_brief`, write evidence-linked findings and open questions, and export Markdown/CSV only when client file tools are available.
 
 ## FAQ
 
-### What research question does this package support?
+### Which inputs should I confirm before starting?
 
-Research international TikTok video angles and audience questions for a topic. Search the topic with the supported region and ordering, verify returned video IDs, and read comments only for selected videos. Keep search and comment samples distinct from TikTok Shop data.
+`get_video_comments` requires `video_id`; `search_videos` requires `query`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
 
-### What evidence should I retain?
+### How should I compare the returned records?
 
-Video ID / source | Region / ordering | Sample date | Viewer question | Content hypothesis | Coverage. A topic reference board with sourced video examples, viewer questions and original-content hypotheses.
+Align Video ID / source; Region / ordering; Sample date before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
 
 ### What are the domain-specific scope limits?
 
@@ -171,15 +170,15 @@ These tools target international TikTok, with keyword search and video-comment s
 
 ### How much does this MCP cost?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
 
 ### Do I need a platform account or browser cookies?
 
-Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
 ### Which clients work, and what can I try without a key?
 
-Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
+Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
 ### Can I treat missing fields as zero or infer complete coverage?
 
@@ -187,7 +186,7 @@ No. Preserve object identity, source, filters and sample scope. Mark missing val
 
 ### Who writes the report and exports files?
 
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
 
 ### What should I do after a timeout or uncertain result?
 

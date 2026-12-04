@@ -1,19 +1,19 @@
-# course-catalog-research-mcp: evidence brief
+# Course Catalog Research: evidence brief
 
-Write from collected outputs of `search_courses`, `get_coursera_course`, `get_udemy_course` or supplied records. Do not fetch again merely to write.
+Write from existing outputs of `search_courses`, `get_coursera_course`, `get_udemy_course` or supplied material. Do not collect again merely to write.
 
-## Deliverable
+## Research scope
 
-A learning shortlist with course sources and enrollment questions.
+Research public course catalogues and available course details. State the user's question, the checks actually performed and the remaining coverage gaps.
 
 ## Contents
 
-1. Research question: Compare course catalogue records for a supplied learning goal.
-2. Method and coverage: Search supported course criteria and inspect exact Coursera or Udemy references using their separate IDs. Preserve language, level and available price context. State which checks ran and which were skipped.
-3. Evidence table: Course / platform ID | Skill / level | Language | Available duration / price | Source date | Questions.
-4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
-5. The client writes original prose and exports Markdown/CSV only with its file tools.
+1. Identify the question, objects, sources and collection dates.
+2. Organize records using these evidence columns: Course / platform ID | Skill / level | Language | Available duration / price | Source date | Questions.
+3. Align identities and comparison context before linking observations to sources.
+4. Separate hypotheses, counterexamples, missing fields and the specific follow-up evidence needed.
+5. Use the client's model for original writing; export Markdown/CSV only with its file tools.
 
-## Scope
+## Domain scope
 
- Course discovery, a Coursera slug/URL and an independently supplied Udemy identifier are separate operations. Preserve provider, language, update date and price context; metadata is not enrollment, certificate access or redistribution permission.
+Course discovery, a Coursera slug/URL and an independently supplied Udemy identifier are separate operations. Preserve provider, language, update date and price context; metadata is not enrollment, certificate access or redistribution permission.

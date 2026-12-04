@@ -10,18 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Research commercial property listings and available details for supplied criteria. The server provides 2 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
+Use this MCP to research commercial property listings and available details for supplied criteria.
 
-Search listings with supported criteria and inspect an exact listing reference. Preserve listing type, area units, asking terms and observation date.
-
-A dated listing shortlist with missing commercial terms.
+Designed for commercial-property researchers, it supplies evidence your agent can turn into a dated listing shortlist with missing commercial terms.
 
 **Best For / Not For**
-- **Best For:** commercial-property researchers.
-- **Best For:** Research commercial-property listings in a supplied market.
-- **Best For:** Keep asking prices separate from completed transactions and valuations.
-- **Best For:** analyzing supplied records with sources and missing fields retained.
-- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
+
+- **Best For:** Search listings to find market-specific candidates.
+- **Best For:** Get listing to verify the chosen listing and terms.
+- **Best For:** comparing collected records with their object, time and field-coverage context.
+- **Best For:** analyzing supplied material without collecting again merely to write a report.
+- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
 
 ## Table of Contents
 
@@ -80,7 +79,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 - **Search listings:** use `search_listings` as an independent operation; inspect its inputs and available fields below.
 - **Get listing:** use `get_listing` as an independent operation; inspect its inputs and available fields below.
-- **Research method:** Search listings with supported criteria and inspect an exact listing reference. Preserve listing type, area units, asking terms and observation date.
+- **Comparable evidence:** retain Listing ID / URL; Market / type; Area / units; mark missing fields unknown.
 - **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
 - **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 - **Related capability discovery:** inspect the OpenAny catalog when this domain needs another operation; discovery does not execute or install it.
@@ -96,16 +95,16 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 | What You Care About | How We Handle It | Value to You |
 | --- | --- | --- |
-| Search listings | Use `search_listings` with  | Find market-specific candidates |
-| Get listing | Use `get_listing` with  | Verify the chosen listing and terms |
+| Search listings | Use `search_listings` with | Find market-specific candidates |
+| Get listing | Use `get_listing` with | Verify the chosen listing and terms |
 
 ## What You Can Build & Deliver
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Answer the research question | Research commercial-property listings in a supplied market. | A dated listing shortlist with missing commercial terms. |
-| Check differences between records | Keep asking prices separate from completed transactions and valuations. | Listing ID / URL  /  Market / type  /  Area / units  /  Asking terms  /  Date  /  Gaps |
-| Plan the next verification | Find market-specific candidates; Verify the chosen listing and terms | Sourced observations, counterexamples and open checks |
+| Search listings | Choose `search_listings` with the identifiers and inputs required by its current contract. | Sourced evidence to help find market-specific candidates. |
+| Get listing | Choose `get_listing` with the identifiers and inputs required by its current contract. | Sourced evidence to help verify the chosen listing and terms. |
+| Commercial Property brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
 
 ## Tools Reference
 
@@ -115,7 +114,7 @@ The server exposes **5 tools**: 2 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `search_listings` | `broker_id` (string, optional); `cap_rate_max` (number, optional); `cap_rate_min` (number, optional); `include_unpriced` (boolean, optional); `investment_type` (string, optional); `limit` (integer, optional); `occupancy_max` (number, optional); `occupancy_min` (number, optional); `opportunity_zone` (boolean, optional); `order` (string, optional; asc, desc); `output` (string, optional; json); `page` (integer, optional); `price_max` (number, optional); `price_min` (number, optional); `price_per_sqft_max` (number, optional); `price_per_sqft_min` (number, optional); `query` (string, optional); `sort` (string, optional; relevance, price, newest, size, cap_rate); `sqft_max` (number, optional); `sqft_min` (number, optional); `state` (string, optional); `subtype` (string, optional); `tenancy` (string, optional); `tenant` (string, optional); `tenant_credit` (string, optional); `type` (string, optional); `zip` (string, optional) | Search listings | `id`, `asking_price`, `locations`; fields and completeness are provider-dependent. |
+| `search_listings` | `broker_id` (string, optional); `cap_rate_max` (number, optional); `cap_rate_min` (number, optional); `include_unpriced` (boolean, optional); `investment_type` (string, optional); `limit` (integer, optional); `occupancy_max` (number, optional); `occupancy_min` (number, optional); `opportunity_zone` (boolean, optional); `order` (string, optional; asc, desc); `output` (string, optional; json); `page` (integer, optional); `price_max` (number, optional); `price_min` (number, optional); `price_per_sqft_max` (number, optional); `price_per_sqft_min` (number, optional); `query` (string, optional); `sort` (string, optional; relevance, price, newest, size, `cap_rate`); `sqft_max` (number, optional); `sqft_min` (number, optional); `state` (string, optional); `subtype` (string, optional); `tenancy` (string, optional); `tenant` (string, optional); `tenant_credit` (string, optional); `type` (string, optional); `zip` (string, optional) | Search listings | `id`, `asking_price`, `locations`; fields and completeness are provider-dependent. |
 | `get_listing` | `id` (string, optional); `kind` (string, optional; sale, lease); `latest` (boolean, optional); `output` (string, optional; json); `state` (string, optional); `type` (string, optional); `url` (string, optional) | Get listing | `id`, `locations`, `types`; fields and completeness are provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
@@ -132,16 +131,16 @@ Research commercial property listing samples. A known listing ID/URL and an expl
 
 ## Built-in Workflow Guides
 
-get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
+`get_workflow` returns instructions for your client without calling data tools or a model. Select `language: "en"` for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| research | Research commercial-property listings in a supplied market. | Search listings with supported criteria and inspect an exact listing reference. Preserve listing type, area units, asking terms and observation date. |
-| evidence_brief | A dated listing shortlist with missing commercial terms. | Listing ID / URL  /  Market / type  /  Area / units  /  Asking terms  /  Date  /  Gaps |
+| `research` | Planning commercial property research | A tool/identifier checklist and a scoped collection method. |
+| `evidence_brief` | Reporting from collected commercial property research records | Source attribution, comparison context, missing information and follow-up questions. |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/commercial-property-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
+The [companion Skill](skills/commercial-property-research/SKILL.md) contains the same bilingual guides. Install it only if your client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
@@ -149,21 +148,21 @@ The [companion Skill](skills/commercial-property-research/SKILL.md) contains the
 
 **How the Agent Executes:**
 
-1. Load research, establish identifiers, scope and budget, and select the needed tools: `search_listings`, `get_listing`.
-2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+1. Load `research`, establish identifiers, scope and budget, and select the needed tools: `search_listings`, `get_listing`.
+2. Inspect `get_tool_info` for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
 3. Search listings with supported criteria and inspect an exact listing reference. Preserve listing type, area units, asking terms and observation date.
 4. Retain evidence using these columns: Listing ID / URL | Market / type | Area / units | Asking terms | Date | Gaps. Mark absent fields unknown.
-5. Load evidence_brief and produce the deliverable: A dated listing shortlist with missing commercial terms. Export Markdown/CSV only when the client has file tools.
+5. Load `evidence_brief`, write evidence-linked findings and open questions, and export Markdown/CSV only when client file tools are available.
 
 ## FAQ
 
-### What research question does this package support?
+### Which inputs should I confirm before starting?
 
-Research commercial-property listings in a supplied market. Search listings with supported criteria and inspect an exact listing reference. Preserve listing type, area units, asking terms and observation date.
+`search_listings` requires a deliberate choice of the supported inputs; `get_listing` requires a deliberate choice of the supported inputs. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
 
-### What evidence should I retain?
+### How should I compare the returned records?
 
-Listing ID / URL | Market / type | Area / units | Asking terms | Date | Gaps. A dated listing shortlist with missing commercial terms.
+Align Listing ID / URL; Market / type; Area / units before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
 
 ### What are the domain-specific scope limits?
 
@@ -171,15 +170,15 @@ Research commercial property listing samples. A known listing ID/URL and an expl
 
 ### How much does this MCP cost?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
 
 ### Do I need a platform account or browser cookies?
 
-Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
 ### Which clients work, and what can I try without a key?
 
-Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
+Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
 ### Can I treat missing fields as zero or infer complete coverage?
 
@@ -187,7 +186,7 @@ No. Preserve object identity, source, filters and sample scope. Mark missing val
 
 ### Who writes the report and exports files?
 
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
 
 ### What should I do after a timeout or uncertain result?
 

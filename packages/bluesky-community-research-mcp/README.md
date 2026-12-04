@@ -10,18 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Research known Bluesky profiles and their public posts for community analysis. The server provides 3 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
+Use this MCP to research known Bluesky profiles and their public posts for community analysis.
 
-Start from a supplied handle, inspect its public profile and post sample, then read exact post URLs. Keep DID, handle and post URI distinct; this package does not provide platform-wide topic discovery.
-
-An account/community brief with attributed posts and coverage limits.
+Designed for community researchers and social editors, it supplies evidence your agent can turn into an account/community brief with attributed posts and coverage limits.
 
 **Best For / Not For**
-- **Best For:** community researchers and social editors.
-- **Best For:** Research a known Bluesky account's posts and selected public discussions.
-- **Best For:** Compare posts from the accounts I identify without merging their identities or inferring population-wide sentiment.
-- **Best For:** analyzing supplied records with sources and missing fields retained.
-- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
+
+- **Best For:** Get profile to confirm a known account before sampling.
+- **Best For:** List user posts to read a bounded account-post sample.
+- **Best For:** Get post to preserve exact post identity when inspecting a discussion.
+- **Best For:** analyzing supplied material without collecting again merely to write a report.
+- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
 
 ## Table of Contents
 
@@ -82,7 +81,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 - **Get profile:** use `get_profile` as an independent operation; inspect its inputs and available fields below.
 - **List user posts:** use `list_user_posts` as an independent operation; inspect its inputs and available fields below.
 - **Get post:** use `get_post` as an independent operation; inspect its inputs and available fields below.
-- **Research method:** Start from a supplied handle, inspect its public profile and post sample, then read exact post URLs. Keep DID, handle and post URI distinct; this package does not provide platform-wide topic discovery.
+- **Comparable evidence:** retain Handle / DID; Post URI / URL; Available date; mark missing fields unknown.
 - **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
 - **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 
@@ -105,9 +104,9 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Answer the research question | Research a known Bluesky account's posts and selected public discussions. | An account/community brief with attributed posts and coverage limits. |
-| Check differences between records | Compare posts from the accounts I identify without merging their identities or inferring population-wide sentiment. | Handle / DID  /  Post URI / URL  /  Available date  /  Statement  /  Source identity  /  Coverage |
-| Plan the next verification | Confirm a known account before sampling; Read a bounded account-post sample; Preserve exact post identity when inspecting a discussion | Sourced observations, counterexamples and open checks |
+| Get profile | Choose `get_profile` with the identifiers and inputs required by its current contract. | Sourced evidence to help confirm a known account before sampling. |
+| List user posts | Choose `list_user_posts` with the identifiers and inputs required by its current contract. | Sourced evidence to help read a bounded account-post sample. |
+| Bluesky Community brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
 
 ## Tools Reference
 
@@ -139,24 +138,24 @@ The following tools have a compatible backup enabled by default. Inspect `get_to
 
 | Tool | Backup scope |
 | --- | --- |
-| `get_profile` | Public handle or canonical post URL; first-page sample only. An explicit max_items is not supported by this backup. |
-| `list_user_posts` | Public handle or canonical post URL; first-page sample only. An explicit max_items is not supported by this backup. |
-| `get_post` | Public handle or canonical post URL; first-page sample only. An explicit max_items is not supported by this backup. |
+| `get_profile` | Public handle or canonical post URL; first-page sample only. An explicit `max_items` is not supported by this backup. |
+| `list_user_posts` | Public handle or canonical post URL; first-page sample only. An explicit `max_items` is not supported by this backup. |
+| `get_post` | Public handle or canonical post URL; first-page sample only. An explicit `max_items` is not supported by this backup. |
 
 Only these tools accept `allow_fallback` (optional boolean, default `true`) and `max_total_cost_usd` (optional positive decimal USD string, up to six decimal places). The default total ceiling is the larger inspected route quote. Existing `max_cost_usd` remains a stricter cap. Set `allow_fallback: false` for the primary route only. Backup layouts and coverage may differ; preserve the returned source payload and sample labels, and keep cursors within their original route.
 
 ## Built-in Workflow Guides
 
-get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
+`get_workflow` returns instructions for your client without calling data tools or a model. Select `language: "en"` for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| research | Research a known Bluesky account's posts and selected public discussions. | Start from a supplied handle, inspect its public profile and post sample, then read exact post URLs. Keep DID, handle and post URI distinct; this package does not provide platform-wide topic discovery. |
-| evidence_brief | An account/community brief with attributed posts and coverage limits. | Handle / DID  /  Post URI / URL  /  Available date  /  Statement  /  Source identity  /  Coverage |
+| `research` | Planning bluesky community research | A tool/identifier checklist and a scoped collection method. |
+| `evidence_brief` | Reporting from collected bluesky community research records | Source attribution, comparison context, missing information and follow-up questions. |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/bluesky-community-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
+The [companion Skill](skills/bluesky-community-research/SKILL.md) contains the same bilingual guides. Install it only if your client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
@@ -164,21 +163,21 @@ The [companion Skill](skills/bluesky-community-research/SKILL.md) contains the s
 
 **How the Agent Executes:**
 
-1. Load research, establish identifiers, scope and budget, and select the needed tools: `get_profile`, `list_user_posts`, `get_post`.
-2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+1. Load `research`, establish identifiers, scope and budget, and select the needed tools: `get_profile`, `list_user_posts`, `get_post`.
+2. Inspect `get_tool_info` for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
 3. Start from a supplied handle, inspect its public profile and post sample, then read exact post URLs. Keep DID, handle and post URI distinct; this package does not provide platform-wide topic discovery.
 4. Retain evidence using these columns: Handle / DID | Post URI / URL | Available date | Statement | Source identity | Coverage. Mark absent fields unknown.
-5. Load evidence_brief and produce the deliverable: An account/community brief with attributed posts and coverage limits. Export Markdown/CSV only when the client has file tools.
+5. Load `evidence_brief`, write evidence-linked findings and open questions, and export Markdown/CSV only when client file tools are available.
 
 ## FAQ
 
-### What research question does this package support?
+### Which inputs should I confirm before starting?
 
-Research a known Bluesky account's posts and selected public discussions. Start from a supplied handle, inspect its public profile and post sample, then read exact post URLs. Keep DID, handle and post URI distinct; this package does not provide platform-wide topic discovery.
+`get_profile` requires `handle`; `list_user_posts` requires `handle`; `get_post` requires `url`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
 
-### What evidence should I retain?
+### How should I compare the returned records?
 
-Handle / DID | Post URI / URL | Available date | Statement | Source identity | Coverage. An account/community brief with attributed posts and coverage limits.
+Align Handle / DID; Post URI / URL; Available date before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
 
 ### What are the domain-specific scope limits?
 
@@ -186,15 +185,15 @@ Known Bluesky handles and exact post URLs only; there is no platform-wide discov
 
 ### How much does this MCP cost?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
 
 ### Do I need a platform account or browser cookies?
 
-Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
 ### Which clients work, and what can I try without a key?
 
-Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
+Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
 ### Can I treat missing fields as zero or infer complete coverage?
 
@@ -202,7 +201,7 @@ No. Preserve object identity, source, filters and sample scope. Mark missing val
 
 ### Who writes the report and exports files?
 
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
 
 ### What should I do after a timeout or uncertain result?
 

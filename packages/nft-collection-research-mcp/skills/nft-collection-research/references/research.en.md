@@ -1,17 +1,17 @@
-# nft-collection-research-mcp: domain research
+# Nft Collection Research: research guide
 
 ## Task
 
-Research NFT metadata and collection records for a supplied contract.
+Research NFT metadata, collections and available owner records. Select the tools and scope needed for the user's actual question.
 
 ## Method
 
 Confirm chain, contract and token IDs before reading metadata or collection records. Preserve observation time and distinguish token, collection and owner-address records.
 
-1. Establish supplied identifiers, market/time context, required evidence and budget. Relevant tools: `get_nft_metadata`, `list_contract_nfts`, `get_collection_owners`; not every task needs all of them.
-2. Inspect get_tool_info for current inputs, nested shapes and pricing. Use confirmed or actually returned identifiers rather than matching names by assumption.
-3. Execute only needed, authorized requests. Continue only with a real cursor accepted by that same tool. Reuse supplied materials without fresh calls when sufficient.
-4. Align object, units and filters before interpretation. Mark absent values unknown and separate source records from client inferences.
+1. Establish identifiers, comparison context, sample scope and budget. Available tools: `get_nft_metadata`, `list_contract_nfts`, `get_collection_owners`; not every question needs all of them.
+2. Use `get_tool_info` for current parameters, nested inputs and prices. Choose follow-up steps from actual records or user-confirmed identifiers.
+3. Execute only needed, authorized requests. Continue with an original-query cursor only when that tool accepts it.
+4. Check object identity, units and timing; retain source records, unknown fields and analysis separately.
 
 ## Evidence columns
 
@@ -19,12 +19,12 @@ Chain / contract | Token ID | Record type | Metadata source | Observation time |
 
 ## Deliverable
 
-An NFT/collection evidence table with identity and metadata gaps.
+Your agent can prepare an NFT/collection evidence table with identity and metadata gaps.
 
 ## Stop conditions
 
-Stop on missing required input, mismatched identity, unaffordable cost or uncertain execution/billing. Preserve the original request ID; do not retry to conceal an empty sample.
+Stop on missing required inputs, mismatched identity, unaffordable cost or uncertain execution/billing. Preserve the original request ID rather than replaying an empty or uncertain result.
 
 ## Domain scope
 
- Read NFT token metadata, a contract's token sample and ownership records on the configured network. Match contract, token, chain context and page tokens. Metadata/ownership do not grant media rights or establish trading activity; no minting or transfers.
+Read NFT token metadata, a contract's token sample and ownership records on the configured network. Match contract, token, chain context and page tokens. Metadata/ownership do not grant media rights or establish trading activity; no minting or transfers.

@@ -1,19 +1,19 @@
-# 1688-sourcing-research-mcp: evidence brief
+# 1688 Sourcing Research: evidence brief
 
-Write from collected outputs of `search_products`, `search_factories`, `get_product` or supplied records. Do not fetch again merely to write.
+Write from existing outputs of `search_products`, `search_factories`, `get_product` or supplied material. Do not collect again merely to write.
 
-## Deliverable
+## Research scope
 
-A sourcing shortlist with product references, factory leads and questions for supplier verification.
+Research 1688 products, factory search results and product details for sourcing briefs. State the user's question, the checks actually performed and the remaining coverage gaps.
 
 ## Contents
 
-1. Research question: Build a 1688 shortlist for wholesale coffee accessories and factory leads.
-2. Method and coverage: Search products with supported MOQ and price controls, search factories separately with their own sort options, and inspect details using confirmed item IDs. Keep quantity tiers, variants and currency with the observed offer. State which checks ran and which were skipped.
-3. Evidence table: Item ID / factory source | Variant | Quantity / MOQ | Price / currency | Collection date | Verification question.
-4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
-5. The client writes original prose and exports Markdown/CSV only with its file tools.
+1. Identify the question, objects, sources and collection dates.
+2. Organize records using these evidence columns: Item ID / factory source | Variant | Quantity / MOQ | Price / currency | Collection date | Verification question.
+3. Align identities and comparison context before linking observations to sources.
+4. Separate hypotheses, counterexamples, missing fields and the specific follow-up evidence needed.
+5. Use the client's model for original writing; export Markdown/CSV only with its file tools.
 
-## Scope
+## Domain scope
 
- Factory search results are sourcing leads, not certified suppliers. Compare quantities, variants, currency and shipping terms; no inventory, profit or procurement outcome is guaranteed.
+Factory search results are sourcing leads, not certified suppliers. Compare quantities, variants, currency and shipping terms; no inventory, profit or procurement outcome is guaranteed.

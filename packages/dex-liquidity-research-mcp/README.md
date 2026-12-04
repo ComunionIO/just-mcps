@@ -10,18 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Research DEX pairs, pools and available liquidity or volume data. The server provides 3 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
+Use this MCP to research DEX pairs, pools and available liquidity or volume data.
 
-Match chain_id and pair_id, inspect new-pool samples or search pairs, and preserve token addresses and observation times. Token symbols alone do not establish pool identity.
-
-A chain-specific pair/pool comparison with liquidity context and missing values.
+Designed for on-chain market-data researchers, it supplies evidence your agent can turn into a chain-specific pair/pool comparison with liquidity context and missing values.
 
 **Best For / Not For**
-- **Best For:** on-chain market-data researchers.
-- **Best For:** Research DEX pair and pool observations on a specified chain.
-- **Best For:** Separate token identity, pair identity and observed liquidity from trading safety claims.
-- **Best For:** analyzing supplied records with sources and missing fields retained.
-- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
+
+- **Best For:** Get pairs to verify a pair on the intended chain.
+- **Best For:** List new pools to observe new pools without assuming complete coverage.
+- **Best For:** Search pairs to disambiguate pairs using source addresses.
+- **Best For:** analyzing supplied material without collecting again merely to write a report.
+- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
 
 ## Table of Contents
 
@@ -81,7 +80,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 - **Get pairs:** use `get_pairs` as an independent operation; inspect its inputs and available fields below.
 - **List new pools:** use `list_new_pools` as an independent operation; inspect its inputs and available fields below.
 - **Search pairs:** use `search_pairs` as an independent operation; inspect its inputs and available fields below.
-- **Research method:** Match chain_id and pair_id, inspect new-pool samples or search pairs, and preserve token addresses and observation times. Token symbols alone do not establish pool identity.
+- **Comparable evidence:** retain Chain; Pair / pool address; Token addresses; mark missing fields unknown.
 - **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
 - **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 
@@ -97,16 +96,16 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 | What You Care About | How We Handle It | Value to You |
 | --- | --- | --- |
 | Get pairs | Use `get_pairs` with `chain_id`, `pair_id` | Verify a pair on the intended chain |
-| List new pools | Use `list_new_pools` with  | Observe new pools without assuming complete coverage |
+| List new pools | Use `list_new_pools` with | Observe new pools without assuming complete coverage |
 | Search pairs | Use `search_pairs` with `query` | Disambiguate pairs using source addresses |
 
 ## What You Can Build & Deliver
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Answer the research question | Research DEX pair and pool observations on a specified chain. | A chain-specific pair/pool comparison with liquidity context and missing values. |
-| Check differences between records | Separate token identity, pair identity and observed liquidity from trading safety claims. | Chain  /  Pair / pool address  /  Token addresses  /  Observation time  /  Liquidity context  /  Gaps |
-| Plan the next verification | Verify a pair on the intended chain; Observe new pools without assuming complete coverage; Disambiguate pairs using source addresses | Sourced observations, counterexamples and open checks |
+| Get pairs | Choose `get_pairs` with the identifiers and inputs required by its current contract. | Sourced evidence to help verify a pair on the intended chain. |
+| List new pools | Choose `list_new_pools` with the identifiers and inputs required by its current contract. | Sourced evidence to help observe new pools without assuming complete coverage. |
+| Dex Liquidity brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
 
 ## Tools Reference
 
@@ -134,16 +133,16 @@ Exact chain/pair lookups, new-pool samples and pair search are separate operatio
 
 ## Built-in Workflow Guides
 
-get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
+`get_workflow` returns instructions for your client without calling data tools or a model. Select `language: "en"` for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| research | Research DEX pair and pool observations on a specified chain. | Match chain_id and pair_id, inspect new-pool samples or search pairs, and preserve token addresses and observation times. Token symbols alone do not establish pool identity. |
-| evidence_brief | A chain-specific pair/pool comparison with liquidity context and missing values. | Chain  /  Pair / pool address  /  Token addresses  /  Observation time  /  Liquidity context  /  Gaps |
+| `research` | Planning dex liquidity research | A tool/identifier checklist and a scoped collection method. |
+| `evidence_brief` | Reporting from collected dex liquidity research records | Source attribution, comparison context, missing information and follow-up questions. |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/dex-liquidity-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
+The [companion Skill](skills/dex-liquidity-research/SKILL.md) contains the same bilingual guides. Install it only if your client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
@@ -151,21 +150,21 @@ The [companion Skill](skills/dex-liquidity-research/SKILL.md) contains the same 
 
 **How the Agent Executes:**
 
-1. Load research, establish identifiers, scope and budget, and select the needed tools: `get_pairs`, `list_new_pools`, `search_pairs`.
-2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
-3. Match chain_id and pair_id, inspect new-pool samples or search pairs, and preserve token addresses and observation times. Token symbols alone do not establish pool identity.
+1. Load `research`, establish identifiers, scope and budget, and select the needed tools: `get_pairs`, `list_new_pools`, `search_pairs`.
+2. Inspect `get_tool_info` for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+3. Match `chain_id` and `pair_id`, inspect new-pool samples or search pairs, and preserve token addresses and observation times. Token symbols alone do not establish pool identity.
 4. Retain evidence using these columns: Chain | Pair / pool address | Token addresses | Observation time | Liquidity context | Gaps. Mark absent fields unknown.
-5. Load evidence_brief and produce the deliverable: A chain-specific pair/pool comparison with liquidity context and missing values. Export Markdown/CSV only when the client has file tools.
+5. Load `evidence_brief`, write evidence-linked findings and open questions, and export Markdown/CSV only when client file tools are available.
 
 ## FAQ
 
-### What research question does this package support?
+### Which inputs should I confirm before starting?
 
-Research DEX pair and pool observations on a specified chain. Match chain_id and pair_id, inspect new-pool samples or search pairs, and preserve token addresses and observation times. Token symbols alone do not establish pool identity.
+`get_pairs` requires `chain_id`, `pair_id`; `list_new_pools` requires a deliberate choice of the supported inputs; `search_pairs` requires `query`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
 
-### What evidence should I retain?
+### How should I compare the returned records?
 
-Chain | Pair / pool address | Token addresses | Observation time | Liquidity context | Gaps. A chain-specific pair/pool comparison with liquidity context and missing values.
+Align Chain; Pair / pool address; Token addresses before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
 
 ### What are the domain-specific scope limits?
 
@@ -173,15 +172,15 @@ Exact chain/pair lookups, new-pool samples and pair search are separate operatio
 
 ### How much does this MCP cost?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
 
 ### Do I need a platform account or browser cookies?
 
-Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
 ### Which clients work, and what can I try without a key?
 
-Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
+Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
 ### Can I treat missing fields as zero or infer complete coverage?
 
@@ -189,7 +188,7 @@ No. Preserve object identity, source, filters and sample scope. Mark missing val
 
 ### Who writes the report and exports files?
 
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
 
 ### What should I do after a timeout or uncertain result?
 

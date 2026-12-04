@@ -1,19 +1,19 @@
-# game-critic-research-mcp: evidence brief
+# Game Critic Research: evidence brief
 
-Write from collected outputs of `get_steam_app`, `get_critic_scores`, `get_professional_reviews` or supplied records. Do not fetch again merely to write.
+Write from existing outputs of `get_steam_app`, `get_critic_scores`, `get_professional_reviews` or supplied material. Do not collect again merely to write.
 
-## Deliverable
+## Research scope
 
-A release-specific review brief with attributed sources and score context.
+Research game metadata, regional prices and professional critic reviews. State the user's question, the checks actually performed and the remaining coverage gaps.
 
 ## Contents
 
-1. Research question: Compare a game's store metadata with professional review records.
-2. Method and coverage: Confirm Steam and OpenCritic identifiers separately, match title/release/platform, and retain critic dates. Professional reviews are not interchangeable with player comments. State which checks ran and which were skipped.
-3. Evidence table: Game / platform ID | Release | Review source / date | Score context | Attributed view | Gaps.
-4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
-5. The client writes original prose and exports Markdown/CSV only with its file tools.
+1. Identify the question, objects, sources and collection dates.
+2. Organize records using these evidence columns: Game / platform ID | Release | Review source / date | Score context | Attributed view | Gaps.
+3. Align identities and comparison context before linking observations to sources.
+4. Separate hypotheses, counterexamples, missing fields and the specific follow-up evidence needed.
+5. Use the client's model for original writing; export Markdown/CSV only with its file tools.
 
-## Scope
+## Domain scope
 
- Steam application details, OpenCritic scores and professional reviews use separate platform IDs. Match title, release, platform and critic date before comparisons. Critic reviews are not player comments, full review text or permission to reproduce copyrighted content.
+Steam application details, OpenCritic scores and professional reviews use separate platform IDs. Match title, release, platform and critic date before comparisons. Critic reviews are not player comments, full review text or permission to reproduce copyrighted content.

@@ -10,18 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Research Weibo posts, topics and comment samples with preserved sources. The server provides 3 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
+Use this MCP to research Weibo posts, topics and comment samples with preserved sources.
 
-Set start/end dates and hours before searching. Reuse actual post IDs for detail and comment reads, preserve the chosen sorting, and report only the collected window and sample.
-
-A dated topic-evidence table and a brief of questions, reactions and coverage gaps.
+Designed for Chinese brand and topic-research teams, it supplies evidence your agent can turn into a dated topic-evidence table and a brief of questions, reactions and coverage gaps.
 
 **Best For / Not For**
-- **Best For:** Chinese brand and topic-research teams.
-- **Best For:** Research how a launch topic was discussed on Weibo during an explicit time window.
-- **Best For:** Compare two supplied time windows with the same keyword and sorting; avoid calling the sample a platform-wide trend.
-- **Best For:** analyzing supplied records with sources and missing fields retained.
-- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
+
+- **Best For:** Search Weibo posts within an explicit time window to bound the discussion to a chosen event window.
+- **Best For:** Read a Weibo post to verify a post before quoting it.
+- **Best For:** Read Weibo post comment samples to preserve reactions with their original context.
+- **Best For:** analyzing supplied material without collecting again merely to write a report.
+- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
 
 ## Table of Contents
 
@@ -81,7 +80,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 - **Search Weibo posts within an explicit time window:** use `search_posts` as an independent operation; inspect its inputs and available fields below.
 - **Read a Weibo post:** use `get_post` as an independent operation; inspect its inputs and available fields below.
 - **Read Weibo post comment samples:** use `get_post_comments` as an independent operation; inspect its inputs and available fields below.
-- **Research method:** Set start/end dates and hours before searching. Reuse actual post IDs for detail and comment reads, preserve the chosen sorting, and report only the collected window and sample.
+- **Comparable evidence:** retain Post ID / source; Search window / ordering; Source date; mark missing fields unknown.
 - **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
 - **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 
@@ -104,9 +103,9 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Answer the research question | Research how a launch topic was discussed on Weibo during an explicit time window. | A dated topic-evidence table and a brief of questions, reactions and coverage gaps. |
-| Check differences between records | Compare two supplied time windows with the same keyword and sorting; avoid calling the sample a platform-wide trend. | Post ID / source  /  Search window / ordering  /  Source date  /  Reaction or question  /  Evidence  /  Gaps |
-| Plan the next verification | Bound the discussion to a chosen event window; Verify a post before quoting it; Preserve reactions with their original context | Sourced observations, counterexamples and open checks |
+| Search Weibo posts within an explicit time window | Choose `search_posts` with the identifiers and inputs required by its current contract. | Sourced evidence to help bound the discussion to a chosen event window. |
+| Read a Weibo post | Choose `get_post` with the identifiers and inputs required by its current contract. | Sourced evidence to help verify a post before quoting it. |
+| Weibo Topic brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
 
 ## Tools Reference
 
@@ -134,16 +133,16 @@ Search requires explicit start/end dates and hours. Post IDs must come from actu
 
 ## Built-in Workflow Guides
 
-get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
+`get_workflow` returns instructions for your client without calling data tools or a model. Select `language: "en"` for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| research | Research how a launch topic was discussed on Weibo during an explicit time window. | Set start/end dates and hours before searching. Reuse actual post IDs for detail and comment reads, preserve the chosen sorting, and report only the collected window and sample. |
-| evidence_brief | A dated topic-evidence table and a brief of questions, reactions and coverage gaps. | Post ID / source  /  Search window / ordering  /  Source date  /  Reaction or question  /  Evidence  /  Gaps |
+| `research` | Planning weibo topic research | A tool/identifier checklist and a scoped collection method. |
+| `evidence_brief` | Reporting from collected weibo topic research records | Source attribution, comparison context, missing information and follow-up questions. |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/weibo-topic-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
+The [companion Skill](skills/weibo-topic-research/SKILL.md) contains the same bilingual guides. Install it only if your client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
@@ -151,21 +150,21 @@ The [companion Skill](skills/weibo-topic-research/SKILL.md) contains the same bi
 
 **How the Agent Executes:**
 
-1. Load research, establish identifiers, scope and budget, and select the needed tools: `search_posts`, `get_post`, `get_post_comments`.
-2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+1. Load `research`, establish identifiers, scope and budget, and select the needed tools: `search_posts`, `get_post`, `get_post_comments`.
+2. Inspect `get_tool_info` for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
 3. Set start/end dates and hours before searching. Reuse actual post IDs for detail and comment reads, preserve the chosen sorting, and report only the collected window and sample.
 4. Retain evidence using these columns: Post ID / source | Search window / ordering | Source date | Reaction or question | Evidence | Gaps. Mark absent fields unknown.
-5. Load evidence_brief and produce the deliverable: A dated topic-evidence table and a brief of questions, reactions and coverage gaps. Export Markdown/CSV only when the client has file tools.
+5. Load `evidence_brief`, write evidence-linked findings and open questions, and export Markdown/CSV only when client file tools are available.
 
 ## FAQ
 
-### What research question does this package support?
+### Which inputs should I confirm before starting?
 
-Research how a launch topic was discussed on Weibo during an explicit time window. Set start/end dates and hours before searching. Reuse actual post IDs for detail and comment reads, preserve the chosen sorting, and report only the collected window and sample.
+`search_posts` requires `query`, `start_date`, `start_hour`, `end_date`, `end_hour`; `get_post` requires `id`; `get_post_comments` requires `id`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
 
-### What evidence should I retain?
+### How should I compare the returned records?
 
-Post ID / source | Search window / ordering | Source date | Reaction or question | Evidence | Gaps. A dated topic-evidence table and a brief of questions, reactions and coverage gaps.
+Align Post ID / source; Search window / ordering; Source date before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
 
 ### What are the domain-specific scope limits?
 
@@ -173,15 +172,15 @@ Search requires explicit start/end dates and hours. Post IDs must come from actu
 
 ### How much does this MCP cost?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
 
 ### Do I need a platform account or browser cookies?
 
-Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
 ### Which clients work, and what can I try without a key?
 
-Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
+Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
 ### Can I treat missing fields as zero or infer complete coverage?
 
@@ -189,7 +188,7 @@ No. Preserve object identity, source, filters and sample scope. Mark missing val
 
 ### Who writes the report and exports files?
 
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
 
 ### What should I do after a timeout or uncertain result?
 

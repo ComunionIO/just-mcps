@@ -1,19 +1,19 @@
-# us-market-catalyst-research-mcp: evidence brief
+# Us Market Catalyst Research: evidence brief
 
-Write from collected outputs of `list_fda_events`, `list_merger_events`, `list_options_activity`, `list_rating_changes` or supplied records. Do not fetch again merely to write.
+Write from existing outputs of `list_fda_events`, `list_merger_events`, `list_options_activity`, `list_rating_changes` or supplied material. Do not collect again merely to write.
 
-## Deliverable
+## Research scope
 
-A categorized event brief with source dates and unresolved outcome questions.
+Research US stock analyst rating changes, M&A and FDA calendars, and unusual options activity. State the user's question, the checks actually performed and the remaining coverage gaps.
 
 ## Contents
 
-1. Research question: Review separate US market-event samples for a supplied research watchlist.
-2. Method and coverage: Choose the relevant FDA-event, merger, options-activity or rating-change operation. Preserve event type, ticker, source and dates, distinguishing planned events from reported outcomes. State which checks ran and which were skipped.
-3. Evidence table: Event category | Ticker / entity | Scheduled / reported date | Source | Status | Open question.
-4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
-5. The client writes original prose and exports Markdown/CSV only with its file tools.
+1. Identify the question, objects, sources and collection dates.
+2. Organize records using these evidence columns: Event category | Ticker / entity | Scheduled / reported date | Source | Status | Open question.
+3. Align identities and comparison context before linking observations to sources.
+4. Separate hypotheses, counterexamples, missing fields and the specific follow-up evidence needed.
+5. Use the client's model for original writing; export Markdown/CSV only with its file tools.
 
-## Scope
+## Domain scope
 
- FDA events, merger records, unusual options observations and analyst-rating changes are separate data sets. Preserve ticker, event type, dates and update time. Activity is not proof of inside information or a return forecast.
+FDA events, merger records, unusual options observations and analyst-rating changes are separate data sets. Preserve ticker, event type, dates and update time. Report activity as an observation, leaving its causes and future returns unresolved.

@@ -1,6 +1,6 @@
 # 1688-sourcing-research-mcp：1688 采购调研 MCP
 
-通过 OpenAny 为 Claude、Cursor 等客户端提供1688 商品、工厂和采购线索比较。本地 stdio 运行，客户端负责分析、写作与导出。
+通过 OpenAny 为 Claude、Cursor 等客户端提供 1688 商品、工厂和采购线索比较。本地 `stdio` 运行，客户端负责分析、写作与导出。
 
 [![npm](https://img.shields.io/npm/v/@openanysi/1688-sourcing-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/1688-sourcing-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](../LICENSE)
@@ -10,18 +10,17 @@
 
 ## 概览
 
-本包包含 3 个只读数据工具和三个免费辅助工具。每个数据工具执行一个独立请求，采样、分页、标识衔接和下一步由客户端决定。
+通过三个独立工具研究 1688 批发商品、工厂线索与商品详情。商品搜索支持 MOQ 和价格条件，工厂搜索有独立排序选项，适合采购团队比较某类商品或核查已知商品。
 
-商品搜索使用已支持的 MOQ 和价格条件，工厂搜索使用自己的排序，再按核实 item_id 查看详情。保留数量阶梯、规格与币种。
-
-含商品参考、工厂线索与供应商核实问题的寻源清单。
+客户端可整理保留规格、数量条件、币种和供应商核实问题的寻源清单。
 
 **适合 / 不适合**
-- **适合：**采购寻源团队与独立商家。
-- **适合：**为批发咖啡配件建立 1688 商品与工厂线索清单。
-- **适合：**比较选中 item_id 的规格与报价条件，区分工厂线索和认证供应商。
-- **适合：**仅分析用户提供的已有材料，保留来源与缺失字段。
-- **不适合：**超出工具表的操作、未开放的筛选，或将返回样本当作完整覆盖；具体领域限制见 FAQ。
+
+- **适合：**按指定 MOQ 和价格条件初筛批发商品。
+- **适合：**独立寻找工厂线索，不与商品列表混为一谈。
+- **适合：**核查已确认商品 ID 的规格和报价条件。
+- **适合：**仅分析用户提供的已有材料，不为写报告新增采集。
+- **不适合：**使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。
 
 ## 目录
 
@@ -44,7 +43,7 @@
 
 ### 前置条件
 
-- Node.js 22+ 和支持本地 stdio MCP 的客户端。
+- Node.js 22+ 和支持本地 `stdio` MCP 的客户端。
 - 数据调用需要 OpenAny Key：[API Keys](https://openany.si/dashboard/?page=api-keys)、[配置指南](https://openany.si/setup.md)、[用量和费用](https://openany.si/dashboard/?page=usage)。
 - 三个辅助工具免 Key。
 
@@ -69,7 +68,7 @@
 }
 ```
 
-将 `OPENANY_API_KEY` 保存在私密客户端设置或继承环境中。仅试用辅助工具时可省略 env；不要将真实 Key 写入聊天或仓库。
+将 `OPENANY_API_KEY` 保存在私密客户端设置或继承环境中。仅试用辅助工具时可省略 `env`；不要将真实 Key 写入聊天或仓库。
 
 ### 验证连接
 
@@ -81,15 +80,15 @@
 - **搜索 1688 商品：**通过 `search_products` 独立读取；输入和可用字段见工具参考。
 - **搜索工厂线索：**通过 `search_factories` 独立读取；输入和可用字段见工具参考。
 - **读取商品详情：**通过 `get_product` 独立读取；输入和可用字段见工具参考。
-- **领域方法：**商品搜索使用已支持的 MOQ 和价格条件，工厂搜索使用自己的排序，再按核实 item_id 查看详情。保留数量阶梯、规格与币种。
+- **保留比较口径：**记录商品 ID / 工厂来源、规格、数量 / MOQ，缺失字段标未知。
 - **一次一决策：**先查当前参数和费用，再决定每个请求；超时或未知状态不自动重放。
 - **双语任务指南：**内置采集和简报指南；客户端使用自己的模型完成分析和可用的本地导出。
 
 ## 示例提示词
 
 - “为批发咖啡配件建立 1688 商品与工厂线索清单。”
-- “按我的 MOQ 和价格范围搜索咖啡配件商品，另外使用 repurchase_rate 排序工厂线索。”
-- “比较选中 item_id 的规格与报价条件，区分工厂线索和认证供应商。”
+- “按我的 MOQ 和价格范围搜索咖啡配件商品，另外使用 `repurchase_rate` 排序工厂线索。”
+- “比较选中 `item_id` 的规格与报价条件，区分工厂线索和认证供应商。”
 - “只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。”
 
 ## 为什么选择本 MCP
@@ -104,9 +103,9 @@
 
 | 场景 | 客户端执行方式 | 交付物 |
 | --- | --- | --- |
-| 完成本次领域研究 | 为批发咖啡配件建立 1688 商品与工厂线索清单。 | 含商品参考、工厂线索与供应商核实问题的寻源清单。 |
-| 复核记录差异 | 比较选中 item_id 的规格与报价条件，区分工厂线索和认证供应商。 | 商品 ID / 工厂来源  /  规格  /  数量 / MOQ  /  价格 / 币种  /  采集日期  /  核实问题 |
-| 形成下一步行动 | 用采购条件缩小商品候选；区分工厂发现与商品价格排序；联系供应商前核对具体商品和规格 | 有来源的观察、反例和待核查项 |
+| 商品初筛 | 通过 `search_products` 使用已支持的 MOQ 和价格筛选 | 含选样条件和价格背景的商品参考 |
+| 工厂线索比较 | 独立搜索工厂，查看其支持的排序 | 工厂参考与资质核查问题 |
+| 供应商跟进简报 | 读取选中商品详情，保留数量与规格条件 | 采购前需确认的规格缺口和报价条款 |
 
 ## 工具参考
 
@@ -118,13 +117,13 @@
 
 | 工具 | 参数 | 行为 | 返回数据概览 |
 | --- | --- | --- | --- |
-| `search_products` | `query` (string, required); `page` (integer, optional); `page_size` (integer, optional); `moq` (integer, optional); `sort` (string, optional; default, sales, price_up, price_down); `min_price` (string, optional); `max_price` (string, optional) | 搜索 1688 商品 | `item_id`, `price`, `title`; provider-dependent. |
-| `search_factories` | `query` (string, required); `page` (integer, optional); `page_size` (integer, optional); `sort` (string, optional; default, repurchase_rate) | 搜索工厂线索 | `company_name`, `location`, `user_id`; provider-dependent. |
+| `search_products` | `query` (string, required); `page` (integer, optional); `page_size` (integer, optional); `moq` (integer, optional); `sort` (string, optional; default, sales, `price_up`, `price_down`); `min_price` (string, optional); `max_price` (string, optional) | 搜索 1688 商品 | `item_id`, `price`, `title`; provider-dependent. |
+| `search_factories` | `query` (string, required); `page` (integer, optional); `page_size` (integer, optional); `sort` (string, optional; default, `repurchase_rate`) | 搜索工厂线索 | `company_name`, `location`, `user_id`; provider-dependent. |
 | `get_product` | `item_id` (string, required); `language` (string, optional; en, zh, ru, th, pt, es, tr, vi, ja, ko) | 读取商品详情 | `created_at`, `currency`, `item_id`, `title`; provider-dependent. |
 
 响应按原接口透传，未编造统一业务 Schema。提取字段或串联标识前先检查真实结果；可选字段可能缺失。只有参数表中存在的工具才接受输入游标。
 
-工厂搜索命中不等于资质认证；运费与起订量按返回核对
+工厂搜索命中不等于资质认证；运费与起订量按返回核对。
 
 ### 免费辅助工具
 
@@ -136,12 +135,12 @@
 
 ## 内置工作流指南
 
-get_workflow 返回供客户端使用的说明，本身不调用数据或模型。英文指南传 language: "en"。
+`get_workflow` 返回供客户端使用的说明，本身不调用数据或模型；英文指南传 `language: "en"`。
 
 | 指南 ID | 适用任务 | 内容 |
 | --- | --- | --- |
-| research | 为批发咖啡配件建立 1688 商品与工厂线索清单。 | 商品搜索使用已支持的 MOQ 和价格条件，工厂搜索使用自己的排序，再按核实 item_id 查看详情。保留数量阶梯、规格与币种。 |
-| evidence_brief | 含商品参考、工厂线索与供应商核实问题的寻源清单。 | 商品 ID / 工厂来源  /  规格  /  数量 / MOQ  /  价格 / 币种  /  采集日期  /  核实问题 |
+| `research` | 选择本领域采集路径 | 核对可用工具、输入标识和采样边界。 |
+| `evidence_brief` | 根据已有材料撰写简报 | 保留来源、比较口径、缺失信息与后续问题。 |
 
 ### 可选 companion Skill
 
@@ -149,41 +148,41 @@ get_workflow 返回供客户端使用的说明，本身不调用数据或模型�
 
 ## 完整示例
 
-**提示词：**“按我的 MOQ 和价格范围搜索咖啡配件商品，另外使用 repurchase_rate 排序工厂线索。”
+**提示词：**“按我的 MOQ 和价格范围搜索咖啡配件商品，另外使用 `repurchase_rate` 排序工厂线索。”
 
 **客户端执行方式：**
 
-1. 加载 research，明确对象、范围和预算，选择实际需要的工具：`search_products`, `search_factories`, `get_product`。
-2. 通过 get_tool_info 核对当前 Schema 和价格。只有标识与必填字段齐全时才发起已获授权的调用；不要编造标识或自动追加页面。
-3. 商品搜索使用已支持的 MOQ 和价格条件，工厂搜索使用自己的排序，再按核实 item_id 查看详情。保留数量阶梯、规格与币种。
+1. 加载 `research`，明确对象、范围和预算，选择实际需要的工具：`search_products`, `search_factories`, `get_product`。
+2. 通过 `get_tool_info` 核对当前 Schema 和价格。只有标识与必填字段齐全时才发起已获授权的调用；不要编造标识或自动追加页面。
+3. 商品搜索使用已支持的 MOQ 和价格条件，工厂搜索使用自己的排序，再按核实 `item_id` 查看详情。保留数量阶梯、规格与币种。
 4. 按以下列保留证据：商品 ID / 工厂来源 | 规格 | 数量 / MOQ | 价格 / 币种 | 采集日期 | 核实问题。缺失字段标未知。
-5. 加载 evidence_brief，完成含商品参考、工厂线索与供应商核实问题的寻源清单。客户端具备文件工具时再导出 Markdown / CSV。
+5. 加载 `evidence_brief`，写出有证据支持的发现与后续问题；有文件工具时再导出 Markdown / CSV。
 
 ## 常见问题
 
-### 这个包适合解决什么问题？
+### 商品和工厂可以使用相同筛选吗？
 
-为批发咖啡配件建立 1688 商品与工厂线索清单。 商品搜索使用已支持的 MOQ 和价格条件，工厂搜索使用自己的排序，再按核实 item_id 查看详情。保留数量阶梯、规格与币种。
+不能。商品搜索提供 `moq`、`min_price`、`max_price` 及自己的排序；工厂搜索单独支持 `sort=repurchase_rate`。应分别检查工具，不能混用筛选。
 
-### 应保留哪些证据？
+### 搜索到工厂就代表供应商已认证吗？
 
-商品 ID / 工厂来源 | 规格 | 数量 / MOQ | 价格 / 币种 | 采集日期 | 核实问题。含商品参考、工厂线索与供应商核实问题的寻源清单。
+不代表。命中结果是寻源线索，采购决策前仍需分别核实资质、包装、数量和商业条款。
 
 ### 有哪些领域范围限制？
 
-工厂搜索命中不等于资质认证；运费与起订量按返回核对
+工厂搜索命中不等于资质认证；运费与起订量按返回核对。
 
 ### 使用费用是多少？
 
-Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 个数据工具按 OpenAny 当前价格计费，调用前通过 get_tool_info 查看。客户端模型费用另计。
+Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 个数据工具按 OpenAny 当前价格计费，调用前通过 `get_tool_info` 查看。客户端模型费用另计。
 
 ### 需要目标平台账号或 Cookie 吗？
 
-本包的数据调用使用 OPENANY_API_KEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。
+本包的数据调用使用 `OPENANY_API_KEY`，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。
 
 ### 支持哪些客户端，无 Key 能做什么？
 
-支持标准本地 stdio MCP。配置 JSON 适用于采用 mcpServers 的宿主；其他客户端注册相同命令。无 Key 时可查看工具信息、读取指南和发现相关能力。
+支持标准本地 `stdio` MCP。配置 JSON 适用于采用 `mcpServers` 的宿主；其他客户端注册相同命令。无 Key 时可查看工具信息、读取指南和发现相关能力。
 
 ### 可以把缺失字段当作零，或推断全量结果吗？
 
@@ -191,7 +190,7 @@ Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 �
 
 ### 谁负责报告与文件导出？
 
-客户端 Agent 负责分析和写作，导出 Markdown / CSV 需要其文件工具。MCP 返回数据和指南，不直接生成报告。包外能力可通过 search_openany_capabilities 或 OpenAny 通用 MCP 查找。
+客户端 Agent 负责分析和写作，导出 Markdown / CSV 需要其文件工具。MCP 返回数据和指南，不直接生成报告。包外能力可通过 `search_openany_capabilities` 或 OpenAny 通用 MCP 查找。
 
 ### 超时或执行状态不明怎么办？
 
@@ -208,7 +207,7 @@ Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 �
 ## 范围、数据与计费
 
 - **执行和计费：**逐次检查并执行；空结果也可能按所选规则收费。
-- **采样边界：**工厂搜索命中不等于资质认证；运费与起订量按返回核对
+- **采样边界：**工厂搜索命中不等于资质认证；运费与起订量按返回核对。
 - **报告规范：**区分原始数据、观察、假设与草稿；缺失事实标未知。
 - **网络和隐私：**服务在本地运行，目录查询和业务输入会发送到 OpenAny。
 
@@ -220,7 +219,7 @@ Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 �
 
 [OpenAny](https://openany.si/) 是 B2A（Business-to-Agent）市场，提供 AI 模型、数据和业务 API、MCP 工具以及 ready-to-call Runs。一枚 Key 按调用付费，无需强制月费订阅。
 
-使用 search_openany_capabilities 或连接 [OpenAny 通用 MCP](https://mcp.openany.si/) 扩展能力。
+使用 `search_openany_capabilities` 或连接 [OpenAny 通用 MCP](https://mcp.openany.si/) 扩展能力。
 
 ## 许可证
 

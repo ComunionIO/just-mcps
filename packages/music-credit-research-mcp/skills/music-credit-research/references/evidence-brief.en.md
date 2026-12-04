@@ -1,19 +1,19 @@
-# music-credit-research-mcp: evidence brief
+# Music Credit Research: evidence brief
 
-Write from collected outputs of `get_recording`, `list_master_versions` or supplied records. Do not fetch again merely to write.
+Write from existing outputs of `get_recording`, `list_master_versions` or supplied material. Do not collect again merely to write.
 
-## Deliverable
+## Research scope
 
-A source-attributed recording/version reference table.
+Research music recordings, releases and available artist credits. State the user's question, the checks actually performed and the remaining coverage gaps.
 
 ## Contents
 
-1. Research question: Research recording credits and master-release versions.
-2. Method and coverage: Keep MusicBrainz recording IDs and Discogs master/version IDs separate. Preserve artist credits, dates and territories when comparing records. State which checks ran and which were skipped.
-3. Evidence table: Recording / master ID | Artist credit | Version / territory | Date | Source | Identity gap.
-4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
-5. The client writes original prose and exports Markdown/CSV only with its file tools.
+1. Identify the question, objects, sources and collection dates.
+2. Organize records using these evidence columns: Recording / master ID | Artist credit | Version / territory | Date | Source | Identity gap.
+3. Align identities and comparison context before linking observations to sources.
+4. Separate hypotheses, counterexamples, missing fields and the specific follow-up evidence needed.
+5. Use the client's model for original writing; export Markdown/CSV only with its file tools.
 
-## Scope
+## Domain scope
 
- MusicBrainz recordings and Discogs master-release versions are separate identities. Preserve artist credits, recording/release dates and territories; metadata does not provide audio or playback/redistribution rights.
+MusicBrainz recordings and Discogs master-release versions are separate identities. Preserve artist credits, recording/release dates and territories; metadata does not provide audio or playback/redistribution rights.

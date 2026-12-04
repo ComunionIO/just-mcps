@@ -1,19 +1,19 @@
-# news-source-research-mcp: evidence brief
+# News Source Research: evidence brief
 
-Write from collected outputs of `search_news`, `read_feed` or supplied records. Do not fetch again merely to write.
+Write from existing outputs of `search_news`, `read_feed` or supplied material. Do not collect again merely to write.
 
-## Deliverable
+## Research scope
 
-A source comparison with event chronology, duplicate coverage and unresolved claims.
+Research news search results and RSS sources for evidence-based briefs. State the user's question, the checks actually performed and the remaining coverage gaps.
 
 ## Contents
 
-1. Research question: Compare news-search samples and RSS entries about a supplied industry event.
-2. Method and coverage: Submit one news-search task with keyword, language_code and location_name, or read a supplied feed URL. Separate publication dates, event dates, original reporting and syndicated copies. State which checks ran and which were skipped.
-3. Evidence table: Source URL | Publication / event date | Original or syndicated | Claim | Corroboration | Missing context.
-4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
-5. The client writes original prose and exports Markdown/CSV only with its file tools.
+1. Identify the question, objects, sources and collection dates.
+2. Organize records using these evidence columns: Source URL | Publication / event date | Original or syndicated | Claim | Corroboration | Missing context.
+3. Align identities and comparison context before linking observations to sources.
+4. Separate hypotheses, counterexamples, missing fields and the specific follow-up evidence needed.
+5. Use the client's model for original writing; export Markdown/CSV only with its file tools.
 
-## Scope
+## Domain scope
 
- News search returns search-result samples; feed reads return available feed entries. Publication date, event date, original reporting and syndicated copies must be distinguished. No complete article or copyright license is implied.
+News search returns search-result samples; feed reads return available feed entries. Publication date, event date, original reporting and syndicated copies must be distinguished. No complete article or copyright license is implied.

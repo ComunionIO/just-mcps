@@ -1,19 +1,19 @@
-# web-archive-research-mcp: evidence brief
+# Web Archive Research: evidence brief
 
-Write from collected outputs of `list_snapshots`, `get_archived_page`, `find_nearest_snapshot` or supplied records. Do not fetch again merely to write.
+Write from existing outputs of `list_snapshots`, `get_archived_page`, `find_nearest_snapshot` or supplied material. Do not collect again merely to write.
 
-## Deliverable
+## Research scope
 
-A webpage timeline distinguishing observed archived content from coverage gaps.
+Research historical web captures and available archived page content. State the user's question, the checks actually performed and the remaining coverage gaps.
 
 ## Contents
 
-1. Research question: Research how a supplied public webpage appeared in archived snapshots.
-2. Method and coverage: List snapshots for the exact URL, find a snapshot near a supplied date, and read the selected archived page. Preserve original URL, snapshot time and missing archived assets. State which checks ran and which were skipped.
-3. Evidence table: Original URL | Snapshot timestamp | Archived source | Observed content | Missing assets | Coverage.
-4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
-5. The client writes original prose and exports Markdown/CSV only with its file tools.
+1. Identify the question, objects, sources and collection dates.
+2. Organize records using these evidence columns: Original URL | Snapshot timestamp | Archived source | Observed content | Missing assets | Coverage.
+3. Align identities and comparison context before linking observations to sources.
+4. Separate hypotheses, counterexamples, missing fields and the specific follow-up evidence needed.
+5. Use the client's model for original writing; export Markdown/CSV only with its file tools.
 
-## Scope
+## Domain scope
 
- List captures, find a nearby dated capture or read archived content. Keep original and archived URLs, requested and actual snapshot dates distinct; gaps do not prove that a page never existed.
+List captures, find a nearby dated capture or read archived content. Keep original and archived URLs, requested and actual snapshot dates distinct; gaps do not prove that a page never existed.

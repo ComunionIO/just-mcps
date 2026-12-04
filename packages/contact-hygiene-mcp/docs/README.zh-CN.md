@@ -1,6 +1,6 @@
 # contact-hygiene-mcp：邮箱与电话数据质量校验 MCP
 
-通过 OpenAny 为 Claude、Cursor 等客户端提供邮箱与电话数据质量校验。本地 stdio 运行，客户端负责分析、写作与导出。
+通过 OpenAny 为 Claude、Cursor 等客户端提供邮箱与电话数据质量校验。本地 `stdio` 运行，客户端负责分析、写作与导出。
 
 [![npm](https://img.shields.io/npm/v/@openanysi/contact-hygiene-mcp.svg)](https://www.npmjs.com/package/@openanysi/contact-hygiene-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](../LICENSE)
@@ -10,18 +10,17 @@
 
 ## 概览
 
-本包包含 3 个只读数据工具和三个免费辅助工具。邮箱验证在确认安全且未收费的失败后最多回退一次，其他工具执行单次请求；采样、分页、标识衔接和下一步由客户端决定。
+本包面向 CRM 维护与联系人数据团队。研究范围包括验证指定邮箱、检查临时邮箱标志、校验电话格式。
 
-分别检查指定邮箱的验证状态和临时邮箱标志。电话格式使用不带加号的数字，国内号码需提供文档规定的国家格式；保留未知和 catch-all 结果。
-
-区分验证、临时邮箱标志与号码格式的联系人质量表。
+可交付的成果包括：区分验证、临时邮箱标志与号码格式的联系人质量表。
 
 **适合 / 不适合**
-- **适合：**CRM 维护与联系人数据团队。
-- **适合：**检查用户提供的邮箱和电话记录的数据质量。
-- **适合：**不把格式正确解释为电话可接通，也不把邮箱状态当作外联许可。
-- **适合：**仅分析用户提供的已有材料，保留来源与缺失字段。
-- **不适合：**超出工具表的操作、未开放的筛选，或将返回样本当作完整覆盖；具体领域限制见 FAQ。
+
+- **适合：**验证指定邮箱，用于保留验证不确定性而不编造可投递性。
+- **适合：**检查临时邮箱标志，用于区分临时邮箱信号与投递状态。
+- **适合：**校验电话格式，用于规范电话格式而不暗示实时接通验证。
+- **适合：**仅分析用户提供的已有材料，不为写报告新增采集。
+- **不适合：**使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。
 
 ## 目录
 
@@ -44,7 +43,7 @@
 
 ### 前置条件
 
-- Node.js 22+ 和支持本地 stdio MCP 的客户端。
+- Node.js 22+ 和支持本地 `stdio` MCP 的客户端。
 - 数据调用需要 OpenAny Key：[API Keys](https://openany.si/dashboard/?page=api-keys)、[配置指南](https://openany.si/setup.md)、[用量和费用](https://openany.si/dashboard/?page=usage)。
 - 三个辅助工具免 Key。
 
@@ -69,7 +68,7 @@
 }
 ```
 
-将 `OPENANY_API_KEY` 保存在私密客户端设置或继承环境中。仅试用辅助工具时可省略 env；不要将真实 Key 写入聊天或仓库。
+将 `OPENANY_API_KEY` 保存在私密客户端设置或继承环境中。仅试用辅助工具时可省略 `env`；不要将真实 Key 写入聊天或仓库。
 
 ### 验证连接
 
@@ -81,7 +80,7 @@
 - **验证指定邮箱：**通过 `verify_email` 独立读取；输入和可用字段见工具参考。
 - **检查临时邮箱标志：**通过 `check_disposable_email` 独立读取；输入和可用字段见工具参考。
 - **校验电话格式：**通过 `validate_phone_format` 独立读取；输入和可用字段见工具参考。
-- **领域方法：**分别检查指定邮箱的验证状态和临时邮箱标志。电话格式使用不带加号的数字，国内号码需提供文档规定的国家格式；保留未知和 catch-all 结果。
+- **保留比较口径：**记录指定联系方式、检查类型、返回状态，缺失字段标未知。
 - **一次一决策：**先查当前参数和费用，再决定每个请求；超时或未知状态不自动重放。
 - **双语任务指南：**内置采集和简报指南；客户端使用自己的模型完成分析和可用的本地导出。
 
@@ -104,9 +103,9 @@
 
 | 场景 | 客户端执行方式 | 交付物 |
 | --- | --- | --- |
-| 完成本次领域研究 | 检查用户提供的邮箱和电话记录的数据质量。 | 区分验证、临时邮箱标志与号码格式的联系人质量表。 |
-| 复核记录差异 | 不把格式正确解释为电话可接通，也不把邮箱状态当作外联许可。 | 指定联系方式  /  检查类型  /  返回状态  /  未知 / catch-all  /  来源时间  /  后续处理 |
-| 形成下一步行动 | 保留验证不确定性而不编造可投递性；区分临时邮箱信号与投递状态；规范电话格式而不暗示实时接通验证 | 有来源的观察、反例和待核查项 |
+| 验证指定邮箱 | 选择 `verify_email`，按当前契约提供所需标识和输入。 | 用于保留验证不确定性而不编造可投递性的来源证据表。 |
+| 检查临时邮箱标志 | 选择 `check_disposable_email`，按当前契约提供所需标识和输入。 | 用于区分临时邮箱信号与投递状态的来源证据表。 |
+| 领域比较简报 | 对齐已采集记录的对象、日期和单位，再解释差异。 | 有来源的观察、未解决差异和后续核查问题。 |
 
 ## 工具参考
 
@@ -126,13 +125,13 @@
 
 只核验用户提供的联系方式，不发现联系人或发消息。一次性邮箱标记与可投递性分开，电话格式与实时可达性分开；未知和 catch-all 保持未确定。
 
-validate_phone_format 的 request.telephone_number 仅接受不带+的数字；国内格式需 request.input_format 指定 ISO3 国家码，request.output_format 可为 E164、PLUS_E164、NATIONAL 或 ISO3 国家格式。verify_email 可传 max_cost_usd，运行时还提供 allow_fallback（布尔，默认 true）和 max_total_cost_usd（正 USD 十进制字符串，最多6 位小数）。get_tool_info 同时检查主备报价。仅确认安全且未收费的失败可回退一次；超时、状态未知或成功空结果均不切换。主备字段与状态词可能不同。
+`validate_phone_format` 的 `request.telephone_number` 仅接受不带+的数字；国内格式需 `request.input_format` 指定 ISO3 国家码，`request.output_format` 可为 E164、PLUS_E164、NATIONAL 或 ISO3 国家格式。`verify_email` 可传 `max_cost_usd`，运行时还提供 `allow_fallback`（布尔，默认 true）和 `max_total_cost_usd`（正 USD 十进制字符串，最多 6 位小数）。`get_tool_info` 同时检查主备报价。仅确认安全且未收费的失败可回退一次；超时、状态未知或成功空结果均不切换。主备字段与状态词可能不同。
 
 #### 嵌套请求结构
 
 字段路径表示实际嵌套位置，不应改成顶层参数。数组使用 `[]` 表示元素；必填性按所属对象判断，其他条件以当前 `get_tool_info` 为准。
 
-**validate_phone_format**
+**`validate_phone_format`**
 
 | 嵌套字段 | 必填性 | 类型 / 约束 |
 | --- | --- | --- |
@@ -150,12 +149,12 @@ validate_phone_format 的 request.telephone_number 仅接受不带+的数字；�
 
 ## 内置工作流指南
 
-get_workflow 返回供客户端使用的说明，本身不调用数据或模型。英文指南传 language: "en"。
+`get_workflow` 返回供客户端使用的说明，本身不调用数据或模型；英文指南传 `language: "en"`。
 
 | 指南 ID | 适用任务 | 内容 |
 | --- | --- | --- |
-| research | 检查用户提供的邮箱和电话记录的数据质量。 | 分别检查指定邮箱的验证状态和临时邮箱标志。电话格式使用不带加号的数字，国内号码需提供文档规定的国家格式；保留未知和 catch-all 结果。 |
-| evidence_brief | 区分验证、临时邮箱标志与号码格式的联系人质量表。 | 指定联系方式  /  检查类型  /  返回状态  /  未知 / catch-all  /  来源时间  /  后续处理 |
+| `research` | 选择本领域采集路径 | 核对可用工具、输入标识和采样边界。 |
+| `evidence_brief` | 根据已有材料撰写简报 | 保留来源、比较口径、缺失信息与后续问题。 |
 
 ### 可选 companion Skill
 
@@ -167,21 +166,21 @@ get_workflow 返回供客户端使用的说明，本身不调用数据或模型�
 
 **客户端执行方式：**
 
-1. 加载 research，明确对象、范围和预算，选择实际需要的工具：`verify_email`, `check_disposable_email`, `validate_phone_format`。
-2. 通过 get_tool_info 核对当前 Schema 和价格。只有标识与必填字段齐全时才发起已获授权的调用；不要编造标识或自动追加页面。
+1. 加载 `research`，明确对象、范围和预算，选择实际需要的工具：`verify_email`, `check_disposable_email`, `validate_phone_format`。
+2. 通过 `get_tool_info` 核对当前 Schema 和价格。只有标识与必填字段齐全时才发起已获授权的调用；不要编造标识或自动追加页面。
 3. 分别检查指定邮箱的验证状态和临时邮箱标志。电话格式使用不带加号的数字，国内号码需提供文档规定的国家格式；保留未知和 catch-all 结果。
 4. 按以下列保留证据：指定联系方式 | 检查类型 | 返回状态 | 未知 / catch-all | 来源时间 | 后续处理。缺失字段标未知。
-5. 加载 evidence_brief，完成区分验证、临时邮箱标志与号码格式的联系人质量表。客户端具备文件工具时再导出 Markdown / CSV。
+5. 加载 `evidence_brief`，写出有证据支持的发现与后续问题；有文件工具时再导出 Markdown / CSV。
 
 ## 常见问题
 
-### 这个包适合解决什么问题？
+### 开始前需要确认哪些输入？
 
-检查用户提供的邮箱和电话记录的数据质量。 分别检查指定邮箱的验证状态和临时邮箱标志。电话格式使用不带加号的数字，国内号码需提供文档规定的国家格式；保留未知和 catch-all 结果。
+`verify_email` 需要 `email`；`check_disposable_email` 需要 `email`；`validate_phone_format` 需要 `request`。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。
 
-### 应保留哪些证据？
+### 如何比较本领域的记录？
 
-指定联系方式 | 检查类型 | 返回状态 | 未知 / catch-all | 来源时间 | 后续处理。区分验证、临时邮箱标志与号码格式的联系人质量表。
+比较前对齐指定联系方式、检查类型、返回状态。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。
 
 ### 有哪些领域范围限制？
 
@@ -189,15 +188,15 @@ get_workflow 返回供客户端使用的说明，本身不调用数据或模型�
 
 ### 使用费用是多少？
 
-Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 个数据工具按 OpenAny 当前价格计费，调用前通过 get_tool_info 查看。客户端模型费用另计。
+Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 个数据工具按 OpenAny 当前价格计费，调用前通过 `get_tool_info` 查看。客户端模型费用另计。
 
 ### 需要目标平台账号或 Cookie 吗？
 
-本包的数据调用使用 OPENANY_API_KEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。
+本包的数据调用使用 `OPENANY_API_KEY`，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。
 
 ### 支持哪些客户端，无 Key 能做什么？
 
-支持标准本地 stdio MCP。配置 JSON 适用于采用 mcpServers 的宿主；其他客户端注册相同命令。无 Key 时可查看工具信息、读取指南和发现相关能力。
+支持标准本地 `stdio` MCP。配置 JSON 适用于采用 `mcpServers` 的宿主；其他客户端注册相同命令。无 Key 时可查看工具信息、读取指南和发现相关能力。
 
 ### 可以把缺失字段当作零，或推断全量结果吗？
 
@@ -205,7 +204,7 @@ Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 �
 
 ### 谁负责报告与文件导出？
 
-客户端 Agent 负责分析和写作，导出 Markdown / CSV 需要其文件工具。MCP 返回数据和指南，不直接生成报告。包外能力可通过 search_openany_capabilities 或 OpenAny 通用 MCP 查找。
+客户端 Agent 负责分析和写作，导出 Markdown / CSV 需要其文件工具。MCP 返回数据和指南，不直接生成报告。包外能力可通过 `search_openany_capabilities` 或 OpenAny 通用 MCP 查找。
 
 ### 超时或执行状态不明怎么办？
 
@@ -234,7 +233,7 @@ Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 �
 
 [OpenAny](https://openany.si/) 是 B2A（Business-to-Agent）市场，提供 AI 模型、数据和业务 API、MCP 工具以及 ready-to-call Runs。一枚 Key 按调用付费，无需强制月费订阅。
 
-使用 search_openany_capabilities 或连接 [OpenAny 通用 MCP](https://mcp.openany.si/) 扩展能力。
+使用 `search_openany_capabilities` 或连接 [OpenAny 通用 MCP](https://mcp.openany.si/) 扩展能力。
 
 ## 许可证
 

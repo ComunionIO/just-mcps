@@ -1,19 +1,19 @@
-# ev-charging-location-mcp: evidence brief
+# Ev Charging Location: evidence brief
 
-Write from collected outputs of `search_nearby_stations`, `get_station`, `search_stations` or supplied records. Do not fetch again merely to write.
+Write from existing outputs of `search_nearby_stations`, `get_station`, `search_stations` or supplied material. Do not collect again merely to write.
 
-## Deliverable
+## Research scope
 
-A station shortlist with connector context, source dates and availability questions.
+Research EV charging locations and available station information. State the user's question, the checks actually performed and the remaining coverage gaps.
 
 ## Contents
 
-1. Research question: Find charging-station candidates around a supplied location.
-2. Method and coverage: Use the selected search tool's location and supported connector/availability filters, verify station references, and inspect a chosen station. Separate location metadata from live operational certainty. State which checks ran and which were skipped.
-3. Evidence table: Station ID / source | Location | Connector / access | Observed availability | Source date | Questions.
-4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
-5. The client writes original prose and exports Markdown/CSV only with its file tools.
+1. Identify the question, objects, sources and collection dates.
+2. Organize records using these evidence columns: Station ID / source | Location | Connector / access | Observed availability | Source date | Questions.
+3. Align identities and comparison context before linking observations to sources.
+4. Separate hypotheses, counterexamples, missing fields and the specific follow-up evidence needed.
+5. Use the client's model for original writing; export Markdown/CSV only with its file tools.
 
-## Scope
+## Domain scope
 
- Search nearby or by text, then read a known charging location. Preserve coordinates, connector and power details; a reported status is not a guarantee that a charger will be available on arrival.
+Search nearby or by text, then read a known charging location. Preserve coordinates, connector and power details; a reported status is not a guarantee that a charger will be available on arrival.

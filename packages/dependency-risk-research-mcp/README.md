@@ -10,18 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Research package metadata, releases and known vulnerability records for dependency risk reviews. The server provides 5 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
+Use this MCP to research package metadata, releases and known vulnerability records for dependency risk reviews.
 
-Confirm ecosystem, package and version or commit before querying advisories. Keep registry metadata, Maven identity and advisory details separate; batch only the supplied queries within the local 20-query bound.
-
-A version-matched dependency evidence table with advisories, applicability gaps and follow-up checks.
+Designed for software maintainers and dependency reviewers, it supplies evidence your agent can turn into a version-matched dependency evidence table with advisories, applicability gaps and follow-up checks.
 
 **Best For / Not For**
-- **Best For:** software maintainers and dependency reviewers.
-- **Best For:** Review metadata and known vulnerability evidence for the package versions I supply.
-- **Best For:** Compare two supplied package versions using the same ecosystem and advisory scope; retain the exact affected-range evidence.
-- **Best For:** analyzing supplied records with sources and missing fields retained.
-- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
+
+- **Best For:** Read package registry metadata to establish package identity before vulnerability checks.
+- **Best For:** Read Maven artifact metadata to preserve Maven coordinates and version context.
+- **Best For:** Query known vulnerabilities for a package version or commit to check known advisories against the supplied version.
+- **Best For:** analyzing supplied material without collecting again merely to write a report.
+- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
 
 ## Table of Contents
 
@@ -82,7 +81,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 - **Read Maven artifact metadata:** use `get_maven_artifact` as an independent operation; inspect its inputs and available fields below.
 - **Query known vulnerabilities for a package version or commit:** use `query_vulnerabilities` as an independent operation; inspect its inputs and available fields below.
 - **Additional record checks:** select the other 2 data tools from Tools Reference when the question needs them.
-- **Research method:** Confirm ecosystem, package and version or commit before querying advisories. Keep registry metadata, Maven identity and advisory details separate; batch only the supplied queries within the local 20-query bound.
+- **Comparable evidence:** retain Ecosystem / package; Version / commit; Advisory ID; mark missing fields unknown.
 - **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
 - **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 
@@ -105,9 +104,9 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Answer the research question | Review metadata and known vulnerability evidence for the package versions I supply. | A version-matched dependency evidence table with advisories, applicability gaps and follow-up checks. |
-| Check differences between records | Compare two supplied package versions using the same ecosystem and advisory scope; retain the exact affected-range evidence. | Ecosystem / package  /  Version / commit  /  Advisory ID  /  Affected range  /  Source date  /  Applicability gap |
-| Plan the next verification | Establish package identity before vulnerability checks; Preserve Maven coordinates and version context; Check known advisories against the supplied version | Sourced observations, counterexamples and open checks |
+| Read package registry metadata | Choose `get_package` with the identifiers and inputs required by its current contract. | Sourced evidence to help establish package identity before vulnerability checks. |
+| Read Maven artifact metadata | Choose `get_maven_artifact` with the identifiers and inputs required by its current contract. | Sourced evidence to help preserve Maven coordinates and version context. |
+| Dependency Risk brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
 
 ## Tools Reference
 
@@ -131,14 +130,14 @@ Package metadata, Maven artifacts and vulnerability advisories are separate evid
 
 Paths show actual nesting; do not send nested fields at the tool top level. `[]` denotes an array item. Required markers apply within the containing object; inspect `get_tool_info` for conditional alternatives.
 
-**get_package**
+**`get_package`**
 
 | Nested field | Requirement | Type / constraints |
 | --- | --- | --- |
 | `request.ecosystem` | Optional | "npm", "pypi", "crates" |
 | `request.name` | Required within parent | string |
 
-**query_vulnerabilities**
+**`query_vulnerabilities`**
 
 | Nested field | Requirement | Type / constraints |
 | --- | --- | --- |
@@ -150,7 +149,7 @@ Paths show actual nesting; do not send nested fields at the tool top level. `[]`
 | `request.page_token` | Optional | string |
 | `request.version` | Optional | string |
 
-**batch_query_vulnerabilities**
+**`batch_query_vulnerabilities`**
 
 | Nested field | Requirement | Type / constraints |
 | --- | --- | --- |
@@ -173,16 +172,16 @@ Paths show actual nesting; do not send nested fields at the tool top level. `[]`
 
 ## Built-in Workflow Guides
 
-get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
+`get_workflow` returns instructions for your client without calling data tools or a model. Select `language: "en"` for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| research | Review metadata and known vulnerability evidence for the package versions I supply. | Confirm ecosystem, package and version or commit before querying advisories. Keep registry metadata, Maven identity and advisory details separate; batch only the supplied queries within the local 20-query bound. |
-| evidence_brief | A version-matched dependency evidence table with advisories, applicability gaps and follow-up checks. | Ecosystem / package  /  Version / commit  /  Advisory ID  /  Affected range  /  Source date  /  Applicability gap |
+| `research` | Planning dependency risk research | A tool/identifier checklist and a scoped collection method. |
+| `evidence_brief` | Reporting from collected dependency risk research records | Source attribution, comparison context, missing information and follow-up questions. |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/dependency-risk-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
+The [companion Skill](skills/dependency-risk-research/SKILL.md) contains the same bilingual guides. Install it only if your client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
@@ -190,21 +189,21 @@ The [companion Skill](skills/dependency-risk-research/SKILL.md) contains the sam
 
 **How the Agent Executes:**
 
-1. Load research, establish identifiers, scope and budget, and select the needed tools: `get_package`, `get_maven_artifact`, `query_vulnerabilities`, `get_vulnerability`, `batch_query_vulnerabilities`.
-2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+1. Load `research`, establish identifiers, scope and budget, and select the needed tools: `get_package`, `get_maven_artifact`, `query_vulnerabilities`, `get_vulnerability`, `batch_query_vulnerabilities`.
+2. Inspect `get_tool_info` for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
 3. Confirm ecosystem, package and version or commit before querying advisories. Keep registry metadata, Maven identity and advisory details separate; batch only the supplied queries within the local 20-query bound.
 4. Retain evidence using these columns: Ecosystem / package | Version / commit | Advisory ID | Affected range | Source date | Applicability gap. Mark absent fields unknown.
-5. Load evidence_brief and produce the deliverable: A version-matched dependency evidence table with advisories, applicability gaps and follow-up checks. Export Markdown/CSV only when the client has file tools.
+5. Load `evidence_brief`, write evidence-linked findings and open questions, and export Markdown/CSV only when client file tools are available.
 
 ## FAQ
 
-### What research question does this package support?
+### Which inputs should I confirm before starting?
 
-Review metadata and known vulnerability evidence for the package versions I supply. Confirm ecosystem, package and version or commit before querying advisories. Keep registry metadata, Maven identity and advisory details separate; batch only the supplied queries within the local 20-query bound.
+`get_package` requires `request`; `get_maven_artifact` requires `id`; `query_vulnerabilities` requires `request`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
 
-### What evidence should I retain?
+### How should I compare the returned records?
 
-Ecosystem / package | Version / commit | Advisory ID | Affected range | Source date | Applicability gap. A version-matched dependency evidence table with advisories, applicability gaps and follow-up checks.
+Align Ecosystem / package; Version / commit; Advisory ID before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
 
 ### What are the domain-specific scope limits?
 
@@ -212,15 +211,15 @@ Package metadata, Maven artifacts and vulnerability advisories are separate evid
 
 ### How much does this MCP cost?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 5 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 5 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
 
 ### Do I need a platform account or browser cookies?
 
-Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
 ### Which clients work, and what can I try without a key?
 
-Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
+Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
 ### Can I treat missing fields as zero or infer complete coverage?
 
@@ -228,7 +227,7 @@ No. Preserve object identity, source, filters and sample scope. Mark missing val
 
 ### Who writes the report and exports files?
 
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
 
 ### What should I do after a timeout or uncertain result?
 

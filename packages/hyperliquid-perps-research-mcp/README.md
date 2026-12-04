@@ -10,18 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Research Hyperliquid perpetual-market metadata, candles and historical funding rates. The server provides 3 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
+Use this MCP to research Hyperliquid perpetual-market metadata, candles and historical funding rates.
 
-Choose the exact request.type for each tool. Candles use nested req with coin, interval and epoch-millisecond start/end times; funding history uses its own coin and startTime fields.
-
-A symbol-aligned market table with interval and time-unit context.
+Designed for perpetual-market data researchers, it supplies evidence your agent can turn into a symbol-aligned market table with interval and time-unit context.
 
 **Best For / Not For**
-- **Best For:** perpetual-market data researchers.
-- **Best For:** Compare Hyperliquid perpetual metadata, candles and funding observations.
-- **Best For:** Keep metadata, OHLCV and funding distinct from positions, orders or forecasts.
-- **Best For:** analyzing supplied records with sources and missing fields retained.
-- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
+
+- **Best For:** Get perpetual metadata to confirm available perpetual-market identity.
+- **Best For:** Get candles to read candles with explicit nesting and interval.
+- **Best For:** Get funding history to compare funding in its own time range.
+- **Best For:** analyzing supplied material without collecting again merely to write a report.
+- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
 
 ## Table of Contents
 
@@ -81,7 +80,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 - **Get perpetual metadata:** use `get_perpetual_metadata` as an independent operation; inspect its inputs and available fields below.
 - **Get candles:** use `get_candles` as an independent operation; inspect its inputs and available fields below.
 - **Get funding history:** use `get_funding_history` as an independent operation; inspect its inputs and available fields below.
-- **Research method:** Choose the exact request.type for each tool. Candles use nested req with coin, interval and epoch-millisecond start/end times; funding history uses its own coin and startTime fields.
+- **Comparable evidence:** retain Coin / dex; Request type; Interval; mark missing fields unknown.
 - **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
 - **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 
@@ -104,9 +103,9 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Answer the research question | Compare Hyperliquid perpetual metadata, candles and funding observations. | A symbol-aligned market table with interval and time-unit context. |
-| Check differences between records | Keep metadata, OHLCV and funding distinct from positions, orders or forecasts. | Coin / dex  /  Request type  /  Interval  /  Epoch-ms range  /  Observation  /  Source context |
-| Plan the next verification | Confirm available perpetual-market identity; Read candles with explicit nesting and interval; Compare funding in its own time range | Sourced observations, counterexamples and open checks |
+| Get perpetual metadata | Choose `get_perpetual_metadata` with the identifiers and inputs required by its current contract. | Sourced evidence to help confirm available perpetual-market identity. |
+| Get candles | Choose `get_candles` with the identifiers and inputs required by its current contract. | Sourced evidence to help read candles with explicit nesting and interval. |
+| Hyperliquid Perps brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
 
 ## Tools Reference
 
@@ -128,14 +127,14 @@ Read perpetual-market metadata, candle snapshots and historical funding through 
 
 Paths show actual nesting; do not send nested fields at the tool top level. `[]` denotes an array item. Required markers apply within the containing object; inspect `get_tool_info` for conditional alternatives.
 
-**get_perpetual_metadata**
+**`get_perpetual_metadata`**
 
 | Nested field | Requirement | Type / constraints |
 | --- | --- | --- |
 | `request.dex` | Optional | string |
 | `request.type` | Required within parent | "meta" |
 
-**get_candles**
+**`get_candles`**
 
 | Nested field | Requirement | Type / constraints |
 | --- | --- | --- |
@@ -146,7 +145,7 @@ Paths show actual nesting; do not send nested fields at the tool top level. `[]`
 | `request.req.startTime` | Required within parent | integer |
 | `request.type` | Required within parent | "candleSnapshot" |
 
-**get_funding_history**
+**`get_funding_history`**
 
 | Nested field | Requirement | Type / constraints |
 | --- | --- | --- |
@@ -183,16 +182,16 @@ These are example arguments for `get_candles`; they were not sent as business re
 
 ## Built-in Workflow Guides
 
-get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
+`get_workflow` returns instructions for your client without calling data tools or a model. Select `language: "en"` for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| research | Compare Hyperliquid perpetual metadata, candles and funding observations. | Choose the exact request.type for each tool. Candles use nested req with coin, interval and epoch-millisecond start/end times; funding history uses its own coin and startTime fields. |
-| evidence_brief | A symbol-aligned market table with interval and time-unit context. | Coin / dex  /  Request type  /  Interval  /  Epoch-ms range  /  Observation  /  Source context |
+| `research` | Planning hyperliquid perps research | A tool/identifier checklist and a scoped collection method. |
+| `evidence_brief` | Reporting from collected hyperliquid perps research records | Source attribution, comparison context, missing information and follow-up questions. |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/hyperliquid-perps-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
+The [companion Skill](skills/hyperliquid-perps-research/SKILL.md) contains the same bilingual guides. Install it only if your client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
@@ -200,21 +199,21 @@ The [companion Skill](skills/hyperliquid-perps-research/SKILL.md) contains the s
 
 **How the Agent Executes:**
 
-1. Load research, establish identifiers, scope and budget, and select the needed tools: `get_perpetual_metadata`, `get_candles`, `get_funding_history`.
-2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
-3. Choose the exact request.type for each tool. Candles use nested req with coin, interval and epoch-millisecond start/end times; funding history uses its own coin and startTime fields.
+1. Load `research`, establish identifiers, scope and budget, and select the needed tools: `get_perpetual_metadata`, `get_candles`, `get_funding_history`.
+2. Inspect `get_tool_info` for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+3. Choose the exact `request.type` for each tool. Candles use nested req with coin, interval and epoch-millisecond start/end times; funding history uses its own coin and startTime fields.
 4. Retain evidence using these columns: Coin / dex | Request type | Interval | Epoch-ms range | Observation | Source context. Mark absent fields unknown.
-5. Load evidence_brief and produce the deliverable: A symbol-aligned market table with interval and time-unit context. Export Markdown/CSV only when the client has file tools.
+5. Load `evidence_brief`, write evidence-linked findings and open questions, and export Markdown/CSV only when client file tools are available.
 
 ## FAQ
 
-### What research question does this package support?
+### Which inputs should I confirm before starting?
 
-Compare Hyperliquid perpetual metadata, candles and funding observations. Choose the exact request.type for each tool. Candles use nested req with coin, interval and epoch-millisecond start/end times; funding history uses its own coin and startTime fields.
+`get_perpetual_metadata` requires `request`; `get_candles` requires `request`; `get_funding_history` requires `request`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
 
-### What evidence should I retain?
+### How should I compare the returned records?
 
-Coin / dex | Request type | Interval | Epoch-ms range | Observation | Source context. A symbol-aligned market table with interval and time-unit context.
+Align Coin / dex; Request type; Interval before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
 
 ### What are the domain-specific scope limits?
 
@@ -222,15 +221,15 @@ Read perpetual-market metadata, candle snapshots and historical funding through 
 
 ### How much does this MCP cost?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
 
 ### Do I need a platform account or browser cookies?
 
-Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
 ### Which clients work, and what can I try without a key?
 
-Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
+Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
 ### Can I treat missing fields as zero or infer complete coverage?
 
@@ -238,7 +237,7 @@ No. Preserve object identity, source, filters and sample scope. Mark missing val
 
 ### Who writes the report and exports files?
 
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
 
 ### What should I do after a timeout or uncertain result?
 

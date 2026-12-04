@@ -1,19 +1,19 @@
-# zillow-property-research-mcp: evidence brief
+# Zillow Property Research: evidence brief
 
-Write from collected outputs of `search_properties`, `get_property` or supplied records. Do not fetch again merely to write.
+Write from existing outputs of `search_properties`, `get_property` or supplied material. Do not collect again merely to write.
 
-## Deliverable
+## Research scope
 
-A housing-listing comparison with status, price context and missing property facts.
+Research Zillow property listings and available property details. State the user's question, the checks actually performed and the remaining coverage gaps.
 
 ## Contents
 
-1. Research question: Compare property listing samples in a supplied housing market.
-2. Method and coverage: Choose location and buy/rent/sold operation, apply supported filters, and inspect a confirmed property reference. Keep listing status, units, prices and source dates aligned. State which checks ran and which were skipped.
-3. Evidence table: Property reference | Location / operation | Listing status | Price / units | Source date | Missing facts.
-4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
-5. The client writes original prose and exports Markdown/CSV only with its file tools.
+1. Identify the question, objects, sources and collection dates.
+2. Organize records using these evidence columns: Property reference | Location / operation | Listing status | Price / units | Source date | Missing facts.
+3. Align identities and comparison context before linking observations to sources.
+4. Separate hypotheses, counterexamples, missing fields and the specific follow-up evidence needed.
+5. Use the client's model for original writing; export Markdown/CSV only with its file tools.
 
-## Scope
+## Domain scope
 
- Property search uses a region such as city or ZIP; detail reads use a specific listing URL. Asking price, sale history and estimated value have different meanings. No valuation guarantee, financing or transaction is included.
+Property search uses a region such as city or ZIP; detail reads use a specific listing URL. Asking price, sale history and estimated value have different meanings. No valuation guarantee, financing or transaction is included.

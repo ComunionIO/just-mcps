@@ -10,18 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Research film metadata and available regional streaming listings. The server provides 3 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
+Use this MCP to research film metadata and available regional streaming listings.
 
-Use exact title IDs or URLs, choose regions explicitly, and keep streaming offers and IMDb records in separate namespaces. Retain subscription/rental type and observation time.
-
-A region-specific viewing-source table with availability caveats.
+Designed for entertainment editors and catalogue researchers, it supplies evidence your agent can turn into a region-specific viewing-source table with availability caveats.
 
 **Best For / Not For**
-- **Best For:** entertainment editors and catalogue researchers.
-- **Best For:** Research streaming availability for specified titles and countries.
-- **Best For:** Do not equate historical offer records with current playback or subscription rights.
-- **Best For:** analyzing supplied records with sources and missing fields retained.
-- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
+
+- **Best For:** Get streaming title to inspect a title in explicit regions.
+- **Best For:** List new offers to observe newly listed offers.
+- **Best For:** Get imdb title to check IMDb context without assuming shared IDs.
+- **Best For:** analyzing supplied material without collecting again merely to write a report.
+- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
 
 ## Table of Contents
 
@@ -81,7 +80,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 - **Get streaming title:** use `get_streaming_title` as an independent operation; inspect its inputs and available fields below.
 - **List new offers:** use `list_new_offers` as an independent operation; inspect its inputs and available fields below.
 - **Get imdb title:** use `get_imdb_title` as an independent operation; inspect its inputs and available fields below.
-- **Research method:** Use exact title IDs or URLs, choose regions explicitly, and keep streaming offers and IMDb records in separate namespaces. Retain subscription/rental type and observation time.
+- **Comparable evidence:** retain Title / source ID; Country; Provider / offer type; mark missing fields unknown.
 - **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
 - **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 
@@ -96,17 +95,17 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 | What You Care About | How We Handle It | Value to You |
 | --- | --- | --- |
-| Get streaming title | Use `get_streaming_title` with  | Inspect a title in explicit regions |
-| List new offers | Use `list_new_offers` with  | Observe newly listed offers |
+| Get streaming title | Use `get_streaming_title` with | Inspect a title in explicit regions |
+| List new offers | Use `list_new_offers` with | Observe newly listed offers |
 | Get imdb title | Use `get_imdb_title` with `id` | Check IMDb context without assuming shared IDs |
 
 ## What You Can Build & Deliver
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Answer the research question | Research streaming availability for specified titles and countries. | A region-specific viewing-source table with availability caveats. |
-| Check differences between records | Do not equate historical offer records with current playback or subscription rights. | Title / source ID  /  Country  /  Provider / offer type  /  Observation date  /  Availability gaps |
-| Plan the next verification | Inspect a title in explicit regions; Observe newly listed offers; Check IMDb context without assuming shared IDs | Sourced observations, counterexamples and open checks |
+| Get streaming title | Choose `get_streaming_title` with the identifiers and inputs required by its current contract. | Sourced evidence to help inspect a title in explicit regions. |
+| List new offers | Choose `list_new_offers` with the identifiers and inputs required by its current contract. | Sourced evidence to help observe newly listed offers. |
+| Movie Streaming brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
 
 ## Tools Reference
 
@@ -117,7 +116,7 @@ The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
 | `get_streaming_title` | `countries` (string, optional); `id` (string, optional); `language` (string, optional); `output` (string, optional; json); `url` (string, optional) | Get streaming title | `id`, `title`, `countries`, `offers`; fields and completeness are provider-dependent. |
-| `list_new_offers` | `country` (string, optional); `cursor` (string, optional); `date` (string, optional); `genres` (string, optional); `kind` (string, optional; new, price_drop, upcoming); `language` (string, optional); `limit` (integer, optional); `monetization` (string, optional); `output` (string, optional; json); `providers` (string, optional); `quality` (string, optional); `type` (string, optional; movie, show) | List new offers | `id`, `title`, `offer`; fields and completeness are provider-dependent. |
+| `list_new_offers` | `country` (string, optional); `cursor` (string, optional); `date` (string, optional); `genres` (string, optional); `kind` (string, optional; new, `price_drop`, upcoming); `language` (string, optional); `limit` (integer, optional); `monetization` (string, optional); `output` (string, optional; json); `providers` (string, optional); `quality` (string, optional); `type` (string, optional; movie, show) | List new offers | `id`, `title`, `offer`; fields and completeness are provider-dependent. |
 | `get_imdb_title` | `id` (string, required); `language_country` (string, optional; en_US, fr_CA, fr_FR, de_DE, hi_IN, it_IT, pt_BR, es_ES, es_US, es_MX) | Get imdb title | `id`, `originalTitleText`, `releaseDate`; fields and completeness are provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
@@ -134,16 +133,16 @@ Read title availability for explicit regions, recent streaming offers and known 
 
 ## Built-in Workflow Guides
 
-get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
+`get_workflow` returns instructions for your client without calling data tools or a model. Select `language: "en"` for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| research | Research streaming availability for specified titles and countries. | Use exact title IDs or URLs, choose regions explicitly, and keep streaming offers and IMDb records in separate namespaces. Retain subscription/rental type and observation time. |
-| evidence_brief | A region-specific viewing-source table with availability caveats. | Title / source ID  /  Country  /  Provider / offer type  /  Observation date  /  Availability gaps |
+| `research` | Planning movie streaming research | A tool/identifier checklist and a scoped collection method. |
+| `evidence_brief` | Reporting from collected movie streaming research records | Source attribution, comparison context, missing information and follow-up questions. |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/movie-streaming-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
+The [companion Skill](skills/movie-streaming-research/SKILL.md) contains the same bilingual guides. Install it only if your client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
@@ -151,21 +150,21 @@ The [companion Skill](skills/movie-streaming-research/SKILL.md) contains the sam
 
 **How the Agent Executes:**
 
-1. Load research, establish identifiers, scope and budget, and select the needed tools: `get_streaming_title`, `list_new_offers`, `get_imdb_title`.
-2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+1. Load `research`, establish identifiers, scope and budget, and select the needed tools: `get_streaming_title`, `list_new_offers`, `get_imdb_title`.
+2. Inspect `get_tool_info` for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
 3. Use exact title IDs or URLs, choose regions explicitly, and keep streaming offers and IMDb records in separate namespaces. Retain subscription/rental type and observation time.
 4. Retain evidence using these columns: Title / source ID | Country | Provider / offer type | Observation date | Availability gaps. Mark absent fields unknown.
-5. Load evidence_brief and produce the deliverable: A region-specific viewing-source table with availability caveats. Export Markdown/CSV only when the client has file tools.
+5. Load `evidence_brief`, write evidence-linked findings and open questions, and export Markdown/CSV only when client file tools are available.
 
 ## FAQ
 
-### What research question does this package support?
+### Which inputs should I confirm before starting?
 
-Research streaming availability for specified titles and countries. Use exact title IDs or URLs, choose regions explicitly, and keep streaming offers and IMDb records in separate namespaces. Retain subscription/rental type and observation time.
+`get_streaming_title` requires a deliberate choice of the supported inputs; `list_new_offers` requires a deliberate choice of the supported inputs; `get_imdb_title` requires `id`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
 
-### What evidence should I retain?
+### How should I compare the returned records?
 
-Title / source ID | Country | Provider / offer type | Observation date | Availability gaps. A region-specific viewing-source table with availability caveats.
+Align Title / source ID; Country; Provider / offer type before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
 
 ### What are the domain-specific scope limits?
 
@@ -173,15 +172,15 @@ Read title availability for explicit regions, recent streaming offers and known 
 
 ### How much does this MCP cost?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
 
 ### Do I need a platform account or browser cookies?
 
-Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
 ### Which clients work, and what can I try without a key?
 
-Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
+Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
 ### Can I treat missing fields as zero or infer complete coverage?
 
@@ -189,7 +188,7 @@ No. Preserve object identity, source, filters and sample scope. Mark missing val
 
 ### Who writes the report and exports files?
 
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
 
 ### What should I do after a timeout or uncertain result?
 

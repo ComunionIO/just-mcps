@@ -2,10 +2,14 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import { join, posix, relative, resolve } from 'node:path';
 
 const escaped = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-// Hyperliquid is the researched native platform, not a hidden data supplier.
-export const upstreamNames = bindings => [...new Set(bindings.flatMap(x => {
+// A native platform is public scope only for its exact research package.
+const publicTargets = new Map([
+  ['@openanysi/hyperliquid-perps-research-mcp', new Set(['hyperliquid'])]
+]);
+export const upstreamNames = (bindings, packageName) => [...new Set(bindings.flatMap(x => {
   const match = /^([a-z][a-z0-9]*)_(?:get|post|put|patch|delete|head|options)_/i.exec(x.api ?? '');
-  return match && !['openany', 'hyperliquid'].includes(match[1].toLowerCase()) ? [match[1]] : [];
+  const prefix = match?.[1].toLowerCase();
+  return match && prefix !== 'openany' && !publicTargets.get(packageName)?.has(prefix) ? [match[1]] : [];
 }))];
 export const exampleIdentities = fixtures => [...new Set(fixtures.flatMap(x => Object.entries(x.input ?? {})
   .filter(([key, value]) => /^(?:handle|url|.*_id|.*Id)$/.test(key) && typeof value === 'string' && value.length >= 6 &&
@@ -84,7 +88,7 @@ export function lintPublicReadme({ readme, readmeZh, manifest, bindings = [], wo
   }
   if (!/get_tool_info/.test(readme) || !/pric(?:e|es|ing)|rates|costs/i.test(readme)) error('pricing', 'Explain where current tool pricing is read.');
   if (workflows.length && !/language[\x60"'\s]*:[\x60"'\s]*en\b/i.test(readme)) error('english_guide', 'Show language: "en" for English workflow examples.');
-  for (const name of new Set([...upstreamNames(bindings), ...supplierNames])) {
+  for (const name of new Set([...upstreamNames(bindings, manifest.name), ...supplierNames])) {
     if (name && new RegExp(`\\b${escaped(name)}\\b`, 'i').test(readme + '\n' + (readmeZh ?? ''))) error('supplier_name', `Keep upstream supplier names out of the README: ${name}.`);
   }
   for (const binding of bindings) {

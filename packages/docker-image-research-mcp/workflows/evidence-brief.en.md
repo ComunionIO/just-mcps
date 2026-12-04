@@ -1,19 +1,19 @@
-# docker-image-research-mcp: evidence brief
+# Docker Image Research: evidence brief
 
-Write from collected outputs of `search_images`, `list_image_tags`, `get_repository` or supplied records. Do not fetch again merely to write.
+Write from existing outputs of `search_images`, `list_image_tags`, `get_repository` or supplied material. Do not collect again merely to write.
 
-## Deliverable
+## Research scope
 
-An image-reference shortlist with tag evidence, source dates and unresolved checks.
+Research Docker Hub images, tags and available repository metadata. State the user's question, the checks actually performed and the remaining coverage gaps.
 
 ## Contents
 
-1. Research question: Research container-image repositories and available tags before choosing a reference.
-2. Method and coverage: Search image repositories, confirm namespace/repository identity, and inspect tags and repository metadata separately. Keep tag freshness and source metadata distinct from vulnerability or runtime guarantees. State which checks ran and which were skipped.
-3. Evidence table: Namespace / repository | Tag | Available update date | Source metadata | Missing checks.
-4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
-5. The client writes original prose and exports Markdown/CSV only with its file tools.
+1. Identify the question, objects, sources and collection dates.
+2. Organize records using these evidence columns: Namespace / repository | Tag | Available update date | Source metadata | Missing checks.
+3. Align identities and comparison context before linking observations to sources.
+4. Separate hypotheses, counterexamples, missing fields and the specific follow-up evidence needed.
+5. Use the client's model for original writing; export Markdown/CSV only with its file tools.
 
-## Scope
+## Domain scope
 
- Search image metadata, inspect repository details and list tags. No image is pulled, run or scanned; tags and download counts do not establish security or immutable reproducibility.
+Search image metadata, inspect repository details and list tags. No image is pulled, run or scanned; tags and download counts do not establish security or immutable reproducibility.

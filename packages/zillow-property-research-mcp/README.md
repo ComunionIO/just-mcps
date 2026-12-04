@@ -10,18 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Research Zillow property listings and available property details. The server provides 2 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
+Use this MCP to research Zillow property listings and available property details.
 
-Choose location and buy/rent/sold operation, apply supported filters, and inspect a confirmed property reference. Keep listing status, units, prices and source dates aligned.
-
-A housing-listing comparison with status, price context and missing property facts.
+Designed for property researchers and housing analysts, it supplies evidence your agent can turn into a housing-listing comparison with status, price context and missing property facts.
 
 **Best For / Not For**
-- **Best For:** property researchers and housing analysts.
-- **Best For:** Compare property listing samples in a supplied housing market.
-- **Best For:** Keep rental, for-sale and sold samples separate instead of treating all prices as comparable transactions.
-- **Best For:** analyzing supplied records with sources and missing fields retained.
-- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
+
+- **Best For:** Search properties to select listings within the intended housing market.
+- **Best For:** Get property to verify an exact property rather than conflating similar addresses.
+- **Best For:** comparing collected records with their object, time and field-coverage context.
+- **Best For:** analyzing supplied material without collecting again merely to write a report.
+- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
 
 ## Table of Contents
 
@@ -80,7 +79,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 - **Search properties:** use `search_properties` as an independent operation; inspect its inputs and available fields below.
 - **Get property:** use `get_property` as an independent operation; inspect its inputs and available fields below.
-- **Research method:** Choose location and buy/rent/sold operation, apply supported filters, and inspect a confirmed property reference. Keep listing status, units, prices and source dates aligned.
+- **Comparable evidence:** retain Property reference; Location / operation; Listing status; mark missing fields unknown.
 - **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
 - **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 - **Related capability discovery:** inspect the OpenAny catalog when this domain needs another operation; discovery does not execute or install it.
@@ -103,9 +102,9 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Answer the research question | Compare property listing samples in a supplied housing market. | A housing-listing comparison with status, price context and missing property facts. |
-| Check differences between records | Keep rental, for-sale and sold samples separate instead of treating all prices as comparable transactions. | Property reference  /  Location / operation  /  Listing status  /  Price / units  /  Source date  /  Missing facts |
-| Plan the next verification | Select listings within the intended housing market; Verify an exact property rather than conflating similar addresses | Sourced observations, counterexamples and open checks |
+| Search properties | Choose `search_properties` with the identifiers and inputs required by its current contract. | Sourced evidence to help select listings within the intended housing market. |
+| Get property | Choose `get_property` with the identifiers and inputs required by its current contract. | Sourced evidence to help verify an exact property rather than conflating similar addresses. |
+| Zillow Property brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
 
 ## Tools Reference
 
@@ -132,16 +131,16 @@ Property search uses a region such as city or ZIP; detail reads use a specific l
 
 ## Built-in Workflow Guides
 
-get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
+`get_workflow` returns instructions for your client without calling data tools or a model. Select `language: "en"` for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| research | Compare property listing samples in a supplied housing market. | Choose location and buy/rent/sold operation, apply supported filters, and inspect a confirmed property reference. Keep listing status, units, prices and source dates aligned. |
-| evidence_brief | A housing-listing comparison with status, price context and missing property facts. | Property reference  /  Location / operation  /  Listing status  /  Price / units  /  Source date  /  Missing facts |
+| `research` | Planning zillow property research | A tool/identifier checklist and a scoped collection method. |
+| `evidence_brief` | Reporting from collected zillow property research records | Source attribution, comparison context, missing information and follow-up questions. |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/zillow-property-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
+The [companion Skill](skills/zillow-property-research/SKILL.md) contains the same bilingual guides. Install it only if your client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
@@ -149,21 +148,21 @@ The [companion Skill](skills/zillow-property-research/SKILL.md) contains the sam
 
 **How the Agent Executes:**
 
-1. Load research, establish identifiers, scope and budget, and select the needed tools: `search_properties`, `get_property`.
-2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+1. Load `research`, establish identifiers, scope and budget, and select the needed tools: `search_properties`, `get_property`.
+2. Inspect `get_tool_info` for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
 3. Choose location and buy/rent/sold operation, apply supported filters, and inspect a confirmed property reference. Keep listing status, units, prices and source dates aligned.
 4. Retain evidence using these columns: Property reference | Location / operation | Listing status | Price / units | Source date | Missing facts. Mark absent fields unknown.
-5. Load evidence_brief and produce the deliverable: A housing-listing comparison with status, price context and missing property facts. Export Markdown/CSV only when the client has file tools.
+5. Load `evidence_brief`, write evidence-linked findings and open questions, and export Markdown/CSV only when client file tools are available.
 
 ## FAQ
 
-### What research question does this package support?
+### Which inputs should I confirm before starting?
 
-Compare property listing samples in a supplied housing market. Choose location and buy/rent/sold operation, apply supported filters, and inspect a confirmed property reference. Keep listing status, units, prices and source dates aligned.
+`search_properties` requires `location`; `get_property` requires `url`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
 
-### What evidence should I retain?
+### How should I compare the returned records?
 
-Property reference | Location / operation | Listing status | Price / units | Source date | Missing facts. A housing-listing comparison with status, price context and missing property facts.
+Align Property reference; Location / operation; Listing status before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
 
 ### What are the domain-specific scope limits?
 
@@ -171,15 +170,15 @@ Property search uses a region such as city or ZIP; detail reads use a specific l
 
 ### How much does this MCP cost?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
 
 ### Do I need a platform account or browser cookies?
 
-Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
 ### Which clients work, and what can I try without a key?
 
-Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
+Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
 ### Can I treat missing fields as zero or infer complete coverage?
 
@@ -187,7 +186,7 @@ No. Preserve object identity, source, filters and sample scope. Mark missing val
 
 ### Who writes the report and exports files?
 
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
 
 ### What should I do after a timeout or uncertain result?
 

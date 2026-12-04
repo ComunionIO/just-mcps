@@ -10,18 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Research business-for-sale listings and available marketplace details. The server provides 2 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
+Use this MCP to research business-for-sale listings and available marketplace details.
 
-Search available business listings, confirm listing identity, and inspect chosen detail records. Attribute financial and operating claims to their sources.
-
-A listing comparison with seller claims and due-diligence questions.
+Designed for business-acquisition researchers, it supplies evidence your agent can turn into a listing comparison with seller claims and due-diligence questions.
 
 **Best For / Not For**
-- **Best For:** business-acquisition researchers.
-- **Best For:** Build a research shortlist from business-acquisition listings.
-- **Best For:** Separate seller-reported metrics from verified financial records.
-- **Best For:** analyzing supplied records with sources and missing fields retained.
-- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
+
+- **Best For:** Search businesses to find candidates within the supplied search scope.
+- **Best For:** Get acquisition listing to inspect a specific listing before evaluating its claims.
+- **Best For:** comparing collected records with their object, time and field-coverage context.
+- **Best For:** analyzing supplied material without collecting again merely to write a report.
+- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
 
 ## Table of Contents
 
@@ -80,7 +79,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 - **Search businesses:** use `search_businesses` as an independent operation; inspect its inputs and available fields below.
 - **Get acquisition listing:** use `get_acquisition_listing` as an independent operation; inspect its inputs and available fields below.
-- **Research method:** Search available business listings, confirm listing identity, and inspect chosen detail records. Attribute financial and operating claims to their sources.
+- **Comparable evidence:** retain Listing ID / URL; Business context; Seller claim; mark missing fields unknown.
 - **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
 - **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 - **Related capability discovery:** inspect the OpenAny catalog when this domain needs another operation; discovery does not execute or install it.
@@ -96,16 +95,16 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 | What You Care About | How We Handle It | Value to You |
 | --- | --- | --- |
-| Search businesses | Use `search_businesses` with  | Find candidates within the supplied search scope |
-| Get acquisition listing | Use `get_acquisition_listing` with  | Inspect a specific listing before evaluating its claims |
+| Search businesses | Use `search_businesses` with | Find candidates within the supplied search scope |
+| Get acquisition listing | Use `get_acquisition_listing` with | Inspect a specific listing before evaluating its claims |
 
 ## What You Can Build & Deliver
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Answer the research question | Build a research shortlist from business-acquisition listings. | A listing comparison with seller claims and due-diligence questions. |
-| Check differences between records | Separate seller-reported metrics from verified financial records. | Listing ID / URL  /  Business context  /  Seller claim  /  Available date  /  Evidence gap  /  Follow-up |
-| Plan the next verification | Find candidates within the supplied search scope; Inspect a specific listing before evaluating its claims | Sourced observations, counterexamples and open checks |
+| Search businesses | Choose `search_businesses` with the identifiers and inputs required by its current contract. | Sourced evidence to help find candidates within the supplied search scope. |
+| Get acquisition listing | Choose `get_acquisition_listing` with the identifiers and inputs required by its current contract. | Sourced evidence to help inspect a specific listing before evaluating its claims. |
+| Startup Acquisition brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
 
 ## Tools Reference
 
@@ -115,7 +114,7 @@ The server exposes **5 tools**: 2 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `search_businesses` | `age_max` (number, optional); `age_min` (number, optional); `category` (string, optional); `industry` (string, optional); `managed_by` (string, optional); `monthly_downloads_min` (number, optional); `monthly_page_views_min` (number, optional); `monthly_profit_max` (number, optional); `monthly_profit_min` (number, optional); `monthly_revenue_max` (number, optional); `monthly_revenue_min` (number, optional); `monthly_uniques_min` (number, optional); `output` (string, optional; json); `page` (integer, optional); `price_max` (number, optional); `price_min` (number, optional); `profit_multiple_max` (number, optional); `profit_multiple_min` (number, optional); `query` (string, optional); `revenue_multiple_max` (number, optional); `revenue_multiple_min` (number, optional); `sale_method` (string, optional); `sort` (string, optional; relevance, newest, lowest_price, highest_price, most_profitable, most_active, ending_soonest); `status` (string, optional) | Search businesses | `id`, `title`, `url`, `price`, `currency`; fields and completeness are provider-dependent. |
+| `search_businesses` | `age_max` (number, optional); `age_min` (number, optional); `category` (string, optional); `industry` (string, optional); `managed_by` (string, optional); `monthly_downloads_min` (number, optional); `monthly_page_views_min` (number, optional); `monthly_profit_max` (number, optional); `monthly_profit_min` (number, optional); `monthly_revenue_max` (number, optional); `monthly_revenue_min` (number, optional); `monthly_uniques_min` (number, optional); `output` (string, optional; json); `page` (integer, optional); `price_max` (number, optional); `price_min` (number, optional); `profit_multiple_max` (number, optional); `profit_multiple_min` (number, optional); `query` (string, optional); `revenue_multiple_max` (number, optional); `revenue_multiple_min` (number, optional); `sale_method` (string, optional); `sort` (string, optional; relevance, newest, `lowest_price`, `highest_price`, `most_profitable`, `most_active`, `ending_soonest`); `status` (string, optional) | Search businesses | `id`, `title`, `url`, `price`, `currency`; fields and completeness are provider-dependent. |
 | `get_acquisition_listing` | `id` (string, optional); `latest` (boolean, optional); `output` (string, optional; json); `url` (string, optional) | Get acquisition listing | `id`, `title`, `url`, `asking_price`; fields and completeness are provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
@@ -132,16 +131,16 @@ Research website and company-for-sale listings. Separate asking price, reported 
 
 ## Built-in Workflow Guides
 
-get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
+`get_workflow` returns instructions for your client without calling data tools or a model. Select `language: "en"` for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| research | Build a research shortlist from business-acquisition listings. | Search available business listings, confirm listing identity, and inspect chosen detail records. Attribute financial and operating claims to their sources. |
-| evidence_brief | A listing comparison with seller claims and due-diligence questions. | Listing ID / URL  /  Business context  /  Seller claim  /  Available date  /  Evidence gap  /  Follow-up |
+| `research` | Planning startup acquisition research | A tool/identifier checklist and a scoped collection method. |
+| `evidence_brief` | Reporting from collected startup acquisition research records | Source attribution, comparison context, missing information and follow-up questions. |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/startup-acquisition-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
+The [companion Skill](skills/startup-acquisition-research/SKILL.md) contains the same bilingual guides. Install it only if your client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
@@ -149,21 +148,21 @@ The [companion Skill](skills/startup-acquisition-research/SKILL.md) contains the
 
 **How the Agent Executes:**
 
-1. Load research, establish identifiers, scope and budget, and select the needed tools: `search_businesses`, `get_acquisition_listing`.
-2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+1. Load `research`, establish identifiers, scope and budget, and select the needed tools: `search_businesses`, `get_acquisition_listing`.
+2. Inspect `get_tool_info` for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
 3. Search available business listings, confirm listing identity, and inspect chosen detail records. Attribute financial and operating claims to their sources.
 4. Retain evidence using these columns: Listing ID / URL | Business context | Seller claim | Available date | Evidence gap | Follow-up. Mark absent fields unknown.
-5. Load evidence_brief and produce the deliverable: A listing comparison with seller claims and due-diligence questions. Export Markdown/CSV only when the client has file tools.
+5. Load `evidence_brief`, write evidence-linked findings and open questions, and export Markdown/CSV only when client file tools are available.
 
 ## FAQ
 
-### What research question does this package support?
+### Which inputs should I confirm before starting?
 
-Build a research shortlist from business-acquisition listings. Search available business listings, confirm listing identity, and inspect chosen detail records. Attribute financial and operating claims to their sources.
+`search_businesses` requires a deliberate choice of the supported inputs; `get_acquisition_listing` requires a deliberate choice of the supported inputs. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
 
-### What evidence should I retain?
+### How should I compare the returned records?
 
-Listing ID / URL | Business context | Seller claim | Available date | Evidence gap | Follow-up. A listing comparison with seller claims and due-diligence questions.
+Align Listing ID / URL; Business context; Seller claim before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
 
 ### What are the domain-specific scope limits?
 
@@ -171,15 +170,15 @@ Research website and company-for-sale listings. Separate asking price, reported 
 
 ### How much does this MCP cost?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
 
 ### Do I need a platform account or browser cookies?
 
-Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
 ### Which clients work, and what can I try without a key?
 
-Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
+Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
 ### Can I treat missing fields as zero or infer complete coverage?
 
@@ -187,7 +186,7 @@ No. Preserve object identity, source, filters and sample scope. Mark missing val
 
 ### Who writes the report and exports files?
 
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
 
 ### What should I do after a timeout or uncertain result?
 

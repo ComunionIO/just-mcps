@@ -1,17 +1,17 @@
-# tiktok-content-research-mcp: domain research
+# TikTok Content Research: research guide
 
 ## Task
 
-Research international TikTok video angles and audience questions for a topic.
+Search international TikTok videos and read available video-comment samples for content research. Select the tools and scope needed for the user's actual question.
 
 ## Method
 
 Search the topic with the supported region and ordering, verify returned video IDs, and read comments only for selected videos. Keep search and comment samples distinct from TikTok Shop data.
 
-1. Establish supplied identifiers, market/time context, required evidence and budget. Relevant tools: `get_video_comments`, `search_videos`; not every task needs all of them.
-2. Inspect get_tool_info for current inputs, nested shapes and pricing. Use confirmed or actually returned identifiers rather than matching names by assumption.
-3. Execute only needed, authorized requests. Continue only with a real cursor accepted by that same tool. Reuse supplied materials without fresh calls when sufficient.
-4. Align object, units and filters before interpretation. Mark absent values unknown and separate source records from client inferences.
+1. Establish identifiers, comparison context, sample scope and budget. Available tools: `get_video_comments`, `search_videos`; not every question needs all of them.
+2. Use `get_tool_info` for current parameters, nested inputs and prices. Choose follow-up steps from actual records or user-confirmed identifiers.
+3. Execute only needed, authorized requests. Continue with an original-query cursor only when that tool accepts it.
+4. Check object identity, units and timing; retain source records, unknown fields and analysis separately.
 
 ## Evidence columns
 
@@ -19,12 +19,12 @@ Video ID / source | Region / ordering | Sample date | Viewer question | Content 
 
 ## Deliverable
 
-A topic reference board with sourced video examples, viewer questions and original-content hypotheses.
+Your agent can prepare a topic reference board with sourced video examples, viewer questions and original-content hypotheses.
 
 ## Stop conditions
 
-Stop on missing required input, mismatched identity, unaffordable cost or uncertain execution/billing. Preserve the original request ID; do not retry to conceal an empty sample.
+Stop on missing required inputs, mismatched identity, unaffordable cost or uncertain execution/billing. Preserve the original request ID rather than replaying an empty or uncertain result.
 
 ## Domain scope
 
- These tools target international TikTok, with keyword search and video-comment samples only. Video IDs must be verified from actual results. No Shop sales data, transcripts, creator demographics or publishing are included.
+These tools target international TikTok, with keyword search and video-comment samples only. Video IDs must be verified from actual results. No Shop sales data, transcripts, creator demographics or publishing are included.

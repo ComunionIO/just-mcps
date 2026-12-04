@@ -1,19 +1,19 @@
-# university-directory-research-mcp: evidence brief
+# University Directory Research: evidence brief
 
-Write from collected outputs of `search_universities`, `get_rankings` or supplied records. Do not fetch again merely to write.
+Write from existing outputs of `search_universities`, `get_rankings` or supplied material. Do not collect again merely to write.
 
-## Deliverable
+## Research scope
 
-An institution shortlist with verified references and ranking context.
+Research university directory records and available ranking information. State the user's question, the checks actually performed and the remaining coverage gaps.
 
 ## Contents
 
-1. Research question: Compare university directory and ranking records for a supplied country or institution.
-2. Method and coverage: Search institutions with supported name/country criteria and inspect rankings separately. Confirm namesakes, ranking year and source methodology before comparison. State which checks ran and which were skipped.
-3. Evidence table: Institution / country | Domain / webpage | Ranking source / year | Method context | Identity gap.
-4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
-5. The client writes original prose and exports Markdown/CSV only with its file tools.
+1. Identify the question, objects, sources and collection dates.
+2. Organize records using these evidence columns: Institution / country | Domain / webpage | Ranking source / year | Method context | Identity gap.
+3. Align identities and comparison context before linking observations to sources.
+4. Separate hypotheses, counterexamples, missing fields and the specific follow-up evidence needed.
+5. Use the client's model for original writing; export Markdown/CSV only with its file tools.
 
-## Scope
+## Domain scope
 
- University directory records and ranking tables are separate data sets. Preserve ranking edition, subject, location and methodology context; a ranking is not accreditation, admission probability or a universal quality measure.
+University directory records and ranking tables are separate data sets. Preserve ranking edition, subject, location and methodology context; a ranking is not accreditation, admission probability or a universal quality measure.

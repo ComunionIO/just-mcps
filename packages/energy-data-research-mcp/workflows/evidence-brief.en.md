@@ -1,19 +1,19 @@
-# energy-data-research-mcp: evidence brief
+# Energy Data Research: evidence brief
 
-Write from collected outputs of `get_electricity_prices`, `get_demand`, `get_carbon_intensity` or supplied records. Do not fetch again merely to write.
+Write from existing outputs of `get_electricity_prices`, `get_demand`, `get_carbon_intensity` or supplied material. Do not collect again merely to write.
 
-## Deliverable
+## Research scope
 
-A region- and unit-aware energy brief.
+Research regional electricity demand, day-ahead prices and carbon-intensity data. State the user's question, the checks actually performed and the remaining coverage gaps.
 
 ## Contents
 
-1. Research question: Compare electricity-price, demand and carbon-intensity observations in their own regions.
-2. Method and coverage: Select the bidding zone, country or regional context accepted by each tool. Preserve units, settlement interval, timezone and forecast/actual status rather than combining unlike series. State which checks ran and which were skipped.
-3. Evidence table: Series / region | Forecast or actual | Timezone / interval | Unit | Value | Source date.
-4. Link observations to records; label hypotheses, counterexamples, missing fields and follow-up verification separately.
-5. The client writes original prose and exports Markdown/CSV only with its file tools.
+1. Identify the question, objects, sources and collection dates.
+2. Organize records using these evidence columns: Series / region | Forecast or actual | Timezone / interval | Unit | Value | Source date.
+3. Align identities and comparison context before linking observations to sources.
+4. Separate hypotheses, counterexamples, missing fields and the specific follow-up evidence needed.
+5. Use the client's model for original writing; export Markdown/CSV only with its file tools.
 
-## Scope
+## Domain scope
 
- Electricity prices, demand and Great Britain carbon intensity are different series. Preserve bidding zone/country/region, units, settlement interval, forecast/actual status and timezone; do not compare unlike units or imply full-grid live coverage.
+Electricity prices, demand and Great Britain carbon intensity are different series. Preserve bidding zone/country/region, units, settlement interval, forecast/actual status and timezone; do not compare unlike units or imply full-grid live coverage.

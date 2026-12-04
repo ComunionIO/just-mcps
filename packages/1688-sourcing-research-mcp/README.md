@@ -10,18 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Research 1688 products, factory search results and product details for sourcing briefs. The server provides 3 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
+Research 1688 wholesale products, factory leads and product details through three independent tools. Product search supports MOQ and price conditions; factory search has its own sorting options. This MCP is designed for sourcing teams comparing a category or checking known items.
 
-Search products with supported MOQ and price controls, search factories separately with their own sort options, and inspect details using confirmed item IDs. Keep quantity tiers, variants and currency with the observed offer.
-
-A sourcing shortlist with product references, factory leads and questions for supplier verification.
+Your agent can build a sourcing shortlist that preserves variants, quantity conditions, currency and supplier-verification questions.
 
 **Best For / Not For**
-- **Best For:** sourcing teams and independent merchants.
-- **Best For:** Build a 1688 shortlist for wholesale coffee accessories and factory leads.
-- **Best For:** Compare the selected item IDs' variants and price conditions; distinguish factory leads from certified suppliers.
-- **Best For:** analyzing supplied records with sources and missing fields retained.
-- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
+
+- **Best For:** Shortlisting wholesale products under specified MOQ and price conditions.
+- **Best For:** Finding factory leads separately from product listings.
+- **Best For:** Checking the variants and terms of confirmed item IDs.
+- **Best For:** analyzing supplied material without collecting again merely to write a report.
+- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
 
 ## Table of Contents
 
@@ -81,14 +80,14 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 - **Search 1688 products:** use `search_products` as an independent operation; inspect its inputs and available fields below.
 - **Search 1688 factory listings:** use `search_factories` as an independent operation; inspect its inputs and available fields below.
 - **Read 1688 product details:** use `get_product` as an independent operation; inspect its inputs and available fields below.
-- **Research method:** Search products with supported MOQ and price controls, search factories separately with their own sort options, and inspect details using confirmed item IDs. Keep quantity tiers, variants and currency with the observed offer.
+- **Comparable evidence:** retain Item ID / factory source; Variant; Quantity / MOQ; mark missing fields unknown.
 - **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
 - **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 
 ## Example Prompts
 
 - "Build a 1688 shortlist for wholesale coffee accessories and factory leads."
-- "Search coffee accessory products using my MOQ and price range; separately rank factory leads with repurchase_rate."
+- "Search coffee accessory products using my MOQ and price range; separately rank factory leads with `repurchase_rate`."
 - "Compare the selected item IDs' variants and price conditions; distinguish factory leads from certified suppliers."
 - "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
 
@@ -104,9 +103,9 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Answer the research question | Build a 1688 shortlist for wholesale coffee accessories and factory leads. | A sourcing shortlist with product references, factory leads and questions for supplier verification. |
-| Check differences between records | Compare the selected item IDs' variants and price conditions; distinguish factory leads from certified suppliers. | Item ID / factory source  /  Variant  /  Quantity / MOQ  /  Price / currency  /  Collection date  /  Verification question |
-| Plan the next verification | Narrow product candidates using procurement conditions; Separate factory discovery from product price sorting; Compare the actual item and variant before contacting a supplier | Sourced observations, counterexamples and open checks |
+| Product shortlist | Use `search_products` with the supported MOQ and price filters | Product references with selection criteria and price context |
+| Factory-lead comparison | Search factories separately; inspect their supported sorting | Factory references and questions for qualification checks |
+| Supplier follow-up brief | Read selected item details and retain quantity/variant conditions | Specification gaps and terms to confirm before procurement |
 
 ## Tools Reference
 
@@ -116,8 +115,8 @@ The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `search_products` | `query` (string, required); `page` (integer, optional); `page_size` (integer, optional); `moq` (integer, optional); `sort` (string, optional; default, sales, price_up, price_down); `min_price` (string, optional); `max_price` (string, optional) | Search 1688 products | `item_id`, `price`, `title`; provider-dependent. |
-| `search_factories` | `query` (string, required); `page` (integer, optional); `page_size` (integer, optional); `sort` (string, optional; default, repurchase_rate) | Search 1688 factory listings | `company_name`, `location`, `user_id`; provider-dependent. |
+| `search_products` | `query` (string, required); `page` (integer, optional); `page_size` (integer, optional); `moq` (integer, optional); `sort` (string, optional; default, sales, `price_up`, `price_down`); `min_price` (string, optional); `max_price` (string, optional) | Search 1688 products | `item_id`, `price`, `title`; provider-dependent. |
+| `search_factories` | `query` (string, required); `page` (integer, optional); `page_size` (integer, optional); `sort` (string, optional; default, `repurchase_rate`) | Search 1688 factory listings | `company_name`, `location`, `user_id`; provider-dependent. |
 | `get_product` | `item_id` (string, required); `language` (string, optional; en, zh, ru, th, pt, es, tr, vi, ja, ko) | Read 1688 product details | `created_at`, `currency`, `item_id`, `title`; provider-dependent. |
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
@@ -134,38 +133,38 @@ Factory search results are sourcing leads, not certified suppliers. Compare quan
 
 ## Built-in Workflow Guides
 
-get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
+`get_workflow` returns instructions for your client without calling data tools or a model. Select `language: "en"` for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| research | Build a 1688 shortlist for wholesale coffee accessories and factory leads. | Search products with supported MOQ and price controls, search factories separately with their own sort options, and inspect details using confirmed item IDs. Keep quantity tiers, variants and currency with the observed offer. |
-| evidence_brief | A sourcing shortlist with product references, factory leads and questions for supplier verification. | Item ID / factory source  /  Variant  /  Quantity / MOQ  /  Price / currency  /  Collection date  /  Verification question |
+| `research` | Planning 1688 sourcing research | A tool/identifier checklist and a scoped collection method. |
+| `evidence_brief` | Reporting from collected 1688 sourcing research records | Source attribution, comparison context, missing information and follow-up questions. |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/1688-sourcing-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
+The [companion Skill](skills/1688-sourcing-research/SKILL.md) contains the same bilingual guides. Install it only if your client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
-**Prompt:** "Search coffee accessory products using my MOQ and price range; separately rank factory leads with repurchase_rate."
+**Prompt:** "Search coffee accessory products using my MOQ and price range; separately rank factory leads with `repurchase_rate`."
 
 **How the Agent Executes:**
 
-1. Load research, establish identifiers, scope and budget, and select the needed tools: `search_products`, `search_factories`, `get_product`.
-2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+1. Load `research`, establish identifiers, scope and budget, and select the needed tools: `search_products`, `search_factories`, `get_product`.
+2. Inspect `get_tool_info` for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
 3. Search products with supported MOQ and price controls, search factories separately with their own sort options, and inspect details using confirmed item IDs. Keep quantity tiers, variants and currency with the observed offer.
 4. Retain evidence using these columns: Item ID / factory source | Variant | Quantity / MOQ | Price / currency | Collection date | Verification question. Mark absent fields unknown.
-5. Load evidence_brief and produce the deliverable: A sourcing shortlist with product references, factory leads and questions for supplier verification. Export Markdown/CSV only when the client has file tools.
+5. Load `evidence_brief`, write evidence-linked findings and open questions, and export Markdown/CSV only when client file tools are available.
 
 ## FAQ
 
-### What research question does this package support?
+### Can I use the same filters for products and factories?
 
-Build a 1688 shortlist for wholesale coffee accessories and factory leads. Search products with supported MOQ and price controls, search factories separately with their own sort options, and inspect details using confirmed item IDs. Keep quantity tiers, variants and currency with the observed offer.
+No. Product search exposes `moq`, `min_price` and `max_price`, with its own sorting values. Factory search separately supports `sort=repurchase_rate`. Inspect each tool rather than moving filters between them.
 
-### What evidence should I retain?
+### Does a factory search match certify a supplier?
 
-Item ID / factory source | Variant | Quantity / MOQ | Price / currency | Collection date | Verification question. A sourcing shortlist with product references, factory leads and questions for supplier verification.
+No. A match is a sourcing lead. Confirm qualifications, packaging, quantities and commercial terms separately before a purchasing decision.
 
 ### What are the domain-specific scope limits?
 
@@ -173,15 +172,15 @@ Factory search results are sourcing leads, not certified suppliers. Compare quan
 
 ### How much does this MCP cost?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
 
 ### Do I need a platform account or browser cookies?
 
-Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
 ### Which clients work, and what can I try without a key?
 
-Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
+Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
 ### Can I treat missing fields as zero or infer complete coverage?
 
@@ -189,7 +188,7 @@ No. Preserve object identity, source, filters and sample scope. Mark missing val
 
 ### Who writes the report and exports files?
 
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
 
 ### What should I do after a timeout or uncertain result?
 

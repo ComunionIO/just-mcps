@@ -10,18 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Research economic series, observations and vintage metadata with date and unit context. The server provides 3 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
+Use this MCP to research economic series, observations and vintage metadata with date and unit context.
 
-Discover the actual series ID, pass format=json, then inspect observations and vintage dates independently. Align units, frequency and seasonal adjustment before comparing values or discussing revisions.
-
-A series evidence table with observation, release/vintage context and revision questions.
+Designed for economic-data researchers and policy analysts, it supplies evidence your agent can turn into a series evidence table with observation, release/vintage context and revision questions.
 
 **Best For / Not For**
-- **Best For:** economic-data researchers and policy analysts.
-- **Best For:** Research an economic series and distinguish its observations from later revisions.
-- **Best For:** Compare available vintage dates with observation dates; do not call a revision an economic change without checking the measurement context.
-- **Best For:** analyzing supplied records with sources and missing fields retained.
-- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
+
+- **Best For:** Search economic time series to choose a series with the intended statistical meaning.
+- **Best For:** Read economic series observations to read values within explicit measurement context.
+- **Best For:** Read economic series vintage dates to keep revisions separate from the dates being measured.
+- **Best For:** analyzing supplied material without collecting again merely to write a report.
+- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
 
 ## Table of Contents
 
@@ -81,7 +80,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 - **Search economic time series:** use `search_series` as an independent operation; inspect its inputs and available fields below.
 - **Read economic series observations:** use `get_observations` as an independent operation; inspect its inputs and available fields below.
 - **Read economic series vintage dates:** use `get_vintage_dates` as an independent operation; inspect its inputs and available fields below.
-- **Research method:** Discover the actual series ID, pass format=json, then inspect observations and vintage dates independently. Align units, frequency and seasonal adjustment before comparing values or discussing revisions.
+- **Comparable evidence:** retain Series ID; Units / frequency / adjustment; Observation date; mark missing fields unknown.
 - **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
 - **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 
@@ -104,9 +103,9 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Answer the research question | Research an economic series and distinguish its observations from later revisions. | A series evidence table with observation, release/vintage context and revision questions. |
-| Check differences between records | Compare available vintage dates with observation dates; do not call a revision an economic change without checking the measurement context. | Series ID  /  Units / frequency / adjustment  /  Observation date  /  Vintage date  /  Value  /  Revision context |
-| Plan the next verification | Choose a series with the intended statistical meaning; Read values within explicit measurement context; Keep revisions separate from the dates being measured | Sourced observations, counterexamples and open checks |
+| Search economic time series | Choose `search_series` with the identifiers and inputs required by its current contract. | Sourced evidence to help choose a series with the intended statistical meaning. |
+| Read economic series observations | Choose `get_observations` with the identifiers and inputs required by its current contract. | Sourced evidence to help read values within explicit measurement context. |
+| Macroeconomic brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
 
 ## Tools Reference
 
@@ -116,7 +115,7 @@ The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `search_series` | `query` (string, required); `format` (string, required; json); `limit` (integer, optional); `offset` (integer, optional); `order_by` (string, optional; search_rank, series_id, title, units, frequency, seasonal_adjustment, realtime_start, realtime_end, last_updated, observation_start, observation_end, popularity, group_popularity); `sort_order` (string, optional; asc, desc) | Search economic time series | `frequency`, `id`, `last_updated`, `observation_end`, `observation_start`, `realtime_end`, `realtime_start`, `seasonal_adjustment`, `title`, `units`; provider-dependent. |
+| `search_series` | `query` (string, required); `format` (string, required; json); `limit` (integer, optional); `offset` (integer, optional); `order_by` (string, optional; `search_rank`, `series_id`, title, units, frequency, `seasonal_adjustment`, `realtime_start`, `realtime_end`, `last_updated`, `observation_start`, `observation_end`, popularity, `group_popularity`); `sort_order` (string, optional; asc, desc) | Search economic time series | `frequency`, `id`, `last_updated`, `observation_end`, `observation_start`, `realtime_end`, `realtime_start`, `seasonal_adjustment`, `title`, `units`; provider-dependent. |
 | `get_observations` | `series_id` (string, required); `format` (string, required; json); `limit` (integer, optional); `offset` (integer, optional); `observation_start` (string, optional); `observation_end` (string, optional); `units` (string, optional; lin, chg, ch1, pch, pc1, pca, cch, cca, log); `frequency` (string, optional; d, w, bw, m, q, sa, a, wef, weth, wew, wetu, wem, wesu, wesa, bwew, bwem); `vintage_dates` (string, optional) | Read economic series observations | `date`, `realtime_end`, `realtime_start`, `value`; provider-dependent. |
 | `get_vintage_dates` | `series_id` (string, required); `format` (string, required; json); `limit` (integer, optional); `offset` (integer, optional); `sort_order` (string, optional; asc, desc) | Read economic series vintage dates | `vintage_dates`, `realtime_start`, `realtime_end`; provider-dependent. |
 
@@ -134,16 +133,16 @@ Pass format="json" explicitly. Distinguish observation dates, publication dates 
 
 ## Built-in Workflow Guides
 
-get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
+`get_workflow` returns instructions for your client without calling data tools or a model. Select `language: "en"` for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| research | Research an economic series and distinguish its observations from later revisions. | Discover the actual series ID, pass format=json, then inspect observations and vintage dates independently. Align units, frequency and seasonal adjustment before comparing values or discussing revisions. |
-| evidence_brief | A series evidence table with observation, release/vintage context and revision questions. | Series ID  /  Units / frequency / adjustment  /  Observation date  /  Vintage date  /  Value  /  Revision context |
+| `research` | Planning macroeconomic research | A tool/identifier checklist and a scoped collection method. |
+| `evidence_brief` | Reporting from collected macroeconomic research records | Source attribution, comparison context, missing information and follow-up questions. |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/macro-economic-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
+The [companion Skill](skills/macro-economic-research/SKILL.md) contains the same bilingual guides. Install it only if your client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
@@ -151,21 +150,21 @@ The [companion Skill](skills/macro-economic-research/SKILL.md) contains the same
 
 **How the Agent Executes:**
 
-1. Load research, establish identifiers, scope and budget, and select the needed tools: `search_series`, `get_observations`, `get_vintage_dates`.
-2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
-3. Discover the actual series ID, pass format=json, then inspect observations and vintage dates independently. Align units, frequency and seasonal adjustment before comparing values or discussing revisions.
+1. Load `research`, establish identifiers, scope and budget, and select the needed tools: `search_series`, `get_observations`, `get_vintage_dates`.
+2. Inspect `get_tool_info` for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+3. Discover the actual series ID, pass `format=json`, then inspect observations and vintage dates independently. Align units, frequency and seasonal adjustment before comparing values or discussing revisions.
 4. Retain evidence using these columns: Series ID | Units / frequency / adjustment | Observation date | Vintage date | Value | Revision context. Mark absent fields unknown.
-5. Load evidence_brief and produce the deliverable: A series evidence table with observation, release/vintage context and revision questions. Export Markdown/CSV only when the client has file tools.
+5. Load `evidence_brief`, write evidence-linked findings and open questions, and export Markdown/CSV only when client file tools are available.
 
 ## FAQ
 
-### What research question does this package support?
+### Which inputs should I confirm before starting?
 
-Research an economic series and distinguish its observations from later revisions. Discover the actual series ID, pass format=json, then inspect observations and vintage dates independently. Align units, frequency and seasonal adjustment before comparing values or discussing revisions.
+`search_series` requires `format`, `query`; `get_observations` requires `format`, `series_id`; `get_vintage_dates` requires `format`, `series_id`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
 
-### What evidence should I retain?
+### How should I compare the returned records?
 
-Series ID | Units / frequency / adjustment | Observation date | Vintage date | Value | Revision context. A series evidence table with observation, release/vintage context and revision questions.
+Align Series ID; Units / frequency / adjustment; Observation date before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
 
 ### What are the domain-specific scope limits?
 
@@ -173,15 +172,15 @@ Pass format="json" explicitly. Distinguish observation dates, publication dates 
 
 ### How much does this MCP cost?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
 
 ### Do I need a platform account or browser cookies?
 
-Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
 ### Which clients work, and what can I try without a key?
 
-Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
+Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
 ### Can I treat missing fields as zero or infer complete coverage?
 
@@ -189,7 +188,7 @@ No. Preserve object identity, source, filters and sample scope. Mark missing val
 
 ### Who writes the report and exports files?
 
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
 
 ### What should I do after a timeout or uncertain result?
 

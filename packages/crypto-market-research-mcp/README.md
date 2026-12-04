@@ -10,18 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Research cryptocurrency market metadata and available historical observations. The server provides 3 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
+Use this MCP to research cryptocurrency market metadata and available historical observations.
 
-Confirm coin IDs, select vs_currency and the requested chart period, then keep market lists, asset metadata and chart observations separate. Retain collection time and quote-currency units.
-
-An asset comparison with identifiers, quote currency, historical scope and missing values.
+Designed for digital-asset data researchers, it supplies evidence your agent can turn into an asset comparison with identifiers, quote currency, historical scope and missing values.
 
 **Best For / Not For**
-- **Best For:** digital-asset data researchers.
-- **Best For:** Compare market observations for identified crypto assets in one quote currency.
-- **Best For:** Separate symbol ambiguity from verified asset identity and do not interpret a market snapshot as trade execution advice.
-- **Best For:** analyzing supplied records with sources and missing fields retained.
-- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
+
+- **Best For:** List coin markets to compare assets in a consistent quote currency.
+- **Best For:** Get coin to resolve asset identity before interpreting a symbol.
+- **Best For:** Get coin chart to keep historical observations in their requested time range.
+- **Best For:** analyzing supplied material without collecting again merely to write a report.
+- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
 
 ## Table of Contents
 
@@ -81,7 +80,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 - **List coin markets:** use `list_coin_markets` as an independent operation; inspect its inputs and available fields below.
 - **Get coin:** use `get_coin` as an independent operation; inspect its inputs and available fields below.
 - **Get coin chart:** use `get_coin_chart` as an independent operation; inspect its inputs and available fields below.
-- **Research method:** Confirm coin IDs, select vs_currency and the requested chart period, then keep market lists, asset metadata and chart observations separate. Retain collection time and quote-currency units.
+- **Comparable evidence:** retain Coin ID; Quote currency; Observation / collection time; mark missing fields unknown.
 - **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
 - **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 
@@ -104,9 +103,9 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Answer the research question | Compare market observations for identified crypto assets in one quote currency. | An asset comparison with identifiers, quote currency, historical scope and missing values. |
-| Check differences between records | Separate symbol ambiguity from verified asset identity and do not interpret a market snapshot as trade execution advice. | Coin ID  /  Quote currency  /  Observation / collection time  /  Market or chart scope  /  Values  /  Missing fields |
-| Plan the next verification | Compare assets in a consistent quote currency; Resolve asset identity before interpreting a symbol; Keep historical observations in their requested time range | Sourced observations, counterexamples and open checks |
+| List coin markets | Choose `list_coin_markets` with the identifiers and inputs required by its current contract. | Sourced evidence to help compare assets in a consistent quote currency. |
+| Get coin | Choose `get_coin` with the identifiers and inputs required by its current contract. | Sourced evidence to help resolve asset identity before interpreting a symbol. |
+| Crypto Market brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
 
 ## Tools Reference
 
@@ -134,16 +133,16 @@ Market lists, coin metadata and chart observations are separate operations. Matc
 
 ## Built-in Workflow Guides
 
-get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
+`get_workflow` returns instructions for your client without calling data tools or a model. Select `language: "en"` for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| research | Compare market observations for identified crypto assets in one quote currency. | Confirm coin IDs, select vs_currency and the requested chart period, then keep market lists, asset metadata and chart observations separate. Retain collection time and quote-currency units. |
-| evidence_brief | An asset comparison with identifiers, quote currency, historical scope and missing values. | Coin ID  /  Quote currency  /  Observation / collection time  /  Market or chart scope  /  Values  /  Missing fields |
+| `research` | Planning crypto market research | A tool/identifier checklist and a scoped collection method. |
+| `evidence_brief` | Reporting from collected crypto market research records | Source attribution, comparison context, missing information and follow-up questions. |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/crypto-market-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
+The [companion Skill](skills/crypto-market-research/SKILL.md) contains the same bilingual guides. Install it only if your client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
@@ -151,21 +150,21 @@ The [companion Skill](skills/crypto-market-research/SKILL.md) contains the same 
 
 **How the Agent Executes:**
 
-1. Load research, establish identifiers, scope and budget, and select the needed tools: `list_coin_markets`, `get_coin`, `get_coin_chart`.
-2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
-3. Confirm coin IDs, select vs_currency and the requested chart period, then keep market lists, asset metadata and chart observations separate. Retain collection time and quote-currency units.
+1. Load `research`, establish identifiers, scope and budget, and select the needed tools: `list_coin_markets`, `get_coin`, `get_coin_chart`.
+2. Inspect `get_tool_info` for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+3. Confirm coin IDs, select `vs_currency` and the requested chart period, then keep market lists, asset metadata and chart observations separate. Retain collection time and quote-currency units.
 4. Retain evidence using these columns: Coin ID | Quote currency | Observation / collection time | Market or chart scope | Values | Missing fields. Mark absent fields unknown.
-5. Load evidence_brief and produce the deliverable: An asset comparison with identifiers, quote currency, historical scope and missing values. Export Markdown/CSV only when the client has file tools.
+5. Load `evidence_brief`, write evidence-linked findings and open questions, and export Markdown/CSV only when client file tools are available.
 
 ## FAQ
 
-### What research question does this package support?
+### Which inputs should I confirm before starting?
 
-Compare market observations for identified crypto assets in one quote currency. Confirm coin IDs, select vs_currency and the requested chart period, then keep market lists, asset metadata and chart observations separate. Retain collection time and quote-currency units.
+`list_coin_markets` requires `vs_currency`; `get_coin` requires `id`; `get_coin_chart` requires `id`, `vs_currency`, `days`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
 
-### What evidence should I retain?
+### How should I compare the returned records?
 
-Coin ID | Quote currency | Observation / collection time | Market or chart scope | Values | Missing fields. An asset comparison with identifiers, quote currency, historical scope and missing values.
+Align Coin ID; Quote currency; Observation / collection time before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
 
 ### What are the domain-specific scope limits?
 
@@ -173,15 +172,15 @@ Market lists, coin metadata and chart observations are separate operations. Matc
 
 ### How much does this MCP cost?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
 
 ### Do I need a platform account or browser cookies?
 
-Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
 ### Which clients work, and what can I try without a key?
 
-Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
+Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
 ### Can I treat missing fields as zero or infer complete coverage?
 
@@ -189,7 +188,7 @@ No. Preserve object identity, source, filters and sample scope. Mark missing val
 
 ### Who writes the report and exports files?
 
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
 
 ### What should I do after a timeout or uncertain result?
 

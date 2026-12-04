@@ -10,18 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Research ImportYeti company and shipment-related data for sourcing briefs. The server provides 2 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
+Use this MCP to research ImportYeti company and shipment-related data for sourcing briefs.
 
-Search companies or suppliers by the exposed name/address mode, confirm the returned identity, and inspect supplier details only with a real supplier slug. Treat customs-derived relationships as dated observations.
-
-A trade-entity shortlist with relationship evidence and verification questions.
+Designed for sourcing analysts and trade researchers, it supplies evidence your agent can turn into a trade-entity shortlist with relationship evidence and verification questions.
 
 **Best For / Not For**
-- **Best For:** sourcing analysts and trade researchers.
-- **Best For:** Find import-company or supplier leads for a specified product category.
-- **Best For:** Compare similarly named trade entities using their addresses and source records; mark uncertain matches.
-- **Best For:** analyzing supplied records with sources and missing fields retained.
-- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
+
+- **Best For:** Search import companies or suppliers to discover trade leads without assuming an exact name match.
+- **Best For:** Read a known supplier profile to inspect a confirmed supplier rather than guessing a slug.
+- **Best For:** comparing collected records with their object, time and field-coverage context.
+- **Best For:** analyzing supplied material without collecting again merely to write a report.
+- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
 
 ## Table of Contents
 
@@ -80,7 +79,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 - **Search import companies or suppliers:** use `search_trade_entities` as an independent operation; inspect its inputs and available fields below.
 - **Read a known supplier profile:** use `get_supplier` as an independent operation; inspect its inputs and available fields below.
-- **Research method:** Search companies or suppliers by the exposed name/address mode, confirm the returned identity, and inspect supplier details only with a real supplier slug. Treat customs-derived relationships as dated observations.
+- **Comparable evidence:** retain Entity / supplier slug; Address; Source; mark missing fields unknown.
 - **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
 - **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 - **Related capability discovery:** inspect the OpenAny catalog when this domain needs another operation; discovery does not execute or install it.
@@ -103,9 +102,9 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Answer the research question | Find import-company or supplier leads for a specified product category. | A trade-entity shortlist with relationship evidence and verification questions. |
-| Check differences between records | Compare similarly named trade entities using their addresses and source records; mark uncertain matches. | Entity / supplier slug  /  Address  /  Source  /  Relationship date  /  Observation  /  Verification question |
-| Plan the next verification | Discover trade leads without assuming an exact name match; Inspect a confirmed supplier rather than guessing a slug | Sourced observations, counterexamples and open checks |
+| Search import companies or suppliers | Choose `search_trade_entities` with the identifiers and inputs required by its current contract. | Sourced evidence to help discover trade leads without assuming an exact name match. |
+| Read a known supplier profile | Choose `get_supplier` with the identifiers and inputs required by its current contract. | Sourced evidence to help inspect a confirmed supplier rather than guessing a slug. |
+| Import Supply Chain brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
 
 ## Tools Reference
 
@@ -132,16 +131,16 @@ Search companies or suppliers; supplier details require a supplier slug. Customs
 
 ## Built-in Workflow Guides
 
-get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
+`get_workflow` returns instructions for your client without calling data tools or a model. Select `language: "en"` for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| research | Find import-company or supplier leads for a specified product category. | Search companies or suppliers by the exposed name/address mode, confirm the returned identity, and inspect supplier details only with a real supplier slug. Treat customs-derived relationships as dated observations. |
-| evidence_brief | A trade-entity shortlist with relationship evidence and verification questions. | Entity / supplier slug  /  Address  /  Source  /  Relationship date  /  Observation  /  Verification question |
+| `research` | Planning import supply chain research | A tool/identifier checklist and a scoped collection method. |
+| `evidence_brief` | Reporting from collected import supply chain research records | Source attribution, comparison context, missing information and follow-up questions. |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/import-supply-chain-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
+The [companion Skill](skills/import-supply-chain-research/SKILL.md) contains the same bilingual guides. Install it only if your client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
@@ -149,21 +148,21 @@ The [companion Skill](skills/import-supply-chain-research/SKILL.md) contains the
 
 **How the Agent Executes:**
 
-1. Load research, establish identifiers, scope and budget, and select the needed tools: `search_trade_entities`, `get_supplier`.
-2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+1. Load `research`, establish identifiers, scope and budget, and select the needed tools: `search_trade_entities`, `get_supplier`.
+2. Inspect `get_tool_info` for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
 3. Search companies or suppliers by the exposed name/address mode, confirm the returned identity, and inspect supplier details only with a real supplier slug. Treat customs-derived relationships as dated observations.
 4. Retain evidence using these columns: Entity / supplier slug | Address | Source | Relationship date | Observation | Verification question. Mark absent fields unknown.
-5. Load evidence_brief and produce the deliverable: A trade-entity shortlist with relationship evidence and verification questions. Export Markdown/CSV only when the client has file tools.
+5. Load `evidence_brief`, write evidence-linked findings and open questions, and export Markdown/CSV only when client file tools are available.
 
 ## FAQ
 
-### What research question does this package support?
+### Which inputs should I confirm before starting?
 
-Find import-company or supplier leads for a specified product category. Search companies or suppliers by the exposed name/address mode, confirm the returned identity, and inspect supplier details only with a real supplier slug. Treat customs-derived relationships as dated observations.
+`search_trade_entities` requires `query`; `get_supplier` requires `supplier_slug`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
 
-### What evidence should I retain?
+### How should I compare the returned records?
 
-Entity / supplier slug | Address | Source | Relationship date | Observation | Verification question. A trade-entity shortlist with relationship evidence and verification questions.
+Align Entity / supplier slug; Address; Source before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
 
 ### What are the domain-specific scope limits?
 
@@ -171,15 +170,15 @@ Search companies or suppliers; supplier details require a supplier slug. Customs
 
 ### How much does this MCP cost?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
 
 ### Do I need a platform account or browser cookies?
 
-Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
 ### Which clients work, and what can I try without a key?
 
-Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
+Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
 ### Can I treat missing fields as zero or infer complete coverage?
 
@@ -187,7 +186,7 @@ No. Preserve object identity, source, filters and sample scope. Mark missing val
 
 ### Who writes the report and exports files?
 
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
 
 ### What should I do after a timeout or uncertain result?
 

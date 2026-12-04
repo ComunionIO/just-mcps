@@ -10,18 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Research Docker Hub images, tags and available repository metadata. The server provides 3 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
+Use this MCP to research Docker Hub images, tags and available repository metadata.
 
-Search image repositories, confirm namespace/repository identity, and inspect tags and repository metadata separately. Keep tag freshness and source metadata distinct from vulnerability or runtime guarantees.
-
-An image-reference shortlist with tag evidence, source dates and unresolved checks.
+Designed for platform engineers and container maintainers, it supplies evidence your agent can turn into an image-reference shortlist with tag evidence, source dates and unresolved checks.
 
 **Best For / Not For**
-- **Best For:** platform engineers and container maintainers.
-- **Best For:** Research container-image repositories and available tags before choosing a reference.
-- **Best For:** Compare metadata for supplied image references without claiming that images were pulled, scanned or executed.
-- **Best For:** analyzing supplied records with sources and missing fields retained.
-- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
+
+- **Best For:** Search images to discover repository candidates.
+- **Best For:** List image tags to check the actual tag sample.
+- **Best For:** Get repository to confirm repository context before selecting an image reference.
+- **Best For:** analyzing supplied material without collecting again merely to write a report.
+- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
 
 ## Table of Contents
 
@@ -81,7 +80,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 - **Search images:** use `search_images` as an independent operation; inspect its inputs and available fields below.
 - **List image tags:** use `list_image_tags` as an independent operation; inspect its inputs and available fields below.
 - **Get repository:** use `get_repository` as an independent operation; inspect its inputs and available fields below.
-- **Research method:** Search image repositories, confirm namespace/repository identity, and inspect tags and repository metadata separately. Keep tag freshness and source metadata distinct from vulnerability or runtime guarantees.
+- **Comparable evidence:** retain Namespace / repository; Tag; Available update date; mark missing fields unknown.
 - **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
 - **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 
@@ -96,7 +95,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 | What You Care About | How We Handle It | Value to You |
 | --- | --- | --- |
-| Search images | Use `search_images` with  | Discover repository candidates |
+| Search images | Use `search_images` with | Discover repository candidates |
 | List image tags | Use `list_image_tags` with `name` | Check the actual tag sample |
 | Get repository | Use `get_repository` with `name` | Confirm repository context before selecting an image reference |
 
@@ -104,9 +103,9 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Answer the research question | Research container-image repositories and available tags before choosing a reference. | An image-reference shortlist with tag evidence, source dates and unresolved checks. |
-| Check differences between records | Compare metadata for supplied image references without claiming that images were pulled, scanned or executed. | Namespace / repository  /  Tag  /  Available update date  /  Source metadata  /  Missing checks |
-| Plan the next verification | Discover repository candidates; Check the actual tag sample; Confirm repository context before selecting an image reference | Sourced observations, counterexamples and open checks |
+| Search images | Choose `search_images` with the identifiers and inputs required by its current contract. | Sourced evidence to help discover repository candidates. |
+| List image tags | Choose `list_image_tags` with the identifiers and inputs required by its current contract. | Sourced evidence to help check the actual tag sample. |
+| Docker Image brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
 
 ## Tools Reference
 
@@ -134,16 +133,16 @@ Search image metadata, inspect repository details and list tags. No image is pul
 
 ## Built-in Workflow Guides
 
-get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
+`get_workflow` returns instructions for your client without calling data tools or a model. Select `language: "en"` for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| research | Research container-image repositories and available tags before choosing a reference. | Search image repositories, confirm namespace/repository identity, and inspect tags and repository metadata separately. Keep tag freshness and source metadata distinct from vulnerability or runtime guarantees. |
-| evidence_brief | An image-reference shortlist with tag evidence, source dates and unresolved checks. | Namespace / repository  /  Tag  /  Available update date  /  Source metadata  /  Missing checks |
+| `research` | Planning docker image research | A tool/identifier checklist and a scoped collection method. |
+| `evidence_brief` | Reporting from collected docker image research records | Source attribution, comparison context, missing information and follow-up questions. |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/docker-image-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
+The [companion Skill](skills/docker-image-research/SKILL.md) contains the same bilingual guides. Install it only if your client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
@@ -151,21 +150,21 @@ The [companion Skill](skills/docker-image-research/SKILL.md) contains the same b
 
 **How the Agent Executes:**
 
-1. Load research, establish identifiers, scope and budget, and select the needed tools: `search_images`, `list_image_tags`, `get_repository`.
-2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+1. Load `research`, establish identifiers, scope and budget, and select the needed tools: `search_images`, `list_image_tags`, `get_repository`.
+2. Inspect `get_tool_info` for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
 3. Search image repositories, confirm namespace/repository identity, and inspect tags and repository metadata separately. Keep tag freshness and source metadata distinct from vulnerability or runtime guarantees.
 4. Retain evidence using these columns: Namespace / repository | Tag | Available update date | Source metadata | Missing checks. Mark absent fields unknown.
-5. Load evidence_brief and produce the deliverable: An image-reference shortlist with tag evidence, source dates and unresolved checks. Export Markdown/CSV only when the client has file tools.
+5. Load `evidence_brief`, write evidence-linked findings and open questions, and export Markdown/CSV only when client file tools are available.
 
 ## FAQ
 
-### What research question does this package support?
+### Which inputs should I confirm before starting?
 
-Research container-image repositories and available tags before choosing a reference. Search image repositories, confirm namespace/repository identity, and inspect tags and repository metadata separately. Keep tag freshness and source metadata distinct from vulnerability or runtime guarantees.
+`search_images` requires a deliberate choice of the supported inputs; `list_image_tags` requires `name`; `get_repository` requires `name`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
 
-### What evidence should I retain?
+### How should I compare the returned records?
 
-Namespace / repository | Tag | Available update date | Source metadata | Missing checks. An image-reference shortlist with tag evidence, source dates and unresolved checks.
+Align Namespace / repository; Tag; Available update date before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
 
 ### What are the domain-specific scope limits?
 
@@ -173,15 +172,15 @@ Search image metadata, inspect repository details and list tags. No image is pul
 
 ### How much does this MCP cost?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
 
 ### Do I need a platform account or browser cookies?
 
-Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
 ### Which clients work, and what can I try without a key?
 
-Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
+Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
 ### Can I treat missing fields as zero or infer complete coverage?
 
@@ -189,7 +188,7 @@ No. Preserve object identity, source, filters and sample scope. Mark missing val
 
 ### Who writes the report and exports files?
 
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
 
 ### What should I do after a timeout or uncertain result?
 

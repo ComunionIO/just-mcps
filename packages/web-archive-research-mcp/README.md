@@ -10,18 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Research historical web captures and available archived page content. The server provides 3 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
+Use this MCP to research historical web captures and available archived page content.
 
-List snapshots for the exact URL, find a snapshot near a supplied date, and read the selected archived page. Preserve original URL, snapshot time and missing archived assets.
-
-A webpage timeline distinguishing observed archived content from coverage gaps.
+Designed for web historians and evidence researchers, it supplies evidence your agent can turn into a webpage timeline distinguishing observed archived content from coverage gaps.
 
 **Best For / Not For**
-- **Best For:** web historians and evidence researchers.
-- **Best For:** Research how a supplied public webpage appeared in archived snapshots.
-- **Best For:** Compare two supplied snapshots without assuming missing assets were absent from the original website.
-- **Best For:** analyzing supplied records with sources and missing fields retained.
-- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
+
+- **Best For:** List snapshots to discover available capture dates.
+- **Best For:** Get archived page to inspect content from the selected capture.
+- **Best For:** Find nearest snapshot to find a dated reference without inventing an exact capture.
+- **Best For:** analyzing supplied material without collecting again merely to write a report.
+- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
 
 ## Table of Contents
 
@@ -81,7 +80,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 - **List snapshots:** use `list_snapshots` as an independent operation; inspect its inputs and available fields below.
 - **Get archived page:** use `get_archived_page` as an independent operation; inspect its inputs and available fields below.
 - **Find nearest snapshot:** use `find_nearest_snapshot` as an independent operation; inspect its inputs and available fields below.
-- **Research method:** List snapshots for the exact URL, find a snapshot near a supplied date, and read the selected archived page. Preserve original URL, snapshot time and missing archived assets.
+- **Comparable evidence:** retain Original URL; Snapshot timestamp; Archived source; mark missing fields unknown.
 - **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
 - **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 
@@ -104,9 +103,9 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Answer the research question | Research how a supplied public webpage appeared in archived snapshots. | A webpage timeline distinguishing observed archived content from coverage gaps. |
-| Check differences between records | Compare two supplied snapshots without assuming missing assets were absent from the original website. | Original URL  /  Snapshot timestamp  /  Archived source  /  Observed content  /  Missing assets  /  Coverage |
-| Plan the next verification | Discover available capture dates; Inspect content from the selected capture; Find a dated reference without inventing an exact capture | Sourced observations, counterexamples and open checks |
+| List snapshots | Choose `list_snapshots` with the identifiers and inputs required by its current contract. | Sourced evidence to help discover available capture dates. |
+| Get archived page | Choose `get_archived_page` with the identifiers and inputs required by its current contract. | Sourced evidence to help inspect content from the selected capture. |
+| Web Archive brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
 
 ## Tools Reference
 
@@ -134,16 +133,16 @@ List captures, find a nearby dated capture or read archived content. Keep origin
 
 ## Built-in Workflow Guides
 
-get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
+`get_workflow` returns instructions for your client without calling data tools or a model. Select `language: "en"` for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| research | Research how a supplied public webpage appeared in archived snapshots. | List snapshots for the exact URL, find a snapshot near a supplied date, and read the selected archived page. Preserve original URL, snapshot time and missing archived assets. |
-| evidence_brief | A webpage timeline distinguishing observed archived content from coverage gaps. | Original URL  /  Snapshot timestamp  /  Archived source  /  Observed content  /  Missing assets  /  Coverage |
+| `research` | Planning web archive research | A tool/identifier checklist and a scoped collection method. |
+| `evidence_brief` | Reporting from collected web archive research records | Source attribution, comparison context, missing information and follow-up questions. |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/web-archive-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
+The [companion Skill](skills/web-archive-research/SKILL.md) contains the same bilingual guides. Install it only if your client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
@@ -151,21 +150,21 @@ The [companion Skill](skills/web-archive-research/SKILL.md) contains the same bi
 
 **How the Agent Executes:**
 
-1. Load research, establish identifiers, scope and budget, and select the needed tools: `list_snapshots`, `get_archived_page`, `find_nearest_snapshot`.
-2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+1. Load `research`, establish identifiers, scope and budget, and select the needed tools: `list_snapshots`, `get_archived_page`, `find_nearest_snapshot`.
+2. Inspect `get_tool_info` for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
 3. List snapshots for the exact URL, find a snapshot near a supplied date, and read the selected archived page. Preserve original URL, snapshot time and missing archived assets.
 4. Retain evidence using these columns: Original URL | Snapshot timestamp | Archived source | Observed content | Missing assets | Coverage. Mark absent fields unknown.
-5. Load evidence_brief and produce the deliverable: A webpage timeline distinguishing observed archived content from coverage gaps. Export Markdown/CSV only when the client has file tools.
+5. Load `evidence_brief`, write evidence-linked findings and open questions, and export Markdown/CSV only when client file tools are available.
 
 ## FAQ
 
-### What research question does this package support?
+### Which inputs should I confirm before starting?
 
-Research how a supplied public webpage appeared in archived snapshots. List snapshots for the exact URL, find a snapshot near a supplied date, and read the selected archived page. Preserve original URL, snapshot time and missing archived assets.
+`list_snapshots` requires `url`; `get_archived_page` requires `url`; `find_nearest_snapshot` requires `url`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
 
-### What evidence should I retain?
+### How should I compare the returned records?
 
-Original URL | Snapshot timestamp | Archived source | Observed content | Missing assets | Coverage. A webpage timeline distinguishing observed archived content from coverage gaps.
+Align Original URL; Snapshot timestamp; Archived source before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
 
 ### What are the domain-specific scope limits?
 
@@ -173,15 +172,15 @@ List captures, find a nearby dated capture or read archived content. Keep origin
 
 ### How much does this MCP cost?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
 
 ### Do I need a platform account or browser cookies?
 
-Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
 ### Which clients work, and what can I try without a key?
 
-Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
+Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
 ### Can I treat missing fields as zero or infer complete coverage?
 
@@ -189,7 +188,7 @@ No. Preserve object identity, source, filters and sample scope. Mark missing val
 
 ### Who writes the report and exports files?
 
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
 
 ### What should I do after a timeout or uncertain result?
 

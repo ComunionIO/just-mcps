@@ -10,18 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Research physical-print examples and available metadata for known 3D-print models. The server provides 3 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
+Use this MCP to research physical-print examples and available metadata for known 3D-print models.
 
-Search Thingiverse makes as user-shared print examples, then inspect known MakerWorld or Thingiverse model IDs in their own namespaces. Preserve creator, license and print context.
-
-A print-reference board with model provenance and license questions.
+Designed for 3D-print researchers and makers, it supplies evidence your agent can turn into a print-reference board with model provenance and license questions.
 
 **Best For / Not For**
-- **Best For:** 3D-print researchers and makers.
-- **Best For:** Research printed examples and supplied 3D-model records.
-- **Best For:** Distinguish makes from model catalogues and do not assume file-download or reuse rights.
-- **Best For:** analyzing supplied records with sources and missing fields retained.
-- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
+
+- **Best For:** Search print makes to find user-shared printed examples.
+- **Best For:** Get makerworld model to inspect a known MakerWorld record.
+- **Best For:** Get thingiverse model to keep Thingiverse model identity separate from a make.
+- **Best For:** analyzing supplied material without collecting again merely to write a report.
+- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
 
 ## Table of Contents
 
@@ -81,7 +80,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 - **Search print makes:** use `search_print_makes` as an independent operation; inspect its inputs and available fields below.
 - **Get makerworld model:** use `get_makerworld_model` as an independent operation; inspect its inputs and available fields below.
 - **Get thingiverse model:** use `get_thingiverse_model` as an independent operation; inspect its inputs and available fields below.
-- **Research method:** Search Thingiverse makes as user-shared print examples, then inspect known MakerWorld or Thingiverse model IDs in their own namespaces. Preserve creator, license and print context.
+- **Comparable evidence:** retain Make / model ID; Platform; Creator; mark missing fields unknown.
 - **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
 - **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 
@@ -96,7 +95,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 | What You Care About | How We Handle It | Value to You |
 | --- | --- | --- |
-| Search print makes | Use `search_print_makes` with  | Find user-shared printed examples |
+| Search print makes | Use `search_print_makes` with | Find user-shared printed examples |
 | Get makerworld model | Use `get_makerworld_model` with `id` | Inspect a known MakerWorld record |
 | Get thingiverse model | Use `get_thingiverse_model` with `id` | Keep Thingiverse model identity separate from a make |
 
@@ -104,9 +103,9 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Answer the research question | Research printed examples and supplied 3D-model records. | A print-reference board with model provenance and license questions. |
-| Check differences between records | Distinguish makes from model catalogues and do not assume file-download or reuse rights. | Make / model ID  /  Platform  /  Creator  /  License  /  Print context  /  Source |
-| Plan the next verification | Find user-shared printed examples; Inspect a known MakerWorld record; Keep Thingiverse model identity separate from a make | Sourced observations, counterexamples and open checks |
+| Search print makes | Choose `search_print_makes` with the identifiers and inputs required by its current contract. | Sourced evidence to help find user-shared printed examples. |
+| Get makerworld model | Choose `get_makerworld_model` with the identifiers and inputs required by its current contract. | Sourced evidence to help inspect a known MakerWorld record. |
+| 3D Print Model brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
 
 ## Tools Reference
 
@@ -134,16 +133,16 @@ Thingiverse makes are user-shared printed examples, not a model catalogue. Known
 
 ## Built-in Workflow Guides
 
-get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
+`get_workflow` returns instructions for your client without calling data tools or a model. Select `language: "en"` for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| research | Research printed examples and supplied 3D-model records. | Search Thingiverse makes as user-shared print examples, then inspect known MakerWorld or Thingiverse model IDs in their own namespaces. Preserve creator, license and print context. |
-| evidence_brief | A print-reference board with model provenance and license questions. | Make / model ID  /  Platform  /  Creator  /  License  /  Print context  /  Source |
+| `research` | Planning 3d print model research | A tool/identifier checklist and a scoped collection method. |
+| `evidence_brief` | Reporting from collected 3d print model research records | Source attribution, comparison context, missing information and follow-up questions. |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/3d-print-model-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
+The [companion Skill](skills/3d-print-model-research/SKILL.md) contains the same bilingual guides. Install it only if your client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
@@ -151,21 +150,21 @@ The [companion Skill](skills/3d-print-model-research/SKILL.md) contains the same
 
 **How the Agent Executes:**
 
-1. Load research, establish identifiers, scope and budget, and select the needed tools: `search_print_makes`, `get_makerworld_model`, `get_thingiverse_model`.
-2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+1. Load `research`, establish identifiers, scope and budget, and select the needed tools: `search_print_makes`, `get_makerworld_model`, `get_thingiverse_model`.
+2. Inspect `get_tool_info` for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
 3. Search Thingiverse makes as user-shared print examples, then inspect known MakerWorld or Thingiverse model IDs in their own namespaces. Preserve creator, license and print context.
 4. Retain evidence using these columns: Make / model ID | Platform | Creator | License | Print context | Source. Mark absent fields unknown.
-5. Load evidence_brief and produce the deliverable: A print-reference board with model provenance and license questions. Export Markdown/CSV only when the client has file tools.
+5. Load `evidence_brief`, write evidence-linked findings and open questions, and export Markdown/CSV only when client file tools are available.
 
 ## FAQ
 
-### What research question does this package support?
+### Which inputs should I confirm before starting?
 
-Research printed examples and supplied 3D-model records. Search Thingiverse makes as user-shared print examples, then inspect known MakerWorld or Thingiverse model IDs in their own namespaces. Preserve creator, license and print context.
+`search_print_makes` requires a deliberate choice of the supported inputs; `get_makerworld_model` requires `id`; `get_thingiverse_model` requires `id`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
 
-### What evidence should I retain?
+### How should I compare the returned records?
 
-Make / model ID | Platform | Creator | License | Print context | Source. A print-reference board with model provenance and license questions.
+Align Make / model ID; Platform; Creator before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
 
 ### What are the domain-specific scope limits?
 
@@ -173,15 +172,15 @@ Thingiverse makes are user-shared printed examples, not a model catalogue. Known
 
 ### How much does this MCP cost?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
 
 ### Do I need a platform account or browser cookies?
 
-Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
 ### Which clients work, and what can I try without a key?
 
-Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
+Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
 ### Can I treat missing fields as zero or infer complete coverage?
 
@@ -189,7 +188,7 @@ No. Preserve object identity, source, filters and sample scope. Mark missing val
 
 ### Who writes the report and exports files?
 
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
 
 ### What should I do after a timeout or uncertain result?
 

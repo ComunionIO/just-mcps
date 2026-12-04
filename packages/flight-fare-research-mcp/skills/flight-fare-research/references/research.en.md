@@ -1,17 +1,17 @@
-# flight-fare-research-mcp: domain research
+# Flight Fare Research: research guide
 
 ## Task
 
-Compare flight-search observations for a supplied route and departure date.
+Research available Google Flights itineraries and fare quotes for supplied routes and dates. Select the tools and scope needed for the user's actual question.
 
 ## Method
 
 Supply origin, destination and depart, then set currency, cabin and passenger context explicitly when needed. Compare returned itineraries under the same conditions and timestamp.
 
-1. Establish supplied identifiers, market/time context, required evidence and budget. Relevant tools: `search_flights`; not every task needs all of them.
-2. Inspect get_tool_info for current inputs, nested shapes and pricing. Use confirmed or actually returned identifiers rather than matching names by assumption.
-3. Execute only needed, authorized requests. Continue only with a real cursor accepted by that same tool. Reuse supplied materials without fresh calls when sufficient.
-4. Align object, units and filters before interpretation. Mark absent values unknown and separate source records from client inferences.
+1. Establish identifiers, comparison context, sample scope and budget. Available tools: `search_flights`; not every question needs all of them.
+2. Use `get_tool_info` for current parameters, nested inputs and prices. Choose follow-up steps from actual records or user-confirmed identifiers.
+3. Execute only needed, authorized requests. Continue with an original-query cursor only when that tool accepts it.
+4. Check object identity, units and timing; retain source records, unknown fields and analysis separately.
 
 ## Evidence columns
 
@@ -19,12 +19,12 @@ Route / dates | Passenger / cabin assumptions | Departure / arrival | Stops | Ob
 
 ## Deliverable
 
-An itinerary table showing route, timing, stops and observed fare context.
+Your agent can prepare an itinerary table showing route, timing, stops and observed fare context.
 
 ## Stop conditions
 
-Stop on missing required input, mismatched identity, unaffordable cost or uncertain execution/billing. Preserve the original request ID; do not retry to conceal an empty sample.
+Stop on missing required inputs, mismatched identity, unaffordable cost or uncertain execution/billing. Preserve the original request ID rather than replaying an empty or uncertain result.
 
 ## Domain scope
 
- Search a supplied route and travel dates. Compare passenger counts, cabin, currency and taxes; displayed fares are observations and may not be bookable. No purchase or reservation is performed.
+Search a supplied route and travel dates. Compare passenger counts, cabin, currency and taxes; displayed fares are observations and may not be bookable. No purchase or reservation is performed.

@@ -10,18 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Research used-car listings, decode VIN data and search auto-parts catalogues with separate evidence for each task. The server provides 5 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
+Use this MCP to research used-car listings, decode VIN data and search auto-parts catalogues with separate evidence for each task.
 
-Inspect listings, VIN metadata, model directories and parts searches as distinct tasks. Preserve model year, trim, market and units; VIN decoding is not accident/ownership verification.
-
-A vehicle evidence shortlist with specification and fitment questions.
+Designed for vehicle and parts researchers, it supplies evidence your agent can turn into a vehicle evidence shortlist with specification and fitment questions.
 
 **Best For / Not For**
-- **Best For:** vehicle and parts researchers.
-- **Best For:** Compare vehicle listings and supplied VIN or parts references.
-- **Best For:** Do not treat parts-search matches as confirmed vehicle fitment.
-- **Best For:** analyzing supplied records with sources and missing fields retained.
-- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
+
+- **Best For:** Search vehicles to find listings within supplied criteria.
+- **Best For:** Get vehicle to check an exact vehicle reference.
+- **Best For:** Decode vin to read identity metadata without claiming vehicle-history certification.
+- **Best For:** analyzing supplied material without collecting again merely to write a report.
+- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
 
 ## Table of Contents
 
@@ -82,7 +81,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 - **Get vehicle:** use `get_vehicle` as an independent operation; inspect its inputs and available fields below.
 - **Decode vin:** use `decode_vin` as an independent operation; inspect its inputs and available fields below.
 - **Additional record checks:** select the other 2 data tools from Tools Reference when the question needs them.
-- **Research method:** Inspect listings, VIN metadata, model directories and parts searches as distinct tasks. Preserve model year, trim, market and units; VIN decoding is not accident/ownership verification.
+- **Comparable evidence:** retain Listing / VIN; Market / model year / trim; Units; mark missing fields unknown.
 - **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
 - **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 
@@ -97,17 +96,17 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 | What You Care About | How We Handle It | Value to You |
 | --- | --- | --- |
-| Search vehicles | Use `search_vehicles` with  | Find listings within supplied criteria |
-| Get vehicle | Use `get_vehicle` with  | Check an exact vehicle reference |
+| Search vehicles | Use `search_vehicles` with | Find listings within supplied criteria |
+| Get vehicle | Use `get_vehicle` with | Check an exact vehicle reference |
 | Decode vin | Use `decode_vin` with `vin`, `format` | Read identity metadata without claiming vehicle-history certification |
 
 ## What You Can Build & Deliver
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Answer the research question | Compare vehicle listings and supplied VIN or parts references. | A vehicle evidence shortlist with specification and fitment questions. |
-| Check differences between records | Do not treat parts-search matches as confirmed vehicle fitment. | Listing / VIN  /  Market / model year / trim  /  Units  /  Source date  /  Observed fact  /  Verification gap |
-| Plan the next verification | Find listings within supplied criteria; Check an exact vehicle reference; Read identity metadata without claiming vehicle-history certification | Sourced observations, counterexamples and open checks |
+| Search vehicles | Choose `search_vehicles` with the identifiers and inputs required by its current contract. | Sourced evidence to help find listings within supplied criteria. |
+| Get vehicle | Choose `get_vehicle` with the identifiers and inputs required by its current contract. | Sourced evidence to help check an exact vehicle reference. |
+| Vehicle brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
 
 ## Tools Reference
 
@@ -117,7 +116,7 @@ The server exposes **8 tools**: 5 data tools and 3 free keyless utilities. Each 
 
 | Tool | Parameters | Behavior | Typical Returned Fields |
 | --- | --- | --- | --- |
-| `search_vehicles` | `body_style` (string, optional); `clean_title` (boolean, optional); `condition` (string, optional; used, new, certified); `drive_type` (string, optional); `exterior_color` (string, optional); `fuel` (string, optional); `make` (string, optional); `max_mileage` (integer, optional); `max_price` (integer, optional); `max_year` (integer, optional); `min_price` (integer, optional); `min_year` (integer, optional); `model` (string, optional); `no_accidents` (boolean, optional); `one_owner` (boolean, optional); `output` (string, optional; json); `page` (integer, optional); `radius` (string, optional; 0, 10, 25, 50, 75, 100, 200, 300, 500); `seller_type` (string, optional; dealer, private); `sort` (string, optional; relevance, price_asc, price_desc, mileage_asc, year_desc, year_asc, newest, distance); `transmission` (string, optional); `zip` (string, optional) | Search vehicles | `id`, `make`, `model`, `year`, `price`; fields and completeness are provider-dependent. |
+| `search_vehicles` | `body_style` (string, optional); `clean_title` (boolean, optional); `condition` (string, optional; used, new, certified); `drive_type` (string, optional); `exterior_color` (string, optional); `fuel` (string, optional); `make` (string, optional); `max_mileage` (integer, optional); `max_price` (integer, optional); `max_year` (integer, optional); `min_price` (integer, optional); `min_year` (integer, optional); `model` (string, optional); `no_accidents` (boolean, optional); `one_owner` (boolean, optional); `output` (string, optional; json); `page` (integer, optional); `radius` (string, optional; 0, 10, 25, 50, 75, 100, 200, 300, 500); `seller_type` (string, optional; dealer, private); `sort` (string, optional; relevance, `price_asc`, `price_desc`, `mileage_asc`, `year_desc`, `year_asc`, newest, distance); `transmission` (string, optional); `zip` (string, optional) | Search vehicles | `id`, `make`, `model`, `year`, `price`; fields and completeness are provider-dependent. |
 | `get_vehicle` | `id` (string, optional); `latest` (boolean, optional); `make` (string, optional); `output` (string, optional; json); `url` (string, optional); `zip` (string, optional) | Get vehicle | `id`, `make`, `model`, `vin`, `url`; fields and completeness are provider-dependent. |
 | `decode_vin` | `format` (string, required; json); `modelyear` (integer, optional); `vin` (string, required) | Decode vin | `Variable`, `VariableId`; fields and completeness are provider-dependent. |
 | `list_vehicle_models` | `format` (string, required; json); `make_id` (integer, required); `modelyear` (integer, required); `vehicle_type` (string, required) | List vehicle models | `Make_ID`, `Model_ID`, `Model_Name`, `VehicleTypeName`; fields and completeness are provider-dependent. |
@@ -137,16 +136,16 @@ Vehicle listing searches, an exact or explicitly latest vehicle listing, VIN dec
 
 ## Built-in Workflow Guides
 
-get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
+`get_workflow` returns instructions for your client without calling data tools or a model. Select `language: "en"` for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| research | Compare vehicle listings and supplied VIN or parts references. | Inspect listings, VIN metadata, model directories and parts searches as distinct tasks. Preserve model year, trim, market and units; VIN decoding is not accident/ownership verification. |
-| evidence_brief | A vehicle evidence shortlist with specification and fitment questions. | Listing / VIN  /  Market / model year / trim  /  Units  /  Source date  /  Observed fact  /  Verification gap |
+| `research` | Planning vehicle research | A tool/identifier checklist and a scoped collection method. |
+| `evidence_brief` | Reporting from collected vehicle research records | Source attribution, comparison context, missing information and follow-up questions. |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/vehicle-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
+The [companion Skill](skills/vehicle-research/SKILL.md) contains the same bilingual guides. Install it only if your client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
@@ -154,21 +153,21 @@ The [companion Skill](skills/vehicle-research/SKILL.md) contains the same biling
 
 **How the Agent Executes:**
 
-1. Load research, establish identifiers, scope and budget, and select the needed tools: `search_vehicles`, `get_vehicle`, `decode_vin`, `list_vehicle_models`, `search_parts`.
-2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+1. Load `research`, establish identifiers, scope and budget, and select the needed tools: `search_vehicles`, `get_vehicle`, `decode_vin`, `list_vehicle_models`, `search_parts`.
+2. Inspect `get_tool_info` for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
 3. Inspect listings, VIN metadata, model directories and parts searches as distinct tasks. Preserve model year, trim, market and units; VIN decoding is not accident/ownership verification.
 4. Retain evidence using these columns: Listing / VIN | Market / model year / trim | Units | Source date | Observed fact | Verification gap. Mark absent fields unknown.
-5. Load evidence_brief and produce the deliverable: A vehicle evidence shortlist with specification and fitment questions. Export Markdown/CSV only when the client has file tools.
+5. Load `evidence_brief`, write evidence-linked findings and open questions, and export Markdown/CSV only when client file tools are available.
 
 ## FAQ
 
-### What research question does this package support?
+### Which inputs should I confirm before starting?
 
-Compare vehicle listings and supplied VIN or parts references. Inspect listings, VIN metadata, model directories and parts searches as distinct tasks. Preserve model year, trim, market and units; VIN decoding is not accident/ownership verification.
+`search_vehicles` requires a deliberate choice of the supported inputs; `get_vehicle` requires a deliberate choice of the supported inputs; `decode_vin` requires `vin`, `format`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
 
-### What evidence should I retain?
+### How should I compare the returned records?
 
-Listing / VIN | Market / model year / trim | Units | Source date | Observed fact | Verification gap. A vehicle evidence shortlist with specification and fitment questions.
+Align Listing / VIN; Market / model year / trim; Units before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
 
 ### What are the domain-specific scope limits?
 
@@ -176,15 +175,15 @@ Vehicle listing searches, an exact or explicitly latest vehicle listing, VIN dec
 
 ### How much does this MCP cost?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 5 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 5 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
 
 ### Do I need a platform account or browser cookies?
 
-Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
 ### Which clients work, and what can I try without a key?
 
-Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
+Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
 ### Can I treat missing fields as zero or infer complete coverage?
 
@@ -192,7 +191,7 @@ No. Preserve object identity, source, filters and sample scope. Mark missing val
 
 ### Who writes the report and exports files?
 
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
 
 ### What should I do after a timeout or uncertain result?
 

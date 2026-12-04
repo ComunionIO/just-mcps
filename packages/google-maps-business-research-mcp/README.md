@@ -10,18 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Research Google Maps business listings and available place details for local-market briefs. The server provides 3 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
+Use this MCP to research Google Maps business listings and available place details for local-market briefs.
 
-Choose a city, query and language, inspect listing identifiers, and keep the simple listing search separate from the two advanced one-task requests. Advanced requests use a one-element array with keyword, language_code and location_name.
-
-A local-business shortlist with public contact fields, source links and coverage notes.
+Designed for local-market researchers and sales analysts, it supplies evidence your agent can turn into a local-business shortlist with public contact fields, source links and coverage notes.
 
 **Best For / Not For**
-- **Best For:** local-market researchers and sales analysts.
-- **Best For:** Research public coffee-shop listings in a specified city.
-- **Best For:** Compare the supplied listings using the same geography; do not present the sample as a complete business directory.
-- **Best For:** analyzing supplied records with sources and missing fields retained.
-- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
+
+- **Best For:** Search Google Maps business listings to find candidate businesses in the intended geography.
+- **Best For:** Read Google business information for one task to inspect one explicit business-information task.
+- **Best For:** Read Google Maps search results for one task to cross-check map-result context before building a shortlist.
+- **Best For:** analyzing supplied material without collecting again merely to write a report.
+- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
 
 ## Table of Contents
 
@@ -81,7 +80,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 - **Search Google Maps business listings:** use `search_businesses` as an independent operation; inspect its inputs and available fields below.
 - **Read Google business information for one task:** use `get_business_info` as an independent operation; inspect its inputs and available fields below.
 - **Read Google Maps search results for one task:** use `search_map_results` as an independent operation; inspect its inputs and available fields below.
-- **Research method:** Choose a city, query and language, inspect listing identifiers, and keep the simple listing search separate from the two advanced one-task requests. Advanced requests use a one-element array with keyword, language_code and location_name.
+- **Comparable evidence:** retain Place ID / source; Location; Public website / contact when returned; mark missing fields unknown.
 - **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
 - **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 
@@ -104,9 +103,9 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Answer the research question | Research public coffee-shop listings in a specified city. | A local-business shortlist with public contact fields, source links and coverage notes. |
-| Check differences between records | Compare the supplied listings using the same geography; do not present the sample as a complete business directory. | Place ID / source  /  Location  /  Public website / contact when returned  /  Rating context  /  Coverage |
-| Plan the next verification | Find candidate businesses in the intended geography; Inspect one explicit business-information task; Cross-check map-result context before building a shortlist | Sourced observations, counterexamples and open checks |
+| Search Google Maps business listings | Choose `search_businesses` with the identifiers and inputs required by its current contract. | Sourced evidence to help find candidate businesses in the intended geography. |
+| Read Google business information for one task | Choose `get_business_info` with the identifiers and inputs required by its current contract. | Sourced evidence to help inspect one explicit business-information task. |
+| Google Maps Business brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
 
 ## Tools Reference
 
@@ -122,13 +121,13 @@ The server exposes **6 tools**: 3 data tools and 3 free keyless utilities. Each 
 
 Responses are passed through rather than normalized into an invented common business schema. Inspect the returned payload before extracting fields or chaining identifiers. Optional fields may be missing. An input cursor is available only where listed above.
 
-The two advanced tools accept one-element request arrays with keyword, language_code and location_name. Listings are samples, not a complete local-business database; no private operating data is returned.
+The two advanced tools accept one-element request arrays with keyword, `language_code` and `location_name`. Listings are samples, not a complete local-business database; no private operating data is returned.
 
 #### Nested Request Shapes
 
 Paths show actual nesting; do not send nested fields at the tool top level. `[]` denotes an array item. Required markers apply within the containing object; inspect `get_tool_info` for conditional alternatives.
 
-**get_business_info** — `request` array item count: 1–1
+**`get_business_info`** — `request` array item count: 1–1
 
 | Nested field | Requirement | Type / constraints |
 | --- | --- | --- |
@@ -137,7 +136,7 @@ Paths show actual nesting; do not send nested fields at the tool top level. `[]`
 | `request[].location_code` | Optional | integer |
 | `request[].location_name` | Required within parent | string |
 
-**search_map_results** — `request` array item count: 1–1
+**`search_map_results`** — `request` array item count: 1–1
 
 | Nested field | Requirement | Type / constraints |
 | --- | --- | --- |
@@ -157,16 +156,16 @@ Paths show actual nesting; do not send nested fields at the tool top level. `[]`
 
 ## Built-in Workflow Guides
 
-get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
+`get_workflow` returns instructions for your client without calling data tools or a model. Select `language: "en"` for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| research | Research public coffee-shop listings in a specified city. | Choose a city, query and language, inspect listing identifiers, and keep the simple listing search separate from the two advanced one-task requests. Advanced requests use a one-element array with keyword, language_code and location_name. |
-| evidence_brief | A local-business shortlist with public contact fields, source links and coverage notes. | Place ID / source  /  Location  /  Public website / contact when returned  /  Rating context  /  Coverage |
+| `research` | Planning google maps business research | A tool/identifier checklist and a scoped collection method. |
+| `evidence_brief` | Reporting from collected google maps business research records | Source attribution, comparison context, missing information and follow-up questions. |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/google-maps-business-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
+The [companion Skill](skills/google-maps-business-research/SKILL.md) contains the same bilingual guides. Install it only if your client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
@@ -174,37 +173,37 @@ The [companion Skill](skills/google-maps-business-research/SKILL.md) contains th
 
 **How the Agent Executes:**
 
-1. Load research, establish identifiers, scope and budget, and select the needed tools: `search_businesses`, `get_business_info`, `search_map_results`.
-2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
-3. Choose a city, query and language, inspect listing identifiers, and keep the simple listing search separate from the two advanced one-task requests. Advanced requests use a one-element array with keyword, language_code and location_name.
+1. Load `research`, establish identifiers, scope and budget, and select the needed tools: `search_businesses`, `get_business_info`, `search_map_results`.
+2. Inspect `get_tool_info` for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+3. Choose a city, query and language, inspect listing identifiers, and keep the simple listing search separate from the two advanced one-task requests. Advanced requests use a one-element array with keyword, `language_code` and `location_name`.
 4. Retain evidence using these columns: Place ID / source | Location | Public website / contact when returned | Rating context | Coverage. Mark absent fields unknown.
-5. Load evidence_brief and produce the deliverable: A local-business shortlist with public contact fields, source links and coverage notes. Export Markdown/CSV only when the client has file tools.
+5. Load `evidence_brief`, write evidence-linked findings and open questions, and export Markdown/CSV only when client file tools are available.
 
 ## FAQ
 
-### What research question does this package support?
+### Which inputs should I confirm before starting?
 
-Research public coffee-shop listings in a specified city. Choose a city, query and language, inspect listing identifiers, and keep the simple listing search separate from the two advanced one-task requests. Advanced requests use a one-element array with keyword, language_code and location_name.
+`search_businesses` requires `query`; `get_business_info` requires `request`; `search_map_results` requires `request`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
 
-### What evidence should I retain?
+### How should I compare the returned records?
 
-Place ID / source | Location | Public website / contact when returned | Rating context | Coverage. A local-business shortlist with public contact fields, source links and coverage notes.
+Align Place ID / source; Location; Public website / contact when returned before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
 
 ### What are the domain-specific scope limits?
 
-The two advanced tools accept one-element request arrays with keyword, language_code and location_name. Listings are samples, not a complete local-business database; no private operating data is returned.
+The two advanced tools accept one-element request arrays with keyword, `language_code` and `location_name`. Listings are samples, not a complete local-business database; no private operating data is returned.
 
 ### How much does this MCP cost?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
 
 ### Do I need a platform account or browser cookies?
 
-Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
 ### Which clients work, and what can I try without a key?
 
-Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
+Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
 ### Can I treat missing fields as zero or infer complete coverage?
 
@@ -212,7 +211,7 @@ No. Preserve object identity, source, filters and sample scope. Mark missing val
 
 ### Who writes the report and exports files?
 
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
 
 ### What should I do after a timeout or uncertain result?
 
@@ -229,7 +228,7 @@ Preserve the original request ID and inspect its outcome before another call. A 
 ## Scope, Data & Billing Notes
 
 - **Execution & Billing:** Each call is inspected and executed separately. Empty results may incur a charge when the selected rule applies.
-- **Sampling & Data Boundaries:** The two advanced tools accept one-element request arrays with keyword, language_code and location_name. Listings are samples, not a complete local-business database; no private operating data is returned.
+- **Sampling & Data Boundaries:** The two advanced tools accept one-element request arrays with keyword, `language_code` and `location_name`. Listings are samples, not a complete local-business database; no private operating data is returned.
 - **Reporting Standards:** Separate source data, observations, hypotheses and drafts. Mark unavailable facts as unknown.
 - **Network & Privacy:** The server runs locally; catalog queries and business inputs are sent to OpenAny.
 

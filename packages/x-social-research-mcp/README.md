@@ -10,18 +10,17 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Overview
 
-Research X posts and public profiles for sourced conversation analysis. The server provides 3 read-only data tools and three free utility tools over local `stdio`. Your client agent selects calls, interprets evidence and writes reports using its own model. Supply the identifiers and filters listed in Tools Reference; each data call remains independent.
+Use this MCP to research X posts and public profiles for sourced conversation analysis.
 
-Search a specific query and ordering, inspect known public profiles when relevant, and read selected post threads by URL. Keep search samples and thread context separate rather than treating them as a complete listening archive.
-
-A sourced discussion brief with reported friction, context and counterexamples.
+Designed for product researchers and communication teams, it supplies evidence your agent can turn into a sourced discussion brief with reported friction, context and counterexamples.
 
 **Best For / Not For**
-- **Best For:** product researchers and communication teams.
-- **Best For:** Investigate public X discussions about an API product's onboarding experience.
-- **Best For:** Compare Top and Latest samples without interpreting their scores as population-wide demand.
-- **Best For:** analyzing supplied records with sources and missing fields retained.
-- **Not For:** operations or filters absent from Tools Reference, or treating a returned sample as complete coverage; see the domain FAQ.
+
+- **Best For:** Search X posts to find public discussion candidates.
+- **Best For:** Read an X public profile to check the speaker's available context.
+- **Best For:** Read an X post thread to read the surrounding discussion before interpreting a claim.
+- **Best For:** analyzing supplied material without collecting again merely to write a report.
+- **Not For:** operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ.
 
 ## Table of Contents
 
@@ -81,7 +80,7 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 - **Search X posts:** use `search_posts` as an independent operation; inspect its inputs and available fields below.
 - **Read an X public profile:** use `get_profile` as an independent operation; inspect its inputs and available fields below.
 - **Read an X post thread:** use `get_thread` as an independent operation; inspect its inputs and available fields below.
-- **Research method:** Search a specific query and ordering, inspect known public profiles when relevant, and read selected post threads by URL. Keep search samples and thread context separate rather than treating them as a complete listening archive.
+- **Comparable evidence:** retain Post / thread URL; Query / ordering; Account context; mark missing fields unknown.
 - **Inspect before collection:** read current parameters and pricing before each request; uncertain outcomes are not automatically replayed.
 - **Bilingual task guidance:** collection and reporting guides support analysis and available local exports with your own client model.
 
@@ -104,9 +103,9 @@ Store `OPENANY_API_KEY` in private client settings or the inherited environment.
 
 | Use Case | How the Agent Runs It | Typical Deliverables |
 | --- | --- | --- |
-| Answer the research question | Investigate public X discussions about an API product's onboarding experience. | A sourced discussion brief with reported friction, context and counterexamples. |
-| Check differences between records | Compare Top and Latest samples without interpreting their scores as population-wide demand. | Post / thread URL  /  Query / ordering  /  Account context  /  Reported friction  /  Counterexample  /  Coverage |
-| Plan the next verification | Find public discussion candidates; Check the speaker's available context; Read the surrounding discussion before interpreting a claim | Sourced observations, counterexamples and open checks |
+| Search X posts | Choose `search_posts` with the identifiers and inputs required by its current contract. | Sourced evidence to help find public discussion candidates. |
+| Read an X public profile | Choose `get_profile` with the identifiers and inputs required by its current contract. | Sourced evidence to help check the speaker's available context. |
+| X Social brief | Align object identity, dates and units before interpreting collected records. | Sourced observations, unresolved differences and follow-up checks. |
 
 ## Tools Reference
 
@@ -134,16 +133,16 @@ Search results, known public profiles and a supplied post thread are separate sa
 
 ## Built-in Workflow Guides
 
-get_workflow returns instructions for your client; it makes no data or model call. Select language: "en" for English.
+`get_workflow` returns instructions for your client without calling data tools or a model. Select `language: "en"` for English.
 
 | Guide ID | Best For | What It Provides |
 | --- | --- | --- |
-| research | Investigate public X discussions about an API product's onboarding experience. | Search a specific query and ordering, inspect known public profiles when relevant, and read selected post threads by URL. Keep search samples and thread context separate rather than treating them as a complete listening archive. |
-| evidence_brief | A sourced discussion brief with reported friction, context and counterexamples. | Post / thread URL  /  Query / ordering  /  Account context  /  Reported friction  /  Counterexample  /  Coverage |
+| `research` | Planning x social research | A tool/identifier checklist and a scoped collection method. |
+| `evidence_brief` | Reporting from collected x social research records | Source attribution, comparison context, missing information and follow-up questions. |
 
 ### Companion Skill (Optional)
 
-The [companion Skill](skills/x-social-research/SKILL.md) contains the same bilingual guides. Install it only if the client supports Skills; MCP guides work independently.
+The [companion Skill](skills/x-social-research/SKILL.md) contains the same bilingual guides. Install it only if your client supports Skills; MCP guides work independently.
 
 ## End-to-End Example
 
@@ -151,21 +150,21 @@ The [companion Skill](skills/x-social-research/SKILL.md) contains the same bilin
 
 **How the Agent Executes:**
 
-1. Load research, establish identifiers, scope and budget, and select the needed tools: `search_posts`, `get_profile`, `get_thread`.
-2. Inspect get_tool_info for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
+1. Load `research`, establish identifiers, scope and budget, and select the needed tools: `search_posts`, `get_profile`, `get_thread`.
+2. Inspect `get_tool_info` for current schemas and pricing. Make authorized calls only with confirmed identifiers and required inputs; do not fabricate IDs or append pages automatically.
 3. Search a specific query and ordering, inspect known public profiles when relevant, and read selected post threads by URL. Keep search samples and thread context separate rather than treating them as a complete listening archive.
 4. Retain evidence using these columns: Post / thread URL | Query / ordering | Account context | Reported friction | Counterexample | Coverage. Mark absent fields unknown.
-5. Load evidence_brief and produce the deliverable: A sourced discussion brief with reported friction, context and counterexamples. Export Markdown/CSV only when the client has file tools.
+5. Load `evidence_brief`, write evidence-linked findings and open questions, and export Markdown/CSV only when client file tools are available.
 
 ## FAQ
 
-### What research question does this package support?
+### Which inputs should I confirm before starting?
 
-Investigate public X discussions about an API product's onboarding experience. Search a specific query and ordering, inspect known public profiles when relevant, and read selected post threads by URL. Keep search samples and thread context separate rather than treating them as a complete listening archive.
+`search_posts` requires `query`; `get_profile` requires `handle`; `get_thread` requires `url`. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.
 
-### What evidence should I retain?
+### How should I compare the returned records?
 
-Post / thread URL | Query / ordering | Account context | Reported friction | Counterexample | Coverage. A sourced discussion brief with reported friction, context and counterexamples.
+Align Post / thread URL; Query / ordering; Account context before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.
 
 ### What are the domain-specific scope limits?
 
@@ -173,15 +172,15 @@ Search results, known public profiles and a supplied post thread are separate sa
 
 ### How much does this MCP cost?
 
-The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect get_tool_info before calling. Client model costs are separate.
+The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect `get_tool_info` before calling. Client model costs are separate.
 
 ### Do I need a platform account or browser cookies?
 
-Data calls use OPENANY_API_KEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
+Data calls use `OPENANY_API_KEY`. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.
 
 ### Which clients work, and what can I try without a key?
 
-Use a standard local stdio MCP client. The configuration JSON applies to hosts using mcpServers; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
+Use a standard local `stdio` MCP client. The configuration JSON applies to hosts using `mcpServers`; other clients register the same command. Without a key, inspect tools, read guides and discover related capabilities.
 
 ### Can I treat missing fields as zero or infer complete coverage?
 
@@ -189,7 +188,7 @@ No. Preserve object identity, source, filters and sample scope. Mark missing val
 
 ### Who writes the report and exports files?
 
-Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with search_openany_capabilities or the general OpenAny MCP.
+Your client agent analyzes and writes; Markdown/CSV export requires its file tools. The MCP returns data and guides rather than generating a report. Discover missing capabilities with `search_openany_capabilities` or the general OpenAny MCP.
 
 ### What should I do after a timeout or uncertain result?
 
