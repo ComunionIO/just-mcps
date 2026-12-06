@@ -267,7 +267,7 @@ For local checkout setup, tests, and contributor checks, see [CONTRIBUTING.md](C
 
 ## About OpenAny
 
-[OpenAny](https://openany.si/) is a **B2A (Business-to-Agent) marketplace** built for AI agents, offering **AI models, data and business APIs, tools/MCP servers, and ready-to-call Runs**. With a single OpenAny API key, developers and agents can access external resources on a pay-per-call basis—no juggling vendor integrations or monthly subscriptions.
+[OpenAny](https://openany.si/) is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools—with one key and one shared balance. Connect via MCP or REST. Pay per use, no subscriptions.
 
 `competitor-seo-research-mcp` focuses on competitor SEO, keyword gap, and backlink research. When a task calls for AI search visibility (GEO/AEO), other models, or additional tools, your agent can discover them via `search_openany_capabilities` or connect the general [OpenAny MCP](https://mcp.openany.si/).
 
