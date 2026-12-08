@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/stock-fundamentals-research-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "mcpName": "io.github.siopenany/stock-fundamentals-research-mcp",
   "description": "Research company facts, financial statements and disclosed institutional holdings for sourced stock research. Bilingual MCP guides for financial-data researchers and reporting analysts; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

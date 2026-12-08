@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/ai-search-visibility-mcp",
-  "version": "0.1.5",
+  "version": "0.1.6",
+  "mcpName": "io.github.siopenany/ai-search-visibility-mcp",
   "description": "MCP server for GEO/AEO research: inspect Google AI Overview & AI Mode answers, Google/ChatGPT brand mentions, and domain citations, with bilingual guides. For Claude, Cursor, and other AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {

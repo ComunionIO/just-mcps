@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/linkedin-research-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "mcpName": "io.github.siopenany/linkedin-research-mcp",
   "description": "Search LinkedIn companies and research public company profiles and posts for sourced business briefs. Bilingual MCP guides for B2B analysts and company-research teams; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

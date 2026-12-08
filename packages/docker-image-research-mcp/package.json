@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/docker-image-research-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "mcpName": "io.github.siopenany/docker-image-research-mcp",
   "description": "Research Docker Hub images, tags and available repository metadata. Bilingual MCP guides for platform engineers and container maintainers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/prediction-market-research-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "mcpName": "io.github.siopenany/prediction-market-research-mcp",
   "description": "Research prediction-market events, prices and available order-book data. Bilingual MCP guides for market-data and event researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

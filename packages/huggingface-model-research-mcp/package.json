@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/huggingface-model-research-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "mcpName": "io.github.siopenany/huggingface-model-research-mcp",
   "description": "Research Hugging Face model and dataset metadata for model selection briefs. Bilingual MCP guides for ML engineers and model researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

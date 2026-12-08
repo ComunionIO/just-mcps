@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/vessel-tracking-research-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "mcpName": "io.github.siopenany/vessel-tracking-research-mcp",
   "description": "Research vessel profiles, positions and available port information. Bilingual MCP guides for maritime researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

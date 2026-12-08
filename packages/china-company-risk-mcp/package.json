@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/china-company-risk-mcp",
-  "version": "0.1.5",
+  "version": "0.1.6",
+  "mcpName": "io.github.siopenany/china-company-risk-mcp",
   "description": "MCP server for Chinese company due diligence & supplier screening: risk scans, business exceptions, administrative penalties, and case filings. For Claude, Cursor, and other AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {

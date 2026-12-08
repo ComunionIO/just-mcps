@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/music-credit-research-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "mcpName": "io.github.siopenany/music-credit-research-mcp",
   "description": "Research music recordings, releases and available artist credits. Bilingual MCP guides for music editors and discography researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

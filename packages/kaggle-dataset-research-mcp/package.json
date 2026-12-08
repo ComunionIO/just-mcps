@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/kaggle-dataset-research-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "mcpName": "io.github.siopenany/kaggle-dataset-research-mcp",
   "description": "Research Kaggle dataset metadata and available dataset descriptions. Bilingual MCP guides for data scientists and dataset curators; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

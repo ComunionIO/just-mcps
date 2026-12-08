@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/nft-collection-research-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "mcpName": "io.github.siopenany/nft-collection-research-mcp",
   "description": "Research NFT metadata, collections and available owner records. Bilingual MCP guides for NFT metadata researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

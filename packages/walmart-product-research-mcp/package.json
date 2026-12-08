@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/walmart-product-research-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "mcpName": "io.github.siopenany/walmart-product-research-mcp",
   "description": "Research Walmart product search results and available product information. Bilingual MCP guides for retail researchers and merchandising teams; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

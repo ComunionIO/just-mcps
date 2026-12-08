@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/dependency-risk-research-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "mcpName": "io.github.siopenany/dependency-risk-research-mcp",
   "description": "Research package metadata, releases and known vulnerability records for dependency risk reviews. Bilingual MCP guides for software maintainers and dependency reviewers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

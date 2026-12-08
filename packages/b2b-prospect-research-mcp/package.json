@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/b2b-prospect-research-mcp",
-  "version": "0.2.3",
+  "version": "0.2.4",
+  "mcpName": "io.github.siopenany/b2b-prospect-research-mcp",
   "description": "MCP server for B2B prospect research & lead generation: company discovery, domain enrichment, and decision-maker email finder, with bilingual guides. For Claude, Cursor, and other AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {

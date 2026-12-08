@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/consumer-electronics-research-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "mcpName": "io.github.siopenany/consumer-electronics-research-mcp",
   "description": "Research phone specifications and available device comparison data. Bilingual MCP guides for phone-specification researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

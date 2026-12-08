@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/zillow-property-research-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "mcpName": "io.github.siopenany/zillow-property-research-mcp",
   "description": "Research Zillow property listings and available property details. Bilingual MCP guides for property researchers and housing analysts; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

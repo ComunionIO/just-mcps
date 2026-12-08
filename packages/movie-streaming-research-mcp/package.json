@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/movie-streaming-research-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "mcpName": "io.github.siopenany/movie-streaming-research-mcp",
   "description": "Research film metadata and available regional streaming listings. Bilingual MCP guides for entertainment editors and catalogue researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/taobao-product-research-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "mcpName": "io.github.siopenany/taobao-product-research-mcp",
   "description": "Research Taobao and Tmall products and available review samples. Bilingual MCP guides for ecommerce researchers and product teams; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
