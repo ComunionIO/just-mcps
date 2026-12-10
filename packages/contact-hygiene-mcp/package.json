@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/contact-hygiene-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "mcpName": "io.github.siopenany/contact-hygiene-mcp",
   "description": "Check supplied email addresses, disposable-email flags and phone-number formatting for contact data quality. Bilingual MCP guides for CRM maintainers and contact-data teams; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

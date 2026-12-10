@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/import-supply-chain-research-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "mcpName": "io.github.siopenany/import-supply-chain-research-mcp",
   "description": "Research ImportYeti company and shipment-related data for sourcing briefs. Bilingual MCP guides for sourcing analysts and trade researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

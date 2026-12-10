@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/tiktok-shop-research-mcp",
-  "version": "0.2.3",
+  "version": "0.2.4",
+  "mcpName": "io.github.siopenany/tiktok-shop-research-mcp",
   "description": "MCP server for TikTok Shop product search, details, buyer reviews, public creator showcases, and bilingual research & video script guides. For Claude, Cursor, and other AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {

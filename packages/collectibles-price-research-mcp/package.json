@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/collectibles-price-research-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "mcpName": "io.github.siopenany/collectibles-price-research-mcp",
   "description": "Research collectible and trading-card metadata with available price observations. Bilingual MCP guides for collectible and trading-card researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

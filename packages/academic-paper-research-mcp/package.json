@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/academic-paper-research-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "mcpName": "io.github.siopenany/academic-paper-research-mcp",
   "description": "Research scholarly paper metadata, references, public peer reviews and research-data records for sourced literature briefs. Bilingual MCP guides for researchers and literature-review teams; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

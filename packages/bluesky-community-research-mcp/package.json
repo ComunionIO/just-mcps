@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/bluesky-community-research-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "mcpName": "io.github.siopenany/bluesky-community-research-mcp",
   "description": "Research known Bluesky profiles and their public posts for community analysis. Bilingual MCP guides for community researchers and social editors; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

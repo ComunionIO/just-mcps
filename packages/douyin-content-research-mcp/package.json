@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/douyin-content-research-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "mcpName": "io.github.siopenany/douyin-content-research-mcp",
   "description": "Research Douyin video search results, details and available audience feedback. Bilingual MCP guides for short-video editors and brand content teams; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/hiring-signal-research-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "mcpName": "io.github.siopenany/hiring-signal-research-mcp",
   "description": "Research company hiring signals and available public business changes. Bilingual MCP guides for company researchers and B2B analysts; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

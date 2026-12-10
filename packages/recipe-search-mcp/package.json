@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/recipe-search-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "mcpName": "io.github.siopenany/recipe-search-mcp",
   "description": "Research recipe listings, ingredients and available cooking instructions. Bilingual MCP guides for recipe editors and meal researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

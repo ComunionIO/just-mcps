@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/hyperliquid-perps-research-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "mcpName": "io.github.siopenany/hyperliquid-perps-research-mcp",
   "description": "Research Hyperliquid perpetual-market metadata, candles and historical funding rates. Bilingual MCP guides for perpetual-market data researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

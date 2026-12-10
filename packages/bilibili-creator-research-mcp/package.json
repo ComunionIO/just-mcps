@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/bilibili-creator-research-mcp",
-  "version": "0.2.3",
+  "version": "0.2.4",
+  "mcpName": "io.github.siopenany/bilibili-creator-research-mcp",
   "description": "MCP server for Bilibili creator (UP) profiles, account stats, published videos, and audience comment feedback, with bilingual workflow guides. For Claude, Cursor, and other AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {

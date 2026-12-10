@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/airbnb-listing-research-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "mcpName": "io.github.siopenany/airbnb-listing-research-mcp",
   "description": "Research available Airbnb search results for supplied travel criteria. Bilingual MCP guides for accommodation researchers and travel planners; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

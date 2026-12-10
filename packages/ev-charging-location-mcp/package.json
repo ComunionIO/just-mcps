@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/ev-charging-location-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "mcpName": "io.github.siopenany/ev-charging-location-mcp",
   "description": "Research EV charging locations and available station information. Bilingual MCP guides for EV trip researchers and location planners; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

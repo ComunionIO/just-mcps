@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/football-match-research-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "mcpName": "io.github.siopenany/football-match-research-mcp",
   "description": "Research football fixtures and available team or match statistics. Bilingual MCP guides for sports editors and football-data researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

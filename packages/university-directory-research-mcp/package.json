@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/university-directory-research-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "mcpName": "io.github.siopenany/university-directory-research-mcp",
   "description": "Research university directory records and available ranking information. Bilingual MCP guides for education researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

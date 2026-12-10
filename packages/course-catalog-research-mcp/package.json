@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/course-catalog-research-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "mcpName": "io.github.siopenany/course-catalog-research-mcp",
   "description": "Research public course catalogues and available course details. Bilingual MCP guides for learning planners and course researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

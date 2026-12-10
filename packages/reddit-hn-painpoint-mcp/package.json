@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/reddit-hn-painpoint-mcp",
-  "version": "0.2.3",
+  "version": "0.2.4",
+  "mcpName": "io.github.siopenany/reddit-hn-painpoint-mcp",
   "description": "MCP server for Reddit and Hacker News pain-point research, feature requests, and customer feedback, with bilingual guides for sourced product discovery. For Claude, Cursor, and other AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {

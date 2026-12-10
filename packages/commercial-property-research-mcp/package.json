@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/commercial-property-research-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "mcpName": "io.github.siopenany/commercial-property-research-mcp",
   "description": "Research commercial property listings and available details for supplied criteria. Bilingual MCP guides for commercial-property researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

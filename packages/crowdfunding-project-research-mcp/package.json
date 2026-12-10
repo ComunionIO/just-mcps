@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/crowdfunding-project-research-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "mcpName": "io.github.siopenany/crowdfunding-project-research-mcp",
   "description": "Research crowdfunding projects and available campaign information. Bilingual MCP guides for project and market researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

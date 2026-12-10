@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/energy-data-research-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "mcpName": "io.github.siopenany/energy-data-research-mcp",
   "description": "Research regional electricity demand, day-ahead prices and carbon-intensity data. Bilingual MCP guides for energy-data analysts; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

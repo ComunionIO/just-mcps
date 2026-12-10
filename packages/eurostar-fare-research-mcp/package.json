@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/eurostar-fare-research-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "mcpName": "io.github.siopenany/eurostar-fare-research-mcp",
   "description": "Research Eurostar journeys and available fare quotes for supplied travel criteria. Bilingual MCP guides for rail-trip researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {

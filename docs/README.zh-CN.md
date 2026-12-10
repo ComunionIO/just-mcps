@@ -245,7 +245,9 @@ npm test -w @openanysi/xiaohongshu-research-mcp
 
 ## 关于 OpenAny
 
-[OpenAny](https://openany.si/) 是 B2A（Business-to-Agent）网关，连接 AI Agent 与模型、数据 API 和工具。一个 API Key、一个共享余额，通过 MCP 或 REST 即可接入。按使用付费，无需月费订阅。如果需要本仓库之外的能力，可接入通用 [OpenAny MCP](https://mcp.openany.si/) 或在任意服务中调用 `search_openany_capabilities`。
+[OpenAny](https://openany.si/) 是 B2A（Business-to-Agent）网关，连接 AI Agent 与模型、数据 API 和工具。一个 API Key、一个共享余额，通过 MCP 或 REST 即可接入。按使用付费，无需月费订阅。
+
+如果需要本仓库之外的能力，可接入通用 [OpenAny MCP](https://mcp.openany.si/) 或在任意服务中调用 `search_openany_capabilities`。
 
 ## 许可证
 

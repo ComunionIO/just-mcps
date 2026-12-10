@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/game-critic-research-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "mcpName": "io.github.siopenany/game-critic-research-mcp",
   "description": "Research game metadata, regional prices and professional critic reviews. Bilingual MCP guides for game editors and review researchers; your client analyzes the returned evidence. Powered by OpenAny.",
   "type": "module",
   "engines": {
