@@ -1,6 +1,6 @@
-# zillow-property-research-mcp: Zillow Property Research MCP
+# Zillow MCP Server: Search Property Listings & Details
 
-MCP server to research Zillow property listings and available property details. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Zillow MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search Zillow property listings and read property details. Install with `npx -y @openanysi/zillow-property-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/zillow-property-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/zillow-property-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

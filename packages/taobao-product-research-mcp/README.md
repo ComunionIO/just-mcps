@@ -1,6 +1,6 @@
-# taobao-product-research-mcp: Taobao Product Research MCP
+# Taobao MCP Server: Search Taobao & Tmall Products and Reviews
 
-MCP server to research Taobao and Tmall products and available review samples. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Taobao MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search Taobao and Tmall products and read product details and review samples. Install with `npx -y @openanysi/taobao-product-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/taobao-product-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/taobao-product-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

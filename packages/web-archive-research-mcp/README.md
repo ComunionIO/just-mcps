@@ -1,6 +1,6 @@
-# web-archive-research-mcp: Web Archive Research MCP
+# Wayback Machine MCP Server: Archived Snapshots & Historical Web Pages
 
-MCP server to research historical web captures and available archived page content. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Wayback Machine MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: list archived snapshots, find the nearest capture to a date and read archived page content. Install with `npx -y @openanysi/web-archive-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/web-archive-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/web-archive-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

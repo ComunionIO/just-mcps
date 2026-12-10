@@ -1,6 +1,6 @@
-# china-legal-research-mcp: China Legal Research MCP
+# China Legal MCP Server: Chinese Laws & Case Search
 
-MCP server to research Chinese legal provisions and available case records with jurisdiction and source context. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**China Legal MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search Chinese laws and similar court cases with jurisdiction and source context. Ships as source in the just-mcps repository. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/china-legal-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/china-legal-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

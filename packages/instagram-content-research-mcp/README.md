@@ -1,6 +1,6 @@
-# instagram-content-research-mcp: Instagram Content Research MCP
+# Instagram MCP Server: Public Profiles, Posts & Reels Research
 
-MCP server to research public Instagram profiles, posts and Reels for content comparisons. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Instagram MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: read public Instagram profiles, Reels and post comments for content comparisons. Install with `npx -y @openanysi/instagram-content-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/instagram-content-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/instagram-content-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

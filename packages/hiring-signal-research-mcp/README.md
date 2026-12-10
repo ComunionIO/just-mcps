@@ -1,6 +1,6 @@
-# hiring-signal-research-mcp: Hiring Signal Research MCP
+# Hiring Signals MCP Server: Job Postings & Company Events for Sales Research
 
-MCP server to research company hiring signals and available public business changes. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Hiring Signals MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search job postings and read company events as hiring and business-change signals. Install with `npx -y @openanysi/hiring-signal-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/hiring-signal-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/hiring-signal-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

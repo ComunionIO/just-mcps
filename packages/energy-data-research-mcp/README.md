@@ -1,6 +1,6 @@
-# energy-data-research-mcp: Energy Data Research MCP
+# Energy Data MCP Server: Electricity Prices, Demand & Carbon Intensity
 
-MCP server to research regional electricity demand, day-ahead prices and carbon-intensity data. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Energy Data MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: read regional electricity demand, day-ahead prices and carbon-intensity data. Install with `npx -y @openanysi/energy-data-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/energy-data-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/energy-data-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

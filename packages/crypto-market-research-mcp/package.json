@@ -2,7 +2,7 @@
   "name": "@openanysi/crypto-market-research-mcp",
   "version": "0.1.3",
   "mcpName": "io.github.siopenany/crypto-market-research-mcp",
-  "description": "Research cryptocurrency market metadata and available historical observations. Bilingual MCP guides for digital-asset data researchers; your client analyzes the returned evidence. Powered by OpenAny.",
+  "description": "Crypto Market Data MCP Server: list coin markets, read coin metadata and fetch historical price charts. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -32,18 +32,23 @@
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany",
+    "claude",
+    "claude-code",
+    "cursor",
     "ai-agents",
+    "openany",
+    "crypto-mcp",
+    "cryptocurrency-prices",
+    "coin-data",
+    "crypto-prices",
+    "market-data",
     "coingecko",
     "crypto-market",
     "crypto-research",
-    "market-data",
     "crypto-market-data",
     "coin-research",
     "market-snapshots",
-    "historical-prices",
-    "claude",
-    "cursor"
+    "historical-prices"
   ],
   "repository": {
     "type": "git",

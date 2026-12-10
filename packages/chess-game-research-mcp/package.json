@@ -2,7 +2,7 @@
   "name": "@openanysi/chess-game-research-mcp",
   "version": "0.1.3",
   "mcpName": "io.github.siopenany/chess-game-research-mcp",
-  "description": "Research chess player records and available games with PGN data. Bilingual MCP guides for chess researchers and study editors; your client analyzes the returned evidence. Powered by OpenAny.",
+  "description": "Chess MCP Server: read chess player records, games with PGN data and tournaments. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -32,14 +32,19 @@
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany",
+    "claude",
+    "claude-code",
+    "cursor",
     "ai-agents",
+    "openany",
+    "chess-mcp-server",
+    "chess-com",
+    "pgn",
+    "chess-games",
+    "chess-analysis",
     "chess",
     "chesscom",
     "lichess",
-    "pgn",
-    "claude",
-    "cursor",
     "game-records"
   ],
   "repository": {

@@ -1,6 +1,6 @@
-# Just MCPs — OpenAny Vertical MCP Servers
+# Just MCPs: MCP Servers for Claude, Cursor & AI Agents
 
-A monorepo of lightweight, domain-specific `stdio` [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) servers for content, commerce, company research, finance, science, and developer workflows, powered by [OpenAny](https://openany.si/). Install individual npm packages from the catalog; the private workspace root is for repository development.
+**Just MCPs** is an open-source collection of focused [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) servers. Each one gives Claude, Claude Code, Cursor, Codex, Windsurf, Cline and other AI agents live data from one domain: social platforms such as TikTok, Xiaohongshu, YouTube, Reddit and X, plus commerce and reviews, company and lead research, crypto and finance, travel and property, SEO and developer data. Each server is a single package (`@openanysi/<name>`) that runs locally over `stdio`; published servers start with one `npx` command and one API key. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D22-brightgreen.svg)](https://nodejs.org/)
@@ -10,185 +10,19 @@ English | [简体中文](docs/README.zh-CN.md)
 
 ## Table of Contents
 
-- [Why Just MCPs?](#why-just-mcps)
-- [MCP Server Catalog](#mcp-server-catalog)
-- [Source-Only Packages](#source-only-packages)
 - [Quick Start](#quick-start)
+- [MCP Server Index](#mcp-server-index)
+- [Source-Only Packages](#source-only-packages)
+- [Why Just MCPs?](#why-just-mcps)
+- [Example Prompts](#example-prompts)
 - [Runtime, Data & Billing Boundaries](#runtime-data--billing-boundaries)
 - [Local Development](#local-development)
 - [About OpenAny](#about-openany)
 - [License](#license)
 
-## Why Just MCPs?
-
-- **One API key, pay-per-request**: Connect Claude Desktop, Cursor, Windsurf, Cline, Codex, Claude Code, or any standard local `stdio` MCP client using a single `OPENANY_API_KEY`; each package documents its actual input and access boundaries.
-- **Focused, atomic data tools**: Each package under `packages/` is an independently versioned npm package (`@openanysi/<slug>`) scoped to one clear research domain, keeping tool lists focused and easy to inspect.
-- **Free keyless utilities in every server**: Inspect live schemas and per-call pricing (`get_tool_info`), load built-in Chinese/English workflow guides (`get_workflow`), and discover broader capabilities (`search_openany_capabilities`) before spending anything.
-- **Tool-specific fallback & budget controls**: Where supported, tools expose compatible fallback after confirmed safe, uncharged failures and spending limits such as `max_total_cost_usd` or `max_cost_usd`. Check the selected tool's schema for its controls.
-- **Keep analysis & export in your client**: Data tools return raw, source-backed records while your own LLM/agent controls pagination, synthesis, writing, and local Markdown/CSV exports.
-
-## MCP Server Catalog
-
-88 servers are published on npm. Each package has its own version and documentation; npm links show its current release. Tool counts include the 3 free utilities: `get_tool_info`, `get_workflow`, and `search_openany_capabilities`.
-
-### Content & Social Research
-
-| Package (npm) | Tools | Scope | Docs |
-| --- | :---: | --- | --- |
-| [`@openanysi/xiaohongshu-research-mcp`](https://www.npmjs.com/package/@openanysi/xiaohongshu-research-mcp) | 6 | No-cookie Xiaohongshu (RedNote) keyword note search, note details, and top comment samples with bilingual guides | [EN](packages/xiaohongshu-research-mcp/README.md) · [中文](packages/xiaohongshu-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/bilibili-creator-research-mcp`](https://www.npmjs.com/package/@openanysi/bilibili-creator-research-mcp) | 8 | Bilibili creator profiles, relation stats, upload pages, video details, and comments | [EN](packages/bilibili-creator-research-mcp/README.md) · [中文](packages/bilibili-creator-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/reddit-hn-painpoint-mcp`](https://www.npmjs.com/package/@openanysi/reddit-hn-painpoint-mcp) | 7 | Reddit and Hacker News discussion search and comment retrieval for pain-point discovery | [EN](packages/reddit-hn-painpoint-mcp/README.md) · [中文](packages/reddit-hn-painpoint-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/youtube-content-research-mcp`](https://www.npmjs.com/package/@openanysi/youtube-content-research-mcp) | 6 | Research YouTube videos, channel uploads and available comments for sourced content briefs. | [EN](packages/youtube-content-research-mcp/README.md) · [中文](packages/youtube-content-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/douyin-content-research-mcp`](https://www.npmjs.com/package/@openanysi/douyin-content-research-mcp) | 6 | Research Douyin video search results, details and available audience feedback. | [EN](packages/douyin-content-research-mcp/README.md) · [中文](packages/douyin-content-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/instagram-content-research-mcp`](https://www.npmjs.com/package/@openanysi/instagram-content-research-mcp) | 6 | Research public Instagram profiles, posts and Reels for content comparisons. | [EN](packages/instagram-content-research-mcp/README.md) · [中文](packages/instagram-content-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/x-social-research-mcp`](https://www.npmjs.com/package/@openanysi/x-social-research-mcp) | 6 | Research X posts and public profiles for sourced conversation analysis. | [EN](packages/x-social-research-mcp/README.md) · [中文](packages/x-social-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/weibo-topic-research-mcp`](https://www.npmjs.com/package/@openanysi/weibo-topic-research-mcp) | 6 | Research Weibo posts, topics and comment samples with preserved sources. | [EN](packages/weibo-topic-research-mcp/README.md) · [中文](packages/weibo-topic-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/zhihu-answer-research-mcp`](https://www.npmjs.com/package/@openanysi/zhihu-answer-research-mcp) | 6 | Research Zhihu questions, answers and available comments for sourced insight briefs. | [EN](packages/zhihu-answer-research-mcp/README.md) · [中文](packages/zhihu-answer-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/wechat-article-research-mcp`](https://www.npmjs.com/package/@openanysi/wechat-article-research-mcp) | 6 | Research WeChat public-account articles and available account information. | [EN](packages/wechat-article-research-mcp/README.md) · [中文](packages/wechat-article-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/tiktok-content-research-mcp`](https://www.npmjs.com/package/@openanysi/tiktok-content-research-mcp) | 5 | Search international TikTok videos and read available video-comment samples for content research. | [EN](packages/tiktok-content-research-mcp/README.md) · [中文](packages/tiktok-content-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/telegram-channel-research-mcp`](https://www.npmjs.com/package/@openanysi/telegram-channel-research-mcp) | 6 | Research known public Telegram channels, recent post samples and individual posts. | [EN](packages/telegram-channel-research-mcp/README.md) · [中文](packages/telegram-channel-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/threads-conversation-research-mcp`](https://www.npmjs.com/package/@openanysi/threads-conversation-research-mcp) | 6 | Research Threads posts and public profiles for conversation briefs. | [EN](packages/threads-conversation-research-mcp/README.md) · [中文](packages/threads-conversation-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/bluesky-community-research-mcp`](https://www.npmjs.com/package/@openanysi/bluesky-community-research-mcp) | 6 | Research known Bluesky profiles and their public posts for community analysis. | [EN](packages/bluesky-community-research-mcp/README.md) · [中文](packages/bluesky-community-research-mcp/docs/README.zh-CN.md) |
-
-### Commerce, Sourcing & Reviews
-
-| Package (npm) | Tools | Scope | Docs |
-| --- | :---: | --- | --- |
-| [`@openanysi/tiktok-shop-research-mcp`](https://www.npmjs.com/package/@openanysi/tiktok-shop-research-mcp) | 8 | TikTok Shop product search, details, buyer reviews, and public creator profiles/showcases | [EN](packages/tiktok-shop-research-mcp/README.md) · [中文](packages/tiktok-shop-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/amazon-review-research-mcp`](https://www.npmjs.com/package/@openanysi/amazon-review-research-mcp) | 6 | Amazon product details, filtered ordinary reviews, and top reviews by URL/ASIN | [EN](packages/amazon-review-research-mcp/README.md) · [中文](packages/amazon-review-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/1688-sourcing-research-mcp`](https://www.npmjs.com/package/@openanysi/1688-sourcing-research-mcp) | 6 | Research 1688 products, factory search results and product details for sourcing briefs. | [EN](packages/1688-sourcing-research-mcp/README.md) · [中文](packages/1688-sourcing-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/taobao-product-research-mcp`](https://www.npmjs.com/package/@openanysi/taobao-product-research-mcp) | 6 | Research Taobao and Tmall products and available review samples. | [EN](packages/taobao-product-research-mcp/README.md) · [中文](packages/taobao-product-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/app-review-research-mcp`](https://www.npmjs.com/package/@openanysi/app-review-research-mcp) | 6 | Discover Apple App Store apps and read separate App Store and Google Play review samples. | [EN](packages/app-review-research-mcp/README.md) · [中文](packages/app-review-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/aliexpress-product-research-mcp`](https://www.npmjs.com/package/@openanysi/aliexpress-product-research-mcp) | 5 | Research AliExpress product search results and available product information. | [EN](packages/aliexpress-product-research-mcp/README.md) · [中文](packages/aliexpress-product-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/walmart-product-research-mcp`](https://www.npmjs.com/package/@openanysi/walmart-product-research-mcp) | 5 | Research Walmart product search results and available product information. | [EN](packages/walmart-product-research-mcp/README.md) · [中文](packages/walmart-product-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/shopify-store-research-mcp`](https://www.npmjs.com/package/@openanysi/shopify-store-research-mcp) | 4 | Read a known Shopify store's public products for catalogue and positioning research. | [EN](packages/shopify-store-research-mcp/README.md) · [中文](packages/shopify-store-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/google-shopping-research-mcp`](https://www.npmjs.com/package/@openanysi/google-shopping-research-mcp) | 4 | Research Google Shopping product offers for sourced shopping comparisons. | [EN](packages/google-shopping-research-mcp/README.md) · [中文](packages/google-shopping-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/home-improvement-product-research-mcp`](https://www.npmjs.com/package/@openanysi/home-improvement-product-research-mcp) | 5 | Research home-improvement and furniture product listings for specification comparisons. | [EN](packages/home-improvement-product-research-mcp/README.md) · [中文](packages/home-improvement-product-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/import-supply-chain-research-mcp`](https://www.npmjs.com/package/@openanysi/import-supply-chain-research-mcp) | 5 | Research ImportYeti company and shipment-related data for sourcing briefs. | [EN](packages/import-supply-chain-research-mcp/README.md) · [中文](packages/import-supply-chain-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/consumer-electronics-research-mcp`](https://www.npmjs.com/package/@openanysi/consumer-electronics-research-mcp) | 5 | Research phone specifications and available device comparison data. | [EN](packages/consumer-electronics-research-mcp/README.md) · [中文](packages/consumer-electronics-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/pc-component-research-mcp`](https://www.npmjs.com/package/@openanysi/pc-component-research-mcp) | 5 | Research PC component listings and available specification information. | [EN](packages/pc-component-research-mcp/README.md) · [中文](packages/pc-component-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/electronic-component-sourcing-mcp`](https://www.npmjs.com/package/@openanysi/electronic-component-sourcing-mcp) | 5 | Search component catalogues and inspect distributor part details for BOM sourcing. | [EN](packages/electronic-component-sourcing-mcp/README.md) · [中文](packages/electronic-component-sourcing-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/collectibles-price-research-mcp`](https://www.npmjs.com/package/@openanysi/collectibles-price-research-mcp) | 6 | Research collectible and trading-card metadata with available price observations. | [EN](packages/collectibles-price-research-mcp/README.md) · [中文](packages/collectibles-price-research-mcp/docs/README.zh-CN.md) |
-
-### SEO, GEO & Website Quality
-
-| Package (npm) | Tools | Scope | Docs |
-| --- | :---: | --- | --- |
-| [`@openanysi/competitor-seo-research-mcp`](https://www.npmjs.com/package/@openanysi/competitor-seo-research-mcp) | 6 | Domain ranked keywords, backlink summaries, and keyword metrics | [EN](packages/competitor-seo-research-mcp/README.md) · [中文](packages/competitor-seo-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/ai-search-visibility-mcp`](https://www.npmjs.com/package/@openanysi/ai-search-visibility-mcp) | 7 | Google AI Overview, Google AI Mode, and indexed Google/ChatGPT brand & domain mentions | [EN](packages/ai-search-visibility-mcp/README.md) · [中文](packages/ai-search-visibility-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/ad-creative-research-mcp`](https://www.npmjs.com/package/@openanysi/ad-creative-research-mcp) | 7 | Meta Ad Library search, creative details, video speech transcripts, and Google Ads Transparency lists | [EN](packages/ad-creative-research-mcp/README.md) · [中文](packages/ad-creative-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/website-quality-audit-mcp`](https://www.npmjs.com/package/@openanysi/website-quality-audit-mcp) | 6 | Discover sitemap URLs and inspect individual pages with technical and Lighthouse audit data. | [EN](packages/website-quality-audit-mcp/README.md) · [中文](packages/website-quality-audit-mcp/docs/README.zh-CN.md) |
-
-### Companies, Contacts & Work
-
-| Package (npm) | Tools | Scope | Docs |
-| --- | :---: | --- | --- |
-| [`@openanysi/b2b-prospect-research-mcp`](https://www.npmjs.com/package/@openanysi/b2b-prospect-research-mcp) | 7 | B2B company discovery, domain enrichment, domain email search, and known-person email lookup | [EN](packages/b2b-prospect-research-mcp/README.md) · [中文](packages/b2b-prospect-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/china-company-risk-mcp`](https://www.npmjs.com/package/@openanysi/china-company-risk-mcp) | 7 | Chinese company risk scans, business exceptions, administrative penalties, and case filings | [EN](packages/china-company-risk-mcp/README.md) · [中文](packages/china-company-risk-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/google-maps-business-research-mcp`](https://www.npmjs.com/package/@openanysi/google-maps-business-research-mcp) | 6 | Research Google Maps business listings and available place details for local-market briefs. | [EN](packages/google-maps-business-research-mcp/README.md) · [中文](packages/google-maps-business-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/linkedin-research-mcp`](https://www.npmjs.com/package/@openanysi/linkedin-research-mcp) | 6 | Search LinkedIn companies and research public company profiles and posts for sourced business briefs. | [EN](packages/linkedin-research-mcp/README.md) · [中文](packages/linkedin-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/hiring-signal-research-mcp`](https://www.npmjs.com/package/@openanysi/hiring-signal-research-mcp) | 5 | Research company hiring signals and available public business changes. | [EN](packages/hiring-signal-research-mcp/README.md) · [中文](packages/hiring-signal-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/remote-job-research-mcp`](https://www.npmjs.com/package/@openanysi/remote-job-research-mcp) | 5 | Research public remote-job listings for supplied role and location criteria. | [EN](packages/remote-job-research-mcp/README.md) · [中文](packages/remote-job-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/china-tender-bid-mcp`](https://www.npmjs.com/package/@openanysi/china-tender-bid-mcp) | 5 | Research Chinese tender participants and company tender or award records for procurement research. | [EN](packages/china-tender-bid-mcp/README.md) · [中文](packages/china-tender-bid-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/startup-acquisition-research-mcp`](https://www.npmjs.com/package/@openanysi/startup-acquisition-research-mcp) | 5 | Research business-for-sale listings and available marketplace details. | [EN](packages/startup-acquisition-research-mcp/README.md) · [中文](packages/startup-acquisition-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/crowdfunding-project-research-mcp`](https://www.npmjs.com/package/@openanysi/crowdfunding-project-research-mcp) | 5 | Research crowdfunding projects and available campaign information. | [EN](packages/crowdfunding-project-research-mcp/README.md) · [中文](packages/crowdfunding-project-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/contact-hygiene-mcp`](https://www.npmjs.com/package/@openanysi/contact-hygiene-mcp) | 6 | Check supplied email addresses, disposable-email flags and phone-number formatting. | [EN](packages/contact-hygiene-mcp/README.md) · [中文](packages/contact-hygiene-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/company-registry-filings-mcp`](https://www.npmjs.com/package/@openanysi/company-registry-filings-mcp) | 7 | Resolve registered company identities and inspect company records and filing metadata. | [EN](packages/company-registry-filings-mcp/README.md) · [中文](packages/company-registry-filings-mcp/docs/README.zh-CN.md) |
-
-### Finance, Economics & Crypto
-
-| Package (npm) | Tools | Scope | Docs |
-| --- | :---: | --- | --- |
-| [`@openanysi/stock-fundamentals-research-mcp`](https://www.npmjs.com/package/@openanysi/stock-fundamentals-research-mcp) | 9 | Research company facts, financial statements and disclosed institutional holdings for sourced stock research. | [EN](packages/stock-fundamentals-research-mcp/README.md) · [中文](packages/stock-fundamentals-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/macro-economic-research-mcp`](https://www.npmjs.com/package/@openanysi/macro-economic-research-mcp) | 6 | Research economic series, observations and vintage metadata with date and unit context. | [EN](packages/macro-economic-research-mcp/README.md) · [中文](packages/macro-economic-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/us-market-catalyst-research-mcp`](https://www.npmjs.com/package/@openanysi/us-market-catalyst-research-mcp) | 7 | Research US stock analyst rating changes, M&A and FDA calendars, and unusual options activity. | [EN](packages/us-market-catalyst-research-mcp/README.md) · [中文](packages/us-market-catalyst-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/crypto-market-research-mcp`](https://www.npmjs.com/package/@openanysi/crypto-market-research-mcp) | 6 | Research cryptocurrency market metadata and available historical observations. | [EN](packages/crypto-market-research-mcp/README.md) · [中文](packages/crypto-market-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/dex-liquidity-research-mcp`](https://www.npmjs.com/package/@openanysi/dex-liquidity-research-mcp) | 6 | Research DEX pairs, pools and available liquidity or volume data. | [EN](packages/dex-liquidity-research-mcp/README.md) · [中文](packages/dex-liquidity-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/solana-token-risk-research-mcp`](https://www.npmjs.com/package/@openanysi/solana-token-risk-research-mcp) | 5 | Research Solana token-security flags and available token risk reports. | [EN](packages/solana-token-risk-research-mcp/README.md) · [中文](packages/solana-token-risk-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/nft-collection-research-mcp`](https://www.npmjs.com/package/@openanysi/nft-collection-research-mcp) | 6 | Research NFT metadata, collections and available owner records. | [EN](packages/nft-collection-research-mcp/README.md) · [中文](packages/nft-collection-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/prediction-market-research-mcp`](https://www.npmjs.com/package/@openanysi/prediction-market-research-mcp) | 6 | Research prediction-market events, prices and available order-book data. | [EN](packages/prediction-market-research-mcp/README.md) · [中文](packages/prediction-market-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/hyperliquid-perps-research-mcp`](https://www.npmjs.com/package/@openanysi/hyperliquid-perps-research-mcp) | 6 | Research Hyperliquid perpetual-market metadata, candles and historical funding rates. | [EN](packages/hyperliquid-perps-research-mcp/README.md) · [中文](packages/hyperliquid-perps-research-mcp/docs/README.zh-CN.md) |
-
-### Travel, Property & Transport
-
-| Package (npm) | Tools | Scope | Docs |
-| --- | :---: | --- | --- |
-| [`@openanysi/tripadvisor-travel-research-mcp`](https://www.npmjs.com/package/@openanysi/tripadvisor-travel-research-mcp) | 6 | Research Tripadvisor travel listings and available reviews for destination briefs. | [EN](packages/tripadvisor-travel-research-mcp/README.md) · [中文](packages/tripadvisor-travel-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/airbnb-listing-research-mcp`](https://www.npmjs.com/package/@openanysi/airbnb-listing-research-mcp) | 4 | Research available Airbnb search results for supplied travel criteria. | [EN](packages/airbnb-listing-research-mcp/README.md) · [中文](packages/airbnb-listing-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/zillow-property-research-mcp`](https://www.npmjs.com/package/@openanysi/zillow-property-research-mcp) | 5 | Research Zillow property listings and available property details. | [EN](packages/zillow-property-research-mcp/README.md) · [中文](packages/zillow-property-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/flight-fare-research-mcp`](https://www.npmjs.com/package/@openanysi/flight-fare-research-mcp) | 4 | Research available Google Flights itineraries and fare quotes for supplied routes and dates. | [EN](packages/flight-fare-research-mcp/README.md) · [中文](packages/flight-fare-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/airport-flight-status-research-mcp`](https://www.npmjs.com/package/@openanysi/airport-flight-status-research-mcp) | 5 | Research airline airborne-flight lists and available airport flight-board information. | [EN](packages/airport-flight-status-research-mcp/README.md) · [中文](packages/airport-flight-status-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/ev-charging-location-mcp`](https://www.npmjs.com/package/@openanysi/ev-charging-location-mcp) | 6 | Research EV charging locations and available station information. | [EN](packages/ev-charging-location-mcp/README.md) · [中文](packages/ev-charging-location-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/commercial-property-research-mcp`](https://www.npmjs.com/package/@openanysi/commercial-property-research-mcp) | 5 | Research commercial property listings and available details for supplied criteria. | [EN](packages/commercial-property-research-mcp/README.md) · [中文](packages/commercial-property-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/eurostar-fare-research-mcp`](https://www.npmjs.com/package/@openanysi/eurostar-fare-research-mcp) | 4 | Research Eurostar journeys and available fare quotes for supplied travel criteria. | [EN](packages/eurostar-fare-research-mcp/README.md) · [中文](packages/eurostar-fare-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/vessel-tracking-research-mcp`](https://www.npmjs.com/package/@openanysi/vessel-tracking-research-mcp) | 6 | Research vessel profiles, positions and available port information. | [EN](packages/vessel-tracking-research-mcp/README.md) · [中文](packages/vessel-tracking-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/weather-location-research-mcp`](https://www.npmjs.com/package/@openanysi/weather-location-research-mcp) | 5 | Retrieve location-based weather forecasts and available public weather data. | [EN](packages/weather-location-research-mcp/README.md) · [中文](packages/weather-location-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/vehicle-research-mcp`](https://www.npmjs.com/package/@openanysi/vehicle-research-mcp) | 8 | Research used-car listings, decode VIN data and search auto-parts catalogues with separate evidence for each task. | [EN](packages/vehicle-research-mcp/README.md) · [中文](packages/vehicle-research-mcp/docs/README.zh-CN.md) |
-
-### Developer Tools & Infrastructure
-
-| Package (npm) | Tools | Scope | Docs |
-| --- | :---: | --- | --- |
-| [`@openanysi/dependency-risk-research-mcp`](https://www.npmjs.com/package/@openanysi/dependency-risk-research-mcp) | 8 | Research package metadata, releases and known vulnerability records for dependency risk reviews. | [EN](packages/dependency-risk-research-mcp/README.md) · [中文](packages/dependency-risk-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/docker-image-research-mcp`](https://www.npmjs.com/package/@openanysi/docker-image-research-mcp) | 6 | Research Docker Hub images, tags and available repository metadata. | [EN](packages/docker-image-research-mcp/README.md) · [中文](packages/docker-image-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/github-repository-research-mcp`](https://www.npmjs.com/package/@openanysi/github-repository-research-mcp) | 6 | Research public GitHub repositories, trending lists and known-user repositories. | [EN](packages/github-repository-research-mcp/README.md) · [中文](packages/github-repository-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/huggingface-model-research-mcp`](https://www.npmjs.com/package/@openanysi/huggingface-model-research-mcp) | 6 | Research Hugging Face model and dataset metadata for model selection briefs. | [EN](packages/huggingface-model-research-mcp/README.md) · [中文](packages/huggingface-model-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/stackoverflow-question-research-mcp`](https://www.npmjs.com/package/@openanysi/stackoverflow-question-research-mcp) | 4 | Search Stack Overflow questions by tag for sourced technical problem research. | [EN](packages/stackoverflow-question-research-mcp/README.md) · [中文](packages/stackoverflow-question-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/gpu-rental-price-research-mcp`](https://www.npmjs.com/package/@openanysi/gpu-rental-price-research-mcp) | 5 | Read GPU rental-price snapshots and historical series for compute-budget research. | [EN](packages/gpu-rental-price-research-mcp/README.md) · [中文](packages/gpu-rental-price-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/ip-network-intelligence-mcp`](https://www.npmjs.com/package/@openanysi/ip-network-intelligence-mcp) | 6 | Look up supplied public IP and ASN records and parse User-Agent strings. | [EN](packages/ip-network-intelligence-mcp/README.md) · [中文](packages/ip-network-intelligence-mcp/docs/README.zh-CN.md) |
-
-### Science, Education & Reference Data
-
-| Package (npm) | Tools | Scope | Docs |
-| --- | :---: | --- | --- |
-| [`@openanysi/academic-paper-research-mcp`](https://www.npmjs.com/package/@openanysi/academic-paper-research-mcp) | 12 | Research scholarly paper metadata, references, public peer reviews and research-data records for sourced literature briefs. | [EN](packages/academic-paper-research-mcp/README.md) · [中文](packages/academic-paper-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/kaggle-dataset-research-mcp`](https://www.npmjs.com/package/@openanysi/kaggle-dataset-research-mcp) | 5 | Research Kaggle dataset metadata and available dataset descriptions. | [EN](packages/kaggle-dataset-research-mcp/README.md) · [中文](packages/kaggle-dataset-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/biodiversity-observation-research-mcp`](https://www.npmjs.com/package/@openanysi/biodiversity-observation-research-mcp) | 6 | Research biodiversity records and available species observations. | [EN](packages/biodiversity-observation-research-mcp/README.md) · [中文](packages/biodiversity-observation-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/wikipedia-source-research-mcp`](https://www.npmjs.com/package/@openanysi/wikipedia-source-research-mcp) | 6 | Research Wikipedia articles and available reference links for background briefs. | [EN](packages/wikipedia-source-research-mcp/README.md) · [中文](packages/wikipedia-source-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/university-directory-research-mcp`](https://www.npmjs.com/package/@openanysi/university-directory-research-mcp) | 5 | Research university directory records and available ranking information. | [EN](packages/university-directory-research-mcp/README.md) · [中文](packages/university-directory-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/course-catalog-research-mcp`](https://www.npmjs.com/package/@openanysi/course-catalog-research-mcp) | 6 | Research public course catalogues and available course details. | [EN](packages/course-catalog-research-mcp/README.md) · [中文](packages/course-catalog-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/book-metadata-research-mcp`](https://www.npmjs.com/package/@openanysi/book-metadata-research-mcp) | 6 | Research book metadata, editions and available public-domain catalogues. | [EN](packages/book-metadata-research-mcp/README.md) · [中文](packages/book-metadata-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/energy-data-research-mcp`](https://www.npmjs.com/package/@openanysi/energy-data-research-mcp) | 6 | Research regional electricity demand, day-ahead prices and carbon-intensity data. | [EN](packages/energy-data-research-mcp/README.md) · [中文](packages/energy-data-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/news-source-research-mcp`](https://www.npmjs.com/package/@openanysi/news-source-research-mcp) | 5 | Research news search results and RSS sources for evidence-based briefs. | [EN](packages/news-source-research-mcp/README.md) · [中文](packages/news-source-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/web-archive-research-mcp`](https://www.npmjs.com/package/@openanysi/web-archive-research-mcp) | 6 | Research historical web captures and available archived page content. | [EN](packages/web-archive-research-mcp/README.md) · [中文](packages/web-archive-research-mcp/docs/README.zh-CN.md) |
-
-### Media, Food & Hobbies
-
-| Package (npm) | Tools | Scope | Docs |
-| --- | :---: | --- | --- |
-| [`@openanysi/3d-print-model-research-mcp`](https://www.npmjs.com/package/@openanysi/3d-print-model-research-mcp) | 6 | Research physical-print examples and available metadata for known 3D-print models. | [EN](packages/3d-print-model-research-mcp/README.md) · [中文](packages/3d-print-model-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/game-critic-research-mcp`](https://www.npmjs.com/package/@openanysi/game-critic-research-mcp) | 6 | Research game metadata, regional prices and professional critic reviews. | [EN](packages/game-critic-research-mcp/README.md) · [中文](packages/game-critic-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/movie-streaming-research-mcp`](https://www.npmjs.com/package/@openanysi/movie-streaming-research-mcp) | 6 | Research film metadata and available regional streaming listings. | [EN](packages/movie-streaming-research-mcp/README.md) · [中文](packages/movie-streaming-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/music-credit-research-mcp`](https://www.npmjs.com/package/@openanysi/music-credit-research-mcp) | 5 | Research music recordings, releases and available artist credits. | [EN](packages/music-credit-research-mcp/README.md) · [中文](packages/music-credit-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/recipe-search-mcp`](https://www.npmjs.com/package/@openanysi/recipe-search-mcp) | 5 | Research recipe listings, ingredients and available cooking instructions. | [EN](packages/recipe-search-mcp/README.md) · [中文](packages/recipe-search-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/football-match-research-mcp`](https://www.npmjs.com/package/@openanysi/football-match-research-mcp) | 5 | Research football fixtures and available team or match statistics. | [EN](packages/football-match-research-mcp/README.md) · [中文](packages/football-match-research-mcp/docs/README.zh-CN.md) |
-| [`@openanysi/chess-game-research-mcp`](https://www.npmjs.com/package/@openanysi/chess-game-research-mcp) | 6 | Research chess player records and available games with PGN data. | [EN](packages/chess-game-research-mcp/README.md) · [中文](packages/chess-game-research-mcp/docs/README.zh-CN.md) |
-
-## Source-Only Packages
-
-These 17 directories are available for source review and local development. They are not published on npm.
-
-| Source Directory | Scope | Docs |
-| --- | --- | --- |
-| [blockchain-address-research-mcp](packages/blockchain-address-research-mcp) | Research blockchain addresses and available transaction or contract records. | [EN](packages/blockchain-address-research-mcp/README.md) · [中文](packages/blockchain-address-research-mcp/docs/README.zh-CN.md) |
-| [china-legal-research-mcp](packages/china-legal-research-mcp) | Research Chinese legal provisions and available case records with jurisdiction and source context. | [EN](packages/china-legal-research-mcp/README.md) · [中文](packages/china-legal-research-mcp/docs/README.zh-CN.md) |
-| [defi-protocol-research-mcp](packages/defi-protocol-research-mcp) | Research DeFi protocol metadata and available TVL observations. | [EN](packages/defi-protocol-research-mcp/README.md) · [中文](packages/defi-protocol-research-mcp/docs/README.zh-CN.md) |
-| [ebay-marketplace-research-mcp](packages/ebay-marketplace-research-mcp) | Research eBay listing data and available seller information. | [EN](packages/ebay-marketplace-research-mcp/README.md) · [中文](packages/ebay-marketplace-research-mcp/docs/README.zh-CN.md) |
-| [etsy-product-research-mcp](packages/etsy-product-research-mcp) | Research Etsy search results and available product details. | [EN](packages/etsy-product-research-mcp/README.md) · [中文](packages/etsy-product-research-mcp/docs/README.zh-CN.md) |
-| [event-conference-research-mcp](packages/event-conference-research-mcp) | Research conferences and public events for business and attendance planning. | [EN](packages/event-conference-research-mcp/README.md) · [中文](packages/event-conference-research-mcp/docs/README.zh-CN.md) |
-| [facebook-page-research-mcp](packages/facebook-page-research-mcp) | Research public Facebook pages, posts and available comment samples. | [EN](packages/facebook-page-research-mcp/README.md) · [中文](packages/facebook-page-research-mcp/docs/README.zh-CN.md) |
-| [jd-product-research-mcp](packages/jd-product-research-mcp) | Research JD.com product information and available buyer feedback. | [EN](packages/jd-product-research-mcp/README.md) · [中文](packages/jd-product-research-mcp/docs/README.zh-CN.md) |
-| [kuaishou-content-research-mcp](packages/kuaishou-content-research-mcp) | Research Kuaishou videos and public creator data for content comparisons. | [EN](packages/kuaishou-content-research-mcp/README.md) · [中文](packages/kuaishou-content-research-mcp/docs/README.zh-CN.md) |
-| [pinterest-content-research-mcp](packages/pinterest-content-research-mcp) | Research Pinterest pins and boards for sourced visual content planning. | [EN](packages/pinterest-content-research-mcp/README.md) · [中文](packages/pinterest-content-research-mcp/docs/README.zh-CN.md) |
-| [restaurant-review-research-mcp](packages/restaurant-review-research-mcp) | Research restaurant listings and available review samples for dining comparisons. | [EN](packages/restaurant-review-research-mcp/README.md) · [中文](packages/restaurant-review-research-mcp/docs/README.zh-CN.md) |
-| [serp-result-research-mcp](packages/serp-result-research-mcp) | Research search-result pages and available result features for supplied queries. | [EN](packages/serp-result-research-mcp/README.md) · [中文](packages/serp-result-research-mcp/docs/README.zh-CN.md) |
-| [shopee-product-research-mcp](packages/shopee-product-research-mcp) | Research Shopee listings and available reviews within an explicit marketplace. | [EN](packages/shopee-product-research-mcp/README.md) · [中文](packages/shopee-product-research-mcp/docs/README.zh-CN.md) |
-| [spotify-podcast-research-mcp](packages/spotify-podcast-research-mcp) | Search Spotify and research known podcast shows and episode metadata for content planning. | [EN](packages/spotify-podcast-research-mcp/README.md) · [中文](packages/spotify-podcast-research-mcp/docs/README.zh-CN.md) |
-| [vc-startup-funding-research-mcp](packages/vc-startup-funding-research-mcp) | Search startup funding rounds and research company funding histories and round investors. | [EN](packages/vc-startup-funding-research-mcp/README.md) · [中文](packages/vc-startup-funding-research-mcp/docs/README.zh-CN.md) |
-| [web-content-extraction-mcp](packages/web-content-extraction-mcp) | Extract available web-page content for client-side research and comparison. | [EN](packages/web-content-extraction-mcp/README.md) · [中文](packages/web-content-extraction-mcp/docs/README.zh-CN.md) |
-| [wechat-channels-creator-mcp](packages/wechat-channels-creator-mcp) | Search WeChat Channels videos and accounts, and research available account details for a supplied finder username. | [EN](packages/wechat-channels-creator-mcp/README.md) · [中文](packages/wechat-channels-creator-mcp/docs/README.zh-CN.md) |
-
 ## Quick Start
+
+Pick a server from the [index](#mcp-server-index) and run it with `npx`. Data tools need an OpenAny API key; the utility tools in every server work without one.
 
 ### Prerequisites
 
@@ -214,10 +48,200 @@ For clients that support `mcpServers`, add the selected package to their JSON co
 }
 ```
 
+**Claude Code**
+
+```bash
+claude mcp add --transport stdio tiktok-content-research-mcp -- npx -y @openanysi/tiktok-content-research-mcp
+```
+
+**Codex**
+
+```bash
+codex mcp add tiktok-content-research-mcp -- npx -y @openanysi/tiktok-content-research-mcp
+```
+
+Replace the package name with any published server from the index. For Cursor, Claude Desktop, Windsurf and Cline, merge the JSON above into the client's private MCP settings (for Cursor, `~/.cursor/mcp.json`).
+
 ### Verify It Works
 
 - **Without an API key (free)**: Omit `env` and ask your client to call `get_tool_info` for a tool, load a guide via `get_workflow` (pass `language: "en"` for English), or discover other capabilities via `search_openany_capabilities`.
 - **With an API key**: Inspect the selected data tool with `get_tool_info`, confirm its required inputs and pricing, then authorize a scoped request. Use the spending controls exposed by that tool.
+
+## MCP Server Index
+
+Each row links to the package folder with its own README, tool reference and example prompts. Package names follow `@openanysi/<folder>`.
+
+### Content & Social Research
+
+| MCP server | What it does | Package |
+| --- | --- | --- |
+| [Xiaohongshu MCP Server](packages/xiaohongshu-research-mcp) | Search Xiaohongshu (RedNote) notes by keyword and read note details and comments without cookies. | [npm](https://www.npmjs.com/package/@openanysi/xiaohongshu-research-mcp) |
+| [Bilibili MCP Server](packages/bilibili-creator-research-mcp) | Read Bilibili creator (UP) profiles, stats, uploads, video details and audience comments. | [npm](https://www.npmjs.com/package/@openanysi/bilibili-creator-research-mcp) |
+| [Reddit MCP Server](packages/reddit-hn-painpoint-mcp) | Search Reddit and Hacker News and read comment threads to surface pain points and feature requests. | [npm](https://www.npmjs.com/package/@openanysi/reddit-hn-painpoint-mcp) |
+| [YouTube MCP Server](packages/youtube-content-research-mcp) | Search YouTube videos and read channel uploads and video comments. | [npm](https://www.npmjs.com/package/@openanysi/youtube-content-research-mcp) |
+| [Douyin MCP Server](packages/douyin-content-research-mcp) | Search Douyin videos and read video details and audience comments. | [npm](https://www.npmjs.com/package/@openanysi/douyin-content-research-mcp) |
+| [Instagram MCP Server](packages/instagram-content-research-mcp) | Read public Instagram profiles, Reels and post comments for content comparisons. | [npm](https://www.npmjs.com/package/@openanysi/instagram-content-research-mcp) |
+| [X (Twitter) MCP Server](packages/x-social-research-mcp) | Search X posts and read public profiles and threads. | [npm](https://www.npmjs.com/package/@openanysi/x-social-research-mcp) |
+| [Weibo MCP Server](packages/weibo-topic-research-mcp) | Search Weibo posts and topics and read posts and comment samples. | [npm](https://www.npmjs.com/package/@openanysi/weibo-topic-research-mcp) |
+| [Zhihu MCP Server](packages/zhihu-answer-research-mcp) | Search Zhihu answers and read answers and comment samples. | [npm](https://www.npmjs.com/package/@openanysi/zhihu-answer-research-mcp) |
+| [WeChat MCP Server](packages/wechat-article-research-mcp) | Search WeChat public-account content and read articles and account article lists. | [npm](https://www.npmjs.com/package/@openanysi/wechat-article-research-mcp) |
+| [TikTok MCP Server](packages/tiktok-content-research-mcp) | Search international TikTok videos and read video comment samples. | [npm](https://www.npmjs.com/package/@openanysi/tiktok-content-research-mcp) |
+| [Telegram MCP Server](packages/telegram-channel-research-mcp) | Read known public Telegram channels, recent post samples and individual posts. | [npm](https://www.npmjs.com/package/@openanysi/telegram-channel-research-mcp) |
+| [Threads MCP Server](packages/threads-conversation-research-mcp) | Search Threads posts and read posts and public profiles for conversation research. | [npm](https://www.npmjs.com/package/@openanysi/threads-conversation-research-mcp) |
+| [Bluesky MCP Server](packages/bluesky-community-research-mcp) | Read known Bluesky profiles and their public posts for community analysis. | [npm](https://www.npmjs.com/package/@openanysi/bluesky-community-research-mcp) |
+| [Facebook Pages MCP Server](packages/facebook-page-research-mcp) | Search public Facebook pages and read page posts and comment samples. | Source only |
+| [Kuaishou MCP Server](packages/kuaishou-content-research-mcp) | Search Kuaishou videos and read video details and comments. | Source only |
+| [Pinterest MCP Server](packages/pinterest-content-research-mcp) | Search Pinterest pins and read pin and board details for visual content planning. | Source only |
+| [WeChat Channels MCP Server](packages/wechat-channels-creator-mcp) | Search WeChat Channels videos and accounts and read account details for a supplied finder username. | Source only |
+
+### Commerce, Sourcing & Reviews
+
+| MCP server | What it does | Package |
+| --- | --- | --- |
+| [TikTok Shop MCP Server](packages/tiktok-shop-research-mcp) | Search TikTok Shop products and read product details, buyer reviews and public creator showcases. | [npm](https://www.npmjs.com/package/@openanysi/tiktok-shop-research-mcp) |
+| [Amazon Reviews MCP Server](packages/amazon-review-research-mcp) | Read Amazon product details by ASIN and analyze customer reviews for competitor and voice-of-customer research. | [npm](https://www.npmjs.com/package/@openanysi/amazon-review-research-mcp) |
+| [1688 MCP Server](packages/1688-sourcing-research-mcp) | Search 1688 products and factories and read product details for sourcing briefs. | [npm](https://www.npmjs.com/package/@openanysi/1688-sourcing-research-mcp) |
+| [Taobao MCP Server](packages/taobao-product-research-mcp) | Search Taobao and Tmall products and read product details and review samples. | [npm](https://www.npmjs.com/package/@openanysi/taobao-product-research-mcp) |
+| [App Store Reviews MCP Server](packages/app-review-research-mcp) | Discover Apple App Store apps and read App Store and Google Play review samples. | [npm](https://www.npmjs.com/package/@openanysi/app-review-research-mcp) |
+| [AliExpress MCP Server](packages/aliexpress-product-research-mcp) | Search AliExpress products and read product details. | [npm](https://www.npmjs.com/package/@openanysi/aliexpress-product-research-mcp) |
+| [Walmart MCP Server](packages/walmart-product-research-mcp) | Search Walmart products and read product details. | [npm](https://www.npmjs.com/package/@openanysi/walmart-product-research-mcp) |
+| [Shopify Store MCP Server](packages/shopify-store-research-mcp) | Read a known Shopify store's public products for catalogue and positioning research. | [npm](https://www.npmjs.com/package/@openanysi/shopify-store-research-mcp) |
+| [Google Shopping MCP Server](packages/google-shopping-research-mcp) | Search Google Shopping product offers for sourced price comparisons. | [npm](https://www.npmjs.com/package/@openanysi/google-shopping-research-mcp) |
+| [Home Depot & IKEA MCP Server](packages/home-improvement-product-research-mcp) | Search Home Depot products and read IKEA product details for specification comparisons. | [npm](https://www.npmjs.com/package/@openanysi/home-improvement-product-research-mcp) |
+| [Import Supply Chain MCP Server](packages/import-supply-chain-research-mcp) | Search trade entities and read supplier and shipment-related records for sourcing research. | [npm](https://www.npmjs.com/package/@openanysi/import-supply-chain-research-mcp) |
+| [Phone Specs MCP Server](packages/consumer-electronics-research-mcp) | Search phones and read specifications for device comparison. | [npm](https://www.npmjs.com/package/@openanysi/consumer-electronics-research-mcp) |
+| [PC Parts MCP Server](packages/pc-component-research-mcp) | Search PC component listings and read specifications. | [npm](https://www.npmjs.com/package/@openanysi/pc-component-research-mcp) |
+| [Electronic Components MCP Server](packages/electronic-component-sourcing-mcp) | Search electronic component catalogues and read distributor part details for BOM sourcing. | [npm](https://www.npmjs.com/package/@openanysi/electronic-component-sourcing-mcp) |
+| [Collectibles MCP Server](packages/collectibles-price-research-mcp) | Search collectibles and trading cards and read metadata with available price observations. | [npm](https://www.npmjs.com/package/@openanysi/collectibles-price-research-mcp) |
+| [eBay MCP Server](packages/ebay-marketplace-research-mcp) | Search eBay listings and read product details and seller information. | Source only |
+| [Etsy MCP Server](packages/etsy-product-research-mcp) | Search Etsy products and read product details. | Source only |
+| [JD.com MCP Server](packages/jd-product-research-mcp) | Search JD.com products and read product details and buyer reviews. | Source only |
+| [Shopee MCP Server](packages/shopee-product-research-mcp) | Search Shopee listings and read product details and reviews for a chosen storefront region. | Source only |
+
+### SEO, GEO & Website Quality
+
+| MCP server | What it does | Package |
+| --- | --- | --- |
+| [SEO MCP Server](packages/competitor-seo-research-mcp) | Read a domain's ranked keywords, backlink summary and keyword metrics for competitor SEO research. | [npm](https://www.npmjs.com/package/@openanysi/competitor-seo-research-mcp) |
+| [AI Search Visibility MCP Server](packages/ai-search-visibility-mcp) | Inspect Google AI Overview and AI Mode answers and find Google and ChatGPT brand and domain mentions. | [npm](https://www.npmjs.com/package/@openanysi/ai-search-visibility-mcp) |
+| [Meta Ad Library MCP Server](packages/ad-creative-research-mcp) | Search Meta Ad Library and Google Ads Transparency ads, inspect creatives and get Meta video ad transcripts. | [npm](https://www.npmjs.com/package/@openanysi/ad-creative-research-mcp) |
+| [Website Audit MCP Server](packages/website-quality-audit-mcp) | List sitemap URLs, inspect pages and run Lighthouse audits. | [npm](https://www.npmjs.com/package/@openanysi/website-quality-audit-mcp) |
+| [SERP MCP Server](packages/serp-result-research-mcp) | Search organic, Brave and video results pages and read available result features. | Source only |
+
+### Companies, Contacts & Work
+
+| MCP server | What it does | Package |
+| --- | --- | --- |
+| [B2B Lead Generation MCP Server](packages/b2b-prospect-research-mcp) | Discover companies, enrich company domains and find decision-maker emails for B2B prospecting. | [npm](https://www.npmjs.com/package/@openanysi/b2b-prospect-research-mcp) |
+| [China Company Risk MCP Server](packages/china-company-risk-mcp) | Scan Chinese companies for risk and read business exceptions, administrative penalties and case filings. | [npm](https://www.npmjs.com/package/@openanysi/china-company-risk-mcp) |
+| [Google Maps MCP Server](packages/google-maps-business-research-mcp) | Search Google Maps business listings and read place details for local-market research. | [npm](https://www.npmjs.com/package/@openanysi/google-maps-business-research-mcp) |
+| [LinkedIn MCP Server](packages/linkedin-research-mcp) | Search LinkedIn companies and read public company profiles and posts. | [npm](https://www.npmjs.com/package/@openanysi/linkedin-research-mcp) |
+| [Hiring Signals MCP Server](packages/hiring-signal-research-mcp) | Search job postings and read company events as hiring and business-change signals. | [npm](https://www.npmjs.com/package/@openanysi/hiring-signal-research-mcp) |
+| [Remote Jobs MCP Server](packages/remote-job-research-mcp) | Search public RemoteOK and We Work Remotely job listings. | [npm](https://www.npmjs.com/package/@openanysi/remote-job-research-mcp) |
+| [China Tender MCP Server](packages/china-tender-bid-mcp) | Look up Chinese tender participants and company tender or award records. | [npm](https://www.npmjs.com/package/@openanysi/china-tender-bid-mcp) |
+| [Startup Acquisition MCP Server](packages/startup-acquisition-research-mcp) | Search businesses for sale and read acquisition listing details. | [npm](https://www.npmjs.com/package/@openanysi/startup-acquisition-research-mcp) |
+| [Crowdfunding MCP Server](packages/crowdfunding-project-research-mcp) | Search crowdfunding projects and list campaign updates. | [npm](https://www.npmjs.com/package/@openanysi/crowdfunding-project-research-mcp) |
+| [Email Verification MCP Server](packages/contact-hygiene-mcp) | Verify email addresses, flag disposable emails and validate phone-number formats. | [npm](https://www.npmjs.com/package/@openanysi/contact-hygiene-mcp) |
+| [Company Registry MCP Server](packages/company-registry-filings-mcp) | Find registered companies and read company records and filing metadata. | [npm](https://www.npmjs.com/package/@openanysi/company-registry-filings-mcp) |
+| [China Legal MCP Server](packages/china-legal-research-mcp) | Search Chinese laws and similar court cases with jurisdiction and source context. | Source only |
+| [Events & Conferences MCP Server](packages/event-conference-research-mcp) | Search conferences and public events and read event details for attendance planning. | Source only |
+| [Startup Funding MCP Server](packages/vc-startup-funding-research-mcp) | Search startup funding rounds and read company funding histories and round investors. | Source only |
+
+### Finance, Economics & Crypto
+
+| MCP server | What it does | Package |
+| --- | --- | --- |
+| [Stock Fundamentals MCP Server](packages/stock-fundamentals-research-mcp) | Read company facts, income statements, balance sheets and institutional, beneficial and insider ownership. | [npm](https://www.npmjs.com/package/@openanysi/stock-fundamentals-research-mcp) |
+| [Economic Data MCP Server](packages/macro-economic-research-mcp) | Search economic data series and read observations and vintage dates with unit context. | [npm](https://www.npmjs.com/package/@openanysi/macro-economic-research-mcp) |
+| [US Stock Catalysts MCP Server](packages/us-market-catalyst-research-mcp) | List US stock analyst rating changes, merger and FDA events and unusual options activity. | [npm](https://www.npmjs.com/package/@openanysi/us-market-catalyst-research-mcp) |
+| [Crypto Market Data MCP Server](packages/crypto-market-research-mcp) | List coin markets, read coin metadata and fetch historical price charts. | [npm](https://www.npmjs.com/package/@openanysi/crypto-market-research-mcp) |
+| [DEX MCP Server](packages/dex-liquidity-research-mcp) | Search DEX pairs and new pools and read available liquidity and volume data. | [npm](https://www.npmjs.com/package/@openanysi/dex-liquidity-research-mcp) |
+| [Solana Token Risk MCP Server](packages/solana-token-risk-research-mcp) | Read Solana token-security flags and token risk reports. | [npm](https://www.npmjs.com/package/@openanysi/solana-token-risk-research-mcp) |
+| [NFT MCP Server](packages/nft-collection-research-mcp) | Read NFT metadata, list a contract's NFTs and look up collection owners. | [npm](https://www.npmjs.com/package/@openanysi/nft-collection-research-mcp) |
+| [Prediction Markets MCP Server](packages/prediction-market-research-mcp) | List prediction-market events and read market prices and order books. | [npm](https://www.npmjs.com/package/@openanysi/prediction-market-research-mcp) |
+| [Hyperliquid MCP Server](packages/hyperliquid-perps-research-mcp) | Read Hyperliquid perpetual-market metadata, candles and historical funding rates. | [npm](https://www.npmjs.com/package/@openanysi/hyperliquid-perps-research-mcp) |
+| [Blockchain Address MCP Server](packages/blockchain-address-research-mcp) | Read blockchain address details, transaction lists and token balances. | Source only |
+| [DeFi MCP Server](packages/defi-protocol-research-mcp) | List DeFi protocols and read protocol metadata and TVL observations. | Source only |
+
+### Travel, Property & Transport
+
+| MCP server | What it does | Package |
+| --- | --- | --- |
+| [Tripadvisor MCP Server](packages/tripadvisor-travel-research-mcp) | Search Tripadvisor places and read place details and reviews for destination research. | [npm](https://www.npmjs.com/package/@openanysi/tripadvisor-travel-research-mcp) |
+| [Airbnb MCP Server](packages/airbnb-listing-research-mcp) | Search Airbnb stays for the travel criteria you supply. | [npm](https://www.npmjs.com/package/@openanysi/airbnb-listing-research-mcp) |
+| [Zillow MCP Server](packages/zillow-property-research-mcp) | Search Zillow property listings and read property details. | [npm](https://www.npmjs.com/package/@openanysi/zillow-property-research-mcp) |
+| [Google Flights MCP Server](packages/flight-fare-research-mcp) | Search Google Flights itineraries and fare quotes for routes and dates you supply. | [npm](https://www.npmjs.com/package/@openanysi/flight-fare-research-mcp) |
+| [Flight Status MCP Server](packages/airport-flight-status-research-mcp) | List an airline's airborne flights and read airport flight boards. | [npm](https://www.npmjs.com/package/@openanysi/airport-flight-status-research-mcp) |
+| [EV Charging MCP Server](packages/ev-charging-location-mcp) | Find EV charging stations near a location and read station details. | [npm](https://www.npmjs.com/package/@openanysi/ev-charging-location-mcp) |
+| [Commercial Real Estate MCP Server](packages/commercial-property-research-mcp) | Search commercial property listings and read listing details for criteria you supply. | [npm](https://www.npmjs.com/package/@openanysi/commercial-property-research-mcp) |
+| [Eurostar MCP Server](packages/eurostar-fare-research-mcp) | Search Eurostar journeys and fare quotes for travel criteria you supply. | [npm](https://www.npmjs.com/package/@openanysi/eurostar-fare-research-mcp) |
+| [Vessel Tracking MCP Server](packages/vessel-tracking-research-mcp) | Search vessels and read vessel profiles, positions and port information. | [npm](https://www.npmjs.com/package/@openanysi/vessel-tracking-research-mcp) |
+| [Weather MCP Server](packages/weather-location-research-mcp) | Get location-based weather forecasts, including US hourly forecasts. | [npm](https://www.npmjs.com/package/@openanysi/weather-location-research-mcp) |
+| [Used Car MCP Server](packages/vehicle-research-mcp) | Search used-car listings, decode VINs and search auto-parts catalogues. | [npm](https://www.npmjs.com/package/@openanysi/vehicle-research-mcp) |
+
+### Developer Tools & Infrastructure
+
+| MCP server | What it does | Package |
+| --- | --- | --- |
+| [Dependency Risk MCP Server](packages/dependency-risk-research-mcp) | Read package metadata and releases and query known vulnerability records for dependency risk reviews. | [npm](https://www.npmjs.com/package/@openanysi/dependency-risk-research-mcp) |
+| [Docker Hub MCP Server](packages/docker-image-research-mcp) | Search Docker Hub images and list image tags and repository metadata. | [npm](https://www.npmjs.com/package/@openanysi/docker-image-research-mcp) |
+| [GitHub Trending MCP Server](packages/github-repository-research-mcp) | Read public GitHub repositories, trending lists and a known user's repositories. | [npm](https://www.npmjs.com/package/@openanysi/github-repository-research-mcp) |
+| [Hugging Face MCP Server](packages/huggingface-model-research-mcp) | Search Hugging Face models and read model and dataset metadata. | [npm](https://www.npmjs.com/package/@openanysi/huggingface-model-research-mcp) |
+| [Stack Overflow MCP Server](packages/stackoverflow-question-research-mcp) | Search Stack Overflow questions by tag for technical problem research. | [npm](https://www.npmjs.com/package/@openanysi/stackoverflow-question-research-mcp) |
+| [GPU Price MCP Server](packages/gpu-rental-price-research-mcp) | Read GPU rental-price snapshots and historical series for compute-budget research. | [npm](https://www.npmjs.com/package/@openanysi/gpu-rental-price-research-mcp) |
+| [IP Lookup MCP Server](packages/ip-network-intelligence-mcp) | Look up public IP and ASN records and parse User-Agent strings. | [npm](https://www.npmjs.com/package/@openanysi/ip-network-intelligence-mcp) |
+| [Web Scraping MCP Server](packages/web-content-extraction-mcp) | Fetch web pages and extract page content for client-side research. | Source only |
+
+### Science, Education & Reference Data
+
+| MCP server | What it does | Package |
+| --- | --- | --- |
+| [Academic Paper MCP Server](packages/academic-paper-research-mcp) | Search arXiv and scholarly papers, read references, citations, public peer reviews and research-data records. | [npm](https://www.npmjs.com/package/@openanysi/academic-paper-research-mcp) |
+| [Kaggle MCP Server](packages/kaggle-dataset-research-mcp) | Search Kaggle datasets and read dataset metadata and descriptions. | [npm](https://www.npmjs.com/package/@openanysi/kaggle-dataset-research-mcp) |
+| [Biodiversity MCP Server](packages/biodiversity-observation-research-mcp) | Search biodiversity occurrence records and read species media and individual observations. | [npm](https://www.npmjs.com/package/@openanysi/biodiversity-observation-research-mcp) |
+| [Wikipedia MCP Server](packages/wikipedia-source-research-mcp) | Search Wikipedia articles and read articles and external reference links. | [npm](https://www.npmjs.com/package/@openanysi/wikipedia-source-research-mcp) |
+| [University MCP Server](packages/university-directory-research-mcp) | Search university directory records and read ranking information. | [npm](https://www.npmjs.com/package/@openanysi/university-directory-research-mcp) |
+| [Online Courses MCP Server](packages/course-catalog-research-mcp) | Search public course catalogues and read Coursera and Udemy course details. | [npm](https://www.npmjs.com/package/@openanysi/course-catalog-research-mcp) |
+| [Book Metadata MCP Server](packages/book-metadata-research-mcp) | Search books, look up an ISBN and read edition metadata from public catalogues. | [npm](https://www.npmjs.com/package/@openanysi/book-metadata-research-mcp) |
+| [Energy Data MCP Server](packages/energy-data-research-mcp) | Read regional electricity demand, day-ahead prices and carbon-intensity data. | [npm](https://www.npmjs.com/package/@openanysi/energy-data-research-mcp) |
+| [News Search MCP Server](packages/news-source-research-mcp) | Search news results and read RSS feeds for evidence-based briefs. | [npm](https://www.npmjs.com/package/@openanysi/news-source-research-mcp) |
+| [Wayback Machine MCP Server](packages/web-archive-research-mcp) | List archived snapshots, find the nearest capture to a date and read archived page content. | [npm](https://www.npmjs.com/package/@openanysi/web-archive-research-mcp) |
+
+### Media, Food & Hobbies
+
+| MCP server | What it does | Package |
+| --- | --- | --- |
+| [3D Print MCP Server](packages/3d-print-model-research-mcp) | Look up Thingiverse and MakerWorld model metadata and search real print examples. | [npm](https://www.npmjs.com/package/@openanysi/3d-print-model-research-mcp) |
+| [Steam & Game Reviews MCP Server](packages/game-critic-research-mcp) | Read Steam game metadata and regional prices plus critic scores and professional reviews. | [npm](https://www.npmjs.com/package/@openanysi/game-critic-research-mcp) |
+| [Movie & Streaming Availability MCP Server](packages/movie-streaming-research-mcp) | Look up where a title streams by region, list new streaming offers and read IMDb title data. | [npm](https://www.npmjs.com/package/@openanysi/movie-streaming-research-mcp) |
+| [Music Credits MCP Server](packages/music-credit-research-mcp) | Look up music recordings and master versions with available artist credits. | [npm](https://www.npmjs.com/package/@openanysi/music-credit-research-mcp) |
+| [Recipe MCP Server](packages/recipe-search-mcp) | Search recipes and read ingredients and cooking instructions. | [npm](https://www.npmjs.com/package/@openanysi/recipe-search-mcp) |
+| [Football MCP Server](packages/football-match-research-mcp) | Read league fixtures, team matches and available team or match statistics. | [npm](https://www.npmjs.com/package/@openanysi/football-match-research-mcp) |
+| [Chess MCP Server](packages/chess-game-research-mcp) | Read chess player records, games with PGN data and tournaments. | [npm](https://www.npmjs.com/package/@openanysi/chess-game-research-mcp) |
+| [Restaurant MCP Server](packages/restaurant-review-research-mcp) | Search restaurants and read review samples and reservation availability. | Source only |
+| [Spotify Podcast MCP Server](packages/spotify-podcast-research-mcp) | Search Spotify and read podcast show and episode metadata. | Source only |
+
+## Source-Only Packages
+
+The servers marked "Source only" above ship as source in this repository and are not published to npm yet. Review or run them from their folders under `packages/`.
+
+## Why Just MCPs?
+
+- **One API key, pay-per-request**: Connect Claude Desktop, Cursor, Windsurf, Cline, Codex, Claude Code, or any standard local `stdio` MCP client using a single `OPENANY_API_KEY`; each package documents its actual input and access boundaries.
+- **Focused, atomic data tools**: Each package under `packages/` is an independently versioned npm package (`@openanysi/<slug>`) scoped to one clear research domain, keeping tool lists focused and easy to inspect.
+- **Free keyless utilities in every server**: Inspect live schemas and per-call pricing (`get_tool_info`), load built-in Chinese/English workflow guides (`get_workflow`), and discover broader capabilities (`search_openany_capabilities`) before spending anything.
+- **Tool-specific fallback & budget controls**: Where supported, tools expose compatible fallback after confirmed safe, uncharged failures and spending limits such as `max_total_cost_usd` or `max_cost_usd`. Check the selected tool's schema for its controls.
+- **Keep analysis & export in your client**: Data tools return raw, source-backed records while your own LLM/agent controls pagination, synthesis, writing, and local Markdown/CSV exports.
+
+## Example Prompts
+
+Once a server is connected, ask your agent in plain language:
+
+- "Search TikTok videos about standing desks and summarize what viewers say in the top comments." (`tiktok-content-research-mcp`)
+- "Find Airbnb stays for two guests in Lisbon next month and compare the results." (`airbnb-listing-research-mcp`)
+- "Show Hyperliquid perpetual funding history for BTC and the latest candles." (`hyperliquid-perps-research-mcp`)
+- "Pull App Store and Google Play review samples for this app and group the complaints." (`app-review-research-mcp`)
+- "Search Reddit and Hacker News for pain points people report about invoicing tools." (`reddit-hn-painpoint-mcp`)
 
 ## Runtime, Data & Billing Boundaries
 
@@ -245,9 +269,7 @@ npm test -w @openanysi/xiaohongshu-research-mcp
 
 ## About OpenAny
 
-[OpenAny](https://openany.si/) is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools—with one key and one shared balance. Connect via MCP or REST. Pay per use, no subscriptions. Looking for capabilities beyond the servers listed here? Connect the general [OpenAny MCP](https://mcp.openany.si/) or run `search_openany_capabilities` in any server.
-
-Looking for capabilities beyond the servers listed here? Connect the general [OpenAny MCP](https://mcp.openany.si/) or run `search_openany_capabilities` in any server.
+[OpenAny, The B2A Gateway](https://openany.si/) connects AI agents to models, data APIs, and tools with one key and one shared balance. Connect via MCP or REST. Pay per use, no subscriptions. Looking for capabilities beyond the servers listed here? Connect the general [OpenAny MCP](https://mcp.openany.si/) or run `search_openany_capabilities` in any server.
 
 ## License
 

@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/event-conference-research-mcp",
   "version": "0.1.0",
-  "description": "Research conferences and public events for business and attendance planning. Powered by OpenAny.",
+  "description": "Events & Conferences MCP Server: search conferences and public events and read event details. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,14 +28,21 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "conferences",
-    "event-search",
-    "trade-shows",
-    "event-research",
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany"
+    "claude",
+    "claude-code",
+    "cursor",
+    "ai-agents",
+    "openany",
+    "conference-search",
+    "event-search",
+    "tech-conferences",
+    "event-research",
+    "event-planning",
+    "conferences",
+    "trade-shows"
   ],
   "repository": {
     "type": "git",

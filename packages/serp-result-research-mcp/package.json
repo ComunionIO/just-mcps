@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/serp-result-research-mcp",
   "version": "0.1.0",
-  "description": "Research search-result pages and available result features for supplied queries. Powered by OpenAny.",
+  "description": "SERP MCP Server: search organic, Brave and video results pages and read available result features. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,17 +28,21 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "serp",
-    "web-search",
-    "search-research",
-    "search-results",
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany",
-    "ai-agents",
     "claude",
-    "cursor"
+    "claude-code",
+    "cursor",
+    "ai-agents",
+    "openany",
+    "serp-mcp-server",
+    "google-search-mcp",
+    "brave-search",
+    "search-results",
+    "serp",
+    "web-search",
+    "search-research"
   ],
   "repository": {
     "type": "git",

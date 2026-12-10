@@ -1,6 +1,6 @@
-# import-supply-chain-research-mcp: Import Supply Chain Research MCP
+# Import Supply Chain MCP Server: Importers, Suppliers & Shipment Records
 
-MCP server to research ImportYeti company and shipment-related data for sourcing briefs. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Import Supply Chain MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search trade entities and read supplier and shipment-related records for sourcing research. Install with `npx -y @openanysi/import-supply-chain-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/import-supply-chain-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/import-supply-chain-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

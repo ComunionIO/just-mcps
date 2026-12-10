@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/kuaishou-content-research-mcp",
   "version": "0.1.0",
-  "description": "Research Kuaishou videos and public creator data for content comparisons. Powered by OpenAny.",
+  "description": "Kuaishou MCP Server: search Kuaishou videos and read video details and comments. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,14 +28,23 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "kuaishou",
-    "kuaishou-mcp",
-    "short-video",
-    "content-research",
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany"
+    "claude",
+    "claude-code",
+    "cursor",
+    "ai-agents",
+    "openany",
+    "kuaishou-mcp-server",
+    "kuaishou-videos",
+    "kuaishou-comments",
+    "kwai",
+    "chinese-short-video",
+    "kuaishou",
+    "kuaishou-mcp",
+    "short-video",
+    "content-research"
   ],
   "repository": {
     "type": "git",

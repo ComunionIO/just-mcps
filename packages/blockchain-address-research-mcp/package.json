@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/blockchain-address-research-mcp",
   "version": "0.1.0",
-  "description": "Research blockchain addresses and available transaction or contract records. Powered by OpenAny.",
+  "description": "Blockchain Address MCP Server: read blockchain address details, transaction lists and token balances. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,17 +28,23 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "blockscout",
-    "onchain-research",
-    "address-analysis",
-    "blockchain-data",
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany",
-    "ai-agents",
     "claude",
-    "cursor"
+    "claude-code",
+    "cursor",
+    "ai-agents",
+    "openany",
+    "blockchain-explorer",
+    "wallet-lookup",
+    "onchain-analytics",
+    "ethereum-mcp",
+    "crypto-wallet-research",
+    "blockscout",
+    "onchain-research",
+    "address-analysis",
+    "blockchain-data"
   ],
   "repository": {
     "type": "git",

@@ -1,6 +1,6 @@
-# contact-hygiene-mcp: Email and Phone Validation MCP
+# Email Verification MCP Server: Email, Disposable-Email & Phone Format Checks
 
-MCP server to check supplied email addresses, disposable-email flags and phone-number formatting for contact data quality. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Email Verification MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: verify email addresses, flag disposable emails and validate phone-number formats. Install with `npx -y @openanysi/contact-hygiene-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/contact-hygiene-mcp.svg)](https://www.npmjs.com/package/@openanysi/contact-hygiene-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

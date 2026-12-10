@@ -1,6 +1,6 @@
-# vessel-tracking-research-mcp: Vessel Tracking Research MCP
+# Vessel Tracking MCP Server: Ship Profiles, Positions & Port Information
 
-MCP server to research vessel profiles, positions and available port information. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Vessel Tracking MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search vessels and read vessel profiles, positions and port information. Install with `npx -y @openanysi/vessel-tracking-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/vessel-tracking-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/vessel-tracking-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

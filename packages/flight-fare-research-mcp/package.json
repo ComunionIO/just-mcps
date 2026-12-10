@@ -2,7 +2,7 @@
   "name": "@openanysi/flight-fare-research-mcp",
   "version": "0.1.3",
   "mcpName": "io.github.siopenany/flight-fare-research-mcp",
-  "description": "Research available Google Flights itineraries and fare quotes for supplied routes and dates. Bilingual MCP guides for travel planners and fare researchers; your client analyzes the returned evidence. Powered by OpenAny.",
+  "description": "Google Flights MCP Server: search Google Flights itineraries and fare quotes for routes and dates. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -32,17 +32,22 @@
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany",
+    "claude",
+    "claude-code",
+    "cursor",
     "ai-agents",
+    "openany",
+    "flights-mcp",
     "flight-search",
-    "flight-research",
+    "flight-prices",
     "airfare",
+    "flight-fare-research",
+    "travel-planning",
+    "flight-research",
     "travel",
     "airfare-research",
     "itinerary-comparison",
-    "travel-data",
-    "claude",
-    "cursor"
+    "travel-data"
   ],
   "repository": {
     "type": "git",

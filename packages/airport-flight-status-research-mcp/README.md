@@ -1,6 +1,6 @@
-# airport-flight-status-research-mcp: Airport Flight Status Research MCP
+# Flight Status MCP Server: Airline Flights in the Air & Airport Boards
 
-MCP server to research airline airborne-flight lists and available airport flight-board information. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Flight Status MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: list an airline's airborne flights and read airport flight boards. Install with `npx -y @openanysi/airport-flight-status-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/airport-flight-status-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/airport-flight-status-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

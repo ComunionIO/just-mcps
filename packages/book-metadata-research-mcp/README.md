@@ -1,6 +1,6 @@
-# book-metadata-research-mcp: Book Metadata Research MCP
+# Book Metadata MCP Server: Search Books, ISBN Lookup & Editions
 
-MCP server to research book metadata, editions and available public-domain catalogues. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Book Metadata MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search books, look up an ISBN and read edition metadata from public catalogues. Install with `npx -y @openanysi/book-metadata-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/book-metadata-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/book-metadata-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

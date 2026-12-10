@@ -1,6 +1,6 @@
-# web-content-extraction-mcp: Web Content Extraction MCP
+# Web Scraping MCP Server: Fetch Pages & Extract Structured Content
 
-MCP server to extract available web-page content for client-side research and comparison. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Web Scraping MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: fetch web pages and extract page content for client-side research. Ships as source in the just-mcps repository. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/web-content-extraction-mcp.svg)](https://www.npmjs.com/package/@openanysi/web-content-extraction-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

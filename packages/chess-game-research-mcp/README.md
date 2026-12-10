@@ -1,6 +1,6 @@
-# chess-game-research-mcp: Chess Game Research MCP
+# Chess MCP Server: Player Records, Games & PGN Data
 
-MCP server to research chess player records and available games with PGN data. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Chess MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: read chess player records, games with PGN data and tournaments. Install with `npx -y @openanysi/chess-game-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/chess-game-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/chess-game-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

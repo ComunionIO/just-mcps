@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/web-content-extraction-mcp",
   "version": "0.1.0",
-  "description": "Extract available web-page content for client-side research and comparison. Powered by OpenAny.",
+  "description": "Web Scraping MCP Server: fetch web pages and extract page content for client-side research. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,17 +28,22 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "web-scraping",
-    "content-extraction",
-    "url-reader",
-    "web-research",
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany",
-    "ai-agents",
     "claude",
-    "cursor"
+    "claude-code",
+    "cursor",
+    "ai-agents",
+    "openany",
+    "web-scraper-mcp",
+    "web-scraping",
+    "web-fetch",
+    "content-extraction",
+    "page-extraction",
+    "scrape",
+    "url-reader",
+    "web-research"
   ],
   "repository": {
     "type": "git",

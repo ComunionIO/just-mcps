@@ -1,6 +1,6 @@
-# collectibles-price-research-mcp: Collectibles Price Research MCP
+# Collectibles MCP Server: Trading Card & Collectible Price Research
 
-MCP server to research collectible and trading-card metadata with available price observations. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Collectibles MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search collectibles and trading cards and read metadata with available price observations. Install with `npx -y @openanysi/collectibles-price-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/collectibles-price-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/collectibles-price-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

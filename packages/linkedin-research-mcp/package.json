@@ -2,7 +2,7 @@
   "name": "@openanysi/linkedin-research-mcp",
   "version": "0.1.3",
   "mcpName": "io.github.siopenany/linkedin-research-mcp",
-  "description": "Search LinkedIn companies and research public company profiles and posts for sourced business briefs. Bilingual MCP guides for B2B analysts and company-research teams; your client analyzes the returned evidence. Powered by OpenAny.",
+  "description": "LinkedIn MCP Server: search LinkedIn companies and read public company profiles and posts. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -32,16 +32,21 @@
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany",
+    "claude",
+    "claude-code",
+    "cursor",
     "ai-agents",
+    "openany",
+    "linkedin-mcp-server",
+    "linkedin-companies",
+    "linkedin-company-data",
+    "b2b-research",
+    "sales-research",
     "linkedin",
     "linkedin-mcp",
     "company-research",
-    "b2b-research",
     "company-posts",
-    "account-research",
-    "claude",
-    "cursor"
+    "account-research"
   ],
   "repository": {
     "type": "git",

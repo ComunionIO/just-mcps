@@ -1,6 +1,6 @@
-# competitor-seo-research-mcp: Competitor SEO, Keyword Gap & Backlink Research MCP
+# SEO MCP Server: Competitor Keywords, Backlinks & Keyword Metrics
 
-MCP server for competitor SEO & keyword gap research: domain ranked keywords, backlink summaries, keyword metrics, and bilingual workflow guides. Built for Claude, Cursor, and other AI agents. Powered by [OpenAny](https://openany.si/).
+**SEO MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: read a domain's ranked keywords, backlink summary and keyword metrics for competitor SEO research. Install with `npx -y @openanysi/competitor-seo-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/competitor-seo-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/competitor-seo-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

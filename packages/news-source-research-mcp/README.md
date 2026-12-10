@@ -1,6 +1,6 @@
-# news-source-research-mcp: News Source Research MCP
+# News Search MCP Server: News Results & RSS Feeds for Sourced Briefs
 
-MCP server to research news search results and RSS sources for evidence-based briefs. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**News Search MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search news results and read RSS feeds for evidence-based briefs. Install with `npx -y @openanysi/news-source-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/news-source-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/news-source-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

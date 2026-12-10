@@ -1,6 +1,6 @@
-# bluesky-community-research-mcp: Bluesky Community Research MCP
+# Bluesky MCP Server: Profiles & Public Posts for Community Research
 
-MCP server to research known Bluesky profiles and their public posts for community analysis. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Bluesky MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: read known Bluesky profiles and their public posts for community analysis. Install with `npx -y @openanysi/bluesky-community-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/bluesky-community-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/bluesky-community-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

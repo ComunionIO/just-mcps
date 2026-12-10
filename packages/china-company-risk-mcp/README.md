@@ -1,6 +1,6 @@
-# china-company-risk-mcp: Chinese Company Due Diligence & Supplier Risk Screening MCP
+# China Company Risk MCP Server: Due Diligence & Supplier Risk Screening
 
-MCP server for Chinese company due diligence & supplier screening: risk scans, business exceptions, administrative penalties, and case filings. Built for Claude, Cursor, and other AI agents. Powered by [OpenAny](https://openany.si/).
+**China Company Risk MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: scan Chinese companies for risk and read business exceptions, administrative penalties and case filings. Install with `npx -y @openanysi/china-company-risk-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/china-company-risk-mcp.svg)](https://www.npmjs.com/package/@openanysi/china-company-risk-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

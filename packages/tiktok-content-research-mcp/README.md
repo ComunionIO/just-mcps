@@ -1,6 +1,6 @@
-# tiktok-content-research-mcp: TikTok Content Research MCP
+# TikTok MCP Server: Search Videos & Read Comments
 
-MCP server to search international TikTok videos and read available video-comment samples for content research. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**TikTok MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search international TikTok videos and read video comment samples. Install with `npx -y @openanysi/tiktok-content-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/tiktok-content-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/tiktok-content-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

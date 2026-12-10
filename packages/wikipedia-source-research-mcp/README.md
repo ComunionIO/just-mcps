@@ -1,6 +1,6 @@
-# wikipedia-source-research-mcp: Wikipedia Source Research MCP
+# Wikipedia MCP Server: Search Articles & Read References
 
-MCP server to research Wikipedia articles and available reference links for background briefs. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Wikipedia MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search Wikipedia articles and read articles and external reference links. Install with `npx -y @openanysi/wikipedia-source-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/wikipedia-source-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/wikipedia-source-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

@@ -1,6 +1,6 @@
-# weibo-topic-research-mcp: Weibo Topic Research MCP
+# Weibo MCP Server: Search Posts, Topics & Comments
 
-MCP server to research Weibo posts, topics and comment samples with preserved sources. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Weibo MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search Weibo posts and topics and read posts and comment samples. Install with `npx -y @openanysi/weibo-topic-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/weibo-topic-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/weibo-topic-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

@@ -1,6 +1,6 @@
-# google-maps-business-research-mcp: Google Maps Business Research MCP
+# Google Maps MCP Server: Local Business Listings & Place Details
 
-MCP server to research Google Maps business listings and available place details for local-market briefs. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Google Maps MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search Google Maps business listings and read place details for local-market research. Install with `npx -y @openanysi/google-maps-business-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/google-maps-business-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/google-maps-business-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

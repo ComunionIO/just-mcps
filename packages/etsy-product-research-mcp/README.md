@@ -1,6 +1,6 @@
-# etsy-product-research-mcp: Etsy Product Research MCP
+# Etsy MCP Server: Search Etsy Products & Product Details
 
-MCP server to research Etsy search results and available product details. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Etsy MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search Etsy products and read product details. Ships as source in the just-mcps repository. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/etsy-product-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/etsy-product-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

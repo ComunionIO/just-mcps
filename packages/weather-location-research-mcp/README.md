@@ -1,6 +1,6 @@
-# weather-location-research-mcp: Weather Location Research MCP
+# Weather MCP Server: Location Forecasts & US Hourly Forecasts
 
-MCP server to retrieve location-based weather forecasts and available public weather data. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Weather MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: get location-based weather forecasts, including US hourly forecasts. Install with `npx -y @openanysi/weather-location-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/weather-location-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/weather-location-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

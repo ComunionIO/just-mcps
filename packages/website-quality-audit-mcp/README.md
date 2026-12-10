@@ -1,6 +1,6 @@
-# website-quality-audit-mcp: Website Quality Audit MCP
+# Website Audit MCP Server: Sitemap URLs, Page Inspection & Lighthouse
 
-MCP server to discover sitemap URLs and inspect individual pages with technical and Lighthouse audit data. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Website Audit MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: list sitemap URLs, inspect pages and run Lighthouse audits. Install with `npx -y @openanysi/website-quality-audit-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/website-quality-audit-mcp.svg)](https://www.npmjs.com/package/@openanysi/website-quality-audit-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

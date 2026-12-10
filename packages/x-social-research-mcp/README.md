@@ -1,6 +1,6 @@
-# x-social-research-mcp: X Social Research MCP
+# X (Twitter) MCP Server: Search Posts, Profiles & Threads
 
-MCP server to research X posts and public profiles for sourced conversation analysis. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**X (Twitter) MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search X posts and read public profiles and threads. Install with `npx -y @openanysi/x-social-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/x-social-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/x-social-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

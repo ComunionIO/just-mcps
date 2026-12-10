@@ -1,6 +1,6 @@
-# event-conference-research-mcp: Event Conference Research MCP
+# Events & Conferences MCP Server: Search Conferences & Public Events
 
-MCP server to research conferences and public events for business and attendance planning. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Events & Conferences MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search conferences and public events and read event details for attendance planning. Ships as source in the just-mcps repository. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/event-conference-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/event-conference-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

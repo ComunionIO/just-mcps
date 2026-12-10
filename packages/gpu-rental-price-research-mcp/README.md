@@ -1,6 +1,6 @@
-# gpu-rental-price-research-mcp: GPU Rental Price Index Research MCP
+# GPU Price MCP Server: GPU Rental Price Snapshots & History
 
-MCP server to read GPU rental-price snapshots and historical series for reference compute-budget research. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**GPU Price MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: read GPU rental-price snapshots and historical series for compute-budget research. Install with `npx -y @openanysi/gpu-rental-price-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/gpu-rental-price-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/gpu-rental-price-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

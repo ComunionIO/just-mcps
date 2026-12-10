@@ -2,7 +2,7 @@
   "name": "@openanysi/youtube-content-research-mcp",
   "version": "0.1.3",
   "mcpName": "io.github.siopenany/youtube-content-research-mcp",
-  "description": "Research YouTube videos, channel uploads and available comments for sourced content briefs. Bilingual MCP guides for video strategists and creator teams; your client analyzes the returned evidence. Powered by OpenAny.",
+  "description": "YouTube MCP Server: search YouTube videos and read channel uploads and video comments. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -32,17 +32,22 @@
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany",
+    "claude",
+    "claude-code",
+    "cursor",
     "ai-agents",
+    "openany",
+    "youtube-mcp-server",
+    "youtube-search",
+    "youtube-comments",
+    "youtube-channel",
+    "video-research",
     "youtube",
     "youtube-research",
-    "video-research",
     "comment-analysis",
     "youtube-mcp",
     "creator-research",
-    "content-planning",
-    "claude",
-    "cursor"
+    "content-planning"
   ],
   "repository": {
     "type": "git",

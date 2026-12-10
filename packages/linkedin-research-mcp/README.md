@@ -1,6 +1,6 @@
-# linkedin-research-mcp: LinkedIn Company Research MCP
+# LinkedIn MCP Server: Company Search, Profiles & Posts
 
-MCP server to search LinkedIn companies and research public company profiles and posts for sourced business briefs. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**LinkedIn MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search LinkedIn companies and read public company profiles and posts. Install with `npx -y @openanysi/linkedin-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/linkedin-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/linkedin-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

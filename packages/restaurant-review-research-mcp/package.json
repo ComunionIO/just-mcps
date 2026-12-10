@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/restaurant-review-research-mcp",
   "version": "0.1.0",
-  "description": "Research restaurant listings and available review samples for dining comparisons. Powered by OpenAny.",
+  "description": "Restaurant MCP Server: search restaurants and read review samples and reservation availability. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,14 +28,22 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "yelp",
-    "restaurant-research",
-    "restaurant-reviews",
-    "local-search",
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany"
+    "claude",
+    "claude-code",
+    "cursor",
+    "ai-agents",
+    "openany",
+    "restaurant-mcp-server",
+    "restaurant-search",
+    "restaurant-reviews",
+    "dining",
+    "reservations",
+    "yelp",
+    "restaurant-research",
+    "local-search"
   ],
   "repository": {
     "type": "git",

@@ -1,6 +1,6 @@
-# home-improvement-product-research-mcp: Home Improvement Product Research MCP
+# Home Depot & IKEA MCP Server: Home-Improvement & Furniture Product Research
 
-MCP server to research home-improvement and furniture product listings for specification comparisons. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Home Depot & IKEA MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search Home Depot products and read IKEA product details for specification comparisons. Install with `npx -y @openanysi/home-improvement-product-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/home-improvement-product-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/home-improvement-product-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

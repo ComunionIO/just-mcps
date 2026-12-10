@@ -1,6 +1,6 @@
-# github-repository-research-mcp: Github Repository Research MCP
+# GitHub Trending MCP Server: Repository Research, Trending Lists & User Repos
 
-MCP server to research public GitHub repositories, trending lists and known-user repositories. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**GitHub Trending MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: read public GitHub repositories, trending lists and a known user's repositories. Install with `npx -y @openanysi/github-repository-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/github-repository-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/github-repository-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

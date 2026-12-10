@@ -1,6 +1,6 @@
-# facebook-page-research-mcp: Facebook Page Research MCP
+# Facebook Pages MCP Server: Public Pages, Posts & Comment Samples
 
-MCP server to research public Facebook pages, posts and available comment samples. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Facebook Pages MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search public Facebook pages and read page posts and comment samples. Ships as source in the just-mcps repository. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/facebook-page-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/facebook-page-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

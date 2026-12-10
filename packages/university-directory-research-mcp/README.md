@@ -1,6 +1,6 @@
-# university-directory-research-mcp: University Directory Research MCP
+# University MCP Server: University Directory & Rankings Search
 
-MCP server to research university directory records and available ranking information. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**University MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search university directory records and read ranking information. Install with `npx -y @openanysi/university-directory-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/university-directory-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/university-directory-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
