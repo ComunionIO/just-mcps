@@ -2,7 +2,7 @@
   "name": "@openanysi/1688-sourcing-research-mcp",
   "version": "0.1.3",
   "mcpName": "io.github.siopenany/1688-sourcing-research-mcp",
-  "description": "Research 1688 products, factory search results and product details for sourcing briefs. Bilingual MCP guides for sourcing teams and independent merchants; your client analyzes the returned evidence. Powered by OpenAny.",
+  "description": "1688 MCP Server: search 1688 products and factories and read product details for sourcing briefs. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -32,8 +32,14 @@
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany",
+    "claude",
+    "claude-code",
+    "cursor",
     "ai-agents",
+    "openany",
+    "1688-mcp-server",
+    "1688-suppliers",
+    "wholesale-sourcing",
     "1688",
     "1688-mcp",
     "sourcing",
@@ -43,9 +49,7 @@
     "supplier-research",
     "factory-sourcing",
     "moq",
-    "procurement-research",
-    "claude",
-    "cursor"
+    "procurement-research"
   ],
   "repository": {
     "type": "git",

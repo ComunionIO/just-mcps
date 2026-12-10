@@ -1,6 +1,6 @@
-# stackoverflow-question-research-mcp: Stackoverflow Question Research MCP
+# Stack Overflow MCP Server: Search Questions by Tag
 
-MCP server to search Stack Overflow questions by tag for sourced technical problem research. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Stack Overflow MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search Stack Overflow questions by tag for technical problem research. Install with `npx -y @openanysi/stackoverflow-question-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/stackoverflow-question-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/stackoverflow-question-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

@@ -1,6 +1,6 @@
-# kaggle-dataset-research-mcp: Kaggle Dataset Research MCP
+# Kaggle MCP Server: Search Datasets & Read Dataset Metadata
 
-MCP server to research Kaggle dataset metadata and available dataset descriptions. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Kaggle MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search Kaggle datasets and read dataset metadata and descriptions. Install with `npx -y @openanysi/kaggle-dataset-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/kaggle-dataset-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/kaggle-dataset-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

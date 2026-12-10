@@ -1,6 +1,6 @@
-# ebay-marketplace-research-mcp: Ebay Marketplace Research MCP
+# eBay MCP Server: Search eBay Listings & Seller Information
 
-MCP server to research eBay listing data and available seller information. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**eBay MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search eBay listings and read product details and seller information. Ships as source in the just-mcps repository. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/ebay-marketplace-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/ebay-marketplace-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

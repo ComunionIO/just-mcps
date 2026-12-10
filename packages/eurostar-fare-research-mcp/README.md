@@ -1,6 +1,6 @@
-# eurostar-fare-research-mcp: Eurostar Fare Research MCP
+# Eurostar MCP Server: Search Eurostar Journeys & Fare Quotes
 
-MCP server to research Eurostar journeys and available fare quotes for supplied travel criteria. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Eurostar MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search Eurostar journeys and fare quotes for travel criteria you supply. Install with `npx -y @openanysi/eurostar-fare-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/eurostar-fare-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/eurostar-fare-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

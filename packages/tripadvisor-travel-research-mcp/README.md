@@ -1,6 +1,6 @@
-# tripadvisor-travel-research-mcp: Tripadvisor Travel Research MCP
+# Tripadvisor MCP Server: Places, Listings & Review Research
 
-MCP server to research Tripadvisor travel listings and available reviews for destination briefs. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Tripadvisor MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search Tripadvisor places and read place details and reviews for destination research. Install with `npx -y @openanysi/tripadvisor-travel-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/tripadvisor-travel-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/tripadvisor-travel-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

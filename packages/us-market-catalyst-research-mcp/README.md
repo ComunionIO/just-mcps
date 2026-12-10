@@ -1,6 +1,6 @@
-# us-market-catalyst-research-mcp: Us Market Catalyst Research MCP
+# US Stock Catalysts MCP Server: Analyst Ratings, M&A, FDA Calendars & Options Activity
 
-MCP server to research US stock analyst rating changes, M&A and FDA calendars, and unusual options activity. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**US Stock Catalysts MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: list US stock analyst rating changes, merger and FDA events and unusual options activity. Install with `npx -y @openanysi/us-market-catalyst-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/us-market-catalyst-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/us-market-catalyst-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

@@ -1,6 +1,6 @@
-# game-critic-research-mcp: Game Critic Research MCP
+# Steam & Game Reviews MCP Server: Game Metadata, Regional Prices & Critic Scores
 
-MCP server to research game metadata, regional prices and professional critic reviews. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Steam & Game Reviews MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: read Steam game metadata and regional prices plus critic scores and professional reviews. Install with `npx -y @openanysi/game-critic-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/game-critic-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/game-critic-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

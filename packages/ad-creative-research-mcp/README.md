@@ -1,6 +1,6 @@
-# ad-creative-research-mcp: Meta Ad Library & Google Ads Transparency Research MCP
+# Meta Ad Library MCP Server: Competitor Ads from Meta & Google Ads Transparency
 
-MCP server for competitor ad research across Meta Ad Library & Google Ads Transparency: search ads, inspect creatives, and get Meta video ad transcripts. Built for Claude, Cursor, and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Meta Ad Library MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search Meta Ad Library and Google Ads Transparency ads, inspect creatives and get Meta video ad transcripts. Install with `npx -y @openanysi/ad-creative-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/ad-creative-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/ad-creative-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

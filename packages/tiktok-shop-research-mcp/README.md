@@ -1,6 +1,6 @@
-# tiktok-shop-research-mcp: TikTok Shop Product, Review & Creator Showcase Research MCP
+# TikTok Shop MCP Server: Products, Reviews & Creator Showcases
 
-MCP server for TikTok Shop product search, details, buyer reviews, public creator showcases, and bilingual research & video script guides. Built for Claude, Cursor, and other AI agents. Powered by [OpenAny](https://openany.si/).
+**TikTok Shop MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search TikTok Shop products and read product details, buyer reviews and public creator showcases. Install with `npx -y @openanysi/tiktok-shop-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/tiktok-shop-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/tiktok-shop-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

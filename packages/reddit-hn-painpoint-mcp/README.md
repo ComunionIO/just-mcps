@@ -1,6 +1,6 @@
-# reddit-hn-painpoint-mcp: Reddit & Hacker News Pain-Point & Product Discovery MCP
+# Reddit MCP Server: Reddit & Hacker News Search for Pain Points
 
-MCP server for Reddit and Hacker News pain-point research, feature requests, and customer feedback, with bilingual guides for sourced product discovery. Built for Claude, Cursor, and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Reddit MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search Reddit and Hacker News and read comment threads to surface pain points and feature requests. Install with `npx -y @openanysi/reddit-hn-painpoint-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/reddit-hn-painpoint-mcp.svg)](https://www.npmjs.com/package/@openanysi/reddit-hn-painpoint-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

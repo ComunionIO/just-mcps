@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/ebay-marketplace-research-mcp",
   "version": "0.1.0",
-  "description": "Research eBay listing data and available seller information. Powered by OpenAny.",
+  "description": "eBay MCP Server: search eBay listings and read product details and seller information. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,14 +28,22 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "ebay",
-    "ebay-mcp",
-    "listing-research",
-    "marketplace",
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany"
+    "claude",
+    "claude-code",
+    "cursor",
+    "ai-agents",
+    "openany",
+    "ebay-mcp-server",
+    "ebay-search",
+    "ebay-listings",
+    "ebay-seller-research",
+    "resale-research",
+    "ebay",
+    "ebay-mcp",
+    "listing-research"
   ],
   "repository": {
     "type": "git",

@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/pinterest-content-research-mcp",
   "version": "0.1.0",
-  "description": "Research Pinterest pins and boards for sourced visual content planning. Powered by OpenAny.",
+  "description": "Pinterest MCP Server: search Pinterest pins and read pin and board details for visual content planning. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,14 +28,23 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "pinterest",
-    "pinterest-mcp",
-    "visual-research",
-    "content-planning",
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany"
+    "claude",
+    "claude-code",
+    "cursor",
+    "ai-agents",
+    "openany",
+    "pinterest-mcp-server",
+    "pinterest-pins",
+    "pinterest-boards",
+    "pinterest-research",
+    "visual-trends",
+    "pinterest",
+    "pinterest-mcp",
+    "visual-research",
+    "content-planning"
   ],
   "repository": {
     "type": "git",

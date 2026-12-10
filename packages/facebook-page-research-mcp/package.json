@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/facebook-page-research-mcp",
   "version": "0.1.0",
-  "description": "Research public Facebook pages, posts and available comment samples. Powered by OpenAny.",
+  "description": "Facebook Pages MCP Server: search public Facebook pages and read page posts and comment samples. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,14 +28,22 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "facebook",
-    "facebook-mcp",
-    "page-research",
-    "content-research",
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany"
+    "claude",
+    "claude-code",
+    "cursor",
+    "ai-agents",
+    "openany",
+    "facebook-mcp",
+    "facebook-mcp-server",
+    "facebook-pages",
+    "facebook-posts",
+    "social-listening",
+    "facebook",
+    "page-research",
+    "content-research"
   ],
   "repository": {
     "type": "git",

@@ -1,6 +1,6 @@
-# youtube-content-research-mcp: YouTube Content Research MCP
+# YouTube MCP Server: Search Videos, Channel Uploads & Comments
 
-MCP server to research YouTube videos, channel uploads and available comments for sourced content briefs. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**YouTube MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search YouTube videos and read channel uploads and video comments. Install with `npx -y @openanysi/youtube-content-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/youtube-content-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/youtube-content-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

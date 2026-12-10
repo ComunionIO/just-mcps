@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/spotify-podcast-research-mcp",
   "version": "0.1.0",
-  "description": "Search Spotify and research known podcast shows and episode metadata for content planning. Powered by OpenAny.",
+  "description": "Spotify Podcast MCP Server: search Spotify and read podcast show and episode metadata. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,15 +28,22 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "spotify",
-    "spotify-mcp",
-    "podcast-research",
-    "podcast-metadata",
-    "episode-research",
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany"
+    "claude",
+    "claude-code",
+    "cursor",
+    "ai-agents",
+    "openany",
+    "spotify-mcp",
+    "spotify-mcp-server",
+    "podcast-mcp",
+    "podcast-research",
+    "podcast-episodes",
+    "spotify",
+    "podcast-metadata",
+    "episode-research"
   ],
   "repository": {
     "type": "git",

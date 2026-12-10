@@ -1,6 +1,6 @@
-# football-match-research-mcp: Football Match Research MCP
+# Football MCP Server: League Fixtures, Team Matches & Match Stats
 
-MCP server to research football fixtures and available team or match statistics. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Football MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: read league fixtures, team matches and available team or match statistics. Install with `npx -y @openanysi/football-match-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/football-match-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/football-match-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

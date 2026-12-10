@@ -1,6 +1,6 @@
-# electronic-component-sourcing-mcp: Electronic Component Sourcing Research MCP
+# Electronic Components MCP Server: Part Search & Distributor Details for BOM Sourcing
 
-MCP server to search electronic component catalogues and inspect distributor part details for BOM sourcing research. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Electronic Components MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search electronic component catalogues and read distributor part details for BOM sourcing. Install with `npx -y @openanysi/electronic-component-sourcing-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/electronic-component-sourcing-mcp.svg)](https://www.npmjs.com/package/@openanysi/electronic-component-sourcing-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

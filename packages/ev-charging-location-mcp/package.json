@@ -2,7 +2,7 @@
   "name": "@openanysi/ev-charging-location-mcp",
   "version": "0.1.3",
   "mcpName": "io.github.siopenany/ev-charging-location-mcp",
-  "description": "Research EV charging locations and available station information. Bilingual MCP guides for EV trip researchers and location planners; your client analyzes the returned evidence. Powered by OpenAny.",
+  "description": "EV Charging MCP Server: find EV charging stations near a location and read station details. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -32,16 +32,21 @@
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany",
+    "claude",
+    "claude-code",
+    "cursor",
     "ai-agents",
+    "openany",
+    "ev-charging-mcp",
+    "charging-stations",
+    "electric-vehicle",
+    "ev-chargers",
+    "station-finder",
     "ev-charging",
     "plugshare",
-    "charging-stations",
     "location-search",
     "location-research",
-    "connector-data",
-    "claude",
-    "cursor"
+    "connector-data"
   ],
   "repository": {
     "type": "git",

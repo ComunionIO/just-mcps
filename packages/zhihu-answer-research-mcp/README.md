@@ -1,6 +1,6 @@
-# zhihu-answer-research-mcp: Zhihu Answer Research MCP
+# Zhihu MCP Server: Search Questions, Answers & Comments
 
-MCP server to research Zhihu questions, answers and available comments for sourced insight briefs. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Zhihu MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search Zhihu answers and read answers and comment samples. Install with `npx -y @openanysi/zhihu-answer-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/zhihu-answer-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/zhihu-answer-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

@@ -1,6 +1,6 @@
-# remote-job-research-mcp: Remote Job Research MCP
+# Remote Jobs MCP Server: Search RemoteOK & We Work Remotely
 
-MCP server to research public remote-job listings for supplied role and location criteria. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Remote Jobs MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search public RemoteOK and We Work Remotely job listings. Install with `npx -y @openanysi/remote-job-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/remote-job-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/remote-job-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

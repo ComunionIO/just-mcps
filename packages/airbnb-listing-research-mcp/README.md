@@ -1,6 +1,6 @@
-# airbnb-listing-research-mcp: Airbnb Listing Research MCP
+# Airbnb MCP Server: Search Stays & Compare Airbnb Listings
 
-MCP server to research available Airbnb search results for supplied travel criteria. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Airbnb MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search Airbnb stays for the travel criteria you supply. Install with `npx -y @openanysi/airbnb-listing-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/airbnb-listing-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/airbnb-listing-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

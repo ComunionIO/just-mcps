@@ -1,6 +1,6 @@
-# ai-search-visibility-mcp: GEO & AEO AI Search Visibility & Brand Citation MCP
+# AI Search Visibility MCP Server: GEO & AEO Research for Google AI Overview & ChatGPT
 
-MCP server for GEO/AEO research: inspect Google AI Overview & AI Mode answers, Google/ChatGPT brand mentions, and domain citations, with bilingual guides. Built for Claude, Cursor, and other AI agents. Powered by [OpenAny](https://openany.si/).
+**AI Search Visibility MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: inspect Google AI Overview and AI Mode answers and find Google and ChatGPT brand and domain mentions. Install with `npx -y @openanysi/ai-search-visibility-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/ai-search-visibility-mcp.svg)](https://www.npmjs.com/package/@openanysi/ai-search-visibility-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

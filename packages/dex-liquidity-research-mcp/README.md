@@ -1,6 +1,6 @@
-# dex-liquidity-research-mcp: Dex Liquidity Research MCP
+# DEX MCP Server: Pairs, Pools & Liquidity Research
 
-MCP server to research DEX pairs, pools and available liquidity or volume data. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**DEX MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search DEX pairs and new pools and read available liquidity and volume data. Install with `npx -y @openanysi/dex-liquidity-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/dex-liquidity-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/dex-liquidity-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

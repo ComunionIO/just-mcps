@@ -2,7 +2,7 @@
   "name": "@openanysi/walmart-product-research-mcp",
   "version": "0.1.3",
   "mcpName": "io.github.siopenany/walmart-product-research-mcp",
-  "description": "Research Walmart product search results and available product information. Bilingual MCP guides for retail researchers and merchandising teams; your client analyzes the returned evidence. Powered by OpenAny.",
+  "description": "Walmart MCP Server: search Walmart products and read product details. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -32,16 +32,21 @@
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany",
+    "claude",
+    "claude-code",
+    "cursor",
     "ai-agents",
+    "openany",
+    "walmart-mcp-server",
+    "walmart-search",
+    "walmart-products",
+    "retail-research",
+    "price-comparison",
     "walmart",
     "walmart-mcp",
     "product-research",
-    "retail-research",
     "product-comparison",
-    "merchandising",
-    "claude",
-    "cursor"
+    "merchandising"
   ],
   "repository": {
     "type": "git",

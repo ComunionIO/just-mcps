@@ -2,7 +2,7 @@
   "name": "@openanysi/weibo-topic-research-mcp",
   "version": "0.1.3",
   "mcpName": "io.github.siopenany/weibo-topic-research-mcp",
-  "description": "Research Weibo posts, topics and comment samples with preserved sources. Bilingual MCP guides for Chinese brand and topic-research teams; your client analyzes the returned evidence. Powered by OpenAny.",
+  "description": "Weibo MCP Server: search Weibo posts and topics and read posts and comment samples. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -32,16 +32,22 @@
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany",
+    "claude",
+    "claude-code",
+    "cursor",
     "ai-agents",
+    "openany",
+    "weibo-mcp-server",
+    "weibo-search",
+    "weibo-topics",
+    "weibo-comments",
+    "china-social-media",
     "weibo",
     "weibo-mcp",
     "topic-research",
     "comment-analysis",
     "微博",
-    "brand-research",
-    "claude",
-    "cursor"
+    "brand-research"
   ],
   "repository": {
     "type": "git",

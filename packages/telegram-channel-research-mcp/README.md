@@ -1,6 +1,6 @@
-# telegram-channel-research-mcp: Telegram Channel Research MCP
+# Telegram MCP Server: Read Public Channels & Posts
 
-MCP server to research known public Telegram channels, recent post samples and individual posts. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Telegram MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: read known public Telegram channels, recent post samples and individual posts. Install with `npx -y @openanysi/telegram-channel-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/telegram-channel-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/telegram-channel-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

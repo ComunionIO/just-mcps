@@ -1,6 +1,6 @@
-# xiaohongshu-research-mcp: No-Cookie Xiaohongshu (RedNote) Note & Comment Research MCP
+# Xiaohongshu MCP Server: RedNote Note Search, Details & Comments Without Cookies
 
-No-cookie Xiaohongshu (RedNote) MCP server for keyword note search, note details, comment insights, and bilingual content research guides. Built for Claude, Cursor, and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Xiaohongshu MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search Xiaohongshu (RedNote) notes by keyword and read note details and comments without cookies. Install with `npx -y @openanysi/xiaohongshu-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/xiaohongshu-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/xiaohongshu-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

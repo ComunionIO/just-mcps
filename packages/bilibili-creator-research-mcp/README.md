@@ -1,6 +1,6 @@
-# bilibili-creator-research-mcp: Bilibili Creator, Video & Audience Feedback Research MCP
+# Bilibili MCP Server: Creator Profiles, Videos & Comment Research
 
-MCP server for Bilibili creator (UP) profiles, account stats, published videos, and audience comment feedback, with bilingual workflow guides. Built for Claude, Cursor, and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Bilibili MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: read Bilibili creator (UP) profiles, stats, uploads, video details and audience comments. Install with `npx -y @openanysi/bilibili-creator-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/bilibili-creator-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/bilibili-creator-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

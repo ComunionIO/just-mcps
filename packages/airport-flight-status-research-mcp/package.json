@@ -2,7 +2,7 @@
   "name": "@openanysi/airport-flight-status-research-mcp",
   "version": "0.1.3",
   "mcpName": "io.github.siopenany/airport-flight-status-research-mcp",
-  "description": "Research airline airborne-flight lists and available airport flight-board information. Bilingual MCP guides for travel operations and aviation researchers; your client analyzes the returned evidence. Powered by OpenAny.",
+  "description": "Flight Status MCP Server: list an airline's airborne flights and read airport flight boards. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -32,17 +32,21 @@
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany",
+    "claude",
+    "claude-code",
+    "cursor",
     "ai-agents",
+    "openany",
+    "flight-status-mcp",
+    "flight-tracker",
+    "airport-board",
+    "flight-tracking",
+    "aviation",
     "airport-data",
     "flight-status",
     "airline-flights",
-    "aviation",
     "aviation-data",
-    "airport-board",
-    "airline-research",
-    "claude",
-    "cursor"
+    "airline-research"
   ],
   "repository": {
     "type": "git",

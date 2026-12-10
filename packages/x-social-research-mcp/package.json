@@ -2,7 +2,7 @@
   "name": "@openanysi/x-social-research-mcp",
   "version": "0.1.3",
   "mcpName": "io.github.siopenany/x-social-research-mcp",
-  "description": "Research X posts and public profiles for sourced conversation analysis. Bilingual MCP guides for product researchers and communication teams; your client analyzes the returned evidence. Powered by OpenAny.",
+  "description": "X (Twitter) MCP Server: search X posts and read public profiles and threads. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -32,18 +32,24 @@
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany",
+    "claude",
+    "claude-code",
+    "cursor",
     "ai-agents",
+    "openany",
+    "twitter-mcp",
+    "twitter-mcp-server",
+    "x-mcp-server",
+    "twitter-search",
+    "tweets",
+    "social-listening",
     "x-twitter",
     "twitter",
     "x-mcp",
-    "social-listening",
     "x",
     "x-research",
     "customer-feedback",
-    "thread-analysis",
-    "claude",
-    "cursor"
+    "thread-analysis"
   ],
   "repository": {
     "type": "git",

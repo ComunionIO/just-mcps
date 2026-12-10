@@ -1,6 +1,6 @@
-# vehicle-research-mcp: Vehicle Research MCP
+# Used Car MCP Server: Vehicle Listings, VIN Decoding & Auto Parts
 
-MCP server to research used-car listings, decode VIN data and search auto-parts catalogues with separate evidence for each task. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Used Car MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search used-car listings, decode VINs and search auto-parts catalogues. Install with `npx -y @openanysi/vehicle-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/vehicle-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/vehicle-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

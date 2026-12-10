@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/vc-startup-funding-research-mcp",
   "version": "0.1.0",
-  "description": "Search startup funding rounds and research company funding histories and round investors. Powered by OpenAny.",
+  "description": "Startup Funding MCP Server: search startup funding rounds and read funding histories and round investors. For Claude, Cursor & AI agents.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,14 +28,19 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "startup-funding",
-    "funding-rounds",
-    "vc-research",
-    "investor-research",
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany"
+    "claude",
+    "claude-code",
+    "cursor",
+    "ai-agents",
+    "openany",
+    "funding-rounds",
+    "venture-capital",
+    "startup-funding",
+    "vc-research",
+    "investor-research"
   ],
   "repository": {
     "type": "git",

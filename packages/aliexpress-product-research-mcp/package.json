@@ -2,7 +2,7 @@
   "name": "@openanysi/aliexpress-product-research-mcp",
   "version": "0.1.3",
   "mcpName": "io.github.siopenany/aliexpress-product-research-mcp",
-  "description": "Research AliExpress product search results and available product information. Bilingual MCP guides for cross-border product researchers; your client analyzes the returned evidence. Powered by OpenAny.",
+  "description": "AliExpress MCP Server: search AliExpress products and read product details. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -32,17 +32,21 @@
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany",
+    "claude",
+    "claude-code",
+    "cursor",
     "ai-agents",
+    "openany",
+    "aliexpress-mcp-server",
+    "aliexpress-search",
+    "dropshipping-research",
     "aliexpress",
     "aliexpress-mcp",
     "product-research",
     "速卖通",
     "cross-border-ecommerce",
     "product-comparison",
-    "sourcing",
-    "claude",
-    "cursor"
+    "sourcing"
   ],
   "repository": {
     "type": "git",

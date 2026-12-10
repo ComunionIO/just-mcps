@@ -2,7 +2,7 @@
   "name": "@openanysi/taobao-product-research-mcp",
   "version": "0.1.3",
   "mcpName": "io.github.siopenany/taobao-product-research-mcp",
-  "description": "Research Taobao and Tmall products and available review samples. Bilingual MCP guides for ecommerce researchers and product teams; your client analyzes the returned evidence. Powered by OpenAny.",
+  "description": "Taobao MCP Server: search Taobao and Tmall products and read product details and review samples. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -32,19 +32,24 @@
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany",
+    "claude",
+    "claude-code",
+    "cursor",
     "ai-agents",
-    "taobao",
+    "openany",
+    "taobao-mcp-server",
+    "tmall-mcp",
     "tmall",
+    "china-ecommerce",
+    "taobao-reviews",
+    "taobao",
     "taobao-mcp",
     "product-research",
     "淘宝",
     "天猫",
     "product-comparison",
     "review-analysis",
-    "ecommerce-research",
-    "claude",
-    "cursor"
+    "ecommerce-research"
   ],
   "repository": {
     "type": "git",

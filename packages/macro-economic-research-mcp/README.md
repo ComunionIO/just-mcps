@@ -1,6 +1,6 @@
-# macro-economic-research-mcp: Macroeconomic Research MCP
+# Economic Data MCP Server: Macro Series, Observations & Vintages
 
-MCP server to research economic series, observations and vintage metadata with date and unit context. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Economic Data MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search economic data series and read observations and vintage dates with unit context. Install with `npx -y @openanysi/macro-economic-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/macro-economic-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/macro-economic-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

@@ -2,7 +2,7 @@
   "name": "@openanysi/docker-image-research-mcp",
   "version": "0.1.3",
   "mcpName": "io.github.siopenany/docker-image-research-mcp",
-  "description": "Research Docker Hub images, tags and available repository metadata. Bilingual MCP guides for platform engineers and container maintainers; your client analyzes the returned evidence. Powered by OpenAny.",
+  "description": "Docker Hub MCP Server: search Docker Hub images and list image tags and repository metadata. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -32,16 +32,21 @@
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany",
+    "claude",
+    "claude-code",
+    "cursor",
     "ai-agents",
+    "openany",
+    "docker-mcp",
+    "docker-hub-mcp",
+    "container-images",
+    "docker-tags",
+    "devops",
     "docker",
     "docker-hub",
-    "container-images",
     "image-research",
     "image-tags",
-    "platform-engineering",
-    "claude",
-    "cursor"
+    "platform-engineering"
   ],
   "repository": {
     "type": "git",

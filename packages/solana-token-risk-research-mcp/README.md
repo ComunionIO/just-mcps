@@ -1,6 +1,6 @@
-# solana-token-risk-research-mcp: Solana Token Risk Research MCP
+# Solana Token Risk MCP Server: Token Security Flags & Risk Reports
 
-MCP server to research Solana token-security flags and available token risk reports. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Solana Token Risk MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: read Solana token-security flags and token risk reports. Install with `npx -y @openanysi/solana-token-risk-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/solana-token-risk-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/solana-token-risk-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

@@ -1,6 +1,6 @@
-# docker-image-research-mcp: Docker Image Research MCP
+# Docker Hub MCP Server: Search Images, Tags & Repository Metadata
 
-MCP server to research Docker Hub images, tags and available repository metadata. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Docker Hub MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search Docker Hub images and list image tags and repository metadata. Install with `npx -y @openanysi/docker-image-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/docker-image-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/docker-image-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

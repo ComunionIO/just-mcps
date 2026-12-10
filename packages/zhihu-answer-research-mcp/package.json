@@ -2,7 +2,7 @@
   "name": "@openanysi/zhihu-answer-research-mcp",
   "version": "0.1.3",
   "mcpName": "io.github.siopenany/zhihu-answer-research-mcp",
-  "description": "Research Zhihu questions, answers and available comments for sourced insight briefs. Bilingual MCP guides for content researchers and product-discovery teams; your client analyzes the returned evidence. Powered by OpenAny.",
+  "description": "Zhihu MCP Server: search Zhihu answers and read answers and comment samples. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -32,8 +32,16 @@
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany",
+    "claude",
+    "claude-code",
+    "cursor",
     "ai-agents",
+    "openany",
+    "zhihu-mcp-server",
+    "zhihu-answers",
+    "zhihu-search",
+    "chinese-qa",
+    "china-social-media",
     "zhihu",
     "zhihu-mcp",
     "question-answering",
@@ -41,9 +49,7 @@
     "知乎",
     "answer-research",
     "customer-problems",
-    "content-research",
-    "claude",
-    "cursor"
+    "content-research"
   ],
   "repository": {
     "type": "git",

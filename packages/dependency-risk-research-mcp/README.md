@@ -1,6 +1,6 @@
-# dependency-risk-research-mcp: Dependency Risk Research MCP
+# Dependency Risk MCP Server: Package Metadata & Known Vulnerability Lookup
 
-MCP server to research package metadata, releases and known vulnerability records for dependency risk reviews. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Dependency Risk MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: read package metadata and releases and query known vulnerability records for dependency risk reviews. Install with `npx -y @openanysi/dependency-risk-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/dependency-risk-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/dependency-risk-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

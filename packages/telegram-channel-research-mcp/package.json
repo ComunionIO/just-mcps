@@ -2,7 +2,7 @@
   "name": "@openanysi/telegram-channel-research-mcp",
   "version": "0.1.3",
   "mcpName": "io.github.siopenany/telegram-channel-research-mcp",
-  "description": "Research known public Telegram channels, recent post samples and individual posts. Bilingual MCP guides for public-community and media researchers; your client analyzes the returned evidence. Powered by OpenAny.",
+  "description": "Telegram MCP Server: read known public Telegram channels, recent post samples and individual posts. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -32,17 +32,22 @@
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany",
+    "claude",
+    "claude-code",
+    "cursor",
     "ai-agents",
+    "openany",
+    "telegram-mcp-server",
+    "telegram-channels",
+    "telegram-posts",
+    "channel-research",
+    "social-listening",
     "telegram",
     "telegram-mcp",
     "public-channels",
-    "channel-research",
     "post-research",
     "post-analysis",
-    "media-research",
-    "claude",
-    "cursor"
+    "media-research"
   ],
   "repository": {
     "type": "git",

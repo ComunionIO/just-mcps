@@ -1,6 +1,6 @@
-# wechat-article-research-mcp: WeChat Article Research MCP
+# WeChat MCP Server: Official Account Articles & Content Search
 
-MCP server to research WeChat public-account articles and available account information. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**WeChat MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search WeChat public-account content and read articles and account article lists. Install with `npx -y @openanysi/wechat-article-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/wechat-article-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/wechat-article-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

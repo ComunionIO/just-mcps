@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/defi-protocol-research-mcp",
   "version": "0.1.0",
-  "description": "Research DeFi protocol metadata and available TVL observations. Powered by OpenAny.",
+  "description": "DeFi MCP Server: list DeFi protocols and read protocol metadata and TVL observations. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,14 +28,20 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "defillama",
-    "defi-research",
-    "tvl",
-    "protocol-research",
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany"
+    "claude",
+    "claude-code",
+    "cursor",
+    "ai-agents",
+    "openany",
+    "defi-mcp-server",
+    "defi-tvl",
+    "tvl",
+    "defi-research",
+    "defillama",
+    "protocol-research"
   ],
   "repository": {
     "type": "git",

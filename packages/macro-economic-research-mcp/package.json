@@ -2,7 +2,7 @@
   "name": "@openanysi/macro-economic-research-mcp",
   "version": "0.1.3",
   "mcpName": "io.github.siopenany/macro-economic-research-mcp",
-  "description": "Research economic series, observations and vintage metadata with date and unit context. Bilingual MCP guides for economic-data researchers and policy analysts; your client analyzes the returned evidence. Powered by OpenAny.",
+  "description": "Economic Data MCP Server: search economic series and read observations and vintage dates. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -32,17 +32,19 @@
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany",
+    "claude",
+    "claude-code",
+    "cursor",
     "ai-agents",
+    "openany",
+    "economic-data",
+    "macroeconomics",
+    "economic-indicators",
+    "time-series",
     "fred",
     "macro-economics",
-    "economic-data",
-    "time-series",
-    "macroeconomics",
     "vintage-data",
-    "policy-research",
-    "claude",
-    "cursor"
+    "policy-research"
   ],
   "repository": {
     "type": "git",

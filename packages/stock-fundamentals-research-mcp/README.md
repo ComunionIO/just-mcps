@@ -1,6 +1,6 @@
-# stock-fundamentals-research-mcp: Stock Fundamentals Research MCP
+# Stock Fundamentals MCP Server: Financial Statements, Ownership & Holdings
 
-MCP server to research company facts, financial statements and disclosed institutional holdings for sourced stock research. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Stock Fundamentals MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: read company facts, income statements, balance sheets and institutional, beneficial and insider ownership. Install with `npx -y @openanysi/stock-fundamentals-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/stock-fundamentals-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/stock-fundamentals-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

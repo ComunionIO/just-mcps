@@ -1,6 +1,6 @@
-# app-review-research-mcp: App Store & Google Play Review Research MCP
+# App Store Reviews MCP Server: App Store & Google Play Review Research
 
-MCP server for Apple App Store app discovery and App Store / Google Play review samples. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**App Store Reviews MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: discover Apple App Store apps and read App Store and Google Play review samples. Install with `npx -y @openanysi/app-review-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/app-review-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/app-review-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

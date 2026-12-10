@@ -1,6 +1,6 @@
-# ip-network-intelligence-mcp: IP and Network Intelligence MCP
+# IP Lookup MCP Server: IP, ASN & User-Agent Intelligence
 
-MCP server to look up supplied public IP and ASN records and parse User-Agent strings for network research. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**IP Lookup MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: look up public IP and ASN records and parse User-Agent strings. Install with `npx -y @openanysi/ip-network-intelligence-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/ip-network-intelligence-mcp.svg)](https://www.npmjs.com/package/@openanysi/ip-network-intelligence-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

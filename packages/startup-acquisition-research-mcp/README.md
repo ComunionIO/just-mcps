@@ -1,6 +1,6 @@
-# startup-acquisition-research-mcp: Startup Acquisition Research MCP
+# Startup Acquisition MCP Server: Businesses for Sale & Acquisition Listings
 
-MCP server to research business-for-sale listings and available marketplace details. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Startup Acquisition MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search businesses for sale and read acquisition listing details. Install with `npx -y @openanysi/startup-acquisition-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/startup-acquisition-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/startup-acquisition-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

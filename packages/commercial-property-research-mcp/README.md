@@ -1,6 +1,6 @@
-# commercial-property-research-mcp: Commercial Property Research MCP
+# Commercial Real Estate MCP Server: Commercial Property Listings Search
 
-MCP server to research commercial property listings and available details for supplied criteria. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Commercial Real Estate MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search commercial property listings and read listing details for criteria you supply. Install with `npx -y @openanysi/commercial-property-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/commercial-property-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/commercial-property-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

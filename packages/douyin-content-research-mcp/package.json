@@ -2,7 +2,7 @@
   "name": "@openanysi/douyin-content-research-mcp",
   "version": "0.1.3",
   "mcpName": "io.github.siopenany/douyin-content-research-mcp",
-  "description": "Research Douyin video search results, details and available audience feedback. Bilingual MCP guides for short-video editors and brand content teams; your client analyzes the returned evidence. Powered by OpenAny.",
+  "description": "Douyin MCP Server: search Douyin videos and read video details and audience comments. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -32,8 +32,15 @@
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany",
+    "claude",
+    "claude-code",
+    "cursor",
     "ai-agents",
+    "openany",
+    "douyin-mcp-server",
+    "douyin-comments",
+    "douyin-video-search",
+    "chinese-tiktok",
     "douyin",
     "douyin-mcp",
     "short-video",
@@ -41,9 +48,7 @@
     "抖音",
     "short-video-research",
     "content-planning",
-    "audience-feedback",
-    "claude",
-    "cursor"
+    "audience-feedback"
   ],
   "repository": {
     "type": "git",

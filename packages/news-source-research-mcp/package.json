@@ -2,7 +2,7 @@
   "name": "@openanysi/news-source-research-mcp",
   "version": "0.1.3",
   "mcpName": "io.github.siopenany/news-source-research-mcp",
-  "description": "Research news search results and RSS sources for evidence-based briefs. Bilingual MCP guides for journalists and industry-research editors; your client analyzes the returned evidence. Powered by OpenAny.",
+  "description": "News Search MCP Server: search news results and read RSS feeds for evidence-based briefs. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -32,16 +32,21 @@
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany",
+    "claude",
+    "claude-code",
+    "cursor",
     "ai-agents",
+    "openany",
+    "news-mcp",
+    "news-search",
+    "rss-mcp",
+    "rss-feed",
+    "media-monitoring",
     "news-research",
     "rss",
-    "news-search",
     "source-verification",
     "media-research",
-    "event-research",
-    "claude",
-    "cursor"
+    "event-research"
   ],
   "repository": {
     "type": "git",

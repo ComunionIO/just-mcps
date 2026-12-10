@@ -2,7 +2,7 @@
   "name": "@openanysi/tripadvisor-travel-research-mcp",
   "version": "0.1.3",
   "mcpName": "io.github.siopenany/tripadvisor-travel-research-mcp",
-  "description": "Research Tripadvisor travel listings and available reviews for destination briefs. Bilingual MCP guides for travel researchers and itinerary editors; your client analyzes the returned evidence. Powered by OpenAny.",
+  "description": "Tripadvisor MCP Server: search Tripadvisor places and read place details and reviews. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -32,16 +32,20 @@
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany",
+    "claude",
+    "claude-code",
+    "cursor",
     "ai-agents",
+    "openany",
+    "tripadvisor-mcp-server",
+    "tripadvisor-reviews",
+    "travel-reviews",
+    "hotel-research",
+    "destination-research",
     "tripadvisor",
     "travel-research",
-    "destination-research",
     "reviews",
-    "place-comparison",
-    "travel-reviews",
-    "claude",
-    "cursor"
+    "place-comparison"
   ],
   "repository": {
     "type": "git",

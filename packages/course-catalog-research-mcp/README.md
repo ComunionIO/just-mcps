@@ -1,6 +1,6 @@
-# course-catalog-research-mcp: Course Catalog Research MCP
+# Online Courses MCP Server: Search Coursera & Udemy Course Catalogues
 
-MCP server to research public course catalogues and available course details. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Online Courses MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search public course catalogues and read Coursera and Udemy course details. Install with `npx -y @openanysi/course-catalog-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/course-catalog-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/course-catalog-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

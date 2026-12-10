@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/wechat-channels-creator-mcp",
   "version": "0.1.0",
-  "description": "Search WeChat Channels videos and accounts, and research available account details for a supplied finder username. Powered by OpenAny.",
+  "description": "WeChat Channels MCP Server: search WeChat Channels videos and accounts and read account details. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,18 +28,24 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "claude",
+    "claude-code",
+    "cursor",
+    "ai-agents",
+    "openany",
+    "wechat-channels-mcp-server",
+    "wechat-video",
+    "wechat-creators",
+    "channels-creators",
+    "weixin-channels",
     "wechat-channels",
     "shipinhao",
     "video-research",
     "creator-research",
-    "china-social",
-    "mcp",
-    "mcp-server",
-    "model-context-protocol",
-    "openany",
-    "ai-agents",
-    "claude",
-    "cursor"
+    "china-social"
   ],
   "repository": {
     "type": "git",

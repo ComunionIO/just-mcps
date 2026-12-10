@@ -1,6 +1,6 @@
-# crowdfunding-project-research-mcp: Crowdfunding Project Research MCP
+# Crowdfunding MCP Server: Search Campaigns & Project Updates
 
-MCP server to research crowdfunding projects and available campaign information. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Crowdfunding MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search crowdfunding projects and list campaign updates. Install with `npx -y @openanysi/crowdfunding-project-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/crowdfunding-project-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/crowdfunding-project-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

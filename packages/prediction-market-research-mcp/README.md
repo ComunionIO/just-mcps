@@ -1,6 +1,6 @@
-# prediction-market-research-mcp: Prediction Market Research MCP
+# Prediction Markets MCP Server: Events, Prices & Order Books
 
-MCP server to research prediction-market events, prices and available order-book data. Built for Claude, Cursor and other AI agents. Powered by [OpenAny](https://openany.si/).
+**Prediction Markets MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: list prediction-market events and read market prices and order books. Install with `npx -y @openanysi/prediction-market-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/prediction-market-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/prediction-market-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

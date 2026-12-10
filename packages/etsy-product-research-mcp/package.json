@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/etsy-product-research-mcp",
   "version": "0.1.0",
-  "description": "Research Etsy search results and available product details. Powered by OpenAny.",
+  "description": "Etsy MCP Server: search Etsy products and read product details. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,14 +28,22 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "etsy",
-    "etsy-mcp",
-    "shop-research",
-    "product-research",
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany"
+    "claude",
+    "claude-code",
+    "cursor",
+    "ai-agents",
+    "openany",
+    "etsy-mcp-server",
+    "etsy-search",
+    "etsy-seller-research",
+    "handmade-products",
+    "etsy",
+    "etsy-mcp",
+    "shop-research",
+    "product-research"
   ],
   "repository": {
     "type": "git",

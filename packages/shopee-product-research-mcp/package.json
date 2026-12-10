@@ -1,7 +1,7 @@
 {
   "name": "@openanysi/shopee-product-research-mcp",
   "version": "0.1.0",
-  "description": "Research Shopee listings and available reviews within an explicit marketplace. Powered by OpenAny.",
+  "description": "Shopee MCP Server: search Shopee listings and read product details and reviews. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -28,14 +28,21 @@
     "sync:skill": "node scripts/sync-skill.mjs"
   },
   "keywords": [
-    "shopee",
-    "shopee-mcp",
-    "product-research",
-    "marketplace",
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "openany"
+    "claude",
+    "claude-code",
+    "cursor",
+    "ai-agents",
+    "openany",
+    "shopee-mcp-server",
+    "shopee-search",
+    "shopee-reviews",
+    "southeast-asia-ecommerce",
+    "shopee",
+    "shopee-mcp",
+    "product-research"
   ],
   "repository": {
     "type": "git",
