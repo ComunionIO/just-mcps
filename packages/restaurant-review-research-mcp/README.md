@@ -1,6 +1,6 @@
 # Restaurant MCP Server: Restaurant Search, Reviews & Availability
 
-**Restaurant MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search restaurants and read review samples and reservation availability. Ships as source in the just-mcps repository. Powered by [OpenAny, The B2A Gateway](https://openany.si).
+**Restaurant MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search restaurants and read review samples and reservation availability. Install with `npx -y @openanysi/restaurant-review-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/restaurant-review-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/restaurant-review-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

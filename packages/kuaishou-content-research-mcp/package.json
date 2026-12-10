@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/kuaishou-content-research-mcp",
   "version": "0.1.0",
+  "mcpName": "io.github.siopenany/kuaishou-content-research-mcp",
   "description": "Kuaishou MCP Server: search Kuaishou videos and read video details and comments. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {

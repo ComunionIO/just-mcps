@@ -1,6 +1,6 @@
 # Facebook Pages MCP Server: Public Pages, Posts & Comment Samples
 
-**Facebook Pages MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search public Facebook pages and read page posts and comment samples. Ships as source in the just-mcps repository. Powered by [OpenAny, The B2A Gateway](https://openany.si).
+**Facebook Pages MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search public Facebook pages and read page posts and comment samples. Install with `npx -y @openanysi/facebook-page-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/facebook-page-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/facebook-page-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

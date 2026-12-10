@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/ebay-marketplace-research-mcp",
   "version": "0.1.0",
+  "mcpName": "io.github.siopenany/ebay-marketplace-research-mcp",
   "description": "eBay MCP Server: search eBay listings and read product details and seller information. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {

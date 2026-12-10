@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/serp-result-research-mcp",
   "version": "0.1.0",
+  "mcpName": "io.github.siopenany/serp-result-research-mcp",
   "description": "SERP MCP Server: search organic, Brave and video results pages and read available result features. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {

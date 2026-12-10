@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/etsy-product-research-mcp",
   "version": "0.1.0",
+  "mcpName": "io.github.siopenany/etsy-product-research-mcp",
   "description": "Etsy MCP Server: search Etsy products and read product details. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {

@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/vc-startup-funding-research-mcp",
   "version": "0.1.0",
+  "mcpName": "io.github.siopenany/vc-startup-funding-research-mcp",
   "description": "Startup Funding MCP Server: search startup funding rounds and read funding histories and round investors. For Claude, Cursor & AI agents.",
   "type": "module",
   "engines": {

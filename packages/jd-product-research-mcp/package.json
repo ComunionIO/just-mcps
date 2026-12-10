@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/jd-product-research-mcp",
   "version": "0.1.0",
+  "mcpName": "io.github.siopenany/jd-product-research-mcp",
   "description": "JD.com MCP Server: search JD.com products and read product details and buyer reviews. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {

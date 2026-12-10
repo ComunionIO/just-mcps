@@ -1,6 +1,6 @@
 # JD.com MCP Server: Search JD.com Products, Details & Reviews
 
-**JD.com MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search JD.com products and read product details and buyer reviews. Ships as source in the just-mcps repository. Powered by [OpenAny, The B2A Gateway](https://openany.si).
+**JD.com MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search JD.com products and read product details and buyer reviews. Install with `npx -y @openanysi/jd-product-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/jd-product-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/jd-product-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

@@ -1,6 +1,6 @@
 # Pinterest MCP Server: Search Pins, Boards & Visual Trends
 
-**Pinterest MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search Pinterest pins and read pin and board details for visual content planning. Ships as source in the just-mcps repository. Powered by [OpenAny, The B2A Gateway](https://openany.si).
+**Pinterest MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search Pinterest pins and read pin and board details for visual content planning. Install with `npx -y @openanysi/pinterest-content-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/pinterest-content-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/pinterest-content-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

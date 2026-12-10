@@ -1,6 +1,6 @@
 # Spotify Podcast MCP Server: Search Spotify, Show & Episode Metadata
 
-**Spotify Podcast MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search Spotify and read podcast show and episode metadata. Ships as source in the just-mcps repository. Powered by [OpenAny, The B2A Gateway](https://openany.si).
+**Spotify Podcast MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search Spotify and read podcast show and episode metadata. Install with `npx -y @openanysi/spotify-podcast-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/spotify-podcast-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/spotify-podcast-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

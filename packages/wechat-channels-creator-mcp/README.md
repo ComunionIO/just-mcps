@@ -1,6 +1,6 @@
 # WeChat Channels MCP Server: Search Videos & Creator Accounts
 
-**WeChat Channels MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search WeChat Channels videos and accounts and read account details for a supplied finder username. Ships as source in the just-mcps repository. Powered by [OpenAny, The B2A Gateway](https://openany.si).
+**WeChat Channels MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search WeChat Channels videos and accounts and read account details for a supplied finder username. Install with `npx -y @openanysi/wechat-channels-creator-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/wechat-channels-creator-mcp.svg)](https://www.npmjs.com/package/@openanysi/wechat-channels-creator-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

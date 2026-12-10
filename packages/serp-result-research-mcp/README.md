@@ -1,6 +1,6 @@
 # SERP MCP Server: Google, Brave & Video Search Results
 
-**SERP MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search organic, Brave and video results pages and read available result features. Ships as source in the just-mcps repository. Powered by [OpenAny, The B2A Gateway](https://openany.si).
+**SERP MCP Server** for Claude, Claude Code, Cursor, Codex and other MCP clients: search organic, Brave and video results pages and read available result features. Install with `npx -y @openanysi/serp-result-research-mcp`. Powered by [OpenAny, The B2A Gateway](https://openany.si).
 
 [![npm version](https://img.shields.io/npm/v/@openanysi/serp-result-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/serp-result-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)

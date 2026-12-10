@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/web-content-extraction-mcp",
   "version": "0.1.0",
+  "mcpName": "io.github.siopenany/web-content-extraction-mcp",
   "description": "Web Scraping MCP Server: fetch web pages and extract page content for client-side research. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {

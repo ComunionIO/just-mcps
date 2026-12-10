@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/restaurant-review-research-mcp",
   "version": "0.1.0",
+  "mcpName": "io.github.siopenany/restaurant-review-research-mcp",
   "description": "Restaurant MCP Server: search restaurants and read review samples and reservation availability. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {

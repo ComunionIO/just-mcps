@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/defi-protocol-research-mcp",
   "version": "0.1.0",
+  "mcpName": "io.github.siopenany/defi-protocol-research-mcp",
   "description": "DeFi MCP Server: list DeFi protocols and read protocol metadata and TVL observations. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {

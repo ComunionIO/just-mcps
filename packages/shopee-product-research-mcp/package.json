@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/shopee-product-research-mcp",
   "version": "0.1.0",
+  "mcpName": "io.github.siopenany/shopee-product-research-mcp",
   "description": "Shopee MCP Server: search Shopee listings and read product details and reviews. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {

@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/blockchain-address-research-mcp",
   "version": "0.1.0",
+  "mcpName": "io.github.siopenany/blockchain-address-research-mcp",
   "description": "Blockchain Address MCP Server: read blockchain address details, transaction lists and token balances. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {

@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/event-conference-research-mcp",
   "version": "0.1.0",
+  "mcpName": "io.github.siopenany/event-conference-research-mcp",
   "description": "Events & Conferences MCP Server: search conferences and public events and read event details. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {

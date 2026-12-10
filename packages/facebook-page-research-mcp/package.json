@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/facebook-page-research-mcp",
   "version": "0.1.0",
+  "mcpName": "io.github.siopenany/facebook-page-research-mcp",
   "description": "Facebook Pages MCP Server: search public Facebook pages and read page posts and comment samples. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {

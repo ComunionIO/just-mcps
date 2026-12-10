@@ -12,7 +12,7 @@
 
 - [核心特性](#核心特性)
 - [MCP 服务目录](#mcp-服务目录)
-- [未发布的源码包](#未发布的源码包)
+- [新增发布的 npm 包](#新增发布的-npm-包)
 - [快速开始](#快速开始)
 - [架构与安全边界](#架构与安全边界)
 - [本地开发](#本地开发)
@@ -164,29 +164,29 @@
 | [`@openanysi/football-match-research-mcp`](https://www.npmjs.com/package/@openanysi/football-match-research-mcp) | 5 | 足球赛程、球队与比赛资料研究 | [EN](../packages/football-match-research-mcp/README.md) · [中文](../packages/football-match-research-mcp/docs/README.zh-CN.md) |
 | [`@openanysi/chess-game-research-mcp`](https://www.npmjs.com/package/@openanysi/chess-game-research-mcp) | 6 | 棋手、对局与 PGN 样本研究 | [EN](../packages/chess-game-research-mcp/README.md) · [中文](../packages/chess-game-research-mcp/docs/README.zh-CN.md) |
 
-## 未发布的源码包
+## 新增发布的 npm 包
 
-以下 17 个目录尚未发布到 npm，供源码审阅与本地开发使用。
+以下包已发布到 npm，可以用 `npx -y @openanysi/<包名>` 直接运行。
 
-| 源码目录 | 定位 | 文档 |
+| npm 包名 | 定位 | 文档 |
 | --- | --- | --- |
-| [blockchain-address-research-mcp](../packages/blockchain-address-research-mcp) | 地址、交易与合约公开数据研究 | [EN](../packages/blockchain-address-research-mcp/README.md) · [中文](../packages/blockchain-address-research-mcp/docs/README.zh-CN.md) |
-| [china-legal-research-mcp](../packages/china-legal-research-mcp) | 中国法律条文与公开案例证据检索 | [EN](../packages/china-legal-research-mcp/README.md) · [中文](../packages/china-legal-research-mcp/docs/README.zh-CN.md) |
-| [defi-protocol-research-mcp](../packages/defi-protocol-research-mcp) | DeFi 协议与 TVL 资料研究 | [EN](../packages/defi-protocol-research-mcp/README.md) · [中文](../packages/defi-protocol-research-mcp/docs/README.zh-CN.md) |
-| [ebay-marketplace-research-mcp](../packages/ebay-marketplace-research-mcp) | eBay 商品、卖家与成交线索研究 | [EN](../packages/ebay-marketplace-research-mcp/README.md) · [中文](../packages/ebay-marketplace-research-mcp/docs/README.zh-CN.md) |
-| [etsy-product-research-mcp](../packages/etsy-product-research-mcp) | Etsy 商品搜索与详情比较 | [EN](../packages/etsy-product-research-mcp/README.md) · [中文](../packages/etsy-product-research-mcp/docs/README.zh-CN.md) |
-| [event-conference-research-mcp](../packages/event-conference-research-mcp) | 会议展会与活动发现研究 | [EN](../packages/event-conference-research-mcp/README.md) · [中文](../packages/event-conference-research-mcp/docs/README.zh-CN.md) |
-| [facebook-page-research-mcp](../packages/facebook-page-research-mcp) | Facebook 公开页面与内容研究 | [EN](../packages/facebook-page-research-mcp/README.md) · [中文](../packages/facebook-page-research-mcp/docs/README.zh-CN.md) |
-| [jd-product-research-mcp](../packages/jd-product-research-mcp) | 京东商品与评论样本研究 | [EN](../packages/jd-product-research-mcp/README.md) · [中文](../packages/jd-product-research-mcp/docs/README.zh-CN.md) |
-| [kuaishou-content-research-mcp](../packages/kuaishou-content-research-mcp) | 快手内容和公开账号比较 | [EN](../packages/kuaishou-content-research-mcp/README.md) · [中文](../packages/kuaishou-content-research-mcp/docs/README.zh-CN.md) |
-| [pinterest-content-research-mcp](../packages/pinterest-content-research-mcp) | Pinterest Pin 与视觉选题研究 | [EN](../packages/pinterest-content-research-mcp/README.md) · [中文](../packages/pinterest-content-research-mcp/docs/README.zh-CN.md) |
-| [restaurant-review-research-mcp](../packages/restaurant-review-research-mcp) | 餐厅发现和评价样本研究 | [EN](../packages/restaurant-review-research-mcp/README.md) · [中文](../packages/restaurant-review-research-mcp/docs/README.zh-CN.md) |
-| [serp-result-research-mcp](../packages/serp-result-research-mcp) | 搜索结果、页面与问答展示样本研究 | [EN](../packages/serp-result-research-mcp/README.md) · [中文](../packages/serp-result-research-mcp/docs/README.zh-CN.md) |
-| [shopee-product-research-mcp](../packages/shopee-product-research-mcp) | Shopee 站点商品与评论比较 | [EN](../packages/shopee-product-research-mcp/README.md) · [中文](../packages/shopee-product-research-mcp/docs/README.zh-CN.md) |
-| [spotify-podcast-research-mcp](../packages/spotify-podcast-research-mcp) | Spotify 搜索结果、已知播客节目与单集元数据调研 | [EN](../packages/spotify-podcast-research-mcp/README.md) · [中文](../packages/spotify-podcast-research-mcp/docs/README.zh-CN.md) |
-| [vc-startup-funding-research-mcp](../packages/vc-startup-funding-research-mcp) | 初创公司融资轮次搜索、已知公司融资历史及轮次投资人调研 | [EN](../packages/vc-startup-funding-research-mcp/README.md) · [中文](../packages/vc-startup-funding-research-mcp/docs/README.zh-CN.md) |
-| [web-content-extraction-mcp](../packages/web-content-extraction-mcp) | URL 正文和结构化网页信息读取 | [EN](../packages/web-content-extraction-mcp/README.md) · [中文](../packages/web-content-extraction-mcp/docs/README.zh-CN.md) |
-| [wechat-channels-creator-mcp](../packages/wechat-channels-creator-mcp) | 微信视频号视频与账号搜索、已知 finder 用户名账号资料调研 | [EN](../packages/wechat-channels-creator-mcp/README.md) · [中文](../packages/wechat-channels-creator-mcp/docs/README.zh-CN.md) |
+| [`@openanysi/blockchain-address-research-mcp`](https://www.npmjs.com/package/@openanysi/blockchain-address-research-mcp) | 地址、交易与合约公开数据研究 | [EN](../packages/blockchain-address-research-mcp/README.md) · [中文](../packages/blockchain-address-research-mcp/docs/README.zh-CN.md) |
+| [`@openanysi/china-legal-research-mcp`](https://www.npmjs.com/package/@openanysi/china-legal-research-mcp) | 中国法律条文与公开案例证据检索 | [EN](../packages/china-legal-research-mcp/README.md) · [中文](../packages/china-legal-research-mcp/docs/README.zh-CN.md) |
+| [`@openanysi/defi-protocol-research-mcp`](https://www.npmjs.com/package/@openanysi/defi-protocol-research-mcp) | DeFi 协议与 TVL 资料研究 | [EN](../packages/defi-protocol-research-mcp/README.md) · [中文](../packages/defi-protocol-research-mcp/docs/README.zh-CN.md) |
+| [`@openanysi/ebay-marketplace-research-mcp`](https://www.npmjs.com/package/@openanysi/ebay-marketplace-research-mcp) | eBay 商品、卖家与成交线索研究 | [EN](../packages/ebay-marketplace-research-mcp/README.md) · [中文](../packages/ebay-marketplace-research-mcp/docs/README.zh-CN.md) |
+| [`@openanysi/etsy-product-research-mcp`](https://www.npmjs.com/package/@openanysi/etsy-product-research-mcp) | Etsy 商品搜索与详情比较 | [EN](../packages/etsy-product-research-mcp/README.md) · [中文](../packages/etsy-product-research-mcp/docs/README.zh-CN.md) |
+| [`@openanysi/event-conference-research-mcp`](https://www.npmjs.com/package/@openanysi/event-conference-research-mcp) | 会议展会与活动发现研究 | [EN](../packages/event-conference-research-mcp/README.md) · [中文](../packages/event-conference-research-mcp/docs/README.zh-CN.md) |
+| [`@openanysi/facebook-page-research-mcp`](https://www.npmjs.com/package/@openanysi/facebook-page-research-mcp) | Facebook 公开页面与内容研究 | [EN](../packages/facebook-page-research-mcp/README.md) · [中文](../packages/facebook-page-research-mcp/docs/README.zh-CN.md) |
+| [`@openanysi/jd-product-research-mcp`](https://www.npmjs.com/package/@openanysi/jd-product-research-mcp) | 京东商品与评论样本研究 | [EN](../packages/jd-product-research-mcp/README.md) · [中文](../packages/jd-product-research-mcp/docs/README.zh-CN.md) |
+| [`@openanysi/kuaishou-content-research-mcp`](https://www.npmjs.com/package/@openanysi/kuaishou-content-research-mcp) | 快手内容和公开账号比较 | [EN](../packages/kuaishou-content-research-mcp/README.md) · [中文](../packages/kuaishou-content-research-mcp/docs/README.zh-CN.md) |
+| [`@openanysi/pinterest-content-research-mcp`](https://www.npmjs.com/package/@openanysi/pinterest-content-research-mcp) | Pinterest Pin 与视觉选题研究 | [EN](../packages/pinterest-content-research-mcp/README.md) · [中文](../packages/pinterest-content-research-mcp/docs/README.zh-CN.md) |
+| [`@openanysi/restaurant-review-research-mcp`](https://www.npmjs.com/package/@openanysi/restaurant-review-research-mcp) | 餐厅发现和评价样本研究 | [EN](../packages/restaurant-review-research-mcp/README.md) · [中文](../packages/restaurant-review-research-mcp/docs/README.zh-CN.md) |
+| [`@openanysi/serp-result-research-mcp`](https://www.npmjs.com/package/@openanysi/serp-result-research-mcp) | 搜索结果、页面与问答展示样本研究 | [EN](../packages/serp-result-research-mcp/README.md) · [中文](../packages/serp-result-research-mcp/docs/README.zh-CN.md) |
+| [`@openanysi/shopee-product-research-mcp`](https://www.npmjs.com/package/@openanysi/shopee-product-research-mcp) | Shopee 站点商品与评论比较 | [EN](../packages/shopee-product-research-mcp/README.md) · [中文](../packages/shopee-product-research-mcp/docs/README.zh-CN.md) |
+| [`@openanysi/spotify-podcast-research-mcp`](https://www.npmjs.com/package/@openanysi/spotify-podcast-research-mcp) | Spotify 搜索结果、已知播客节目与单集元数据调研 | [EN](../packages/spotify-podcast-research-mcp/README.md) · [中文](../packages/spotify-podcast-research-mcp/docs/README.zh-CN.md) |
+| [`@openanysi/vc-startup-funding-research-mcp`](https://www.npmjs.com/package/@openanysi/vc-startup-funding-research-mcp) | 初创公司融资轮次搜索、已知公司融资历史及轮次投资人调研 | [EN](../packages/vc-startup-funding-research-mcp/README.md) · [中文](../packages/vc-startup-funding-research-mcp/docs/README.zh-CN.md) |
+| [`@openanysi/web-content-extraction-mcp`](https://www.npmjs.com/package/@openanysi/web-content-extraction-mcp) | URL 正文和结构化网页信息读取 | [EN](../packages/web-content-extraction-mcp/README.md) · [中文](../packages/web-content-extraction-mcp/docs/README.zh-CN.md) |
+| [`@openanysi/wechat-channels-creator-mcp`](https://www.npmjs.com/package/@openanysi/wechat-channels-creator-mcp) | 微信视频号视频与账号搜索、已知 finder 用户名账号资料调研 | [EN](../packages/wechat-channels-creator-mcp/README.md) · [中文](../packages/wechat-channels-creator-mcp/docs/README.zh-CN.md) |
 
 ## 快速开始
 

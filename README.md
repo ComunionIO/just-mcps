@@ -12,7 +12,6 @@ English | [简体中文](docs/README.zh-CN.md)
 
 - [Quick Start](#quick-start)
 - [MCP Server Index](#mcp-server-index)
-- [Source-Only Packages](#source-only-packages)
 - [Why Just MCPs?](#why-just-mcps)
 - [Example Prompts](#example-prompts)
 - [Runtime, Data & Billing Boundaries](#runtime-data--billing-boundaries)
@@ -89,10 +88,10 @@ Each row links to the package folder with its own README, tool reference and exa
 | [Telegram MCP Server](packages/telegram-channel-research-mcp) | Read known public Telegram channels, recent post samples and individual posts. | [npm](https://www.npmjs.com/package/@openanysi/telegram-channel-research-mcp) |
 | [Threads MCP Server](packages/threads-conversation-research-mcp) | Search Threads posts and read posts and public profiles for conversation research. | [npm](https://www.npmjs.com/package/@openanysi/threads-conversation-research-mcp) |
 | [Bluesky MCP Server](packages/bluesky-community-research-mcp) | Read known Bluesky profiles and their public posts for community analysis. | [npm](https://www.npmjs.com/package/@openanysi/bluesky-community-research-mcp) |
-| [Facebook Pages MCP Server](packages/facebook-page-research-mcp) | Search public Facebook pages and read page posts and comment samples. | Source only |
-| [Kuaishou MCP Server](packages/kuaishou-content-research-mcp) | Search Kuaishou videos and read video details and comments. | Source only |
-| [Pinterest MCP Server](packages/pinterest-content-research-mcp) | Search Pinterest pins and read pin and board details for visual content planning. | Source only |
-| [WeChat Channels MCP Server](packages/wechat-channels-creator-mcp) | Search WeChat Channels videos and accounts and read account details for a supplied finder username. | Source only |
+| [Facebook Pages MCP Server](packages/facebook-page-research-mcp) | Search public Facebook pages and read page posts and comment samples. | [npm](https://www.npmjs.com/package/@openanysi/facebook-page-research-mcp) |
+| [Kuaishou MCP Server](packages/kuaishou-content-research-mcp) | Search Kuaishou videos and read video details and comments. | [npm](https://www.npmjs.com/package/@openanysi/kuaishou-content-research-mcp) |
+| [Pinterest MCP Server](packages/pinterest-content-research-mcp) | Search Pinterest pins and read pin and board details for visual content planning. | [npm](https://www.npmjs.com/package/@openanysi/pinterest-content-research-mcp) |
+| [WeChat Channels MCP Server](packages/wechat-channels-creator-mcp) | Search WeChat Channels videos and accounts and read account details for a supplied finder username. | [npm](https://www.npmjs.com/package/@openanysi/wechat-channels-creator-mcp) |
 
 ### Commerce, Sourcing & Reviews
 
@@ -113,10 +112,10 @@ Each row links to the package folder with its own README, tool reference and exa
 | [PC Parts MCP Server](packages/pc-component-research-mcp) | Search PC component listings and read specifications. | [npm](https://www.npmjs.com/package/@openanysi/pc-component-research-mcp) |
 | [Electronic Components MCP Server](packages/electronic-component-sourcing-mcp) | Search electronic component catalogues and read distributor part details for BOM sourcing. | [npm](https://www.npmjs.com/package/@openanysi/electronic-component-sourcing-mcp) |
 | [Collectibles MCP Server](packages/collectibles-price-research-mcp) | Search collectibles and trading cards and read metadata with available price observations. | [npm](https://www.npmjs.com/package/@openanysi/collectibles-price-research-mcp) |
-| [eBay MCP Server](packages/ebay-marketplace-research-mcp) | Search eBay listings and read product details and seller information. | Source only |
-| [Etsy MCP Server](packages/etsy-product-research-mcp) | Search Etsy products and read product details. | Source only |
-| [JD.com MCP Server](packages/jd-product-research-mcp) | Search JD.com products and read product details and buyer reviews. | Source only |
-| [Shopee MCP Server](packages/shopee-product-research-mcp) | Search Shopee listings and read product details and reviews for a chosen storefront region. | Source only |
+| [eBay MCP Server](packages/ebay-marketplace-research-mcp) | Search eBay listings and read product details and seller information. | [npm](https://www.npmjs.com/package/@openanysi/ebay-marketplace-research-mcp) |
+| [Etsy MCP Server](packages/etsy-product-research-mcp) | Search Etsy products and read product details. | [npm](https://www.npmjs.com/package/@openanysi/etsy-product-research-mcp) |
+| [JD.com MCP Server](packages/jd-product-research-mcp) | Search JD.com products and read product details and buyer reviews. | [npm](https://www.npmjs.com/package/@openanysi/jd-product-research-mcp) |
+| [Shopee MCP Server](packages/shopee-product-research-mcp) | Search Shopee listings and read product details and reviews for a chosen storefront region. | [npm](https://www.npmjs.com/package/@openanysi/shopee-product-research-mcp) |
 
 ### SEO, GEO & Website Quality
 
@@ -126,7 +125,7 @@ Each row links to the package folder with its own README, tool reference and exa
 | [AI Search Visibility MCP Server](packages/ai-search-visibility-mcp) | Inspect Google AI Overview and AI Mode answers and find Google and ChatGPT brand and domain mentions. | [npm](https://www.npmjs.com/package/@openanysi/ai-search-visibility-mcp) |
 | [Meta Ad Library MCP Server](packages/ad-creative-research-mcp) | Search Meta Ad Library and Google Ads Transparency ads, inspect creatives and get Meta video ad transcripts. | [npm](https://www.npmjs.com/package/@openanysi/ad-creative-research-mcp) |
 | [Website Audit MCP Server](packages/website-quality-audit-mcp) | List sitemap URLs, inspect pages and run Lighthouse audits. | [npm](https://www.npmjs.com/package/@openanysi/website-quality-audit-mcp) |
-| [SERP MCP Server](packages/serp-result-research-mcp) | Search organic, Brave and video results pages and read available result features. | Source only |
+| [SERP MCP Server](packages/serp-result-research-mcp) | Search organic, Brave and video results pages and read available result features. | [npm](https://www.npmjs.com/package/@openanysi/serp-result-research-mcp) |
 
 ### Companies, Contacts & Work
 
@@ -143,9 +142,9 @@ Each row links to the package folder with its own README, tool reference and exa
 | [Crowdfunding MCP Server](packages/crowdfunding-project-research-mcp) | Search crowdfunding projects and list campaign updates. | [npm](https://www.npmjs.com/package/@openanysi/crowdfunding-project-research-mcp) |
 | [Email Verification MCP Server](packages/contact-hygiene-mcp) | Verify email addresses, flag disposable emails and validate phone-number formats. | [npm](https://www.npmjs.com/package/@openanysi/contact-hygiene-mcp) |
 | [Company Registry MCP Server](packages/company-registry-filings-mcp) | Find registered companies and read company records and filing metadata. | [npm](https://www.npmjs.com/package/@openanysi/company-registry-filings-mcp) |
-| [China Legal MCP Server](packages/china-legal-research-mcp) | Search Chinese laws and similar court cases with jurisdiction and source context. | Source only |
-| [Events & Conferences MCP Server](packages/event-conference-research-mcp) | Search conferences and public events and read event details for attendance planning. | Source only |
-| [Startup Funding MCP Server](packages/vc-startup-funding-research-mcp) | Search startup funding rounds and read company funding histories and round investors. | Source only |
+| [China Legal MCP Server](packages/china-legal-research-mcp) | Search Chinese laws and similar court cases with jurisdiction and source context. | [npm](https://www.npmjs.com/package/@openanysi/china-legal-research-mcp) |
+| [Events & Conferences MCP Server](packages/event-conference-research-mcp) | Search conferences and public events and read event details for attendance planning. | [npm](https://www.npmjs.com/package/@openanysi/event-conference-research-mcp) |
+| [Startup Funding MCP Server](packages/vc-startup-funding-research-mcp) | Search startup funding rounds and read company funding histories and round investors. | [npm](https://www.npmjs.com/package/@openanysi/vc-startup-funding-research-mcp) |
 
 ### Finance, Economics & Crypto
 
@@ -160,8 +159,8 @@ Each row links to the package folder with its own README, tool reference and exa
 | [NFT MCP Server](packages/nft-collection-research-mcp) | Read NFT metadata, list a contract's NFTs and look up collection owners. | [npm](https://www.npmjs.com/package/@openanysi/nft-collection-research-mcp) |
 | [Prediction Markets MCP Server](packages/prediction-market-research-mcp) | List prediction-market events and read market prices and order books. | [npm](https://www.npmjs.com/package/@openanysi/prediction-market-research-mcp) |
 | [Hyperliquid MCP Server](packages/hyperliquid-perps-research-mcp) | Read Hyperliquid perpetual-market metadata, candles and historical funding rates. | [npm](https://www.npmjs.com/package/@openanysi/hyperliquid-perps-research-mcp) |
-| [Blockchain Address MCP Server](packages/blockchain-address-research-mcp) | Read blockchain address details, transaction lists and token balances. | Source only |
-| [DeFi MCP Server](packages/defi-protocol-research-mcp) | List DeFi protocols and read protocol metadata and TVL observations. | Source only |
+| [Blockchain Address MCP Server](packages/blockchain-address-research-mcp) | Read blockchain address details, transaction lists and token balances. | [npm](https://www.npmjs.com/package/@openanysi/blockchain-address-research-mcp) |
+| [DeFi MCP Server](packages/defi-protocol-research-mcp) | List DeFi protocols and read protocol metadata and TVL observations. | [npm](https://www.npmjs.com/package/@openanysi/defi-protocol-research-mcp) |
 
 ### Travel, Property & Transport
 
@@ -190,7 +189,7 @@ Each row links to the package folder with its own README, tool reference and exa
 | [Stack Overflow MCP Server](packages/stackoverflow-question-research-mcp) | Search Stack Overflow questions by tag for technical problem research. | [npm](https://www.npmjs.com/package/@openanysi/stackoverflow-question-research-mcp) |
 | [GPU Price MCP Server](packages/gpu-rental-price-research-mcp) | Read GPU rental-price snapshots and historical series for compute-budget research. | [npm](https://www.npmjs.com/package/@openanysi/gpu-rental-price-research-mcp) |
 | [IP Lookup MCP Server](packages/ip-network-intelligence-mcp) | Look up public IP and ASN records and parse User-Agent strings. | [npm](https://www.npmjs.com/package/@openanysi/ip-network-intelligence-mcp) |
-| [Web Scraping MCP Server](packages/web-content-extraction-mcp) | Fetch web pages and extract page content for client-side research. | Source only |
+| [Web Scraping MCP Server](packages/web-content-extraction-mcp) | Fetch web pages and extract page content for client-side research. | [npm](https://www.npmjs.com/package/@openanysi/web-content-extraction-mcp) |
 
 ### Science, Education & Reference Data
 
@@ -218,12 +217,8 @@ Each row links to the package folder with its own README, tool reference and exa
 | [Recipe MCP Server](packages/recipe-search-mcp) | Search recipes and read ingredients and cooking instructions. | [npm](https://www.npmjs.com/package/@openanysi/recipe-search-mcp) |
 | [Football MCP Server](packages/football-match-research-mcp) | Read league fixtures, team matches and available team or match statistics. | [npm](https://www.npmjs.com/package/@openanysi/football-match-research-mcp) |
 | [Chess MCP Server](packages/chess-game-research-mcp) | Read chess player records, games with PGN data and tournaments. | [npm](https://www.npmjs.com/package/@openanysi/chess-game-research-mcp) |
-| [Restaurant MCP Server](packages/restaurant-review-research-mcp) | Search restaurants and read review samples and reservation availability. | Source only |
-| [Spotify Podcast MCP Server](packages/spotify-podcast-research-mcp) | Search Spotify and read podcast show and episode metadata. | Source only |
-
-## Source-Only Packages
-
-The servers marked "Source only" above ship as source in this repository and are not published to npm yet. Review or run them from their folders under `packages/`.
+| [Restaurant MCP Server](packages/restaurant-review-research-mcp) | Search restaurants and read review samples and reservation availability. | [npm](https://www.npmjs.com/package/@openanysi/restaurant-review-research-mcp) |
+| [Spotify Podcast MCP Server](packages/spotify-podcast-research-mcp) | Search Spotify and read podcast show and episode metadata. | [npm](https://www.npmjs.com/package/@openanysi/spotify-podcast-research-mcp) |
 
 ## Why Just MCPs?
 

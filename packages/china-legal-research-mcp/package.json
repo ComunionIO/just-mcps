@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/china-legal-research-mcp",
   "version": "0.1.0",
+  "mcpName": "io.github.siopenany/china-legal-research-mcp",
   "description": "China Legal MCP Server: search Chinese laws and similar court cases with jurisdiction and source context. For Claude, Cursor & AI agents.",
   "type": "module",
   "engines": {

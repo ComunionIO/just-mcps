@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/wechat-channels-creator-mcp",
   "version": "0.1.0",
+  "mcpName": "io.github.siopenany/wechat-channels-creator-mcp",
   "description": "WeChat Channels MCP Server: search WeChat Channels videos and accounts and read account details. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {

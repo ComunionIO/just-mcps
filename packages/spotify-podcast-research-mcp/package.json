@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/spotify-podcast-research-mcp",
   "version": "0.1.0",
+  "mcpName": "io.github.siopenany/spotify-podcast-research-mcp",
   "description": "Spotify Podcast MCP Server: search Spotify and read podcast show and episode metadata. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {

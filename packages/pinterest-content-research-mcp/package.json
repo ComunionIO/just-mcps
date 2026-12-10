@@ -1,6 +1,7 @@
 {
   "name": "@openanysi/pinterest-content-research-mcp",
   "version": "0.1.0",
+  "mcpName": "io.github.siopenany/pinterest-content-research-mcp",
   "description": "Pinterest MCP Server: search Pinterest pins and read pin and board details for visual content planning. For Claude, Cursor & AI agents. Powered by OpenAny.",
   "type": "module",
   "engines": {
