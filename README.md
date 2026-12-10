@@ -245,7 +245,7 @@ npm test -w @openanysi/xiaohongshu-research-mcp
 
 ## About OpenAny
 
-[OpenAny](https://openany.si/) is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools—with one key and one shared balance. Connect via MCP or REST. Pay per use, no subscriptions.
+[OpenAny](https://openany.si/) is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools—with one key and one shared balance. Connect via MCP or REST. Pay per use, no subscriptions. Looking for capabilities beyond the servers listed here? Connect the general [OpenAny MCP](https://mcp.openany.si/) or run `search_openany_capabilities` in any server.
 
 Looking for capabilities beyond the servers listed here? Connect the general [OpenAny MCP](https://mcp.openany.si/) or run `search_openany_capabilities` in any server.
 
