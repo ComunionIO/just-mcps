@@ -5,6 +5,7 @@ MCP server for Apple App Store app discovery and App Store / Google Play review 
 [![npm version](https://img.shields.io/npm/v/@openanysi/app-review-research-mcp.svg)](https://www.npmjs.com/package/@openanysi/app-review-research-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D22-brightgreen.svg)](https://nodejs.org/)
+[![AllMCPs Verified](https://allmcps.com/api/badge/app-store-google-play-review-research-mcp?theme=light)](https://allmcps.com/mcp/app-store-google-play-review-research-mcp?verify=b12b100f-382f-428c-a8f6-fa510291f0c3)
 
 English | [简体中文](docs/README.zh-CN.md)
 
